@@ -173,7 +173,7 @@ public final class InteractionUtility {
                 default:
                     break;
                 case Default:
-                    MeteorClient.mc.player.networkHandler.sendPacket(new LookAndOnGround(angle[0], angle[1], MeteorClient.mc.player.isOnGround()));
+                    MeteorClient.mc.player.networkHandler.sendPacket(new LookAndOnGround(angle[0], angle[1], MeteorClient.mc.player.isOnGround(), false));
                     break;
                 case Grim:
                     MeteorClient.mc
@@ -187,7 +187,7 @@ public final class InteractionUtility {
                                 angle[0],
                                 angle[1],
                                 MeteorClient.mc.player.isOnGround()
-                            )
+                            , false)
                         );
             }
 
@@ -212,7 +212,7 @@ public final class InteractionUtility {
                             MeteorClient.mc.player.getYaw(),
                             MeteorClient.mc.player.getPitch(),
                             MeteorClient.mc.player.isOnGround()
-                        )
+                        , false)
                     );
             }
 

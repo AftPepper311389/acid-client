@@ -30,7 +30,7 @@ public class ElytraFly extends NoFallMode {
 
             if (this.mc.player.fallDistance > 2.7) {
                 this.mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.START_FALL_FLYING));
-                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(true));
+                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(true, false));
                 Vec3d vel = this.mc.player.getVelocity();
                 this.mc.player.setVelocity(vel.x, 0.0, vel.z);
                 this.mc.player.fallDistance = 0.0F;

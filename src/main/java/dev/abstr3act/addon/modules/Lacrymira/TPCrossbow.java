@@ -265,7 +265,7 @@ public class TPCrossbow extends LacrymiraModule {
                                 this.mc.player.swingHand(Hand.MAIN_HAND);
                             }
 
-                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false));
+                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false, false));
                             this.switchItem();
                             this.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                             InvUtils.swapBack();

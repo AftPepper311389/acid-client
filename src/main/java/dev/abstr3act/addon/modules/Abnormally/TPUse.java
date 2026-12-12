@@ -346,7 +346,7 @@ public class TPUse extends AbnormallyModule {
                                 this.mc.player.swingHand(Hand.MAIN_HAND);
                             }
 
-                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false));
+                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false, false));
                             this.switchItem();
                             switch ((ClickMode) this.mode.get()) {
                                 case LeftClick:

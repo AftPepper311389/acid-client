@@ -520,7 +520,7 @@ public final class BowAura extends LacrymiraModule {
                 this.tpPos.add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0), aimVec, -this.powerDistance.get()
             );
             if (this.rotate.get()) {
-                this.sendPacket(new LookAndOnGround(angle[0], angle[1], false));
+                this.sendPacket(new LookAndOnGround(angle[0], angle[1], false, false));
             }
 
             if (this.faster.get()) {

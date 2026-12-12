@@ -207,7 +207,7 @@ public class Phase extends SeraphimModule {
                 float[] angle = PlayerUtils.calculateAngle(block.toCenterPos());
                 int epSlot = this.findEPSlot();
                 if (epSlot != -1) {
-                    this.sendPacket(new LookAndOnGround(angle[0], (this.pitch.get()).floatValue(), this.mc.player.isOnGround()));
+                    this.sendPacket(new LookAndOnGround(angle[0], (this.pitch.get()).floatValue(), this.mc.player.isOnGround(), false));
                 }
             }
         }

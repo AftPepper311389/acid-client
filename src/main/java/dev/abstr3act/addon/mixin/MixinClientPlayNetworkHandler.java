@@ -130,7 +130,7 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
                 }
 
                 this.connection.send(new TeleportConfirmC2SPacket(packet.getTeleportId()));
-                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), playerEntity.getYaw(), playerEntity.getPitch(), false));
+                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), playerEntity.getYaw(), playerEntity.getPitch(), false, false));
             } else if (MoveFix.INSTANCE.applyYaw.get()) {
                 float jx = packet.getYaw();
                 float kx = packet.getPitch();
@@ -143,12 +143,12 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
                 }
 
                 this.connection.send(new TeleportConfirmC2SPacket(packet.getTeleportId()));
-                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), jx, kx, false));
+                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), jx, kx, false, false));
             } else {
                 this.connection.send(new TeleportConfirmC2SPacket(packet.getTeleportId()));
                 this.connection
                     .send(
-                        new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), Compassion.ROTATION.rotationYaw, Compassion.ROTATION.rotationPitch, false)
+                        new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), Compassion.ROTATION.rotationYaw, Compassion.ROTATION.rotationPitch, false, false)
                     );
             }
         }
