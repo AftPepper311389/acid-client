@@ -82,7 +82,7 @@ public class Predict extends LunaModule {
             if (!player.equals(this.mc.player) && this.mc.player.squaredDistanceTo(player) <= this.Range.get() * this.Range.get()) {
                 PlayerEntity predictedPosition = PredictUtility.predictPlayer(player, this.predictTicks.get());
                 if (predictedPosition != null) {
-                    this.predictedPositions.add(predictedPosition.getPos());
+                    this.predictedPositions.add(predictedPosition.getEntityPos());
                 }
             }
         }

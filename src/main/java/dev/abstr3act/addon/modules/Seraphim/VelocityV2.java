@@ -323,7 +323,7 @@ public class VelocityV2 extends SeraphimModule {
     }
 
     public BlockPos getPlayerPos(boolean fix) {
-        return new BlockPosX(this.mc.player.getPos(), fix);
+        return new BlockPosX(this.mc.player.getEntityPos(), fix);
     }
 
     @EventHandler

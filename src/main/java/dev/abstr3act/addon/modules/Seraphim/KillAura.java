@@ -256,7 +256,7 @@ public class KillAura extends SeraphimModule {
             || this.mc.player.isFallFlying()
             || this.mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
             || this.mc.player.isHoldingOntoLadder()
-            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getPos())).getBlock() == Blocks.COBWEB;
+            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getEntityPos())).getBlock() == Blocks.COBWEB;
         if (closestEntity instanceof LivingEntity
             && DamageUtils.getAttackDamage(this.mc.player, (LivingEntity) closestEntity) >= ((LivingEntity) closestEntity).getHealth()) {
             return true;
@@ -560,7 +560,7 @@ public class KillAura extends SeraphimModule {
     private void attackToEntity(Entity target, boolean tpMode) {
         ArrayList<Vec3d> paths = null;
         if (tpMode) {
-            paths = MainPathFinder.computePath(this.mc.player.getPos(), closestEntity.getPos());
+            paths = MainPathFinder.computePath(this.mc.player.getEntityPos(), closestEntity.getEntityPos());
             if (paths == null || paths.isEmpty()) {
                 return;
             }

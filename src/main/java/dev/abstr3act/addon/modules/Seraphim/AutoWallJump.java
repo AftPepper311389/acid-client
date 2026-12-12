@@ -95,8 +95,8 @@ public class AutoWallJump extends SeraphimModule {
     }
 
     public boolean canJump(ClientPlayerEntity player) {
-        World world = player.getWorld();
-        Vec3d playerPos = player.getPos();
+        World world = player.getEntityWorld();
+        Vec3d playerPos = player.getEntityPos();
         Vec3d playerLook = player.getRotationVec(1.0F);
         Vec3d forwardPos = playerPos.add(playerLook.normalize().multiply(1.0));
         BlockPos baseBlockPos = new BlockPos((int) forwardPos.x, (int) forwardPos.y, (int) forwardPos.z);
