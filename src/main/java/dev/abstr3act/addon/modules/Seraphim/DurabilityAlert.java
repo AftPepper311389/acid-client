@@ -115,11 +115,15 @@ public class DurabilityAlert extends SeraphimModule {
                     this.ICON,
                     (int) (this.mc.getWindow().getScaledWidth() / 2.0F - 40.0F) + this.offsetX.get(),
                     (int) (this.mc.getWindow().getScaledHeight() / 3.0F - 120.0F) + this.offsetY.get(),
-                    80,
-                    80,
                     0.0F,
                     0.0F,
-                    80, 80, 80, 80, c1.getRGB());
+                    80,
+                    80,
+                    80,
+                    80,
+                    80,
+                    80,
+                    c1.getRGB());
             
         }
     }

@@ -338,7 +338,7 @@ public class Scaffold extends AmritaModule {
                 }
 
                 if (prevItem != -1) {
-                    if (this.mc.player.input.jumping
+                    if (this.mc.player.input.playerInput.jump()
                         && !MovementUtility.isMoving()
                         && this.tower.get()
                         && !((Mode) this.mode.get()).equals(Mode.Grim)) {

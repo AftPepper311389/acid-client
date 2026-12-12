@@ -62,7 +62,7 @@ public final class AutoRegen extends SeraphimModule {
 
                     this.isActive = true;
                     if (this.mc.currentScreen != null && !this.mc.player.isUsingItem()) {
-                        this.mc.interactionManager.interactItem(this.mc.player, Hand.MAIN_HAND);
+                        this.mc.interactionManager.interactItem(this.mc.player, Hand.OFF_HAND);
                     } else {
                         this.mc.options.useKey.setPressed(true);
                     }

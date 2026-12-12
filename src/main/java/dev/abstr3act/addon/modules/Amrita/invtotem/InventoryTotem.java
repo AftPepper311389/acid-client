@@ -372,7 +372,7 @@ public class InventoryTotem extends AmritaModule {
                         }
                         break;
                     case MatrixPick:
-                        this.sendPacket(new PickFromInventoryC2SPacket(slot));
+                        this.mc.interactionManager.clickSlot(this.mc.player.currentScreenHandler.syncId, slot, this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player);
                         this.sendPacket(new PlayerActionC2SPacket(Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
                         break;
                     case NewVersion:

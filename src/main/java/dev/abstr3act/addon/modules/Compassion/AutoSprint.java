@@ -149,13 +149,13 @@ public class AutoSprint extends CompassionModule {
                     return true;
                 case Grim:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return dev.abstr3act.addon.utils.this.mc.player.input.getMovementInput().y == 1.0F;
+                        return this.mc.player.input.getMovementInput().y == 1.0F;
                     }
 
                     return this.mc.options.forwardKey.isPressed() && MathHelper.angleBetween(this.mc.player.getYaw(), Compassion.ROTATION.rotationYaw) < 40.0F;
                 case Rotation:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return dev.abstr3act.addon.utils.this.mc.player.input.getMovementInput().y == 1.0F;
+                        return this.mc.player.input.getMovementInput().y == 1.0F;
                     }
 
                     return MathHelper.angleBetween(this.getSprintYaw(this.mc.player.getYaw()), Compassion.ROTATION.rotationYaw) < 40.0F;

@@ -668,7 +668,7 @@ public final class SpeedMine extends CompassionModule {
                 if (slot != -1) {
                     ItemStack itemstack = this.mc.player.getInventory().getStack(slot);
                     int efficiencyModifier = EnchantmentHelper.getLevel(
-                        (RegistryEntry) this.mc.world.getRegistryManager().getOrThrow(Enchantments.EFFICIENCY.getRegistryRef()).getEntry(Enchantments.EFFICIENCY), itemstack
+                        (RegistryEntry) this.mc.world.getRegistryManager().getOrThrow(Enchantments.EFFICIENCY.getRegistryRef()).getEntry(Enchantments.EFFICIENCY.getValue()).orElseThrow(), itemstack
                     );
                     if (efficiencyModifier > 0 && !itemstack.isEmpty()) {
                         digSpeed += (float) (StrictMath.pow(efficiencyModifier, 2.0) + 1.0);
@@ -685,7 +685,7 @@ public final class SpeedMine extends CompassionModule {
             }
 
             if (this.mc.player.isSubmergedInWater()) {
-                digSpeed *= (float) this.mc.player.getAttributeInstance(EntityAttributes.PLAYER_SUBMERGED_MINING_SPEED).getValue();
+                digSpeed *= (float) this.mc.player.getAttributeInstance(EntityAttributes.SUBMERGED_MINING_SPEED).getValue();
             }
 
             if (!this.mc.player.isOnGround()) {

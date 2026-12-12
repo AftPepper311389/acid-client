@@ -356,7 +356,7 @@ public class Disabler extends CompassionModule {
             this.sendPacket(this.mc.player, ClientCommandC2SPacket.Mode.START_SPRINTING);
             this.sendPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING);
             if (this.mc.player.age % 9 == 0 && this.mc.player.isOnGround()) {
-                this.sendPacket(this.mc.player, ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY);
+                this.mc.options.sneakKey.setPressed(false);
             }
         }
 
