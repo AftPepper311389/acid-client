@@ -1,13 +1,14 @@
 package dev.abstr3act.addon.mixin;
 
 import dev.abstr3act.addon.utils.FontFix;
-import meteordevelopment.meteorclient.renderer.GL;
-import meteordevelopment.meteorclient.renderer.Mesh;
+import meteordevelopment.meteorclient.renderer.MeshBuilder;
+import meteordevelopment.meteorclient.renderer.MeshRenderer;
+import meteordevelopment.meteorclient.renderer.MeteorRenderPipelines;
+import net.minecraft.client.MinecraftClient;
 import meteordevelopment.meteorclient.renderer.text.CustomTextRenderer;
 import meteordevelopment.meteorclient.renderer.text.FontFace;
 import meteordevelopment.meteorclient.renderer.text.TextRenderer;
 import meteordevelopment.meteorclient.utils.render.color.Color;
-import net.minecraft.client.util.math.MatrixStack;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,7 +26,7 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
     FontFix[] fixedFonts = new FontFix[5];
     @Shadow
     @Final
-    private Mesh mesh;
+    private MeshBuilder mesh;
     @Shadow
     private boolean building;
     @Shadow
@@ -101,14 +102,18 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
     }
 
     @Overwrite
-    public void end(MatrixStack matrices) {
+    public void end() {
         if (!this.building) {
             throw new RuntimeException("CustomTextRenderer.end() called without calling begin()");
         } else {
             if (!this.scaleOnly) {
                 this.mesh.end();
-                GL.bindTexture(this.fixedFont.texture.getGlId());
-                this.mesh.render(matrices);
+                MeshRenderer.begin()
+                    .attachments(MinecraftClient.getInstance().getFramebuffer())
+                    .pipeline(MeteorRenderPipelines.UI_TEXT)
+                    .mesh(this.mesh)
+                    .sampler("u_Texture", this.fixedFont.texture.getGlTextureView(), this.fixedFont.texture.getSampler())
+                    .end();
             }
 
             this.building = false;
