@@ -14,7 +14,7 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.PlayerListS2CPacket;
 import net.minecraft.network.packet.s2c.play.PlayerListS2CPacket.Entry;
@@ -163,7 +163,7 @@ public class AntiBot extends LacrymiraModule {
     private boolean isFullyArmored(PlayerEntity entity) {
         for (int i = 0; i <= 3; i++) {
             ItemStack stack = entity.getInventory().getArmorStack(i);
-            if (!(stack.getItem() instanceof ArmorItem) || !stack.hasEnchantments()) {
+            if (stack.isEmpty() || !stack.hasEnchantments()) {
                 return false;
             }
         }
