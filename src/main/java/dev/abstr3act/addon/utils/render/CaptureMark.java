@@ -43,9 +43,9 @@ public class CaptureMark {
 
     public static void render(Entity target, Captures c) {
         Camera camera = MeteorClient.mc.gameRenderer.getCamera();
-        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
-        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
-        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
+        double tPosX = Render2DEngine.interpolate(target.lastX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
+        double tPosY = Render2DEngine.interpolate(target.lastY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
+        double tPosZ = Render2DEngine.interpolate(target.lastZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
         RenderSystem.disableDepthTest();
         RenderSystem.disableCull();
@@ -102,9 +102,9 @@ public class CaptureMark {
 
     public static void renderUwU(Entity target, double x, double y, double z, Identifier identifier, float scale1, float scale2) {
         Camera camera = MeteorClient.mc.gameRenderer.getCamera();
-        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
-        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
-        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
+        double tPosX = Render2DEngine.interpolate(target.lastX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
+        double tPosY = Render2DEngine.interpolate(target.lastY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
+        double tPosZ = Render2DEngine.interpolate(target.lastZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
         RenderSystem.disableDepthTest();
         RenderSystem.disableCull();
