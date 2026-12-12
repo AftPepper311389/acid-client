@@ -137,7 +137,7 @@ public final class AutoCrystal extends CompassionModule {
                     && (this.mc.player.getMainHandStack().isIn(ItemTags.SWORDS) || !this.onSword.get())) {
                     if (this.antiWeakness.get() && ((Mode) this.mode.get()).equals(Mode.Blatant) && this.swapped) {
                         this.swapped = false;
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     }
 
                     if (ent instanceof EndCrystalEntity) {
@@ -165,7 +165,7 @@ public final class AutoCrystal extends CompassionModule {
             if (this.mc.player.getMainHandStack().getItem().equals(Items.END_CRYSTAL)) {
                 if (this.antiWeakness.get() && ((Mode) this.mode.get()).equals(Mode.Blatant) && this.swapped) {
                     this.swapped = false;
-                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                 }
 
                 if (this.mc.crosshairTarget instanceof BlockHitResult && this.isAble2Crystal(((BlockHitResult) this.mc.crosshairTarget).getBlockPos())) {
