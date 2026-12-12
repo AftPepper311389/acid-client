@@ -88,3 +88,5 @@ jobs:
           retention-days: 30
 
 # Trigger full compile after the latest 1.21.11 API migration fixes.
+
+# Re-run compilation after fixes based on the complete latest failure log.
