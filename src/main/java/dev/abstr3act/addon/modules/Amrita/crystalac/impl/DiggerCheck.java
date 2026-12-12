@@ -7,7 +7,7 @@ import meteordevelopment.meteorclient.events.packets.PacketEvent.Receive;
 import net.minecraft.block.AirBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.PickaxeItem;
+import net.minecraft.item.ItemTags;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -31,7 +31,7 @@ public class DiggerCheck extends Check {
         BlockHitResult hitResult = getTargetBlock(player, MeteorClient.mc.player.getEntityInteractionRange());
         BlockPos blockPos = hitResult.getBlockPos();
         BlockState blockState = MeteorClient.mc.player.getWorld().getBlockState(blockPos);
-        if (player.getMainHandStack().getItem() instanceof PickaxeItem
+        if (player.getMainHandStack().isIn(ItemTags.PICKAXES)
             && player.getPitch() >= 21.0F
             && player.handSwinging
             && blockState.getBlock() != null
