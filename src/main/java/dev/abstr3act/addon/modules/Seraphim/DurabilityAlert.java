@@ -13,7 +13,6 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.friends.Friends;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 
@@ -76,7 +75,7 @@ public class DurabilityAlert extends SeraphimModule {
             for (PlayerEntity player : this.mc.world.getPlayers()) {
                 if (Friends.get().isFriend(player) && player != this.mc.player) {
                     for (ItemStack stack : player.getInventory().armor) {
-                        if (!stack.isEmpty() && stack.getItem() instanceof ArmorItem && getDurability(stack) < this.percent.get() && this.timer.passedMs(30000L)) {
+                        if (!stack.isEmpty() && getDurability(stack) < this.percent.get() && this.timer.passedMs(30000L)) {
                             this.mc.player.networkHandler.sendChatCommand("msg " + player.getName().getString() + "Low armor durability detected, fix ur armor rn");
                             this.timer.reset();
                         }
@@ -88,7 +87,7 @@ public class DurabilityAlert extends SeraphimModule {
         boolean flag = false;
 
         for (ItemStack stackx : this.mc.player.getInventory().armor) {
-            if (!stackx.isEmpty() && stackx.getItem() instanceof ArmorItem && getDurability(stackx) < this.percent.get()) {
+            if (!stackx.isEmpty() && getDurability(stackx) < this.percent.get()) {
                 this.need_alert = true;
                 flag = true;
             }
