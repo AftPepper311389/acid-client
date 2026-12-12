@@ -43,7 +43,7 @@ public final class ToolUtil {
 
                 for (int i = 0; i <= 8; i++) {
                     ItemStack stack = player.getInventory().getStack(i);
-                    if (stack.getItem() instanceof MiningToolItem || stack.getItem() instanceof ShearsItem) {
+                    if (stack.contains(net.minecraft.component.DataComponentTypes.TOOL) || stack.getItem() instanceof ShearsItem) {
                         float speed = stack.getMiningSpeedMultiplier(blockState);
                         if (speed > bestSpeed) {
                             bestSpeed = speed;

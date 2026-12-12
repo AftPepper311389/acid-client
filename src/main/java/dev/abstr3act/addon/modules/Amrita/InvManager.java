@@ -332,8 +332,8 @@ public class InvManager extends AmritaModule {
             rank2 = this.swordMaterialRank.get(item2);
         }
 
-        if (item1 instanceof MiningToolItem && item2 instanceof MiningToolItem) {
-            if (item1 instanceof PickaxeItem && item2 instanceof PickaxeItem) {
+        if (new net.minecraft.item.ItemStack(item1).contains(net.minecraft.component.DataComponentTypes.TOOL) && new net.minecraft.item.ItemStack(item2).contains(net.minecraft.component.DataComponentTypes.TOOL)) {
+            if (new net.minecraft.item.ItemStack(item1).isIn(net.minecraft.registry.tag.ItemTags.PICKAXES) && new net.minecraft.item.ItemStack(item2).isIn(net.minecraft.registry.tag.ItemTags.PICKAXES)) {
                 rank1 = this.pickaxeMaterialRank.get(item1);
                 rank2 = this.pickaxeMaterialRank.get(item2);
             } else if (item1 instanceof AxeItem && item2 instanceof AxeItem) {

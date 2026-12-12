@@ -291,7 +291,7 @@ public class InvTotem extends SeraphimModule {
                         this.mc.interactionManager.clickSlot(this.mc.player.currentScreenHandler.syncId, slot, nearestSlot, SlotActionType.SWAP, this.mc.player);
                         this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                         if (this.resetAttackCooldown.get()) {
-                            this.mc.player.resetLastAttackedTicks();
+                            this.mc.player.resetTicksSinceLastAttack();
                         }
                         break;
                     case MatrixPick:
@@ -309,7 +309,7 @@ public class InvTotem extends SeraphimModule {
                 this.sendPacket(new UpdateSelectedSlotC2SPacket(prevCurrentItem));
                 this.mc.player.getInventory().setSelectedSlot(prevCurrentItem);
                 if (this.resetAttackCooldown.get()) {
-                    this.mc.player.resetLastAttackedTicks();
+                    this.mc.player.resetTicksSinceLastAttack();
                 }
             }
         }

@@ -71,7 +71,7 @@ public class ItemHelper {
     }
 
     public static FindItemResult findPick() {
-        return InvUtils.findInHotbar(itemStack -> itemStack.getItem() instanceof PickaxeItem);
+        return InvUtils.findInHotbar(itemStack -> itemStack.isIn(net.minecraft.registry.tag.ItemTags.PICKAXES));
     }
 
     public static FindItemResult findSword() {
