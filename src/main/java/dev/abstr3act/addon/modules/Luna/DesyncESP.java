@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.Compassion;
 import dev.abstr3act.addon.module.AbnormallyModule;
 import dev.abstr3act.addon.utils.luna.MathUtils;
+import dev.abstr3act.addon.utils.RenderStateCompat;
 import dev.abstr3act.addon.utils.luna.RotateManager;
 import meteordevelopment.meteorclient.events.entity.player.PlayerMoveEvent;
 import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
