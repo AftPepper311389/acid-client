@@ -201,7 +201,7 @@ public class AutoSex extends AbnormallyModule {
     }
 
     private boolean entityCheck(Entity entity) {
-        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.cameraEntity)) {
+        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.getCameraEntity())) {
             if ((!(entity instanceof LivingEntity) || !((LivingEntity) entity).isDead()) && entity.isAlive()) {
                 if (!PlayerUtils.isWithin(entity, this.range.get())) {
                     return false;
