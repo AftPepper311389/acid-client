@@ -92,7 +92,7 @@ public class CommandAura extends AbnormallyModule {
     private boolean entityCheck(Entity entity) {
         if (!(entity instanceof PlayerEntity player)) {
             return false;
-        } else if (!entity.equals(this.mc.player) && !entity.equals(this.mc.cameraEntity)) {
+        } else if (!entity.equals(this.mc.player) && !entity.equals(this.mc.getCameraEntity())) {
             if ((!(entity instanceof PlayerEntity) || !((PlayerEntity) entity).isDead()) && entity.isAlive()) {
                 if (!PlayerUtils.isWithin(entity, this.range.get())) {
                     return false;
