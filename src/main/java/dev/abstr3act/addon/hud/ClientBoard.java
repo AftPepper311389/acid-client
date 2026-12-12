@@ -239,7 +239,7 @@ public class ClientBoard extends HudElement {
         this.rainbow.set(red, green, blue, 255);
         int x = this.getX();
         int y = this.getY();
-        this.drawIcon(renderer.drawContext.getMatrices(), x, y);
+        this.drawIcon(dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()), x, y);
         renderer.post(
             () -> {
                 LocalDateTime now = LocalDateTime.now().withNano(0);
