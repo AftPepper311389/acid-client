@@ -347,7 +347,7 @@ public class Potions extends HudElement {
 
                 this.vAnimation = AnimationUtility.ease(this.vAnimation, 28 + y_offset1, (this.factor_2.get()).floatValue());
                 this.hAnimation = AnimationUtility.ease(this.hAnimation, max_width, (this.factor_2.get()).floatValue());
-                renderer.drawContext.getMatrices().push();
+                renderer.drawContext.getMatrices().pushMatrix();
                 double x = this.x;
                 double y = this.y;
                 Set<StatusEffect> activeEffects = MeteorClient.mc
@@ -379,7 +379,7 @@ public class Potions extends HudElement {
                 }
             }
         );
-        renderer.drawContext.getMatrices().pop();
+        renderer.drawContext.getMatrices().popMatrix();
     }
 
     public void drawPotionEffect(DrawContext context, float x, float y, StatusEffectInstance potionEffect) {

@@ -44,7 +44,7 @@ public class EventTimer extends HudElement {
     public void render(HudRenderer renderer) {
         renderer.post(
             () -> {
-                renderer.drawContext.getMatrices().push();
+                renderer.drawContext.getMatrices().pushMatrix();
                 int y = this.getY();
                 int height = 18;
 
@@ -71,7 +71,7 @@ public class EventTimer extends HudElement {
 
                 Render2DEngine.drawRect(renderer.drawContext.getMatrices(), 0.0F, 0.0F, 0.0F, 0.0F, Color.cyan);
                 this.setSize((this.width.get()).intValue(), height);
-                renderer.drawContext.getMatrices().pop();
+                renderer.drawContext.getMatrices().popMatrix();
             }
         );
     }

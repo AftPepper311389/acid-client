@@ -41,7 +41,7 @@ public class TextRadar extends HudElement {
                 int x = this.getX();
                 int height = 0;
                 float maxWidth = 0.0F;
-                renderer.drawContext.getMatrices().push();
+                renderer.drawContext.getMatrices().pushMatrix();
 
                 for (PlayerEntity entity : getPlayers()) {
                     String playerName = entity.getName().getString();
@@ -103,7 +103,7 @@ public class TextRadar extends HudElement {
                     this.setSize(100.0, 100.0);
                 }
 
-                renderer.drawContext.getMatrices().pop();
+                renderer.drawContext.getMatrices().popMatrix();
             }
         );
     }

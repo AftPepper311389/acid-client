@@ -705,7 +705,7 @@ public class HotBar extends HudElement {
 
     private void renderHotbarItem(DrawContext context, int i, int j, ItemStack itemStack) {
         if (!itemStack.isEmpty()) {
-            context.getMatrices().push();
+            context.getMatrices().pushMatrix();
             context.getMatrices().translate(i + 16 + this.translateX1.get(), j + 24 + this.translateY1.get(), 0.0 + this.translateZ1.get());
             context.getMatrices()
                 .scale(
@@ -717,7 +717,7 @@ public class HotBar extends HudElement {
                 );
             context.drawItem(itemStack, i + this.itemX.get(), j + this.itemY.get());
             context.drawItemInSlot(MeteorClient.mc.textRenderer, itemStack, i + this.itemX.get(), j + this.itemY.get());
-            context.getMatrices().pop();
+            context.getMatrices().popMatrix();
         }
     }
 

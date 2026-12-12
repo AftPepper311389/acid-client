@@ -45,10 +45,10 @@ public class ArmorBar extends HudElement {
             float maxHealth = MeteorClient.mc.player.getArmor();
             float healthRatio = health / maxHealth;
             float adjustedWidth = (this.sizeX.get()).intValue() * healthRatio;
-            renderer.drawContext.getMatrices().push();
+            renderer.drawContext.getMatrices().pushMatrix();
             renderer.quad(this.x, this.y, (this.sizeX.get()).intValue(), (this.sizeY.get()).intValue(), (Color) this.bgColor.get());
             renderer.quad(this.x, this.y, adjustedWidth, (this.sizeY.get()).intValue(), (Color) this.barColor.get());
-            renderer.drawContext.getMatrices().pop();
+            renderer.drawContext.getMatrices().popMatrix();
         }
     }
 

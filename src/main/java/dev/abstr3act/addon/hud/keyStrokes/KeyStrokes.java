@@ -293,7 +293,7 @@ public class KeyStrokes extends HudElement {
         this.setSize(120.0, 160.0);
         render.post(
             () -> {
-                render.drawContext.getMatrices().push();
+                render.drawContext.getMatrices().pushMatrix();
                 this.updateAnimation(MeteorClient.mc.options.forwardKey.isPressed(), "W");
                 this.drawKey(
                     render.drawContext.getMatrices(),
@@ -364,7 +364,7 @@ public class KeyStrokes extends HudElement {
                     posY + 150.0F + (this.offsetY8.get()).intValue(),
                     (SettingColor) this.sOffColor.get()
                 );
-                render.drawContext.getMatrices().pop();
+                render.drawContext.getMatrices().popMatrix();
             }
         );
     }

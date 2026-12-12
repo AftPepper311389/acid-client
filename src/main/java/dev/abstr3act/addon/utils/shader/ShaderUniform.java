@@ -11,7 +11,7 @@ import java.util.List;
 public class ShaderUniform {
     private final List<GlUniform> uniforms;
 
-    public ShaderUniform(List<Uniform> uniforms) {
+    public ShaderUniform(List<GlUniform> uniforms) {
         this.uniforms = uniforms;
     }
 

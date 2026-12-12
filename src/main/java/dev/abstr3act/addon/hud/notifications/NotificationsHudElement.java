@@ -530,7 +530,7 @@ public class NotificationsHudElement extends HudElement {
                             DrawUtils.renderer.begin();
                             float value = (float) (descriptionWidth / 2.0F * this.scaleDescription.get());
                             if (radius > 0.0) {
-                                renderer.drawContext.getMatrices().push();
+                                renderer.drawContext.getMatrices().pushMatrix();
                                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
                                     renderer.drawContext.getMatrices(),
@@ -542,9 +542,9 @@ public class NotificationsHudElement extends HudElement {
                                     new Color(((SettingColor) this.backgroundColor.get()).getPacked())
                                 );
                                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                                renderer.drawContext.getMatrices().pop();
+                                renderer.drawContext.getMatrices().popMatrix();
                             } else {
-                                renderer.drawContext.getMatrices().push();
+                                renderer.drawContext.getMatrices().pushMatrix();
                                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
                                     renderer.drawContext.getMatrices(),
@@ -556,7 +556,7 @@ public class NotificationsHudElement extends HudElement {
                                     new Color(((SettingColor) this.backgroundColor.get()).getPacked())
                                 );
                                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                                renderer.drawContext.getMatrices().pop();
+                                renderer.drawContext.getMatrices().popMatrix();
                             }
 
                             double newRectX = x + this.getWidth();

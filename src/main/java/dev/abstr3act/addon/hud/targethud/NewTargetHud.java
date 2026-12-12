@@ -688,7 +688,7 @@ public class NewTargetHud extends HudElement {
                 }
             }
         );
-        renderer.drawContext.getMatrices().pop();
+        renderer.drawContext.getMatrices().popMatrix();
     }
 
     private float interpolate(float startValue, float endValue, float time) {

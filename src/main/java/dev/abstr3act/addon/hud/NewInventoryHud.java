@@ -198,7 +198,7 @@ public class NewInventoryHud extends HudElement {
     private void drawBackground(HudRenderer renderer, int x, int y, Color color) {
         int w = this.getWidth() + this.width.get();
         int h = this.getHeight() + this.height.get();
-        renderer.drawContext.getMatrices().push();
+        renderer.drawContext.getMatrices().pushMatrix();
         renderer.quad(x, y - this.stripLength.get(), w, (this.stripLength.get()).intValue(), new Color(255, 255, 255, 255));
         Render2DEngine.drawRoundedBlur(
             renderer.drawContext.getMatrices(),
@@ -223,7 +223,7 @@ public class NewInventoryHud extends HudElement {
             Render2DEngine.getAwtColor((Color) this.stripShadowColor.get())
         );
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        renderer.drawContext.getMatrices().pop();
+        renderer.drawContext.getMatrices().popMatrix();
     }
 
     private ItemStack getContainer() {
