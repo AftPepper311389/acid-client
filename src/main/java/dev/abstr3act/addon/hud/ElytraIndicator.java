@@ -11,7 +11,7 @@ import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
-import net.minecraft.item.ElytraItem;
+import net.minecraft.item.Items;
 import net.minecraft.util.Identifier;
 
 public class ElytraIndicator extends HudElement {
@@ -34,7 +34,7 @@ public class ElytraIndicator extends HudElement {
     }
 
     public void render(HudRenderer renderer) {
-        if (MeteorClient.mc.player.getInventory().getArmorStack(2).getItem() instanceof ElytraItem) {
+        if (MeteorClient.mc.player.getInventory().getArmorStack(2).isOf(Items.ELYTRA)) {
             RenderSystem.setShaderTexture(0, Identifier.of("acid", "gui/elytra.png"));
             Render2DEngine.renderTexture(
                 renderer.drawContext.getMatrices(),
