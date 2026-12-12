@@ -54,7 +54,7 @@ public class GrimTridentDisabler extends SelenaModule {
             assert this.mc.player != null;
 
             int tridentSlot = InvUtils.findInHotbar(new Item[]{Items.TRIDENT}).slot();
-            int oldSlot = this.mc.player.getInventory().selectedSlot;
+            int oldSlot = this.mc.player.getInventory().getSelectedSlot();
             if (tridentSlot == -1 || this.pauseOnEat.get() && this.mc.player.isUsingItem()) {
                 return;
             }
