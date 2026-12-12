@@ -205,7 +205,7 @@ public final class InventoryUtility {
             return SearchInvResult.notFound();
         } else {
             ItemStack mainHand = MeteorClient.mc.player.getMainHandStack();
-            return !(mainHand.isIn(ItemTags.SWORDS)) && !(mainHand.isIn(ItemTags.PICKAXES)) && !(mainHand instanceof AxeItem) && !(mainHand instanceof ShovelItem)
+            return !(mainHand.isIn(ItemTags.SWORDS)) && !(mainHand.isIn(ItemTags.PICKAXES)) && !(mainHand.getItem() instanceof AxeItem) && !(mainHand.getItem() instanceof ShovelItem)
                 ? findInHotBar(
                 itemStack -> itemStack.isIn(ItemTags.SWORDS)
                     || itemStack.isIn(ItemTags.PICKAXES)
