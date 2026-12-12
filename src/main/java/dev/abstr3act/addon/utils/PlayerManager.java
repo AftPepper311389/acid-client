@@ -232,7 +232,7 @@ public class PlayerManager {
     public void onPacketReceive(@NotNull Receive event) {
         if (event.packet instanceof UpdateSelectedSlotS2CPacket slot) {
             this.switchTimer.reset();
-            this.serverSideSlot = slot.getSlot();
+            this.serverSideSlot = slot.slot();
         }
     }
 

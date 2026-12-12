@@ -43,7 +43,7 @@ public class NotificationsHudElement extends HudElement {
             ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) new meteordevelopment.meteorclient.settings.ModuleListSetting.Builder()
                 .name("Modules to display"))
                 .description("The modules to display in the notifications."))
-                .defaultValue(Modules.get().getList()))
+                .defaultValue(Modules.get().getAll()))
                 .build()
         );    public final Setting<Integer> timeToDisplay = this.sgGeneral
         .add(

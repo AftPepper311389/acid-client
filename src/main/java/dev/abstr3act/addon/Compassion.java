@@ -306,7 +306,7 @@ public class Compassion extends MeteorAddon {
             }
         });
         LogUtils.getLogger()
-            .info("[Compassion] Successfully loaded " + Modules.get().getList().size() + " modules in " + (System.currentTimeMillis() - this.t) + "ms");
+            .info("[Compassion] Successfully loaded " + Modules.get().getAll().size() + " modules in " + (System.currentTimeMillis() - this.t) + "ms");
         LogUtils.getLogger().warn("[Compassion] If there are any text render translate offsets or render errors, please press R to fix the offsets");
     }
 
