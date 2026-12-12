@@ -151,7 +151,7 @@ public class PlayerManager {
                 this.inInventory = false;
             }
 
-            if (MeteorClient.mc.player.isFallFlying() && MeteorClient.mc.player.getEquippedStack(EquipmentSlot.CHEST).getItem() == Items.ELYTRA) {
+            if (MeteorClient.mc.player.isGliding() && MeteorClient.mc.player.getEquippedStack(EquipmentSlot.CHEST).getItem() == Items.ELYTRA) {
                 this.ticksElytraFlying++;
             } else {
                 this.ticksElytraFlying = 0;

@@ -398,7 +398,7 @@ public final class TriggerBot extends CompassionModule {
     private boolean autoCrit() {
         boolean reasonForSkipCrit = !this.smartCrit.get()
             || this.mc.player.getAbilities().flying
-            || this.mc.player.isFallFlying()
+            || this.mc.player.isGliding()
             || this.mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
             || this.mc.player.isHoldingOntoLadder()
             || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getEntityPos())).getBlock() == Blocks.COBWEB;

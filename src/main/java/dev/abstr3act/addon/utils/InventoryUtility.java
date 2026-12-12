@@ -95,7 +95,7 @@ public final class InventoryUtility {
     }
 
     public static boolean shouldDealAdditionalDamage(PlayerEntity attacker) {
-        return attacker.fallDistance > 1.5F && !attacker.isFallFlying() && !attacker.isOnGround() && !attacker.isInFluid() && !attacker.isInLava();
+        return attacker.fallDistance > 1.5F && !attacker.isGliding() && !attacker.isOnGround() && !attacker.isInFluid() && !attacker.isInLava();
     }
 
     public static Integer findMace() {

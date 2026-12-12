@@ -94,7 +94,7 @@ public class AutoSprint extends CompassionModule {
 
     private boolean autoCrit() {
         boolean reasonForSkipCrit = this.mc.player.getAbilities().flying
-            || this.mc.player.isFallFlying()
+            || this.mc.player.isGliding()
             || this.mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
             || this.mc.player.isHoldingOntoLadder()
             || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getEntityPos())).getBlock() == Blocks.COBWEB;
@@ -148,13 +148,13 @@ public class AutoSprint extends CompassionModule {
                     return true;
                 case Grim:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, = 1.0F);
+                        return dev.abstr3act.addon.utils.this.mc.player.input.getMovementInput().y == 1.0F;
                     }
 
                     return this.mc.options.forwardKey.isPressed() && MathHelper.angleBetween(this.mc.player.getYaw(), Compassion.ROTATION.rotationYaw) < 40.0F;
                 case Rotation:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, = 1.0F);
+                        return dev.abstr3act.addon.utils.this.mc.player.input.getMovementInput().y == 1.0F;
                     }
 
                     return MathHelper.angleBetween(this.getSprintYaw(this.mc.player.getYaw()), Compassion.ROTATION.rotationYaw) < 40.0F;
@@ -194,7 +194,7 @@ public class AutoSprint extends CompassionModule {
         if (!((Mode) this.mode.get()).equals(Mode.Normal)) {
             if ((this.mc.player.getHungerManager().getFoodLevel() > 6 || this.mc.player.isCreative())
                 && PlayerUtils.isMoving()
-                && !this.mc.player.isFallFlying()
+                && !this.mc.player.isGliding()
                 && !this.mc.player.isSneaking()
                 && !this.mc.player.isRiding()
                 && !this.mc.player.isTouchingWater()
