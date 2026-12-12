@@ -15,7 +15,12 @@ public final class MatrixStackCompat {
 
     public static MatrixStack from(Matrix3x2fStack matrices) {
         MatrixStack stack = new MatrixStack();
-        stack.peek().getPositionMatrix().set(matrices);
+        stack.peek().getPositionMatrix().set(
+            matrices.m00(), matrices.m01(), 0.0f, 0.0f,
+            matrices.m10(), matrices.m11(), 0.0f, 0.0f,
+            0.0f, 0.0f, 1.0f, 0.0f,
+            matrices.m20(), matrices.m21(), 0.0f, 1.0f
+        );
         return stack;
     }
 }
