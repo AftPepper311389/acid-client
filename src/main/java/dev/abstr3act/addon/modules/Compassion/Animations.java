@@ -441,7 +441,7 @@ public class Animations extends CompassionModule {
         ItemDisplayContext renderMode,
         boolean leftHanded,
         MatrixStack matrices,
-        VertexConsumerProvider vertexConsumers,
+        OrderedRenderCommandQueue vertexConsumers,
         int light
     ) {
         if (!stack.isEmpty()) {
