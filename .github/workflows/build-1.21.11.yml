@@ -59,7 +59,7 @@ jobs:
           done < /tmp/compile-classpath.txt
 
       - name: Build remapped Fabric mod
-        run: bash ./gradlew --no-daemon clean build --stacktrace
+        run: bash ./gradlew --no-daemon clean build --stacktrace --warning-mode all
 
       - name: Verify output contains no native Windows/Linux/macOS binaries
         shell: bash
