@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({LivingEntityRenderer.class})
-public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extends EntityModel<T, ?>> {
+public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extends EntityModel<T>> {
     @Unique
     private LivingEntity lastEntity;
     @Unique

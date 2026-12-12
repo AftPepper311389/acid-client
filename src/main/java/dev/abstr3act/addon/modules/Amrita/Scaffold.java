@@ -266,9 +266,7 @@ public class Scaffold extends AmritaModule {
     public void onDeactivate() {
         RotationUtil.reset();
         if (((Mode) this.mode.get()).equals(Mode.Vulcan)) {
-            this.mc
-                .getNetworkHandler()
-                .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY));
+            this.mc.options.sneakKey.setPressed(true);
         }
     }
 
@@ -332,9 +330,7 @@ public class Scaffold extends AmritaModule {
             if (this.currentblock != null) {
                 int prevItem = this.prePlace(true);
                 if (((Mode) this.mode.get()).equals(Mode.Vulcan)) {
-                    this.mc
-                        .getNetworkHandler()
-                        .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY));
+                    this.mc.options.sneakKey.setPressed(true);
                 }
 
                 if (prevItem != -1) {
@@ -376,10 +372,7 @@ public class Scaffold extends AmritaModule {
                     float[] rotations = InteractionUtility.calculateAngle(bhr.getPos());
                     boolean sneak = InteractionUtility.needSneak(this.mc.world.getBlockState(bhr.getBlockPos()).getBlock()) && !this.mc.player.isSneaking();
                     if (sneak) {
-                        this.mc
-                            .player
-                            .networkHandler
-                            .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY));
+                        this.mc.options.sneakKey.setPressed(true);
                     }
 
                     if (((Mode) this.mode.get()).equals(Mode.Grim)) {
@@ -398,10 +391,7 @@ public class Scaffold extends AmritaModule {
                     this.mc.player.networkHandler.sendPacket(new HandSwingC2SPacket(prevItem == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND));
                     this.prevY = this.currentblock.position().getY();
                     if (sneak) {
-                        this.mc
-                            .player
-                            .networkHandler
-                            .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY));
+                        this.mc.options.sneakKey.setPressed(false);
                     }
 
                     if (((Mode) this.mode.get()).equals(Mode.Grim)) {

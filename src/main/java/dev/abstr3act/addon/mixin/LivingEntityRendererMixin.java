@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin({LivingEntityRenderer.class})
-public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T, ?>> {
+public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> {
     @Unique
     float yawA;
     @Unique

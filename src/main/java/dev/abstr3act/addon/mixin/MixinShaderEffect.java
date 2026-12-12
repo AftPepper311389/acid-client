@@ -3,7 +3,6 @@ package dev.abstr3act.addon.mixin;
 import dev.abstr3act.addon.mixin.accessor.IPostProcessShader;
 import dev.abstr3act.addon.utils.shader.IShaderEffect;
 import net.minecraft.client.gl.Framebuffer;
-import net.minecraft.client.gl.PostEffectPass;
 import net.minecraft.client.gl.PostEffectProcessor;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,20 +23,12 @@ public class MixinShaderEffect implements IShaderEffect {
     @Shadow
     @Final
     private Map<String, Framebuffer> targetsByName;
-    @Shadow
-    @Final
-    private List<PostEffectPass> passes;
 
     @Override
     public void testify$addFakeTargetHook(String name, Framebuffer buffer) {
         Framebuffer previousFramebuffer = this.targetsByName.get(name);
         if (previousFramebuffer != buffer) {
             if (previousFramebuffer != null) {
-                for (PostEffectPass pass : this.passes) {
-                    if (pass.input == previousFramebuffer) {
-                        ((IPostProcessShader) pass).setInput(buffer);
-                    }
-
                     if (pass.output == previousFramebuffer) {
                         ((IPostProcessShader) pass).setOutput(buffer);
                     }
