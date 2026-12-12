@@ -31,29 +31,60 @@ jobs:
       - name: Migrate all project sources from Yarn to Mojang mappings
         run: bash ./gradlew --no-daemon migrateMappings --mappings "net.minecraft:mappings:1.21.11" --input src/main/java --output src/migrated/java
 
-      - name: Preserve third-party imports during Minecraft mapping migration
+      - name: Rebuild Java imports after Minecraft mapping migration
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
+
           source = Path("src/main/java")
           migrated = Path("src/migrated/java")
+
+          def imports_from(text):
+              return [line.strip() for line in text.splitlines()
+                      if line.lstrip().startswith("import ") and line.rstrip().endswith(";")]
+
           for original in source.rglob("*.java"):
               target = migrated / original.relative_to(source)
               if not target.exists():
                   continue
-              old = original.read_text(encoding="utf-8")
-              new = target.read_text(encoding="utf-8")
-              old_imports = re.findall(r"^import\\s+(?:static\\s+)?[^;]+;", old, re.M)
-              new_imports = re.findall(r"^import\\s+(?:static\\s+)?[^;]+;", new, re.M)
-              preserved = [item for item in old_imports if not item.startswith("import net.minecraft.")]
-              mapped = [item for item in new_imports if item.startswith("import net.minecraft.")]
-              imports = list(dict.fromkeys(preserved + mapped))
-              new = re.sub(r"^(package\\s+[^;]+;\\s*)?(?:import\\s+[^;]+;\\s*)*",
-                           lambda m: (m.group(1) or "") + "\\n".join(imports) + "\\n",
-                           new, count=1, flags=re.M)
-              target.write_text(new, encoding="utf-8")
+
+              old_text = original.read_text(encoding="utf-8")
+              new_text = target.read_text(encoding="utf-8")
+              old_lines = old_text.splitlines()
+              new_lines = new_text.splitlines()
+
+              package_line = next((line.strip() for line in new_lines
+                                   if line.lstrip().startswith("package ")
+                                   and line.rstrip().endswith(";")), None)
+              if package_line is None:
+                  package_line = next((line.strip() for line in old_lines
+                                       if line.lstrip().startswith("package ")
+                                       and line.rstrip().endswith(";")), None)
+
+              preserved = [item for item in imports_from(old_text)
+                           if not item.startswith("import net.minecraft.")]
+              mapped = [item for item in imports_from(new_text)
+                        if item.startswith("import net.minecraft.")]
+              all_imports = list(dict.fromkeys(preserved + mapped))
+
+              body = [line for line in new_lines
+                      if not (line.lstrip().startswith("package ")
+                              and line.rstrip().endswith(";"))
+                      and not (line.lstrip().startswith("import ")
+                               and line.rstrip().endswith(";"))]
+              while body and not body[0].strip():
+                  body.pop(0)
+
+              output = []
+              if package_line:
+                  output.append(package_line)
+              if all_imports:
+                  output.append("")
+                  output.extend(all_imports)
+              output.append("")
+              output.extend(body)
+              target.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
           PY
 
       - name: Verify Meteor 1.21.11 Maven dependency
