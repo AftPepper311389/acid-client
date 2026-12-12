@@ -620,7 +620,7 @@ public class RotationUtil {
 
             if (closestBlock != null) {
                 Vec3d targetPos = Vec3d.ofCenter(closestBlock);
-                Vec3d playerEyePos = MeteorClient.mc.player.getPos().add(0.0, MeteorClient.mc.player.getStandingEyeHeight(), 0.0);
+                Vec3d playerEyePos = MeteorClient.mc.player.getEntityPos().add(0.0, MeteorClient.mc.player.getStandingEyeHeight(), 0.0);
                 double xDiff = targetPos.x - playerEyePos.x;
                 double yDiff = targetPos.y - playerEyePos.y - 2.0;
                 double zDiff = targetPos.z - playerEyePos.z;

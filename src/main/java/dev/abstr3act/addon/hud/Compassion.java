@@ -343,7 +343,7 @@ public class Compassion extends HudElement {
                 y1 += space;
                 FontRenderers.monsterrat_16.drawString(matrixStack, "CurrentAPI: DeepSeek", x, y1, color.getPacked());
                 y1 += space;
-                FontRenderers.monsterrat_16.drawString(matrixStack, "World: " + MeteorClient.mc.player.getWorld().asString(), x, y1, color.getPacked());
+                FontRenderers.monsterrat_16.drawString(matrixStack, "World: " + MeteorClient.mc.player.getEntityWorld().asString(), x, y1, color.getPacked());
                 matrixStack.pop();
             }
         );

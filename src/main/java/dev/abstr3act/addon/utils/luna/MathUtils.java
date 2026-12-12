@@ -16,8 +16,8 @@ import java.util.Map.Entry;
 
 public class MathUtils {
     public static float getTargetToPlayerPitch(PlayerEntity player, Entity target) {
-        Vec3d playerPos = player.getPos();
-        Vec3d targetPos = target.getPos();
+        Vec3d playerPos = player.getEntityPos();
+        Vec3d targetPos = target.getEntityPos();
         double deltaX = targetPos.x - playerPos.x;
         double deltaY = targetPos.y + target.getHeight() / 2.0F - (playerPos.y + player.getEyeHeight(player.getPose()));
         double deltaZ = targetPos.z - playerPos.z;
@@ -27,8 +27,8 @@ public class MathUtils {
     }
 
     public static float getTargetToPlayerYaw(PlayerEntity player, Entity target) {
-        Vec3d playerPos = player.getPos();
-        Vec3d targetPos = target.getPos();
+        Vec3d playerPos = player.getEntityPos();
+        Vec3d targetPos = target.getEntityPos();
         double deltaX = targetPos.x - playerPos.x;
         double deltaZ = targetPos.z - playerPos.z;
         float yaw = (float) (MathHelper.atan2(deltaZ, deltaX) * (180.0 / Math.PI)) - 90.0F;

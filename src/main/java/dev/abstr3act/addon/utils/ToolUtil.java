@@ -37,7 +37,7 @@ public final class ToolUtil {
             if (player == null) {
                 return -1;
             } else {
-                BlockState blockState = player.getWorld().getBlockState(pos);
+                BlockState blockState = player.getEntityWorld().getBlockState(pos);
                 int bestSlot = -1;
                 double bestSpeed = 0.0;
 

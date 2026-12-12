@@ -59,11 +59,11 @@ public final class PlayerUtils {
     }
 
     public static World getWorld() {
-        return player().getWorld();
+        return player().getEntityWorld();
     }
 
     public static Vec3d getPos() {
-        return player().getPos();
+        return player().getEntityPos();
     }
 
     public static Vec3d getEyes() {
@@ -160,7 +160,7 @@ public final class PlayerUtils {
     public static Entity getNearestEntity(World world, Entity exclude, Vec3d at, double range, Predicate<Entity> filter) {
         List<Entity> candidates = world.getOtherEntities(exclude, Box.from(at).expand(range), filter)
             .stream()
-            .sorted(Comparator.comparing(entity -> entity.getPos().distanceTo(at)))
+            .sorted(Comparator.comparing(entity -> entity.getEntityPos().distanceTo(at)))
             .toList();
         return candidates.isEmpty() ? null : candidates.get(0);
     }
@@ -170,13 +170,13 @@ public final class PlayerUtils {
     }
 
     public static Entity getNearestEntity(double range, Predicate<Entity> filter) {
-        return invalid() ? null : getNearestEntity(getWorld(), player(), player().getPos(), range, filter);
+        return invalid() ? null : getNearestEntity(getWorld(), player(), player().getEntityPos(), range, filter);
     }
 
     public static PlayerEntity getNearestPlayer(double range, Predicate<Entity> filter) {
         return invalid()
             ? null
-            : (PlayerEntity) getNearestEntity(getWorld(), player(), player().getPos(), range, entity -> entity instanceof PlayerEntity && filter.test(entity));
+            : (PlayerEntity) getNearestEntity(getWorld(), player(), player().getEntityPos(), range, entity -> entity instanceof PlayerEntity && filter.test(entity));
     }
 
     public static boolean runOnNearestBlock(double range, BiPredicate<BlockPos, BlockState> filter, BiConsumer<BlockPos, BlockState> function) {
@@ -187,7 +187,7 @@ public final class PlayerUtils {
             AtomicReference<BlockPos> nearestPos = new AtomicReference<>();
             AtomicReference<BlockState> nearestState = new AtomicReference<>();
             Box box = player().getBoundingBox().expand(range);
-            Vec3d player = player().getPos();
+            Vec3d player = player().getEntityPos();
             World world = getWorld();
             boxIterator(world, box, (pos, state) -> {
                 if (filter.test(pos, state) && pos.isWithinDistance(player, nearestDist.get())) {
@@ -306,7 +306,7 @@ public final class PlayerUtils {
             AtomicReference<Double> nearestDist = new AtomicReference<>(range);
             AtomicReference<BlockPos> nearestPos = new AtomicReference<>();
             Box box = player().getBoundingBox().expand(range);
-            Vec3d playerPos = player().getPos();
+            Vec3d playerPos = player().getEntityPos();
             World world = getWorld();
             boxIterator(world, box, (pos, state) -> {
                 if (filter.test(state) && pos.isWithinDistance(playerPos, nearestDist.get())) {
