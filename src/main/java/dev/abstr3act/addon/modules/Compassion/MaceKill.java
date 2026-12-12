@@ -249,7 +249,7 @@ public class MaceKill extends CompassionModule {
                         this.sendTimer = ((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump) ? 2 : 4;
                         this.target = event.entity;
                         if (((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump)) {
-                            ((IVec3d) this.mc.player.getVelocity()).setY(0.25);
+                            ((IVec3d) this.mc.player.getVelocity()).meteor$setY(0.25);
                         } else {
                             this.mc.player.jump();
                         }
@@ -372,7 +372,7 @@ public class MaceKill extends CompassionModule {
                                 this.target = this.mc.world.getEntityById(packet.getEntityId());
                                 this.attackPacket = (PlayerInteractEntityC2SPacket) event.packet;
                                 if (((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump)) {
-                                    ((IVec3d) this.mc.player.getVelocity()).setY(0.25);
+                                    ((IVec3d) this.mc.player.getVelocity()).meteor$setY(0.25);
                                 } else {
                                     this.mc.player.jump();
                                 }
