@@ -3,7 +3,7 @@ package dev.abstr3act.addon.modules.Amrita.crystalac.impl;
 import dev.abstr3act.addon.modules.Amrita.crystalac.Check;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Receive;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ElytraItem;
+import net.minecraft.item.Items;
 
 public class ElytraCheck extends Check {
     int ticks;
@@ -19,7 +19,7 @@ public class ElytraCheck extends Check {
 
     @Override
     public void onUpdate(PlayerEntity player) {
-        if (player.getInventory().getArmorStack(2).getItem() instanceof ElytraItem && !player.isOnGround()) {
+        if (player.getInventory().getArmorStack(2).isOf(Items.ELYTRA) && !player.isOnGround()) {
             this.ticks++;
         }
 
