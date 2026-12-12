@@ -15,7 +15,8 @@ import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
+import net.minecraft.client.render.item.ItemRenderState;
 import net.minecraft.item.ItemDisplayContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
@@ -239,7 +240,7 @@ public class Animations extends CompassionModule {
         ItemStack item,
         float equipProgress,
         MatrixStack matrices,
-        VertexConsumerProvider vertexConsumers,
+        OrderedRenderCommandQueue vertexConsumers,
         int light
     ) {
         if (!player.isUsingSpyglass()) {
@@ -444,20 +445,9 @@ public class Animations extends CompassionModule {
         int light
     ) {
         if (!stack.isEmpty()) {
-            this.mc
-                .getItemRenderer()
-                .renderItem(
-                    entity,
-                    stack,
-                    renderMode,
-                    leftHanded,
-                    matrices,
-                    vertexConsumers,
-                    entity.getEntityWorld(),
-                    light,
-                    OverlayTexture.DEFAULT_UV,
-                    entity.getId() + renderMode.ordinal()
-                );
+            ItemRenderState renderState = new ItemRenderState();
+            this.mc.getItemModelManager().updateForLivingEntity(renderState, stack, renderMode, entity);
+            renderState.render(matrices, vertexConsumers, light, OverlayTexture.DEFAULT_UV, entity.getId() + renderMode.ordinal());
         }
     }
 
