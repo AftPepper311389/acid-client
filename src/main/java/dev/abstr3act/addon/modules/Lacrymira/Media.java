@@ -54,8 +54,8 @@ public class Media extends LacrymiraModule {
             return string;
         } else {
             for (PlayerListEntry ple : this.mc.player.networkHandler.getPlayerList()) {
-                if (string.contains(ple.getProfile().getName())) {
-                    return string.replace(ple.getProfile().getName(), (CharSequence) this.protectedString.get());
+                if (string.contains(ple.getProfile().name())) {
+                    return string.replace(ple.getProfile().name(), (CharSequence) this.protectedString.get());
                 }
             }
 

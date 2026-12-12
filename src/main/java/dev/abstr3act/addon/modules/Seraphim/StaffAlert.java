@@ -107,7 +107,7 @@ public class StaffAlert extends AbnormallyModule {
         List<String> playerNames = new ArrayList<>();
 
         for (PlayerListEntry entry : playerEntries) {
-            playerNames.add(entry.getProfile().getName());
+            playerNames.add(entry.getProfile().name());
         }
 
         return playerNames;
@@ -238,10 +238,10 @@ public class StaffAlert extends AbnormallyModule {
         if (event.packet instanceof PlayerListS2CPacket listPacket) {
             for (Entry entry : listPacket.getPlayerAdditionEntries()) {
                 GameProfile profile = entry.profile();
-                if (profile != null && (this.staffList.get()).contains(profile.getName()) && profile.getName() != null && profile.getName().length() > 2) {
-                    this.uuidNameCache.put(profile.getId(), profile.getName());
-                    String message = String.format(this.joinMessageFormat, profile.getName());
-                    this.logout(Text.of("§7[§9Acid§fClient§7] §7检测到死妈管理员/客服 " + profile.getName()));
+                if (profile != null && (this.staffList.get()).contains(profile.name()) && profile.name() != null && profile.name().length() > 2) {
+                    this.uuidNameCache.put(profile.id(), profile.name());
+                    String message = String.format(this.joinMessageFormat, profile.name());
+                    this.logout(Text.of("§7[§9Acid§fClient§7] §7检测到死妈管理员/客服 " + profile.name()));
                     switch ((Notification) this.notification.get()) {
                         case Chat:
                             AChatUtils.sendMsgSeraphim(Text.of(message));
@@ -266,14 +266,14 @@ public class StaffAlert extends AbnormallyModule {
                     .networkHandler
                     .getPlayerList()
                     .stream()
-                    .filter(e -> e.getProfile().getId().equals(uuid))
+                    .filter(e -> e.getProfile().id().equals(uuid))
                     .findFirst()
                     .orElse(null);
                 if (entryx != null
-                    && (this.staffList.get()).contains(entryx.getProfile().getName())
-                    && entryx.getProfile().getName() != null
-                    && entryx.getProfile().getName().length() > 2) {
-                    String message = String.format(this.leaveMessageFormat, this.uuidNameCache.get(entryx.getProfile().getId()));
+                    && (this.staffList.get()).contains(entryx.getProfile().name())
+                    && entryx.getProfile().name() != null
+                    && entryx.getProfile().name().length() > 2) {
+                    String message = String.format(this.leaveMessageFormat, this.uuidNameCache.get(entryx.getProfile().id()));
                     switch ((Notification) this.notification.get()) {
                         case Chat:
                             AChatUtils.sendMsgSeraphim(Text.of(message));
@@ -290,7 +290,7 @@ public class StaffAlert extends AbnormallyModule {
                         }
                     }
 
-                    this.uuidNameCache.remove(entryx.getProfile().getId());
+                    this.uuidNameCache.remove(entryx.getProfile().id());
                 }
             }
         }
