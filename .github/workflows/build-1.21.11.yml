@@ -1,3 +1,4 @@
+# Build against the current 1.21.11 Yarn API.
 name: Build Android-compatible Fabric JAR
 
 on:
