@@ -34,7 +34,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BedItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemTags;
 import net.minecraft.util.Identifier;
 import org.joml.Matrix4fStack;
 import org.lwjgl.opengl.GL30;
@@ -575,7 +576,7 @@ public class NewTargetHud extends HudElement {
 
                                 for (int positionx = 5; positionx >= 0; positionx--) {
                                     ItemStack itemStack = this.getItem(positionx);
-                                    if (itemStack.getItem() instanceof SwordItem
+                                    if (itemStack.isIn(ItemTags.SWORDS)
                                         || itemStack.getItem() == Items.END_CRYSTAL
                                         || itemStack.getItem() == Items.RESPAWN_ANCHOR
                                         || itemStack.getItem() instanceof BedItem) {
