@@ -309,13 +309,13 @@ public final class SpeedMine extends CompassionModule {
                                     .clickSlot(
                                         this.mc.player.currentScreenHandler.syncId,
                                         invPickSlot < 9 ? invPickSlot + 36 : invPickSlot,
-                                        this.mc.player.getInventory().selectedSlot,
+                                        this.mc.player.getInventory().getSelectedSlot(),
                                         SlotActionType.SWAP,
                                         this.mc.player
                                     );
                                 this.closeScreen();
                             } else if (this.switchMode.get() == SwitchMode.Normal || this.switchMode.get() == SwitchMode.Silent) {
-                                prevSlot = this.mc.player.getInventory().selectedSlot;
+                                prevSlot = this.mc.player.getInventory().getSelectedSlot();
                                 InvUtils.swap(InvUtils.findFastestTool(this.mc.world.getBlockState(minePosition)).slot(), false);
                             }
 
@@ -342,7 +342,7 @@ public final class SpeedMine extends CompassionModule {
                                         .clickSlot(
                                             this.mc.player.currentScreenHandler.syncId,
                                             invPickSlot < 9 ? invPickSlot + 36 : invPickSlot,
-                                            this.mc.player.getInventory().selectedSlot,
+                                            this.mc.player.getInventory().getSelectedSlot(),
                                             SlotActionType.SWAP,
                                             this.mc.player
                                         );
@@ -354,7 +354,7 @@ public final class SpeedMine extends CompassionModule {
                                         .clickSlot(
                                             this.mc.player.currentScreenHandler.syncId,
                                             invPickSlot < 9 ? invPickSlot + 36 : invPickSlot,
-                                            this.mc.player.getInventory().selectedSlot,
+                                            this.mc.player.getInventory().getSelectedSlot(),
                                             SlotActionType.SWAP,
                                             this.mc.player
                                         );
@@ -411,13 +411,13 @@ public final class SpeedMine extends CompassionModule {
                                     .clickSlot(
                                         this.mc.player.currentScreenHandler.syncId,
                                         invPickSlotx < 9 ? invPickSlotx + 36 : invPickSlotx,
-                                        this.mc.player.getInventory().selectedSlot,
+                                        this.mc.player.getInventory().getSelectedSlot(),
                                         SlotActionType.SWAP,
                                         this.mc.player
                                     );
                                 this.closeScreen();
                             } else if (this.switchMode.get() == SwitchMode.Normal || this.switchMode.get() == SwitchMode.Silent) {
-                                prevSlotx = this.mc.player.getInventory().selectedSlot;
+                                prevSlotx = this.mc.player.getInventory().getSelectedSlot();
                                 InventoryUtility.getPickAxeHotbar().switchTo();
                             }
 
@@ -428,7 +428,7 @@ public final class SpeedMine extends CompassionModule {
                                     .clickSlot(
                                         this.mc.player.currentScreenHandler.syncId,
                                         invPickSlotx < 9 ? invPickSlotx + 36 : invPickSlotx,
-                                        this.mc.player.getInventory().selectedSlot,
+                                        this.mc.player.getInventory().getSelectedSlot(),
                                         SlotActionType.SWAP,
                                         this.mc.player
                                     );
