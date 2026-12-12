@@ -50,7 +50,7 @@ public class SwitchAssist extends SeraphimModule {
                             }
                         }, (this.swapDelay.get()).longValue()).thenRun(() -> wait(() -> {
                             if (this.silent.get()) {
-                                this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                                this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                             } else {
                                 InvUtils.swapBack();
                             }
