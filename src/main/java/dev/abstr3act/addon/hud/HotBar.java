@@ -716,7 +716,7 @@ public class HotBar extends HudElement {
                     (float) (-(i + 16) + this.translateX2.get()), (float) (-(j + 24) + this.translateY2.get()), 0.0 + this.translateZ2.get()
                 );
             context.drawItem(itemStack, i + this.itemX.get(), j + this.itemY.get());
-            context.drawItemInSlot(MeteorClient.mc.textRenderer, itemStack, i + this.itemX.get(), j + this.itemY.get());
+            context.drawStackOverlay(MeteorClient.mc.textRenderer, itemStack, i + this.itemX.get(), j + this.itemY.get());
             context.getMatrices().popMatrix();
         }
     }

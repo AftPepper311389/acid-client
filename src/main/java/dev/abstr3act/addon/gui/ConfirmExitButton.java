@@ -93,7 +93,9 @@ public class ConfirmExitButton extends Screen {
         this.buttons.forEach(b -> b.onRender(context, mouseX, mouseY));
     }
 
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
         float halfOfWidth = MeteorClient.mc.getWindow().getScaledWidth() / 2.0F;
         float halfOfHeight = MeteorClient.mc.getWindow().getScaledHeight() / 2.0F;
         this.buttons.forEach(b -> b.onClick((int) mouseX, (int) mouseY));
@@ -103,6 +105,6 @@ public class ConfirmExitButton extends Screen {
             this.confirm = false;
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 }

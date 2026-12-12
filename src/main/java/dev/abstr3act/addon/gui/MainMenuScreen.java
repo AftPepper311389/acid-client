@@ -155,11 +155,13 @@ public class MainMenuScreen extends Screen {
             Render2DEngine.injectAlpha(black, 170),
             black
         );
-        FontRenderers.categories.drawStringFix(context.getMatrices(), "Compassion V8 Full Version\nDeveloping by Team Compassion\n", 4.0, 5.0, new Color(16777215));
+        FontRenderers.categories.drawStringFix(dev.abstr3act.addon.utils.render.MatrixStackCompat.from(context.getMatrices()), "Compassion V8 Full Version\nDeveloping by Team Compassion\n", 4.0, 5.0, new Color(16777215));
         this.buttons.forEach(b -> b.onRender(context, mouseX, mouseY));
     }
 
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
         float halfOfWidth = MeteorClient.mc.getWindow().getScaledWidth() / 2.0F;
         float halfOfHeight = MeteorClient.mc.getWindow().getScaledHeight() / 2.0F;
         this.buttons.forEach(b -> b.onClick((int) mouseX, (int) mouseY));
@@ -169,6 +171,6 @@ public class MainMenuScreen extends Screen {
             this.confirm = false;
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 }

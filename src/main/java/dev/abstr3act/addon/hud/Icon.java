@@ -215,7 +215,7 @@ public class Icon extends HudElement {
             TextRenderer.get().render(this.time, x + TextRenderer.get().getWidth(prefix + middle + suffix), this.getY(), Color.WHITE, true);
             TextRenderer.get().render(" | " + this.greeting, x + TextRenderer.get().getWidth(prefix + middle + suffix + this.time), this.getY(), Color.WHITE, true);
             this.setSize(TextRenderer.get().getWidth(total), 10.0 * this.scale.get());
-            TextRenderer.get().end(null);
+            TextRenderer.get().end();
         });
     }
 
