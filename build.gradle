@@ -9,6 +9,8 @@ base {
 }
 
 repositories {
+    // Keep Maven Central artifacts available when the primary endpoint rate-limits CI.
+    maven { name = "MavenCentralMirror"; url = "https://maven-central.storage-download.googleapis.com/maven2/" }
     mavenCentral()
     maven { name = "Meteor Dev Releases"; url = "https://maven.meteordev.org/releases" }
     maven { name = "Meteor Dev Snapshots"; url = "https://maven.meteordev.org/snapshots" }
