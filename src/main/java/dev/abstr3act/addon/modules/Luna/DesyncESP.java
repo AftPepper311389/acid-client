@@ -102,15 +102,15 @@ public final class DesyncESP extends AbnormallyModule {
                     float bodyYaw = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevRenderYawOffset()
                         + (RotateManager.getRenderYawOffset() - RotateManager.getPrevRenderYawOffset()) * this.mc.getRenderTickCounter().getTickProgress(true)
-                        : this.mc.player.prevBodyYaw + (this.mc.player.bodyYaw - this.mc.player.prevBodyYaw) * this.mc.getRenderTickCounter().getTickProgress(true);
+                        : this.mc.player.prevBodyYaw + (this.mc.player.bodyYaw - this.mc.player.prevBodyYaw) * this.mc.getRenderTickCounter().getTickProgress(true));
                     float headYaw = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevRotationYawHead()
                         + (RotateManager.getRotationYawHead() - RotateManager.getPrevRotationYawHead()) * this.mc.getRenderTickCounter().getTickProgress(true)
-                        : this.mc.player.prevHeadYaw + (this.mc.player.headYaw - this.mc.player.prevHeadYaw) * this.mc.getRenderTickCounter().getTickProgress(true);
+                        : this.mc.player.prevHeadYaw + (this.mc.player.headYaw - this.mc.player.prevHeadYaw) * this.mc.getRenderTickCounter().getTickProgress(true));
                     float pitch = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevPitch()
                         + (RotateManager.getRenderPitch() - RotateManager.getPrevPitch()) * this.mc.getRenderTickCounter().getTickProgress(true)
-                        : this.mc.player.prevPitch + (this.mc.player.getPitch() - this.mc.player.prevPitch) * this.mc.getRenderTickCounter().getTickProgress(true);
+                        : this.mc.player.prevPitch + (this.mc.player.getPitch() - this.mc.player.prevPitch) * this.mc.getRenderTickCounter().getTickProgress(true));
                     event.matrices.push();
                     event.matrices.translate((float) x, (float) y, (float) z);
                     event.matrices.multiply(RotationAxis.POSITIVE_Y.rotation(MathUtils.rad(180.0F - bodyYaw)));
