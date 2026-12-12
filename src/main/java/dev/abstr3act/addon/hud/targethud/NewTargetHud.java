@@ -352,7 +352,7 @@ public class NewTargetHud extends HudElement {
             PlayerEntityRenderState playerRenderState = (PlayerEntityRenderState) playerRenderer.getAndUpdateRenderState(
                 target, MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             );
-            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, playerRenderState.skinTextures.texture());
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, playerRenderState.skinTextures.body().texturePath());
 
             dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F - hurtPercent, 1.0F - hurtPercent, 1.0F);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 8.0F, 8.0F, 8.0, 8.0, 64.0, 64.0);

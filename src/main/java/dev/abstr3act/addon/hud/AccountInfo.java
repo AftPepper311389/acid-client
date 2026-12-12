@@ -427,7 +427,7 @@ public class AccountInfo extends HudElement {
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, identifier);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         Render2DEngine.renderTextureX(
             stack, x, y, 256.0 * this.iconScale.get(), 256.0 * this.iconScale.get(), 0.0F, 0.0F, 1024.0, 1024.0, 1024.0, 1024.0
         );

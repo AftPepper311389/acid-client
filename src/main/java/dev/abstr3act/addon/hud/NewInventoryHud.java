@@ -209,7 +209,7 @@ public class NewInventoryHud extends HudElement {
             0.0F,
             new java.awt.Color(color.getPacked())
         );
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         Render2DEngine.drawBlurredShadow(
             renderer.drawContext.getMatrices(), (float) x, (float) y, (float) w, (float) h, 40, Render2DEngine.getAwtColor((Color) this.shadowColor.get())
         );
@@ -222,7 +222,7 @@ public class NewInventoryHud extends HudElement {
             40,
             Render2DEngine.getAwtColor((Color) this.stripShadowColor.get())
         );
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         renderer.drawContext.getMatrices().popMatrix();
     }
 

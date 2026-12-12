@@ -48,8 +48,8 @@ public class STFUIcon extends HudElement {
                 dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
                 GL13.glEnable(32925);
                 this.i = Identifier.of("acid", "icons/" + ((icons) this.icon.get()).icons);
-                RenderSystem.setShaderTexture(0, this.i);
-                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, this.i);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                 Render2DEngine.renderTextureX(
                     renderer.drawContext.getMatrices(),
                     this.x + (this.side.get() == SideMode.Left ? this.scale.get() * ((icons) this.icon.get()).width : 0.0),
