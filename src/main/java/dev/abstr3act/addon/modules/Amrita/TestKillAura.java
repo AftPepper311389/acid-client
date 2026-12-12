@@ -544,7 +544,7 @@ public class TestKillAura extends AmritaModule {
                                 default:
                                     break;
                                 case Interact:
-                                    this.mc.player.input.pressingRight = false;
+                                    dev.abstr3act.addon.utils.InputCompat.setRight(this.mc.player.input, false);
                                 case Vanilla:
                                     this.resetPacketUnblocking();
                             }
@@ -570,7 +570,7 @@ public class TestKillAura extends AmritaModule {
                                     default:
                                         break;
                                     case Interact:
-                                        this.mc.player.input.pressingRight = true;
+                                        dev.abstr3act.addon.utils.InputCompat.setRight(this.mc.player.input, true);
                                     case Vanilla:
                                         if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
@@ -593,7 +593,7 @@ public class TestKillAura extends AmritaModule {
                                     default:
                                         break;
                                     case Interact:
-                                        this.mc.player.input.pressingRight = false;
+                                        dev.abstr3act.addon.utils.InputCompat.setRight(this.mc.player.input, false);
                                     case Vanilla:
                                         if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));

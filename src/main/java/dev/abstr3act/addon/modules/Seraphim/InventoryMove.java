@@ -129,7 +129,7 @@ public class InventoryMove extends SeraphimModule {
                         this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.STOP_SPRINTING));
                         this.mc.options.forwardKey.setPressed(false);
                         dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, 0.0F);
-                        this.mc.player.input.pressingForward = false;
+                        dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, false);
                         break;
                     case Delay:
                         this.storedClicks.add(click);
