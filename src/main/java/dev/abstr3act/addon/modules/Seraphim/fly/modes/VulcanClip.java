@@ -63,7 +63,7 @@ public class VulcanClip extends FlyMode {
             Vec3d playerPos = this.mc.player.getPos();
             this.waitFlag = false;
             this.mc.player.setPosition(packet.getX(), packet.getY(), packet.getZ());
-            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(playerPos.x, playerPos.y, playerPos.z, false));
+            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(playerPos.x, playerPos.y, playerPos.z, false, false));
             event.cancel();
             this.mc.player.jump();
             this.clip(0.127318F, 0.0F);
@@ -80,6 +80,6 @@ public class VulcanClip extends FlyMode {
         double x = -Math.sin(yaw) * dist;
         double z = Math.cos(yaw) * dist;
         this.mc.player.setPosition(this.mc.player.getPos().x + x, this.mc.player.getPos().y + y, this.mc.player.getPos().z + z);
-        this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), false));
+        this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), false, false));
     }
 }

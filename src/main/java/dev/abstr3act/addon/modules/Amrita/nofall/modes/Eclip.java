@@ -92,17 +92,17 @@ public class Eclip extends NoFallMode {
                     this.ticks++;
                 case 1:
                     this.groundcheck = true;
-                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                     this.ticks++;
                 case 2:
-                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                     this.ticks++;
                 case 3:
                     ElytraUtils.startFly();
                     this.ticks++;
                 case 4:
                     player.setPosition(player.getX(), this.blocks, player.getZ());
-                    this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(player.getX(), this.blocks, player.getZ(), true));
+                    this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(player.getX(), this.blocks, player.getZ(), true, false));
                     this.teleports++;
                     this.ticks++;
                 case 5:

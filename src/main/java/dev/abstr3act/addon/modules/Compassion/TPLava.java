@@ -264,9 +264,9 @@ public class TPLava extends CompassionModule {
                                 return;
                             }
 
-                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false));
+                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false, false));
                             this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
-                            this.sendPacket(new LookAndOnGround(this.mc.player.getYaw(), this.mc.player.getPitch(), false));
+                            this.sendPacket(new LookAndOnGround(this.mc.player.getYaw(), this.mc.player.getPitch(), false, false));
                             InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(item.slot());
                             InvUtils.swapBack();
                             TPUtil.doTp(targetVec.add(0.0, this.y_prev.get(), 0.0), playerPos, this.moveDistance.get(), false);

@@ -314,7 +314,7 @@ public final class Surround extends AmritaModule {
             this.prevY = this.mc.player.getY();
             if (this.center.get() == CenterMode.Teleport) {
                 this.mc.player.updatePosition(MathHelper.floor(this.mc.player.getX()) + 0.5, this.mc.player.getY(), MathHelper.floor(this.mc.player.getZ()) + 0.5);
-                this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.isOnGround()));
+                this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.isOnGround(), false));
             }
         }
     }

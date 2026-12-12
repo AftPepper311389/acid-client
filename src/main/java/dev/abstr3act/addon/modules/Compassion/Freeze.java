@@ -70,7 +70,7 @@ public class Freeze extends CompassionModule {
     @EventHandler
     private void InteractBlockEvent(InteractBlockEvent event) {
         if (this.mc.player != null && this.mc.getNetworkHandler() != null && this.FreezeLookPlace.get()) {
-            LookAndOnGround r = new LookAndOnGround(this.mc.player.getYaw(), this.mc.player.getPitch(), this.mc.player.isOnGround());
+            LookAndOnGround r = new LookAndOnGround(this.mc.player.getYaw(), this.mc.player.getPitch(), this.mc.player.isOnGround(), false);
             this.rotate = true;
             this.mc.getNetworkHandler().sendPacket(r);
             this.rotate = false;

@@ -323,7 +323,7 @@ public final class AimBot extends CompassionModule {
 
             if ((this.target != null || this.mode.get() == Mode.BowAim && this.mc.player.getActiveItem().getItem() instanceof BowItem)
                 && this.rotation.get() == Rotation.Silent) {
-                this.sendPacket(new LookAndOnGround(this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround()));
+                this.sendPacket(new LookAndOnGround(this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround(), false));
             }
         }
     }

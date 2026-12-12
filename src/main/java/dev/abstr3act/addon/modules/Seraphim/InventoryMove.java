@@ -117,7 +117,7 @@ public class InventoryMove extends SeraphimModule {
                                 this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.STOP_SPRINTING));
                             }
 
-                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 0.0656, this.mc.player.getZ(), false));
+                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 0.0656, this.mc.player.getZ(), false, false));
                         }
                         break;
                     case GrimSwap:
@@ -142,7 +142,7 @@ public class InventoryMove extends SeraphimModule {
                                 this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.STOP_SPRINTING));
                             }
 
-                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 2.71875E-7, this.mc.player.getZ(), false));
+                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 2.71875E-7, this.mc.player.getZ(), false, false));
                         }
                 }
             }

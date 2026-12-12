@@ -566,7 +566,7 @@ public class KillAura extends SeraphimModule {
             }
 
             for (Vec3d path : paths) {
-                PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true));
+                PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true, false));
             }
 
             if (!this.tpBack.get()) {
@@ -602,7 +602,7 @@ public class KillAura extends SeraphimModule {
 
             if (tpMode && !paths.isEmpty() && this.tpBack.get()) {
                 for (Vec3d path : paths.reversed()) {
-                    PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true));
+                    PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true, false));
                 }
             }
         }
