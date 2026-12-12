@@ -598,7 +598,7 @@ public class NotificationsHudElement extends HudElement {
                                 );
                             }
 
-                            DrawUtils.renderer.render(null);
+                            DrawUtils.renderer.render();
                             double titleHeight = description != null && !description.isEmpty() ? notificationHeight.intValue() * 0.7 : notificationHeight.intValue();
                             double scale = this.scaleTitle.get();
                             TextRenderer.get().begin(scale, false, true);

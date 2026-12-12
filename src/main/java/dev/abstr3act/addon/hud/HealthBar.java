@@ -303,7 +303,7 @@ public class HealthBar extends HudElement {
                         );
                     }
 
-                    DrawUtils.renderer.render(null);
+                    DrawUtils.renderer.render();
                     if (health5 > 0.0F) {
                         this.varAnimation5 = AnimationUtility.ease(this.varAnimation5, health5, (this.animationFactor.get()).floatValue());
                         FontRenderers.monsterrat_16

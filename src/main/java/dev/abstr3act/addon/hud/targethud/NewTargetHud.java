@@ -517,7 +517,7 @@ public class NewTargetHud extends HudElement {
                             Renderer2D.COLOR.render();
                         }
                     } else {
-                        Renderer2D.COLOR.render(null);
+                        Renderer2D.COLOR.render();
                         double var37 = x + 5.0 * this.scale.get();
                         double var40 = y + 5.0 * this.scale.get();
                         String breakText = " ";
@@ -669,7 +669,7 @@ public class NewTargetHud extends HudElement {
                             );
                         TextRenderer.get().end();
                         Renderer2D.COLOR.begin();
-                        Renderer2D.COLOR.render(null);
+                        Renderer2D.COLOR.render();
                         y += 2.0;
                         float health = this.playerEntity.getHealth();
                         float maxHealth = this.playerEntity.getMaxHealth();
@@ -682,7 +682,7 @@ public class NewTargetHud extends HudElement {
                         this.xAnimation4 = AnimationUtility.ease(this.xAnimation4, (float) x, (this.animationFactor.get()).floatValue());
                         this.yAnimation4 = AnimationUtility.ease(this.yAnimation4, (float) y, (this.animationFactor.get()).floatValue());
                         Renderer2D.COLOR.quad(x, y, this.hAnimation4, this.vAnimation4, this.color1, this.color, this.color, this.color1);
-                        Renderer2D.COLOR.render(null);
+                        Renderer2D.COLOR.render();
                         matrices.popMatrix();
                     }
                 }

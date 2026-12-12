@@ -757,13 +757,13 @@ public class NametagsV2 extends SeraphimModule {
         double height1 = height + this.sizeY.get();
         Renderer2D.COLOR.begin();
         Renderer2D.COLOR.quad(x1 - 1.0, y1 - 1.0, width1 + 2.0, height1 + 2.0, (Color) this.background.get());
-        Renderer2D.COLOR.render(null);
+        Renderer2D.COLOR.render();
         if (entity != null) {
             if (entity instanceof LivingEntity) {
                 double healthWidth = Math.min(width1 * (((LivingEntity) entity).getHealth() / ((LivingEntity) entity).getMaxHealth()), width1);
                 Renderer2D.COLOR.begin();
                 Renderer2D.COLOR.quad(x1, y1 + height1, healthWidth, 2.0, new Color(255, 255, 255, 255));
-                Renderer2D.COLOR.render(null);
+                Renderer2D.COLOR.render();
             }
         }
     }

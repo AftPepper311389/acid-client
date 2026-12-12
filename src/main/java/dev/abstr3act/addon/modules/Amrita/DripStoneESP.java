@@ -278,7 +278,7 @@ public class DripStoneESP extends AmritaModule {
     private void drawBg(double x, double y, double width, double height) {
         Renderer2D.COLOR.begin();
         Renderer2D.COLOR.quad(x - 1.0, y - 1.0, width + 2.0, height + 2.0, (Color) this.bgColor.get());
-        Renderer2D.COLOR.render(null);
+        Renderer2D.COLOR.render();
     }
 
     private void render(Render3DEvent event, BlockPos bp, Box box) {
