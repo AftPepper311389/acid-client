@@ -2,7 +2,7 @@ package dev.abstr3act.addon.mixin;
 
 import dev.abstr3act.addon.modules.Lacrymira.Media;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import net.minecraft.client.util.SkinTextures;
+import net.minecraft.entity.player.SkinTextures;
 import net.minecraft.util.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

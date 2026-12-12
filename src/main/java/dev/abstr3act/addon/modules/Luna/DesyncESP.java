@@ -1,7 +1,5 @@
 package dev.abstr3act.addon.modules.Luna;
 
-import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.Compassion;
 import dev.abstr3act.addon.module.AbnormallyModule;
@@ -139,7 +137,7 @@ public final class DesyncESP extends AbnormallyModule {
                     GL11.glDisable(2929);
                     Tessellator tessellator = Tessellator.getInstance();
                     BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-                    RenderSystem.blendFuncSeparate(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA, SrcFactor.ONE, DstFactor.ZERO);
+                    RenderSystem.blendFuncSeparate(770, 771, 1, 0);
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
                     this.model.modelPlayer.render(event.matrices, buffer, 10, 0, new Color(255, 255, 255, 255).getRGB());
                     BufferRenderer.drawWithGlobalProgram(buffer.end());
@@ -159,7 +157,7 @@ public final class DesyncESP extends AbnormallyModule {
     }
 
     private class Model {
-        private final PlayerEntityModel<PlayerEntity> modelPlayer = new PlayerEntityModel(
+        private final PlayerEntityModel modelPlayer = new PlayerEntityModel(
             new Context(
                 DesyncESP.this.mc.getEntityRenderDispatcher(),
                 DesyncESP.this.mc.getItemRenderer(),

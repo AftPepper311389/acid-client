@@ -16,7 +16,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.render.model.json.ModelTransformationMode;
+import net.minecraft.item.ItemDisplayContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.CrossbowItem;
@@ -291,7 +291,7 @@ public class Animations extends CompassionModule {
                 this.renderItem(
                     player,
                     item,
-                    bl3 ? ModelTransformationMode.FIRST_PERSON_RIGHT_HAND : ModelTransformationMode.FIRST_PERSON_LEFT_HAND,
+                    bl3 ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND,
                     !bl3,
                     matrices,
                     vertexConsumers,
@@ -387,7 +387,7 @@ public class Animations extends CompassionModule {
                 this.renderItem(
                     player,
                     item,
-                    bl2 ? ModelTransformationMode.FIRST_PERSON_RIGHT_HAND : ModelTransformationMode.FIRST_PERSON_LEFT_HAND,
+                    bl2 ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND,
                     !bl2,
                     matrices,
                     vertexConsumers,
@@ -437,7 +437,7 @@ public class Animations extends CompassionModule {
     public void renderItem(
         LivingEntity entity,
         ItemStack stack,
-        ModelTransformationMode renderMode,
+        ItemDisplayContext renderMode,
         boolean leftHanded,
         MatrixStack matrices,
         VertexConsumerProvider vertexConsumers,
