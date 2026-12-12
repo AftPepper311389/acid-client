@@ -19,7 +19,7 @@ public class ElytraCheck extends Check {
 
     @Override
     public void onUpdate(PlayerEntity player) {
-        if (player.getInventory().getArmorStack(2).isOf(Items.ELYTRA) && !player.isOnGround()) {
+        if (dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(player, 2).isOf(Items.ELYTRA) && !player.isOnGround()) {
             this.ticks++;
         }
 

@@ -329,7 +329,7 @@ public class NewArmorHud extends HudElement {
                 default -> Items.NETHERITE_BOOTS.getDefaultStack();
             };
         } else {
-            return MeteorClient.mc.player.getInventory().getArmorStack(i);
+            return dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(MeteorClient.mc.player, i);
         }
     }
     public static enum Durability {

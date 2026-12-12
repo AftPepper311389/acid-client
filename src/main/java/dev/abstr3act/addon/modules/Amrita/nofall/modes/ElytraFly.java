@@ -23,7 +23,7 @@ public class ElytraFly extends NoFallMode {
             FindItemResult elytra = InvUtils.find(new Item[]{Items.ELYTRA});
             if (elytra.found()) {
                 int slot = elytra.slot();
-                if (this.mc.player.getInventory().getArmorStack(2).getItem() != Items.ELYTRA) {
+                if (dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(this.mc.player, 2).getItem() != Items.ELYTRA) {
                     InvUtils.move().from(slot).toArmor(2);
                 }
             }

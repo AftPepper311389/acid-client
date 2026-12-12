@@ -34,7 +34,7 @@ public class ElytraIndicator extends HudElement {
     }
 
     public void render(HudRenderer renderer) {
-        if (MeteorClient.mc.player.getInventory().getArmorStack(2).isOf(Items.ELYTRA)) {
+        if (dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(MeteorClient.mc.player, 2).isOf(Items.ELYTRA)) {
             RenderSystem.setShaderTexture(0, Identifier.of("acid", "gui/elytra.png"));
             Render2DEngine.renderTexture(
                 renderer.drawContext.getMatrices(),

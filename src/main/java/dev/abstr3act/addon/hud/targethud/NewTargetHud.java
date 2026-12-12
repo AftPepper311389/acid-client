@@ -732,7 +732,7 @@ public class NewTargetHud extends HudElement {
             return switch (i) {
                 case 4 -> this.playerEntity.getOffHandStack();
                 case 5 -> this.playerEntity.getMainHandStack();
-                default -> this.playerEntity.getInventory().getArmorStack(i);
+                default -> dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(this.playerEntity, i);
             };
         }
     }
