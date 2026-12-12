@@ -140,7 +140,7 @@ public class AutoShop extends SeraphimModule {
     }
 
     public static int getEmptySlots(PlayerEntity player) {
-        DefaultedList<ItemStack> mainInventory = player.getInventory().main;
+        DefaultedList<ItemStack> mainInventory = player.getInventory().getMainStacks();
         int emptySlots = 0;
 
         for (ItemStack stack : mainInventory) {
