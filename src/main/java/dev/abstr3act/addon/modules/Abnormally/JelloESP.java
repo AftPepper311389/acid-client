@@ -240,7 +240,7 @@ public class JelloESP extends AbnormallyModule {
         } else if (entity == this.mc.player && this.ignoreSelf.get()) {
             return true;
         } else {
-            return entity == this.mc.cameraEntity && this.mc.options.getPerspective().isFirstPerson() ? true : !EntityUtils.isInRenderDistance(entity);
+            return entity == this.mc.getCameraEntity() && this.mc.options.getPerspective().isFirstPerson() ? true : !EntityUtils.isInRenderDistance(entity);
         }
     }
 
