@@ -336,7 +336,7 @@ public class MaceKill extends CompassionModule {
                             }
 
                             if (!this.packetDisable.get()
-                                || (!targetEntityx.isBlocking() || !targetEntityx.blockedByShield(targetEntityx.getRecentDamageSource())) && !targetEntityx.isInvulnerable()) {
+                                || (!targetEntityx.isBlocking() || !targetEntityx.getActiveItem().isIn(net.minecraft.registry.tag.ItemTags.SHIELDS)) && !targetEntityx.isInvulnerable()) {
                                 int height = this.determineHeight();
                                 if (height > 10) {
                                     int iterations = (int) Math.ceil(Math.abs(height / 10.0));
