@@ -57,16 +57,14 @@ public class PredictUtils {
     }
 
     public static Box createBox(Vec3d vec, Entity entity) {
-        return entity.getBoundingBox().offset(entity.getEntityPos().relativize(vec));
+        return entity.getBoundingBox().offset(entity.getPos().relativize(vec));
     }
 
     public static PlayerEntity equipAndReturn(PlayerEntity original, Vec3d posVec) {
-        PlayerEntity copyEntity = new PlayerEntity(
-            MeteorClient.mc.world,
-            original.getBlockPos(),
-            original.getYaw(),
-            new GameProfile(UUID.fromString("66123666-1234-5432-6666-667563866600"), "PredictEntity339")
-        ) {
+        PlayerEntity copyEntity = new PlayerEntity(MeteorClient.mc.world, new GameProfile(UUID.fromString("66123666-1234-5432-6666-667563866600"), "PredictEntity339")) {
+            @Override
+            public net.minecraft.world.GameMode getGameMode() { return net.minecraft.world.GameMode.SURVIVAL; }
+
             public boolean isSpectator() {
                 return false;
             }

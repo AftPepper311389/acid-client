@@ -44,7 +44,9 @@ public abstract class ClientPlayerEntityMixin extends PlayerEntity {
     private boolean hideNextItemUse;
 
     public ClientPlayerEntityMixin(World world, BlockPos pos, float yaw, GameProfile gameProfile) {
-        super(world, pos, yaw, gameProfile);
+        super(world, gameProfile);
+        this.setPosition(pos.getX(), pos.getY(), pos.getZ());
+        this.setYaw(yaw);
     }
 
     @Inject(
@@ -98,8 +100,8 @@ public abstract class ClientPlayerEntityMixin extends PlayerEntity {
         MeteorClient.EVENT_BUS.post(playerUseMultiplier);
         if (playerUseMultiplier.getForward() != 0.2F || playerUseMultiplier.getSideways() != 0.2F) {
             Input input = this.input;
-            input.getMovementInput().y /= 0.2F;
-            input.getMovementInput().x /= 0.2F;
+            dev.abstr3act.addon.utils.InputCompat.setForward(input, input.getMovementInput().y / 0.2F);
+            dev.abstr3act.addon.utils.InputCompat.setSideways(input, input.getMovementInput().x / 0.2F);
             dev.abstr3act.addon.utils.InputCompat.setForward(input, input.getMovementInput().y * playerUseMultiplier.getForward());
             dev.abstr3act.addon.utils.InputCompat.setSideways(input, input.getMovementInput().x * playerUseMultiplier.getSideways());
         }
