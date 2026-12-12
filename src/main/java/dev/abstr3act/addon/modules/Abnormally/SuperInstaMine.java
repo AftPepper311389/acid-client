@@ -16,7 +16,8 @@ import meteordevelopment.meteorclient.utils.world.BlockUtils;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.Block;
 import net.minecraft.item.Items;
-import net.minecraft.item.ToolItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
@@ -28,6 +29,11 @@ import net.minecraft.util.math.Direction;
 import java.util.List;
 
 public class SuperInstaMine extends AbnormallyModule {
+    private static boolean isMiningTool(ItemStack stack) {
+        return stack.isIn(ItemTags.PICKAXES) || stack.isIn(ItemTags.AXES)
+            || stack.isIn(ItemTags.SHOVELS) || stack.isIn(ItemTags.HOES);
+    }
+
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
     private final SettingGroup sgRender = this.settings.createGroup("Render");
     private final Setting<listModes> listmode = this.sgGeneral
@@ -280,7 +286,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
