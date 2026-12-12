@@ -47,7 +47,7 @@ public class Freeze extends CompassionModule {
         if (this.mc.player != null) {
             this.yaw = this.mc.player.getYaw();
             this.pitch = this.mc.player.getPitch();
-            this.position = this.mc.player.getPos();
+            this.position = this.mc.player.getEntityPos();
         }
     }
 

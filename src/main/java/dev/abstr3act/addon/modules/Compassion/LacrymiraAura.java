@@ -232,7 +232,7 @@ public class LacrymiraAura extends CompassionModule {
             }
 
             for (Entity entity : this.targets) {
-                if (entity.getPos().squaredDistanceTo(this.mc.player.getPos()) >= this.range.get() * this.range.get()) {
+                if (entity.getEntityPos().squaredDistanceTo(this.mc.player.getEntityPos()) >= this.range.get() * this.range.get()) {
                     return;
                 }
             }
@@ -299,7 +299,7 @@ public class LacrymiraAura extends CompassionModule {
         this.targets.addAll(entities);
         if (!this.targets.isEmpty()) {
             for (Entity entity : this.targets) {
-                if (entity.getPos().squaredDistanceTo(this.mc.player.getPos()) >= this.range.get() * this.range.get()) {
+                if (entity.getEntityPos().squaredDistanceTo(this.mc.player.getEntityPos()) >= this.range.get() * this.range.get()) {
                     return;
                 }
             }

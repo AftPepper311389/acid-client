@@ -453,7 +453,7 @@ public class Animations extends CompassionModule {
                     leftHanded,
                     matrices,
                     vertexConsumers,
-                    entity.getWorld(),
+                    entity.getEntityWorld(),
                     light,
                     OverlayTexture.DEFAULT_UV,
                     entity.getId() + renderMode.ordinal()

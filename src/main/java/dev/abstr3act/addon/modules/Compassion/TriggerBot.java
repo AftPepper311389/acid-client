@@ -342,7 +342,7 @@ public final class TriggerBot extends CompassionModule {
     public Entity getRtxTarget(float yaw, float pitch, float distance, boolean ignoreWalls) {
         Entity targetedEntity = null;
         HitResult result = ignoreWalls ? null : this.rayTrace(distance, yaw, pitch);
-        Vec3d vec3d = this.mc.player.getPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
+        Vec3d vec3d = this.mc.player.getEntityPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
         double distancePow2 = Math.pow(distance, 2.0);
         if (result != null) {
             distancePow2 = result.getPos().squaredDistanceTo(vec3d);
@@ -401,7 +401,7 @@ public final class TriggerBot extends CompassionModule {
             || this.mc.player.isFallFlying()
             || this.mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
             || this.mc.player.isHoldingOntoLadder()
-            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getPos())).getBlock() == Blocks.COBWEB;
+            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getEntityPos())).getBlock() == Blocks.COBWEB;
         if (this.mc.player.fallDistance > 1.0F && this.mc.player.fallDistance < this.critDistance.get()) {
             return false;
         } else if (!this.mc.options.jumpKey.isPressed() && !this.onlySpace.get() && !this.autoJump.get()) {
