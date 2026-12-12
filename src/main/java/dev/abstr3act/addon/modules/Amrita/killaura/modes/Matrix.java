@@ -92,7 +92,7 @@ public class Matrix extends KillAuraPlusMode {
     }
 
     private boolean entityCheck(Entity entity) {
-        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.cameraEntity)) {
+        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.getCameraEntity())) {
             if (!(entity instanceof LivingEntity livingEntity && livingEntity.isDead()) && entity.isAlive()) {
                 Box hitbox = entity.getBoundingBox();
                 if (!PlayerUtils.isWithin(
