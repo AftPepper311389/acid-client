@@ -194,7 +194,7 @@ public abstract class MixinMinecraftClient {
                     ByteBuffer bytebuffer = MemoryUtil.memAlloc(nativeImage.getWidth() * nativeImage.getHeight() * 4);
                     java.nio.IntBuffer pixels = bytebuffer.asIntBuffer();
                     for (int y = 0; y < nativeImage.getHeight(); y++) {
-                        for (int x = 0; x < nativeImage.getWidth(); x++) pixels.put(nativeImage.getColor(x, y));
+                        for (int x = 0; x < nativeImage.getWidth(); x++) pixels.put(nativeImage.getColorArgb(x, y));
                     }
                     buffer.position(i);
                     buffer.width(nativeImage.getWidth());
