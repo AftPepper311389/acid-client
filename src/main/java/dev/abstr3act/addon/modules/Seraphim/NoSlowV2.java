@@ -178,25 +178,25 @@ public class NoSlowV2 extends AmritaModule {
     @EventHandler
     public void onKeyboardInput(EventKeyboardInput e) {
         if (this.mode.get() == Mode.Matrix3 && this.mc.player.isUsingItem() && !this.mc.player.isFallFlying()) {
-            this.mc.player.input.movementForward *= 5.0F;
-            this.mc.player.input.movementSideways *= 5.0F;
+            dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (5.0F));
+            dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (5.0F));
             float mult = 1.0F;
             if (this.mc.player.isOnGround()) {
-                if (this.mc.player.input.movementForward != 0.0F && this.mc.player.input.movementSideways != 0.0F) {
-                    this.mc.player.input.movementForward *= 0.35F;
-                    this.mc.player.input.movementSideways *= 0.35F;
+                if (this.mc.player.input.getMovementInput().y != 0.0F && this.mc.player.input.getMovementInput().x != 0.0F) {
+                    dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (0.35F));
+                    dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (0.35F));
                 } else {
-                    this.mc.player.input.movementForward *= 0.5F;
-                    this.mc.player.input.movementSideways *= 0.5F;
+                    dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (0.5F));
+                    dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (0.5F));
                 }
-            } else if (this.mc.player.input.movementForward != 0.0F && this.mc.player.input.movementSideways != 0.0F) {
+            } else if (this.mc.player.input.getMovementInput().y != 0.0F && this.mc.player.input.getMovementInput().x != 0.0F) {
                 mult = 0.47F;
             } else {
                 mult = 0.67F;
             }
 
-            this.mc.player.input.movementForward *= mult;
-            this.mc.player.input.movementSideways *= mult;
+            dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (mult));
+            dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (mult));
         }
     }
 

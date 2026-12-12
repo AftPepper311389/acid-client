@@ -128,7 +128,7 @@ public class InventoryMove extends SeraphimModule {
                     case MatrixNcp:
                         this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.STOP_SPRINTING));
                         this.mc.options.forwardKey.setPressed(false);
-                        this.mc.player.input.movementForward = 0.0F;
+                        dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, 0.0F);
                         this.mc.player.input.pressingForward = false;
                         break;
                     case Delay:
