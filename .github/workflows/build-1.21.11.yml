@@ -41,6 +41,11 @@ jobs:
           unzip -p libs/meteor-client.jar fabric.mod.json | tee /tmp/meteor-fabric.mod.json
           grep -q '"id"[[:space:]]*:[[:space:]]*"meteor-client"' /tmp/meteor-fabric.mod.json
           grep -q '1.21.11' /tmp/meteor-fabric.mod.json
+          echo "Meteor archive classes:"
+          jar tf libs/meteor-client.jar | grep -E 'meteordevelopment/(meteorclient/renderer/(GL|Mesh|Framebuffer)|orbit/EventHandler|starscript/Script)\\.class' || true
+
+      - name: Inspect resolved compile classpath
+        run: bash ./gradlew --no-daemon dependencies --configuration compileClasspath
 
       - name: Build remapped Fabric mod
         run: bash ./gradlew --no-daemon clean build
