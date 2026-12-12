@@ -5,7 +5,7 @@ import dev.abstr3act.addon.modules.Amrita.nofall.NoFallModes;
 import dev.abstr3act.addon.utils.seraphim.movement.MovementUtils;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
-import meteordevelopment.meteorclient.mixin.PlayerMoveC2SPacketAccessor;
+import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 
 public class Vulcan extends NoFallMode {
