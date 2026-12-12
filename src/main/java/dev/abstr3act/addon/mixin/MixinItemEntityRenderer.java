@@ -1,9 +1,10 @@
 package dev.abstr3act.addon.mixin;
 
+import dev.abstr3act.addon.modules.Amrita.TwoDItem;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.OrderedRenderCommandQueue;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory.Context;
 import net.minecraft.client.render.entity.ItemEntityRenderer;
