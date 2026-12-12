@@ -5,7 +5,7 @@ import dev.abstr3act.addon.Compassion;
 import dev.abstr3act.addon.module.AbnormallyModule;
 import dev.abstr3act.addon.utils.SetItem;
 import dev.abstr3act.addon.utils.TargetUtils;
-import meteordevelopment.meteorclient.events.meteor.MouseButtonEvent;
+import meteordevelopment.meteorclient.events.meteor.MouseClickEvent;
 import meteordevelopment.meteorclient.events.render.Render3DEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
@@ -220,7 +220,7 @@ public class AutoSex extends AbnormallyModule {
 
     @EventHandler
     private void onMouseButton(MouseButtonEvent event) {
-        if (this.targetMode.get() == Mode.MiddleClick && event.action == KeyAction.Press && event.button == 2 && this.mc.currentScreen == null) {
+        if (this.targetMode.get() == Mode.MiddleClick && event.action == KeyAction.Press && event.button() == 2 && this.mc.currentScreen == null) {
             if (this.mc.targetedEntity instanceof PlayerEntity) {
                 this.target = this.mc.targetedEntity;
                 if (this.message.get()) {
