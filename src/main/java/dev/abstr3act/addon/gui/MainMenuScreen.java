@@ -98,7 +98,7 @@ public class MainMenuScreen extends Screen {
 
     public void render(@NotNull DrawContext context, int mouseX, int mouseY, float delta) {
         HUDSetting hudSetting = (HUDSetting) Modules.get().get(HUDSetting.class);
-        context.getMatrices().scale(1.0F, 1.0F, 1.0F);
+        context.getMatrices().scale(1.0F, 1.0F);
         float screenWidth = MeteorClient.mc.getWindow().getScaledWidth();
         float screenHeight = MeteorClient.mc.getWindow().getScaledHeight();
         float halfOfWidth = screenWidth / 2.0F;

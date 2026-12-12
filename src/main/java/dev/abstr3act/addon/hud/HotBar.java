@@ -706,11 +706,9 @@ public class HotBar extends HudElement {
     private void renderHotbarItem(DrawContext context, int i, int j, ItemStack itemStack) {
         if (!itemStack.isEmpty()) {
             context.getMatrices().pushMatrix();
-            context.getMatrices().translate(i + 16 + this.translateX1.get(), j + 24 + this.translateY1.get(), 0.0 + this.translateZ1.get());
+            context.getMatrices().translate(i + 16 + this.translateX1.get(), j + 24 + this.translateY1.get()));
             context.getMatrices()
-                .scale(
-                    1.8F + (this.matrixX.get()).floatValue(), 1.8F + (this.matrixY.get()).floatValue(), 2.0F + (this.matrixZ.get()).floatValue()
-                );
+                .scale(1.8F + this.matrixX.get().floatValue(), 1.8F + this.matrixY.get().floatValue());
             context.getMatrices()
                 .translate(
                     (float) (-(i + 16) + this.translateX2.get()), (float) (-(j + 24) + this.translateY2.get()), 0.0 + this.translateZ2.get()
