@@ -207,7 +207,7 @@ public class Scaffold extends AmritaModule {
                 TimerUtil.reset();
                 TargetUtil.noKillAura = false;
                 if (this.lastSlot != null) {
-                    this.mc.player.getInventory().selectedSlot = this.lastSlot;
+                    this.mc.player.getInventory().setSelectedSlot(this.lastSlot);
                     this.spoofTick = 160;
                 }
             }
@@ -229,7 +229,7 @@ public class Scaffold extends AmritaModule {
     public void onActivate() {
         if (this.mc.player != null && this.mc.world != null) {
             this.launchY = this.mc.player.getBlockPos().getY();
-            this.lastSlot = this.mc.player.getInventory().selectedSlot;
+            this.lastSlot = this.mc.player.getInventory().getSelectedSlot();
         }
     }
 
@@ -373,7 +373,7 @@ public class Scaffold extends AmritaModule {
                     TimerUtil.reset();
                     TargetUtil.noKillAura = false;
                     if (this.lastSlot != null) {
-                        this.mc.player.getInventory().selectedSlot = this.lastSlot;
+                        this.mc.player.getInventory().setSelectedSlot(this.lastSlot);
                         this.spoofTick = 160;
                     }
                 }
@@ -675,8 +675,8 @@ public class Scaffold extends AmritaModule {
         if (this.mc.world.getBlockState(pos).isAir()) {
             Integer slot = this.findBlockSlot(this.mc.player.getInventory());
             if (slot != null) {
-                if (this.mc.player.getInventory().selectedSlot != slot) {
-                    this.mc.player.getInventory().selectedSlot = slot;
+                if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                    this.mc.player.getInventory().setSelectedSlot(slot);
                 }
 
                 if (!this.startedScaffold) {
@@ -696,8 +696,8 @@ public class Scaffold extends AmritaModule {
                             .execute(
                                 () -> {
                                     try {
-                                        if (this.mc.player.getInventory().selectedSlot != slot) {
-                                            this.mc.player.getInventory().selectedSlot = slot;
+                                        if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                            this.mc.player.getInventory().setSelectedSlot(slot);
                                         }
 
                                         if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {
@@ -773,8 +773,8 @@ public class Scaffold extends AmritaModule {
                                 .execute(
                                     () -> {
                                         try {
-                                            if (this.mc.player.getInventory().selectedSlot != slot) {
-                                                this.mc.player.getInventory().selectedSlot = slot;
+                                            if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                                this.mc.player.getInventory().setSelectedSlot(slot);
                                             }
 
                                             if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {
@@ -816,8 +816,8 @@ public class Scaffold extends AmritaModule {
                                     .execute(
                                         () -> {
                                             try {
-                                                if (this.mc.player.getInventory().selectedSlot != slot) {
-                                                    this.mc.player.getInventory().selectedSlot = slot;
+                                                if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                                    this.mc.player.getInventory().setSelectedSlot(slot);
                                                 }
 
                                                 if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {
@@ -871,8 +871,8 @@ public class Scaffold extends AmritaModule {
                             .execute(
                                 () -> {
                                     try {
-                                        if (this.mc.player.getInventory().selectedSlot != slot) {
-                                            this.mc.player.getInventory().selectedSlot = slot;
+                                        if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                            this.mc.player.getInventory().setSelectedSlot(slot);
                                         }
 
                                         if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {

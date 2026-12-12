@@ -309,7 +309,7 @@ public class InventoryTotem extends AmritaModule {
     }
 
     public int findNearestCurrentItem() {
-        int i = this.mc.player.getInventory().selectedSlot;
+        int i = this.mc.player.getInventory().getSelectedSlot();
         if (i == 8) {
             return 7;
         } else {
@@ -328,7 +328,7 @@ public class InventoryTotem extends AmritaModule {
             }
 
             int nearestSlot = this.findNearestCurrentItem();
-            int prevCurrentItem = this.mc.player.getInventory().selectedSlot;
+            int prevCurrentItem = this.mc.player.getInventory().getSelectedSlot();
             if (slot >= 9) {
                 switch ((Mode) this.mode.get()) {
                     case Default:
@@ -358,13 +358,13 @@ public class InventoryTotem extends AmritaModule {
 
                         this.mc.interactionManager.clickSlot(this.mc.player.currentScreenHandler.syncId, slot, nearestSlot, SlotActionType.SWAP, this.mc.player);
                         this.sendPacket(new UpdateSelectedSlotC2SPacket(nearestSlot));
-                        this.mc.player.getInventory().selectedSlot = nearestSlot;
+                        this.mc.player.getInventory().setSelectedSlot(nearestSlot);
                         ItemStack itemstack = this.mc.player.getOffHandStack();
                         this.mc.player.setStackInHand(Hand.OFF_HAND, this.mc.player.getMainHandStack());
                         this.mc.player.setStackInHand(Hand.MAIN_HAND, itemstack);
                         this.sendPacket(new PlayerActionC2SPacket(Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
                         this.sendPacket(new UpdateSelectedSlotC2SPacket(prevCurrentItem));
-                        this.mc.player.getInventory().selectedSlot = prevCurrentItem;
+                        this.mc.player.getInventory().setSelectedSlot(prevCurrentItem);
                         this.mc.interactionManager.clickSlot(this.mc.player.currentScreenHandler.syncId, slot, nearestSlot, SlotActionType.SWAP, this.mc.player);
                         this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                         if (this.resetAttackCooldown.get()) {
@@ -384,10 +384,10 @@ public class InventoryTotem extends AmritaModule {
                 }
             } else {
                 this.sendPacket(new UpdateSelectedSlotC2SPacket(slot));
-                this.mc.player.getInventory().selectedSlot = slot;
+                this.mc.player.getInventory().setSelectedSlot(slot);
                 this.sendPacket(new PlayerActionC2SPacket(Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ORIGIN, Direction.DOWN));
                 this.sendPacket(new UpdateSelectedSlotC2SPacket(prevCurrentItem));
-                this.mc.player.getInventory().selectedSlot = prevCurrentItem;
+                this.mc.player.getInventory().setSelectedSlot(prevCurrentItem);
                 if (this.resetAttackCooldown.get()) {
                     this.mc.player.resetLastAttackedTicks();
                 }

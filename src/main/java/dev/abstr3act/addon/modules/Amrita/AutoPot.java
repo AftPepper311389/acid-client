@@ -168,7 +168,7 @@ public class AutoPot extends AmritaModule {
     }
 
     private void changeSlot(int slot) {
-        this.mc.player.getInventory().selectedSlot = slot;
+        this.mc.player.getInventory().setSelectedSlot(slot);
         this.slot = slot;
     }
 
@@ -194,7 +194,7 @@ public class AutoPot extends AmritaModule {
     }
 
     private void startPotionUse() {
-        this.prevSlot = this.mc.player.getInventory().selectedSlot;
+        this.prevSlot = this.mc.player.getInventory().getSelectedSlot();
         if (this.useSplashPots.get()) {
             if (this.lookDown.get()) {
                 Rotations.rotate(this.mc.player.getYaw(), 90.0);
