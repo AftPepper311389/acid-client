@@ -72,12 +72,12 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
                 d = vec3d.getX();
                 e = playerEntity.getX() + packet.getX();
                 playerEntity.lastRenderX = playerEntity.lastRenderX + packet.getX();
-                playerEntity.prevX = playerEntity.prevX + packet.getX();
+                playerEntity.lastX = playerEntity.lastX + packet.getX();
             } else {
                 d = 0.0;
                 e = packet.getX();
                 playerEntity.lastRenderX = e;
-                playerEntity.prevX = e;
+                playerEntity.lastX = e;
             }
 
             double f;
@@ -86,12 +86,12 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
                 f = vec3d.getY();
                 g = playerEntity.getY() + packet.getY();
                 playerEntity.lastRenderY = playerEntity.lastRenderY + packet.getY();
-                playerEntity.prevY = playerEntity.prevY + packet.getY();
+                playerEntity.lastY = playerEntity.lastY + packet.getY();
             } else {
                 f = 0.0;
                 g = packet.getY();
                 playerEntity.lastRenderY = g;
-                playerEntity.prevY = g;
+                playerEntity.lastY = g;
             }
 
             double h;
@@ -100,12 +100,12 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
                 h = vec3d.getZ();
                 i = playerEntity.getZ() + packet.getZ();
                 playerEntity.lastRenderZ = playerEntity.lastRenderZ + packet.getZ();
-                playerEntity.prevZ = playerEntity.prevZ + packet.getZ();
+                playerEntity.lastZ = playerEntity.lastZ + packet.getZ();
             } else {
                 h = 0.0;
                 i = packet.getZ();
                 playerEntity.lastRenderZ = i;
-                playerEntity.prevZ = i;
+                playerEntity.lastZ = i;
             }
 
             playerEntity.setPosition(e, g, i);
@@ -115,18 +115,18 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
                 float k = packet.getPitch();
                 if (packet.getFlags().contains(PositionFlag.X_ROT)) {
                     playerEntity.setPitch(playerEntity.getPitch() + k);
-                    playerEntity.prevPitch += k;
+                    playerEntity.lastPitch += k;
                 } else {
                     playerEntity.setPitch(k);
-                    playerEntity.prevPitch = k;
+                    playerEntity.lastPitch = k;
                 }
 
                 if (packet.getFlags().contains(PositionFlag.Y_ROT)) {
                     playerEntity.setYaw(playerEntity.getYaw() + j);
-                    playerEntity.prevYaw += j;
+                    playerEntity.lastYaw += j;
                 } else {
                     playerEntity.setYaw(j);
-                    playerEntity.prevYaw = j;
+                    playerEntity.lastYaw = j;
                 }
 
                 this.connection.send(new TeleportConfirmC2SPacket(packet.getTeleportId()));
