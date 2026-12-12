@@ -26,11 +26,11 @@ public class PaperDupe extends AbnormallyModule {
     private void onTick(Post event) {
         FindItemResult mace = InvUtils.find(new Item[]{Items.WRITABLE_BOOK});
         if (InvUtils.find(new Item[]{Items.WRITABLE_BOOK}).found()) {
-            InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().selectedSlot);
+            InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().getSelectedSlot());
         }
 
         for (int i = 9; i < 44; i++) {
-            if (36 + this.mc.player.getInventory().selectedSlot != i) {
+            if (36 + this.mc.player.getInventory().getSelectedSlot() != i) {
                 this.mc
                     .player
                     .networkHandler
@@ -51,8 +51,8 @@ public class PaperDupe extends AbnormallyModule {
         this.mc
             .player
             .networkHandler
-            .sendPacket(new BookUpdateC2SPacket(this.mc.player.getInventory().selectedSlot, List.of(""), Optional.of("The quick brown fox jumps over the lazy dog")));
-        InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(mace.slot());
+            .sendPacket(new BookUpdateC2SPacket(this.mc.player.getInventory().getSelectedSlot(), List.of(""), Optional.of("The quick brown fox jumps over the lazy dog")));
+        InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(mace.slot());
         this.toggle();
     }
 }
