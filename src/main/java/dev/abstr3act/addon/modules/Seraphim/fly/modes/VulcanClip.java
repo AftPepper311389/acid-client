@@ -62,7 +62,7 @@ public class VulcanClip extends FlyMode {
             PlayerPositionLookS2CPacket packet = (PlayerPositionLookS2CPacket) event.packet;
             Vec3d playerPos = this.mc.player.getEntityPos();
             this.waitFlag = false;
-            this.mc.player.setPosition(packet.getX(), packet.getY(), packet.getZ());
+            this.mc.player.setPosition(packet.change().position().x, packet.change().position().y, packet.change().position().z);
             this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(playerPos.x, playerPos.y, playerPos.z, false, false));
             event.cancel();
             this.mc.player.jump();

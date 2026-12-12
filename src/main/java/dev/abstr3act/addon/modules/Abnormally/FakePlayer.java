@@ -109,7 +109,7 @@ public class FakePlayer extends AbnormallyModule {
                         this.fakePlayer,
                         this.fakePlayer.getEntityPos(),
                         this.fakePlayer.getBoundingBox(),
-                        new Vec3d(explosion.getX(), explosion.getY(), explosion.getZ()),
+                        new Vec3d(explosion.center().x, explosion.center().y, explosion.center().z),
                         6.0F,
                         DamageUtils.HIT_FACTORY
                     )

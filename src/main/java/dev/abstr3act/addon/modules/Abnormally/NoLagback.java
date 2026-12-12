@@ -122,7 +122,7 @@ public class NoLagback extends AbnormallyModule {
     public void onReceivePacket(Receive event) {
         Packet<?> packet = event.packet;
         if (packet instanceof PlayerPositionLookS2CPacket pplpacket) {
-            Vec3d packetVec = new Vec3d(pplpacket.getX(), pplpacket.getY(), pplpacket.getZ());
+            Vec3d packetVec = new Vec3d(pplpacket.change().position().x, pplpacket.change().position().y, pplpacket.change().position().z);
             Vec3d playerPos;
             if (packetVec.distanceTo(playerPos = this.mc.player.getEntityPos()) > this.range.get()) {
                 return;
