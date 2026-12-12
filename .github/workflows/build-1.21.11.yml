@@ -90,3 +90,5 @@ jobs:
 # Trigger full compile after the latest 1.21.11 API migration fixes.
 
 # Re-run compilation after fixes based on the complete latest failure log.
+
+# Trigger CI after latest-log-driven held-item API migration.
