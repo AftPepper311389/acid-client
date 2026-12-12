@@ -40,7 +40,7 @@ public class CrossbowCart extends SeraphimModule {
     }
 
     public boolean checkCart(Vec3d pos, float range) {
-        World world = this.mc.player.getWorld();
+        World world = this.mc.player.getEntityWorld();
         double x = pos.getX();
         double y = pos.getY();
         double z = pos.getZ();
