@@ -55,12 +55,12 @@ public class AntiCrash extends AbnormallyModule {
             }
         } else if (event.packet instanceof EntityVelocityUpdateS2CPacket packetxxx
             && (
-            packetxxx.getVelocityX() > 3.0E7
-                || packetxxx.getVelocityY() > 3.0E7
-                || packetxxx.getVelocityZ() > 3.0E7
-                || packetxxx.getVelocityX() < -3.0E7
-                || packetxxx.getVelocityY() < -3.0E7
-                || packetxxx.getVelocityZ() < -3.0E7
+            packetxxx.getVelocity().x > 3.0E7
+                || packetxxx.getVelocity().y > 3.0E7
+                || packetxxx.getVelocity().z > 3.0E7
+                || packetxxx.getVelocity().x < -3.0E7
+                || packetxxx.getVelocity().y < -3.0E7
+                || packetxxx.getVelocity().z < -3.0E7
         )) {
             this.cancel(event);
         }

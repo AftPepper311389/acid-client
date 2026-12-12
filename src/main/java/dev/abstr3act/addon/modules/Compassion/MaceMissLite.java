@@ -386,7 +386,7 @@ public class MaceMissLite extends CompassionModule {
                 int c = (int) Math.ceil(targetVec.distanceTo(targetVec) / this.moveDistance.get());
                 int maxPacket = Math.max(b, c);
                 if (maxPacket > 20) {
-                    this.mc.player.sendMessage(Text.of("TP packet limit exceeded"));
+                    this.mc.player.sendMessage(Text.of("TP packet limit exceeded"), false);
                 } else {
                     for (int i = 1; i < maxPacket; i++) {
                         TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);
@@ -430,7 +430,7 @@ public class MaceMissLite extends CompassionModule {
             int c = (int) Math.ceil(targetVec.distanceTo(targetVec) / this.moveDistance.get());
             int maxPacket = Math.max(b, c);
             if (maxPacket > 20) {
-                this.mc.player.sendMessage(Text.of("TP packet limit exceeded"));
+                this.mc.player.sendMessage(Text.of("TP packet limit exceeded"), false);
             } else {
                 for (int i = 1; i < maxPacket; i++) {
                     TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);

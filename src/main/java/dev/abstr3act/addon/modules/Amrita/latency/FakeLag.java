@@ -193,7 +193,7 @@ public class FakeLag extends AmritaModule {
             && !(packet instanceof ResourcePackStatusC2SPacket)) {
             if (packet instanceof EntityVelocityUpdateS2CPacket velocityPacket
                 && velocityPacket.getEntityId() == this.mc.player.getId()
-                && (velocityPacket.getVelocityX() != 0.0 || velocityPacket.getVelocityY() != 0.0 || velocityPacket.getVelocityZ() != 0.0)) {
+                && (velocityPacket.getVelocity().x != 0.0 || velocityPacket.getVelocity().y != 0.0 || velocityPacket.getVelocity().z != 0.0)) {
                 return false;
             } else if (packet instanceof ExplosionS2CPacket explosionPacket
                 && (explosionPacket.getPlayerVelocityX() != 0.0F || explosionPacket.getPlayerVelocityY() != 0.0F || explosionPacket.getPlayerVelocityZ() != 0.0F)) {

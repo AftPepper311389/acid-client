@@ -46,7 +46,7 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
             EntityVelocityUpdateEvent event = new EntityVelocityUpdateEvent();
             MeteorClient.EVENT_BUS.post(event);
             if (event.isCancelled()) {
-                entity.setVelocityClient(packet.getVelocityX() / 8000.0, packet.getVelocityY() / 8000.0, packet.getVelocityZ() / 8000.0);
+                entity.setVelocityClient(packet.getVelocity().x, packet.getVelocity().y, packet.getVelocity().z);
                 ci.cancel();
             }
         }
