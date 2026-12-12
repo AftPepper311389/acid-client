@@ -51,7 +51,73 @@ jobs:
                 echo "--- Meteor package inventory"
                 jar tf "$file" | grep '^meteordevelopment/meteorclient/' | head -200 || true
                 echo "--- Relevant class-name matches"
-                jar tf "$file" | grep -Ei '(ArmorItem|SwordItem|ElytraItem|VertexFormat|NameProtect|ProjectileEntitySimulator|Framebuffer|Mesh|Shader|ByteTexture)\\.class$' | head -200 || true
+                jar tf "$file" | grep -Ei '(ArmorItem|SwordItem|ElytraItem|VertexFormat|NameProtect|ProjectileEntitySimulator|Framebuffer|Mesh|Shader|ByteTexture)\\.class                ;;
+            esac
+          done < /tmp/compile-classpath.txt
+
+      - name: Build remapped Fabric mod
+        run: bash ./gradlew --no-daemon clean build
+
+      - name: Verify output contains no native Windows/Linux/macOS binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jars=(build/libs/*.jar)
+          if [ "${#jars[@]}" -eq 0 ]; then
+            echo "No JAR was produced."
+            exit 1
+          fi
+          for jar in "${jars[@]}"; do
+            if jar tf "$jar" | grep -Eiq '\\.(exe|dll|so|dylib)$'; then
+              echo "Native executable/library detected in $jar"
+              exit 1
+            fi
+          done
+          printf '%s\\n' "${jars[@]}"
+
+      - name: Upload runnable mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: acid-client-mc1.21.11-fabric-java21
+          path: build/libs/acid-client-1.21.11-port.1.jar
+          if-no-files-found: error
+          retention-days: 30
+ | head -200 || true
+                echo "--- Mojang/1.21.11 migration class inventory"
+                jar tf "$file" | grep -Ei '(VertexFormat|DimensionEffects|UseAction|SkinTextures|ItemDisplayContext|HoverEvent|Explosion|PlayerInventory|RenderPhase|Uniform|PostEffectProcessor|PostEffectPass|RenderPipeline|MeshBuilder)\\.class                ;;
+            esac
+          done < /tmp/compile-classpath.txt
+
+      - name: Build remapped Fabric mod
+        run: bash ./gradlew --no-daemon clean build
+
+      - name: Verify output contains no native Windows/Linux/macOS binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jars=(build/libs/*.jar)
+          if [ "${#jars[@]}" -eq 0 ]; then
+            echo "No JAR was produced."
+            exit 1
+          fi
+          for jar in "${jars[@]}"; do
+            if jar tf "$jar" | grep -Eiq '\\.(exe|dll|so|dylib)$'; then
+              echo "Native executable/library detected in $jar"
+              exit 1
+            fi
+          done
+          printf '%s\\n' "${jars[@]}"
+
+      - name: Upload runnable mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: acid-client-mc1.21.11-fabric-java21
+          path: build/libs/acid-client-1.21.11-port.1.jar
+          if-no-files-found: error
+          retention-days: 30
+ | head -250 || true
                 ;;
             esac
           done < /tmp/compile-classpath.txt
