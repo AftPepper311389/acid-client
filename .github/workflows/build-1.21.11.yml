@@ -34,6 +34,23 @@ jobs:
       - name: Inspect resolved compile classpath
         run: bash ./gradlew --no-daemon dependencies --configuration compileClasspath
 
+      - name: Inspect mapped Minecraft and Meteor class entries
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew --no-daemon -q printCompileClasspath | tee /tmp/compile-classpath.txt
+          while IFS= read -r entry; do
+            [[ "$entry" == COMPILE_CLASSPATH_FILE=* ]] || continue
+            file="${entry#COMPILE_CLASSPATH_FILE=}"
+            [[ -f "$file" && "$file" == *.jar ]] || continue
+            case "$file" in
+              *minecraft-merged*|*meteor-client*)
+                echo "=== JAR: $file"
+                jar tf "$file" | grep -E '(^net/minecraft/(entity/player/PlayerEntity|item/(ArmorItem|SwordItem|ElytraItem))\.class$|^meteordevelopment/meteorclient/(systems/modules/misc/NameProtect|renderer/(Mesh|GL|Shader|Framebuffer)|utils/entity/ProjectileEntitySimulator)\.class$|^net/minecraft/class_(1657|1738|1829)\.class$)' || true
+                ;;
+            esac
+          done < /tmp/compile-classpath.txt
+
       - name: Build remapped Fabric mod
         run: bash ./gradlew --no-daemon clean build
 
