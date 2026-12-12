@@ -8,8 +8,6 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
-import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
@@ -73,10 +71,8 @@ public class AutoWallJump extends SeraphimModule {
             if (this.canJump(this.mc.player)) {
                 if (this.mc.player.fallDistance > 0.0F) {
                     this.mc.options.sneakKey.setPressed(true);
-                    this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.PRESS_SHIFT_KEY));
                 } else if (this.mc.player.isSneaking()) {
                     this.mc.options.sneakKey.setPressed(false);
-                    this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.RELEASE_SHIFT_KEY));
                 }
             }
         }
