@@ -24,18 +24,18 @@ public class Render3DUtils {
         double cs = prevCircleStep + (circleStep - prevCircleStep) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
         double prevSinAnim = absSinAnimation(cs - 0.45F);
         double sinAnim = absSinAnimation(cs);
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double x = target.lastX
+            + (target.getX() - target.lastX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double y = target.lastY
+            + (target.getY() - target.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + prevSinAnim * target.getHeight();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double z = target.lastZ
+            + (target.getZ() - target.lastZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
-        double nextY = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double nextY = target.lastY
+            + (target.getY() - target.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + sinAnim * target.getHeight();
         matrix.push();
@@ -70,14 +70,14 @@ public class Render3DUtils {
     }
 
     public static void drawCircle(MatrixStack matrix, Entity target, int segments, double customRadius) {
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double x = target.lastX
+            + (target.getX() - target.lastX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double y = target.lastY
+            + (target.getY() - target.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double z = target.lastZ
+            + (target.getZ() - target.lastZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
         double radius = customRadius > 0.0
             ? customRadius
@@ -107,18 +107,18 @@ public class Render3DUtils {
         double cs = prevCircleStep + (circleStep - prevCircleStep) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
         double prevSinAnim = absSinAnimation(cs - 0.45F);
         double sinAnim = absSinAnimation(cs);
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double x = target.lastX
+            + (target.getX() - target.lastX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double y = target.lastY
+            + (target.getY() - target.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + prevSinAnim * target.getHeight();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double z = target.lastZ
+            + (target.getZ() - target.lastZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
-        double nextY = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double nextY = target.lastY
+            + (target.getY() - target.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + sinAnim * target.getHeight();
         matrix.push();
@@ -163,18 +163,18 @@ public class Render3DUtils {
         double cs = prevCircleStep + (circleStep - prevCircleStep) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
         double prevSinAnim = absSinAnimation(cs - 0.45F);
         double sinAnim = absSinAnimation(cs);
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double x = target.lastX
+            + (target.getX() - target.lastX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double y = target.lastY
+            + (target.getY() - target.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + prevSinAnim * target.getHeight();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double z = target.lastZ
+            + (target.getZ() - target.lastZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
-        double nextY = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double nextY = target.lastY
+            + (target.getY() - target.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + sinAnim * target.getHeight();
         matrix.push();
