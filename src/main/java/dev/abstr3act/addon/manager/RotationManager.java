@@ -80,7 +80,8 @@ public class RotationManager {
                     MeteorClient.mc.player.getZ(),
                     Compassion.ROTATION.rotationYaw,
                     Compassion.ROTATION.rotationPitch,
-                    MeteorClient.mc.player.isOnGround()
+                    MeteorClient.mc.player.isOnGround(),
+                    false
                 )
             );
     }
@@ -101,10 +102,10 @@ public class RotationManager {
             MeteorClient.mc
                 .getNetworkHandler()
                 .sendPacket(
-                    new Full(MeteorClient.mc.player.getX(), MeteorClient.mc.player.getY(), MeteorClient.mc.player.getZ(), yaw, pitch, MeteorClient.mc.player.isOnGround())
+                    new Full(MeteorClient.mc.player.getX(), MeteorClient.mc.player.getY(), MeteorClient.mc.player.getZ(), yaw, pitch, MeteorClient.mc.player.isOnGround(), false)
                 );
         } else {
-            MeteorClient.mc.getNetworkHandler().sendPacket(new LookAndOnGround(yaw, pitch, MeteorClient.mc.player.isOnGround()));
+            MeteorClient.mc.getNetworkHandler().sendPacket(new LookAndOnGround(yaw, pitch, MeteorClient.mc.player.isOnGround(), false));
         }
     }
 

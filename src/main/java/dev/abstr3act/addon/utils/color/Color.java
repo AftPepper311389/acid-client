@@ -324,10 +324,10 @@ public class Color implements ICopyable<Color>, ISerializable<Color> {
     }
 
     public Color fromTag(NbtCompound tag) {
-        this.r = tag.getInt("r");
-        this.g = tag.getInt("g");
-        this.b = tag.getInt("b");
-        this.a = tag.getInt("a");
+        this.r = tag.getInt("r").orElse(0);
+        this.g = tag.getInt("g").orElse(0);
+        this.b = tag.getInt("b").orElse(0);
+        this.a = tag.getInt("a").orElse(255);
         this.validate();
         return this;
     }

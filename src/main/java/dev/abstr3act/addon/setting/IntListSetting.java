@@ -134,7 +134,7 @@ public class IntListSetting extends Setting<List<Integer>> {
     public List<Integer> load(NbtCompound tag) {
         (this.get()).clear();
 
-        for (NbtElement element : tag.getList("value", 6)) {
+        for (NbtElement element : tag.getList("value")) {
             (this.get()).add(((NbtInt) element).intValue());
         }
 

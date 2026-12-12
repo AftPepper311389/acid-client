@@ -7,6 +7,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.ItemTags;
@@ -40,8 +41,9 @@ public class EntityUtil {
     }
 
     public static boolean isArmorLow(PlayerEntity player, int durability) {
-        for (ItemStack piece : player.getArmorItems()) {
-            if (piece == null || piece.isEmpty()) {
+        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack piece = player.getEquippedStack(slot);
+            if (piece.isEmpty()) {
                 return true;
             }
 
@@ -63,15 +65,15 @@ public class EntityUtil {
     }
 
     public static BlockPos getEntityPos(Entity entity) {
-        return new BlockPosX(entity.getPos());
+        return new BlockPosX(new Vec3d(entity.getX(), entity.getY(), entity.getZ()));
     }
 
     public static BlockPos getPlayerPos(boolean fix) {
-        return new BlockPosX(MeteorClient.mc.player.getPos(), fix);
+        return new BlockPosX(new Vec3d(MeteorClient.mc.player.getX(), MeteorClient.mc.player.getY(), MeteorClient.mc.player.getZ()), fix);
     }
 
     public static BlockPos getEntityPos(Entity entity, boolean fix) {
-        return new BlockPosX(entity.getPos(), fix);
+        return new BlockPosX(new Vec3d(entity.getX(), entity.getY(), entity.getZ()), fix);
     }
 
     public static Vec3d getEyesPos() {

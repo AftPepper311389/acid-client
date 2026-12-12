@@ -4,9 +4,7 @@ import dev.abstr3act.addon.modules.Compassion.BlurSetting;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
 import dev.abstr3act.addon.utils.render.shaders.AnimationUtility;
 import kotlin.Pair;
-import meteordevelopment.meteorclient.renderer.Framebuffer;
 import meteordevelopment.meteorclient.renderer.Renderer2D;
-import meteordevelopment.meteorclient.renderer.Shader;
 import meteordevelopment.meteorclient.settings.ModuleListSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -28,7 +26,6 @@ public class NewArrayList extends NewHudElement {
     private static final Color WHITE = new Color();    public static final HudElementInfo<NewArrayList> INFO = new HudElementInfo(
         dev.abstr3act.addon.Compassion.HUD_GROUP, "new-array-list", "Displays your active modules.", NewArrayList::new
     );
-    private final Framebuffer[] fbos = new Framebuffer[6];
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
     public final Setting<Double> blend = this.sgGeneral
         .add(
@@ -467,8 +464,6 @@ public class NewArrayList extends NewHudElement {
     private final Map<Module, Pair<Float, Float>> modulePositions = new HashMap<>();
     double textLength = 0.0;
     double textHeight = 0.0;
-    private Shader shaderDown;
-    private Shader shaderUp;
     private DrawContext context;
     private boolean enabled;
     private long fadeEndAt;

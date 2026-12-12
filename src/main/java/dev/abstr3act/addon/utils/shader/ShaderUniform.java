@@ -1,6 +1,6 @@
 package dev.abstr3act.addon.utils.shader;
 
-import net.minecraft.client.gl.Uniform;
+import net.minecraft.client.gl.GlUniform;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -9,7 +9,7 @@ import org.joml.Vector4f;
 import java.util.List;
 
 public class ShaderUniform {
-    private final List<Uniform> uniforms;
+    private final List<GlUniform> uniforms;
 
     public ShaderUniform(List<Uniform> uniforms) {
         this.uniforms = uniforms;

@@ -139,7 +139,7 @@ public class DoubleListSetting extends Setting<List<Double>> {
     public List<Double> load(NbtCompound tag) {
         (this.get()).clear();
 
-        for (NbtElement element : tag.getList("value", 6)) {
+        for (NbtElement element : tag.getList("value")) {
             (this.get()).add(((NbtDouble) element).doubleValue());
         }
 

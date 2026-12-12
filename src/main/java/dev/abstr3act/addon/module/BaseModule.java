@@ -125,7 +125,7 @@ public class BaseModule extends Module {
         if (button == -1 || this.mc == null) {
             return false;
         } else {
-            return button < 10 ? false : InputUtil.isKeyPressed(this.mc.getWindow().getHandle(), button);
+            return button < 10 ? false : InputUtil.isKeyPressed(this.mc.getWindow(), button);
         }
     }
 
