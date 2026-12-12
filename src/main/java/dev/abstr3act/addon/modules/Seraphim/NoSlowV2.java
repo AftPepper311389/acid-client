@@ -124,7 +124,7 @@ public class NoSlowV2 extends AmritaModule {
             this.returnSneak = false;
         }
 
-        if (this.mc.player.isUsingItem() && !this.mc.player.isRiding() && !this.mc.player.isFallFlying()) {
+        if (this.mc.player.isUsingItem() && !this.mc.player.isRiding() && !this.mc.player.isGliding()) {
             switch ((Mode) this.mode.get()) {
                 case StrictNCP:
                     this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
@@ -177,7 +177,7 @@ public class NoSlowV2 extends AmritaModule {
 
     @EventHandler
     public void onKeyboardInput(EventKeyboardInput e) {
-        if (this.mode.get() == Mode.Matrix3 && this.mc.player.isUsingItem() && !this.mc.player.isFallFlying()) {
+        if (this.mode.get() == Mode.Matrix3 && this.mc.player.isUsingItem() && !this.mc.player.isGliding()) {
             dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (5.0F));
             dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (5.0F));
             float mult = 1.0F;
