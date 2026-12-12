@@ -98,10 +98,10 @@ public abstract class ClientPlayerEntityMixin extends PlayerEntity {
         MeteorClient.EVENT_BUS.post(playerUseMultiplier);
         if (playerUseMultiplier.getForward() != 0.2F || playerUseMultiplier.getSideways() != 0.2F) {
             Input input = this.input;
-            input.movementForward /= 0.2F;
-            input.movementSideways /= 0.2F;
-            input.movementForward = input.movementForward * playerUseMultiplier.getForward();
-            input.movementSideways = input.movementSideways * playerUseMultiplier.getSideways();
+            input.getMovementInput().y /= 0.2F;
+            input.getMovementInput().x /= 0.2F;
+            dev.abstr3act.addon.utils.InputCompat.setForward(input, input.getMovementInput().y * playerUseMultiplier.getForward());
+            dev.abstr3act.addon.utils.InputCompat.setSideways(input, input.getMovementInput().x * playerUseMultiplier.getSideways());
         }
     }
 

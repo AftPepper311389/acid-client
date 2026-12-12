@@ -40,8 +40,8 @@ public class PredictUtil {
                 simulatedPlayer.noClip = player.noClip;
 
                 for (int i = 0; i < tick; i++) {
-                    simulatedPlayer.input.movementForward = player.input.movementForward;
-                    simulatedPlayer.input.movementSideways = player.input.movementSideways;
+                    dev.abstr3act.addon.utils.InputCompat.setForward(simulatedPlayer.input, player.input.getMovementInput().y);
+                    dev.abstr3act.addon.utils.InputCompat.setSideways(simulatedPlayer.input, player.input.getMovementInput().x);
                     simulatedPlayer.tickMovement();
                     positions.add(simulatedPlayer.getEntityPos());
                 }

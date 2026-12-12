@@ -76,22 +76,22 @@ public class MovementUtils {
 
     public static double direction() {
         float yaw = MeteorClient.mc.player.getYaw();
-        if (MeteorClient.mc.player.input.movementForward < 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().y < 0.0F) {
             yaw += 180.0F;
         }
 
         float forward = 1.0F;
-        if (MeteorClient.mc.player.input.movementForward < 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().y < 0.0F) {
             forward = (float) (forward - 0.5);
-        } else if (MeteorClient.mc.player.input.movementForward > 0.0F) {
+        } else if (MeteorClient.mc.player.input.getMovementInput().y > 0.0F) {
             forward = (float) (forward + 0.5);
         }
 
-        if (MeteorClient.mc.player.input.movementSideways > 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().x > 0.0F) {
             yaw -= 90.0F * forward;
         }
 
-        if (MeteorClient.mc.player.input.movementSideways < 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().x < 0.0F) {
             yaw += 90.0F * forward;
         }
 
