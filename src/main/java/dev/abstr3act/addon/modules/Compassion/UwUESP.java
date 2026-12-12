@@ -85,8 +85,8 @@ public class UwUESP extends AbnormallyModule {
                 Method getTypeMethod = packetClass.getDeclaredMethod("getType");
                 getTypeMethod.setAccessible(true);
                 Enum<?> interactType = (Enum<?>) getTypeMethod.invoke(packet);
-                if (interactType.name().equals("ATTACK") && this.mc.world.getEntityById(packet.getEntityId()) instanceof LivingEntity) {
-                    this.target = (LivingEntity) this.mc.world.getEntityById(packet.getEntityId());
+                if (interactType.name().equals("ATTACK") && this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet)) instanceof LivingEntity) {
+                    this.target = (LivingEntity) this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet));
                 }
             } catch (Exception var6) {
                 var6.printStackTrace();

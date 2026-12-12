@@ -419,7 +419,7 @@ public class InventoryTotem extends AmritaModule {
                     this.doubleHandDelay.get()
                         + (this.randomDelay.get() ? this.minDelay.get() + this.doubleHandRandom.nextInt(this.maxDelay.get()) : 0)
                 )
-                && !this.mc.player.getInventory().getMainHandStack().getItem().equals(Items.TOTEM_OF_UNDYING)) {
+                && !this.mc.player.getMainHandStack().getItem().equals(Items.TOTEM_OF_UNDYING)) {
                 int hotBar = this.getTotem();
                 if (hotBar != -1) {
                     InvUtils.swap(this.getTotem(), false);

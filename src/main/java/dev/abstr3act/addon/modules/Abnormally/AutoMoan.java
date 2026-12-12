@@ -95,7 +95,7 @@ public class AutoMoan extends AbnormallyModule {
                 Method getTypeMethod = packetClass.getDeclaredMethod("getType");
                 getTypeMethod.setAccessible(true);
                 Enum<?> interactType = (Enum<?>) getTypeMethod.invoke(packet);
-                if (interactType.name().equals("ATTACK") && this.mc.world.getEntityById(packet.getEntityId()) instanceof LivingEntity) {
+                if (interactType.name().equals("ATTACK") && this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet)) instanceof LivingEntity) {
                     this.playHitSound((HitSound) this.hitSound.get());
                 }
             } catch (Exception var6) {
