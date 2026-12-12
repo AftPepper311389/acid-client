@@ -3,6 +3,7 @@ package dev.abstr3act.addon.utils;
 import net.minecraft.client.input.Input;
 import net.minecraft.util.PlayerInput;
 import net.minecraft.util.math.Vec2f;
+import dev.abstr3act.addon.mixin.accessor.InputAccessor;
 
 /** Compatibility helpers for the immutable PlayerInput model introduced in newer Minecraft versions. */
 public final class InputCompat {
@@ -10,12 +11,12 @@ public final class InputCompat {
 
     public static void setForward(Input input, float value) {
         Vec2f movement = input.getMovementInput();
-        input.movementVector = new Vec2f(movement.x, value);
+        ((InputAccessor) (Object) input).setMovementVector(new Vec2f(movement.x, value));
     }
 
     public static void setSideways(Input input, float value) {
         Vec2f movement = input.getMovementInput();
-        input.movementVector = new Vec2f(value, movement.y);
+        ((InputAccessor) (Object) input).setMovementVector(new Vec2f(value, movement.y));
     }
 
     public static boolean isForward(Input input) { return input.playerInput.forward(); }

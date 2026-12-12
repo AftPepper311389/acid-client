@@ -58,6 +58,7 @@
     "accessor.ILivingEntity",
     "accessor.INativeImage",
     "accessor.INClientPlayerInteractionManagerMixin",
+    "accessor.InputAccessor",
     "accessor.IPostEffectProcessor",
     "accessor.IPostProcessShader",
     "accessor.IRaycastContext",
