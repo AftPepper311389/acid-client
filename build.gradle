@@ -23,8 +23,11 @@ dependencies {
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    // The official archive build is downloaded by CI from meteorclient.com.
+    // Official Meteor archive JAR is supplied by CI; its Maven transitives must be declared explicitly.
     modImplementation files("libs/meteor-client.jar")
+    implementation "meteordevelopment:orbit:0.2.4"
+    implementation "meteordevelopment:starscript:0.2.2"
+    implementation "com.google.code.findbugs:jsr305:3.0.2"
 
     implementation("it.unimi.dsi:fastutil:8.5.15")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.1.20")
