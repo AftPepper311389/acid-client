@@ -387,7 +387,7 @@ public final class Surround extends AmritaModule {
             && this.attackTimer.passedMs((this.breakDelay.get()).intValue())
             && !(this.mc.player.squaredDistanceTo(entity) > Math.pow(this.range.get(), 2.0))
             && entity.age >= this.crystalAge.get()) {
-            int preSlot = this.mc.player.getInventory().selectedSlot;
+            int preSlot = this.mc.player.getInventory().getSelectedSlot();
             if (this.antiWeakness.get() && this.mc.player.hasStatusEffect(StatusEffects.WEAKNESS)) {
                 SearchInvResult result = InventoryUtility.getAntiWeaknessItem();
                 if (!result.found()) {
@@ -460,7 +460,7 @@ public final class Surround extends AmritaModule {
             if (mainHandStack != ItemStack.EMPTY && mainHandStack.getItem() instanceof BlockItem) {
                 Block blockFromMainHandItem = ((BlockItem) mainHandStack.getItem()).getBlock();
                 if (canUseBlocks.contains(blockFromMainHandItem)) {
-                    return new SearchInvResult(this.mc.player.getInventory().selectedSlot, true, mainHandStack);
+                    return new SearchInvResult(this.mc.player.getInventory().getSelectedSlot(), true, mainHandStack);
                 }
             }
 
