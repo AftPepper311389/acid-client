@@ -332,13 +332,13 @@ public class TPBot extends CompassionModule {
                         if (predict != null) {
                             if (((Mode) this.mode.get()).equals(Mode.Precision)) {
                                 if (this.pathMode.get()) {
-                                    ArrayList<Vec3> t = PathUtils.computePath(predict.getPos(), this.loops.get(), this.tp.get());
+                                    ArrayList<Vec3> t = PathUtils.computePath(predict.getEntityPos(), this.loops.get(), this.tp.get());
                                     this.lastPath = t;
 
                                     for (Vec3 v : t) {
                                         boolean isBlocked = this.wallMode.get()
                                             && !BlockUtil.checkCanMove(
-                                            this.mc.player.getPos(), new Vec3d(v.getX(), v.getY(), v.getZ()), BlockUtil.getBufferMap(), PlayerUtil.PlayerState.Normal
+                                            this.mc.player.getEntityPos(), new Vec3d(v.getX(), v.getY(), v.getZ()), BlockUtil.getBufferMap(), PlayerUtil.PlayerState.Normal
                                         );
                                         if (isBlocked) {
                                             this.teleport(v.getX(), v.getY(), v.getZ());
@@ -371,7 +371,7 @@ public class TPBot extends CompassionModule {
                                         }
                                     }
                                 } else {
-                                    Vec3d vx = predict.getPos();
+                                    Vec3d vx = predict.getEntityPos();
                                     double targetX = vx.getX() + this.xOffset.get();
                                     double targetY = vx.getY() + this.yOffset.get();
                                     double targetZ = vx.getZ() + this.zOffset.get();

@@ -72,7 +72,7 @@ public final class InteractionUtility {
 
     public static boolean canSee(Entity entity) {
         Vec3d entityEyes = getEyesPos(entity);
-        Vec3d entityPos = entity.getPos();
+        Vec3d entityPos = entity.getEntityPos();
         return canSee(entityEyes, entityPos);
     }
 
@@ -90,7 +90,7 @@ public final class InteractionUtility {
     }
 
     public static Vec3d getEyesPos(@NotNull Entity entity) {
-        return entity.getPos().add(0.0, entity.getEyeHeight(entity.getPose()), 0.0);
+        return entity.getEntityPos().add(0.0, entity.getEyeHeight(entity.getPose()), 0.0);
     }
 
     @NotNull

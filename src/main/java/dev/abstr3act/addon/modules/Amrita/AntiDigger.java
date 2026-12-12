@@ -44,7 +44,7 @@ public class AntiDigger extends AmritaModule {
         Vec3d startPos = player.getCameraPosVec(1.0F);
         Vec3d lookVec = player.getRotationVec(1.0F);
         Vec3d endPos = startPos.add(lookVec.multiply(maxDistance));
-        return player.getWorld().raycast(new RaycastContext(startPos, endPos, ShapeType.OUTLINE, FluidHandling.NONE, player));
+        return player.getEntityWorld().raycast(new RaycastContext(startPos, endPos, ShapeType.OUTLINE, FluidHandling.NONE, player));
     }
 
     public void onDeactivate() {
@@ -58,7 +58,7 @@ public class AntiDigger extends AmritaModule {
                 if (e != this.mc.player && !Friends.get().isFriend(e)) {
                     BlockHitResult hitResult = getTargetBlock(e, this.mc.player.getEntityInteractionRange());
                     BlockPos blockPos = hitResult.getBlockPos();
-                    BlockState blockState = this.mc.player.getWorld().getBlockState(blockPos);
+                    BlockState blockState = this.mc.player.getEntityWorld().getBlockState(blockPos);
                     if (e.getMainHandStack().isIn(ItemTags.PICKAXES)
                         && e.getPitch() >= (this.triggerPitch.get()).intValue()
                         && e.handSwinging
