@@ -460,10 +460,10 @@ public class NotificationsHudElement extends HudElement {
             dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
             dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
             GL13.glEnable(32925);
-            RenderSystem.setShaderTexture(0, icons);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, icons);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0, true);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             GL13.glDisable(32925);
             dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         }
@@ -532,7 +532,7 @@ public class NotificationsHudElement extends HudElement {
                             float value = (float) (descriptionWidth / 2.0F * this.scaleDescription.get());
                             if (radius > 0.0) {
                                 renderer.drawContext.getMatrices().pushMatrix();
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
                                     dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                     (float) (x + (this.tx1.get()).floatValue() - value),
@@ -542,11 +542,11 @@ public class NotificationsHudElement extends HudElement {
                                     0.0F,
                                     new Color(((SettingColor) this.backgroundColor.get()).getPacked())
                                 );
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 renderer.drawContext.getMatrices().popMatrix();
                             } else {
                                 renderer.drawContext.getMatrices().pushMatrix();
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
                                     dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                     (float) (x + (this.tx1.get()).floatValue() - value),
@@ -556,7 +556,7 @@ public class NotificationsHudElement extends HudElement {
                                     0.0F,
                                     new Color(((SettingColor) this.backgroundColor.get()).getPacked())
                                 );
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 renderer.drawContext.getMatrices().popMatrix();
                             }
 

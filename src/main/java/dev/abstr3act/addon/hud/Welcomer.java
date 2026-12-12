@@ -200,7 +200,7 @@ public class Welcomer extends HudElement {
                 ((SettingColor) this.shadowColor.get()).a
             )
         );
-        RenderSystem.setShaderTexture(0, ((bg) this.BG.get()).icons);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((bg) this.BG.get()).icons);
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
@@ -219,7 +219,7 @@ public class Welcomer extends HudElement {
             74.0 * this.scale.get(),
             true
         );
-        RenderSystem.setShaderTexture(0, ((chars) this.Chars.get()).icons);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((chars) this.Chars.get()).icons);
         Render2DEngine.renderTextureX(
             renderer.drawContext.getMatrices(),
             this.getX() + this.offsetX.get(),
@@ -233,7 +233,7 @@ public class Welcomer extends HudElement {
             85.0 * this.scale_char.get(),
             85.0 * this.scale_char.get()
         );
-        RenderSystem.setShaderTexture(0, ((rating) this.ratings.get()).icons);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((rating) this.ratings.get()).icons);
         Render2DEngine.renderTextureX(
             renderer.drawContext.getMatrices(),
             this.getX() + this.rating_offsetX.get(),

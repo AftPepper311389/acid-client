@@ -207,13 +207,13 @@ public class Compassion extends HudElement {
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, identifier);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         boolean isSleeping = this.status.equals(Status.Sleeping);
-        RenderSystem.setShaderColor(isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, 1.0F);
         Render2DEngine.renderTextureX(
             stack, x, y, 256.0 * this.iconScale.get(), 256.0 * this.iconScale.get(), 0.0F, 0.0F, 1024.0, 1024.0, 1024.0, 1024.0
         );
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         GL13.glDisable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();

@@ -178,7 +178,6 @@ public abstract class MixinInGameHud {
                 }
             }
         }
-    }
 
     @Shadow
     public abstract TextRenderer getTextRenderer();

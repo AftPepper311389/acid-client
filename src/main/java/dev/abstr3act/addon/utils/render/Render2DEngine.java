@@ -1348,9 +1348,9 @@ public class Render2DEngine {
         GL13.glEnable(32925);
         RenderStateCompat.setPipeline(RenderPipelines.GUI_TEXTURED);
         float maxAniso = GL11.glGetFloat(34047);
-        RenderSystem.texParameter(3553, 34046, (int) Math.min(16.0F, maxAniso));
-        RenderSystem.texParameter(3553, 10241, 9987);
-        RenderSystem.texParameter(3553, 10240, 9729);
+        GL11.glTexParameterf(3553, 34046, Math.min(16.0F, maxAniso));
+        GL11.glTexParameteri(3553, 10241, 9987);
+        GL11.glTexParameteri(3553, 10240, 9729);
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)

@@ -175,22 +175,22 @@ public class ClientBoard extends HudElement {
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, TextureStorage.time);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.time);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
         y1 = (int) (y1 + this.iY.get());
-        RenderSystem.setShaderTexture(0, TextureStorage.fps);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.fps);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
         y1 = (int) (y1 + this.iY.get());
-        RenderSystem.setShaderTexture(0, TextureStorage.serverInfo);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.serverInfo);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
         y1 = (int) (y1 + this.iY.get());
-        RenderSystem.setShaderTexture(0, TextureStorage.ping);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.ping);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );

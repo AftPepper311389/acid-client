@@ -236,7 +236,7 @@ public class FontRenderer implements Closeable, Global {
         dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         GL11.glTexParameteri(3553, 10241, 9729);
         GL11.glTexParameteri(3553, 10240, 9729);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         Matrix4f mat = stack.peek().getPositionMatrix();
         char[] chars = s.toCharArray();
         float xOffset = 0.0F;
@@ -294,7 +294,7 @@ public class FontRenderer implements Closeable, Global {
 
             while (var44.hasNext()) {
                 Identifier identifier = (Identifier) var44.next();
-                RenderSystem.setShaderTexture(0, identifier);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
                 BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
@@ -356,7 +356,7 @@ public class FontRenderer implements Closeable, Global {
         dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         GL11.glTexParameteri(3553, 10241, 9729);
         GL11.glTexParameteri(3553, 10240, 9729);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         Matrix4f mat = stack.peek().getPositionMatrix();
         char[] chars = s.toCharArray();
         float xOffset = 0.0F;
@@ -414,7 +414,7 @@ public class FontRenderer implements Closeable, Global {
 
             while (var51.hasNext()) {
                 Identifier identifier = (Identifier) var51.next();
-                RenderSystem.setShaderTexture(0, identifier);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
                 BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 

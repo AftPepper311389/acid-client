@@ -35,7 +35,7 @@ public class PostShader {
         if (sg != null) {
             dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
             dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
-            RenderSystem.resetTextureMatrix();
+            
             sg.render(tickDelta);
             MinecraftClient.getInstance().getFramebuffer().beginWrite(true);
             dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();

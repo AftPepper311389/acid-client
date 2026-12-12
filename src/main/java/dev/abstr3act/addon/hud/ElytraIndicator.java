@@ -35,7 +35,7 @@ public class ElytraIndicator extends HudElement {
 
     public void render(HudRenderer renderer) {
         if (dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(MeteorClient.mc.player, 2).isOf(Items.ELYTRA)) {
-            RenderSystem.setShaderTexture(0, Identifier.of("acid", "gui/elytra.png"));
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, Identifier.of("acid", "gui/elytra.png"));
             Render2DEngine.renderTexture(
                 renderer.drawContext.getMatrices(),
                 this.getX(),
@@ -50,8 +50,8 @@ public class ElytraIndicator extends HudElement {
                 16.0
             );
         } else {
-            RenderSystem.setShaderTexture(0, Identifier.of("acid", "gui/elytra_outline.png"));
-            RenderSystem.setShaderColor(0.8F, 0.8F, 0.8F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, Identifier.of("acid", "gui/elytra_outline.png"));
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(0.8F, 0.8F, 0.8F, 1.0F);
             Render2DEngine.renderTexture(
                 renderer.drawContext.getMatrices(),
                 this.getX(),
@@ -65,7 +65,7 @@ public class ElytraIndicator extends HudElement {
                 16.0,
                 16.0
             );
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         }
 
         this.setSize((this.size.get()).intValue(), (this.size.get()).intValue());

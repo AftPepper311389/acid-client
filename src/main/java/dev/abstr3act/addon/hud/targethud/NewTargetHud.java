@@ -346,16 +346,16 @@ public class NewTargetHud extends HudElement {
     private static void drawPlayerHead(MatrixStack matrixStack, PlayerEntity target, double x0, double y0, double width, double height) {
         if (target != null) {
             float hurtPercent = target.hurtTime / 6.0F;
-            if (target instanceof PlayerEntity) {
-                RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTextures().texture());
-            } else {
-                RenderSystem.setShaderTexture(0, MeteorClient.mc.getEntityRenderDispatcher().getRenderer(target).getTexture(target));
-            }
+            PlayerEntityRenderer playerRenderer = (PlayerEntityRenderer) MeteorClient.mc.getEntityRenderDispatcher().getRenderer(target);
+            PlayerEntityRenderState playerRenderState = (PlayerEntityRenderState) playerRenderer.getAndUpdateRenderState(
+                target, MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+            );
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, playerRenderState.skinTextures.texture());
 
-            RenderSystem.setShaderColor(1.0F, 1.0F - hurtPercent, 1.0F - hurtPercent, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F - hurtPercent, 1.0F - hurtPercent, 1.0F);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 8.0F, 8.0F, 8.0, 8.0, 64.0, 64.0);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 40.0F, 8.0F, 8.0, 8.0, 64.0, 64.0);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         }
     }
 
@@ -486,15 +486,15 @@ public class NewTargetHud extends HudElement {
                     );
                     DrawUtils.renderer.render();
                     context.push();
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                     context.pop();
-                    RenderSystem.setShaderTexture(0, ((background) this.bg.get()).identifier);
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((background) this.bg.get()).identifier);
                     context.push();
                     dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
                     dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
                     dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
-                    RenderSystem.setShaderColor(0.3F, 0.3F, 0.3F, (this.amAlpha.get()).floatValue());
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(0.3F, 0.3F, 0.3F, (this.amAlpha.get()).floatValue());
                     GL30.glEnable(32925);
                     this.hAnimation2 = AnimationUtility.ease(this.hAnimation2, this.getWidth(), (this.animationFactor.get()).floatValue());
                     this.vAnimation2 = AnimationUtility.ease(this.vAnimation2, this.getHeight(), (this.animationFactor.get()).floatValue());
@@ -505,7 +505,7 @@ public class NewTargetHud extends HudElement {
                         this.vAnimation3, (float) (64.0 * this.scale.get() * this.scales.get()), (this.animationFactor.get()).floatValue()
                     );
                     Render2DEngine.renderTextureX(context, x, y, this.hAnimation2, this.getHeight(), 0.0F, 0.0F, 100.0, 50.0, 100.0, 50.0);
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                     context.push();
                     this.xAnimation = AnimationUtility.ease(this.xAnimation, (float) (x + this.phx.get()), (this.animationFactor.get()).floatValue());
                     this.yAnimation = AnimationUtility.ease(this.yAnimation, (float) (y + this.phy.get()), (this.animationFactor.get()).floatValue());

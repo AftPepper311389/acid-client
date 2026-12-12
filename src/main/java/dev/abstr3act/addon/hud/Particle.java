@@ -89,8 +89,8 @@ public class Particle extends HudElement {
         this.setSize(180.0, 180.0);
         if (MeteorClient.mc.player != null && this.clicked) {
             Identifier i = Identifier.of("acid", "hud/particle/note_light.png");
-            RenderSystem.setShaderTexture(0, i);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, i);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             int textureX = this.currentIndex % 4 * 256;
             int textureY = this.currentIndex / 4 * 256;
             if (!this.texture.equals(TextureStorage.lost)) {
@@ -99,8 +99,8 @@ public class Particle extends HudElement {
                 );
             }
 
-            RenderSystem.setShaderTexture(0, this.texture);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F - this.currentIndex / 10.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, this.texture);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F - this.currentIndex / 10.0F);
             Render2DEngine.renderTextureA(
                 renderer.drawContext.getMatrices(),
                 this.getX() + this.hitOffsetX.get(),

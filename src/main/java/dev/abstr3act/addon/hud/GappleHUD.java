@@ -78,17 +78,17 @@ public class GappleHUD extends HudElement {
             context.getMatrices().translate(xPos, yPos);
             context.getMatrices().rotate((float) Math.toRadians(-Render2DEngine.interpolateFloat(this.prevAngle, this.angle, MeteorClient.mc.getRenderTickCounter().getTickProgress(true))));
             context.getMatrices().translate(-xPos, -yPos);
-            context.setShaderColor(0.3F, 0.3F, 0.3F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(0.3F, 0.3F, 0.3F, 1.0F);
             context.getMatrices().translate(xPos + 20.0F, yPos - 9.0F);
             context.drawItem(targetItem.getDefaultStack(), 0, 0);
             context.getMatrices().translate(-(xPos + 20.0F), -(yPos - 9.0F));
-            RenderSystem.setShaderColor(1.0F, 1.0F - factor, 1.0F - factor, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F - factor, 1.0F - factor, 1.0F);
             context.getMatrices().translate(xPos + 28.0F, yPos - 1.0F);
             context.getMatrices().scale(factor2, factor2);
             context.drawItem(targetItem.getDefaultStack(), -8, -8);
             context.getMatrices().scale(factor2 != 0.0F ? 1.0F / factor2 : 1.0F, factor2 != 0.0F ? 1.0F / factor2 : 1.0F);
             context.getMatrices().translate(-(xPos + 28.0F), -(yPos - 1.0F));
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             if (factor > 0.0F) {
                 Render2DEngine.drawBlurredShadow(
                     context.getMatrices(),
@@ -111,7 +111,7 @@ public class GappleHUD extends HudElement {
                     true
                 );
             TextRenderer.get().end();
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             context.getMatrices().popMatrix();
         }
     }

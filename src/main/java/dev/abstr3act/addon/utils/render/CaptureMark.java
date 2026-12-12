@@ -60,10 +60,10 @@ public class CaptureMark {
         );
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderTexture(0, getCaptures(c));
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, getCaptures(c));
         matrices.translate(-0.75, -0.75, -0.01);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         bufferBuilder.vertex(matrix, 0.0F, 1.5F, 0.0F).texture(0.0F, 1.0F).color(getColor(90).getRGB());
         bufferBuilder.vertex(matrix, 1.5F, 1.5F, 0.0F).texture(1.0F, 1.0F).color(getColor(0).getRGB());
@@ -74,7 +74,7 @@ public class CaptureMark {
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     public static Color getColor(int count) {
@@ -113,11 +113,11 @@ public class CaptureMark {
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderTexture(0, identifier);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         matrices.translate(x, y, z);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         bufferBuilder.vertex(matrix, 0.0F, scale1, 0.0F).texture(0.0F, 0.0F).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, scale1, scale1, 0.0F).texture(scale2, 0.0F).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, scale1, 0.0F, 0.0F).texture(scale2, scale2).color(255, 255, 255, 255);
@@ -130,7 +130,7 @@ public class CaptureMark {
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     public static void tick() {
