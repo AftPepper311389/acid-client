@@ -99,7 +99,7 @@ public class AntiBot extends LacrymiraModule {
                         if (this.armorChecker) {
                             this.armorTimer.update();
                             if (this.armorTimer.hasTimePassed(2)) {
-                                if ((this.isFullyArmored(entity) || this.updatesArmor(entity, armor)) && entity.getGameProfile().getProperties().isEmpty()) {
+                                if ((this.isFullyArmored(entity) || this.updatesArmor(entity, armor)) && entity.getGameProfile().properties().isEmpty()) {
                                     botList.add(entity.getUuid());
                                 }
 
@@ -122,7 +122,7 @@ public class AntiBot extends LacrymiraModule {
                 if (packet instanceof PlayerListS2CPacket) {
                     for (Entry entry : ((PlayerListS2CPacket) packet).getPlayerAdditionEntries()) {
                         GameProfile profile = entry.profile();
-                        if (profile != null && entry.latency() >= 2 && profile.getProperties().size() <= 0 && !this.isGameProfileUnique(profile)) {
+                        if (profile != null && entry.latency() >= 2 && profile.properties().size() <= 0 && !this.isGameProfileUnique(profile)) {
                             if (this.isDuplicated(profile)) {
                                 botList.add(entry.profileId());
                             } else {

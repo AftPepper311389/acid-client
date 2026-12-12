@@ -6,7 +6,7 @@ import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Sent;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
-import meteordevelopment.meteorclient.mixin.PlayerMoveC2SPacketAccessor;
+import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
 import net.minecraft.block.SlabBlock;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.ClientPlayerEntity;

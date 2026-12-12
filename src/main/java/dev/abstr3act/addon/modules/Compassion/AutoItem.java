@@ -77,7 +77,7 @@ public class AutoItem extends CompassionModule {
             if (this.isInWeb()) {
                 FindItemResult slot = InvUtils.findInHotbar(new Item[]{Items.WATER_BUCKET});
                 InvUtils.swap(slot.slot(), true);
-            } else if (this.mc.player.wasOnFire && this.mc.player.getYaw() >= 82.0F) {
+            } else if (this.mc.player.isOnFire() && this.mc.player.getYaw() >= 82.0F) {
                 FindItemResult waterBucket = InvUtils.findInHotbar(new Item[]{Items.WATER_BUCKET});
                 InvUtils.swap(waterBucket.slot(), false);
             } else if (!this.mc.player.isInLava()

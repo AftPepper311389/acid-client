@@ -5,7 +5,7 @@ import dev.abstr3act.addon.modules.Amrita.nofall.NoFallModes;
 import dev.abstr3act.addon.utils.seraphim.movement.ElytraUtils;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
-import meteordevelopment.meteorclient.mixin.PlayerMoveC2SPacketAccessor;
+
 import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
 import meteordevelopment.meteorclient.utils.player.ChatUtils;
 import meteordevelopment.meteorclient.utils.player.FindItemResult;
@@ -72,7 +72,7 @@ public class Eclip extends NoFallMode {
     @Override
     public void onSendPacket(Send event) {
         if (this.groundcheck) {
-            if (event.packet instanceof PlayerMoveC2SPacket && ((IPlayerMoveC2SPacket) event.packet).getTag() != 1337) {
+            if (event.packet instanceof PlayerMoveC2SPacket && ((PlayerMoveC2SPacketAccessor) event.packet).getTag() != 1337) {
                 ((PlayerMoveC2SPacketAccessor) event.packet).setOnGround(true);
             }
         }

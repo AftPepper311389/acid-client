@@ -164,7 +164,7 @@ public final class InteractionUtility {
             }
 
             if (sneak) {
-                MeteorClient.mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(MeteorClient.mc.player, Mode.PRESS_SHIFT_KEY));
+                MeteorClient.mc.options.sneakKey.setPressed(true);
             }
 
             float[] angle = calculateAngle(result.getPos());
@@ -217,7 +217,7 @@ public final class InteractionUtility {
             }
 
             if (sneak) {
-                MeteorClient.mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(MeteorClient.mc.player, Mode.RELEASE_SHIFT_KEY));
+                MeteorClient.mc.options.sneakKey.setPressed(false);
             }
 
             if (sprint) {
