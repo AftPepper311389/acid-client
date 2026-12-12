@@ -94,10 +94,10 @@ public final class TPAttack extends LacrymiraModule {
                             }
                         }
 
-                        TPUtil.doTp(this.mc.player.getPos(), ent.getPos(), this.moveDistance.get(), false);
+                        TPUtil.doTp(this.mc.player.getEntityPos(), ent.getEntityPos(), this.moveDistance.get(), false);
                         this.mc.interactionManager.attackEntity(this.mc.player, ent);
                         this.mc.player.swingHand(Hand.MAIN_HAND);
-                        TPUtil.doTp(ent.getPos(), this.mc.player.getPos(), this.moveDistance.get(), false);
+                        TPUtil.doTp(ent.getEntityPos(), this.mc.player.getEntityPos(), this.moveDistance.get(), false);
                         this.mc.options.attackKey.setPressed(false);
                     }
                 }
@@ -133,7 +133,7 @@ public final class TPAttack extends LacrymiraModule {
     public Entity getRtxTarget(float yaw, float pitch, float distance, boolean ignoreWalls) {
         Entity targetedEntity = null;
         HitResult result = ignoreWalls ? null : this.rayTrace(distance, yaw, pitch);
-        Vec3d vec3d = this.mc.player.getPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
+        Vec3d vec3d = this.mc.player.getEntityPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
         double distancePow2 = Math.pow(distance, 2.0);
         if (result != null) {
             distancePow2 = result.getPos().squaredDistanceTo(vec3d);

@@ -124,7 +124,7 @@ public class NoLagback extends AbnormallyModule {
         if (packet instanceof PlayerPositionLookS2CPacket pplpacket) {
             Vec3d packetVec = new Vec3d(pplpacket.getX(), pplpacket.getY(), pplpacket.getZ());
             Vec3d playerPos;
-            if (packetVec.distanceTo(playerPos = this.mc.player.getPos()) > this.range.get()) {
+            if (packetVec.distanceTo(playerPos = this.mc.player.getEntityPos()) > this.range.get()) {
                 return;
             }
 
@@ -164,7 +164,7 @@ public class NoLagback extends AbnormallyModule {
                     } else if (BlockUtil.isSafeBlock(BlockPos.ofFloored(playerPos))) {
                         this.mc.player.networkHandler.sendPacket(new TeleportConfirmC2SPacket(pplpacket.getTeleportId()));
                         this.debug(Text.literal("Sent TeleportConfirmC2SPacket with teleportID " + pplpacket.getTeleportId()));
-                        Vec3d vec3d = this.mc.player.getPos();
+                        Vec3d vec3d = this.mc.player.getEntityPos();
                         TPUtil.doTp(packetVec, vec3d, this.moveDistance.get(), false);
                         this.debug(Text.literal("doTP: " + packetVec + " " + vec3d + " " + this.moveDistance.get()));
                         event.cancel();

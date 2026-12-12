@@ -59,7 +59,7 @@ public class TPItem extends LacrymiraModule {
         if (this.mc.player == null) {
             return new float[]{0.0F, 0.0F};
         } else {
-            Vec3d playerPos = this.mc.player.getPos();
+            Vec3d playerPos = this.mc.player.getEntityPos();
             double dx = targetPos.getX() + 0.5 - playerPos.x;
             double dy = targetPos.getY() + 0.5 - (playerPos.y + this.mc.player.getEyeHeight(this.mc.player.getPose()));
             double dz = targetPos.getZ() + 0.5 - playerPos.z;
@@ -74,7 +74,7 @@ public class TPItem extends LacrymiraModule {
     private void onTick2(Pre event) {
         if (this.mc.player != null && this.mc.world != null) {
             if (this.mc.player.currentScreenHandler instanceof GenericContainerScreenHandler && this.containerPos != null) {
-                TPUtil.doTp(this.mc.player.getPos(), this.containerPos, this.moveDistance.get(), false);
+                TPUtil.doTp(this.mc.player.getEntityPos(), this.containerPos, this.moveDistance.get(), false);
             }
         }
     }
@@ -108,11 +108,11 @@ public class TPItem extends LacrymiraModule {
                         targetPos.getX() + 0.5 + teleportOffset.x, targetPos.getY() + 0.5 + teleportOffset.y, targetPos.getZ() + 0.5 + teleportOffset.z
                     );
                     this.containerPos = teleportPos;
-                    TPUtil.doTp(this.mc.player.getPos(), teleportPos, this.moveDistance.get(), false);
+                    TPUtil.doTp(this.mc.player.getEntityPos(), teleportPos, this.moveDistance.get(), false);
                     this.mc.interactionManager.interactBlock(this.mc.player, Hand.MAIN_HAND, (BlockHitResult) hitResult);
                 }
             } else if (hitResult instanceof EntityHitResult) {
-                if (this.mc.player.squaredDistanceTo(((EntityHitResult) hitResult).getEntity().getPos()) <= this.mc.player.getBlockInteractionRange()) {
+                if (this.mc.player.squaredDistanceTo(((EntityHitResult) hitResult).getEntity().getEntityPos()) <= this.mc.player.getBlockInteractionRange()) {
                     return;
                 }
 
@@ -125,7 +125,7 @@ public class TPItem extends LacrymiraModule {
                 }
 
                 if (this.mc.options.useKey.isPressed()) {
-                    TPUtil.doTp(this.mc.player.getPos(), ((EntityHitResult) hitResult).getEntity().getPos(), this.moveDistance.get(), false);
+                    TPUtil.doTp(this.mc.player.getEntityPos(), ((EntityHitResult) hitResult).getEntity().getEntityPos(), this.moveDistance.get(), false);
                     this.mc.interactionManager.interactEntity(this.mc.player, ((EntityHitResult) hitResult).getEntity(), Hand.MAIN_HAND);
                 }
             }

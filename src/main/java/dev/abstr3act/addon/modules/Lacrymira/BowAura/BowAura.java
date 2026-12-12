@@ -388,16 +388,16 @@ public final class BowAura extends LacrymiraModule {
                     dev.abstr3act.addon.utils.abnormally.BlockUtil.getBufferMap(),
                     PlayerUtil.PlayerState.Normal
                 )
-                    || !(targetVec.distanceTo(this.target.getPos()) <= Math.pow(this.calcFrom.get(), 2.0))
+                    || !(targetVec.distanceTo(this.target.getEntityPos()) <= Math.pow(this.calcFrom.get(), 2.0))
                     || this.onlyCanMove.get()
                     && !dev.abstr3act.addon.utils.abnormally.BlockUtil.checkCanMove(
-                    this.mc.player.getPos(),
+                    this.mc.player.getEntityPos(),
                     targetVec.add(0.0, this.addY.get(), 0.0),
                     dev.abstr3act.addon.utils.abnormally.BlockUtil.getBufferMap(),
                     PlayerUtil.PlayerState.Normal
                 )) {
                     if (this.calcTimer.passed((long) (this.calcDelay.get()).intValue())
-                        && targetVec.distanceTo(this.target.getPos()) <= Math.pow(this.calcFrom.get(), 2.0)) {
+                        && targetVec.distanceTo(this.target.getEntityPos()) <= Math.pow(this.calcFrom.get(), 2.0)) {
                         this.tpPos = null;
 
                         for (Vec3d vec : Utils.getVecSphere((this.calcRange.get()).floatValue(), targetVec, this.precise.get())) {
@@ -407,7 +407,7 @@ public final class BowAura extends LacrymiraModule {
                                     .getDimensions()
                                     .getBoxAt(
                                         this.smart.get()
-                                            ? (targetVec.distanceTo(this.target.getPos()) <= Math.pow(this.calcFrom.get(), 2.0) ? targetVec : this.target.getPos())
+                                            ? (targetVec.distanceTo(this.target.getEntityPos()) <= Math.pow(this.calcFrom.get(), 2.0) ? targetVec : this.target.getEntityPos())
                                             : targetVec
                                     )
                             );
@@ -425,7 +425,7 @@ public final class BowAura extends LacrymiraModule {
                                 && (
                                 !this.onlyCanMove.get()
                                     || BlockUtil.checkCanMove(
-                                    this.mc.player.getPos(), vec, dev.abstr3act.addon.utils.abnormally.BlockUtil.getBufferMap(), PlayerUtil.PlayerState.Normal
+                                    this.mc.player.getEntityPos(), vec, dev.abstr3act.addon.utils.abnormally.BlockUtil.getBufferMap(), PlayerUtil.PlayerState.Normal
                                 )
                             )) {
                                 this.tpPos = vec;
@@ -471,7 +471,7 @@ public final class BowAura extends LacrymiraModule {
                         Vec3d farVec = this.getFarVec3d(
                             this.mc.player.getEyePos(), this.mc.getCameraEntity().raycast(1.0, 0.0F, false).getPos(), -this.powerDistance.get()
                         );
-                        this.doSpoofs(this.mc.player.getPos(), farVec);
+                        this.doSpoofs(this.mc.player.getEntityPos(), farVec);
                     }
                 } else if (this.tpPos != null) {
                     this.doTpAura();
@@ -510,7 +510,7 @@ public final class BowAura extends LacrymiraModule {
                     .getDimensions()
                     .getBoxAt(
                         this.smart.get()
-                            ? (targetVec.distanceTo(this.target.getPos()) <= Math.pow(this.calcFrom.get(), 2.0) ? targetVec : this.target.getPos())
+                            ? (targetVec.distanceTo(this.target.getEntityPos()) <= Math.pow(this.calcFrom.get(), 2.0) ? targetVec : this.target.getEntityPos())
                             : targetVec
                     )
             );

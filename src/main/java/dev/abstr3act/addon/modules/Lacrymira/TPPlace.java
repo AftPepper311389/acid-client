@@ -39,7 +39,7 @@ public class TPPlace extends LacrymiraModule {
         if (this.mc.player == null) {
             return new float[]{0.0F, 0.0F};
         } else {
-            Vec3d playerPos = this.mc.player.getPos();
+            Vec3d playerPos = this.mc.player.getEntityPos();
             double dx = targetPos.getX() + 0.5 - playerPos.x;
             double dy = targetPos.getY() + 0.5 - (playerPos.y + this.mc.player.getEyeHeight(this.mc.player.getPose()));
             double dz = targetPos.getZ() + 0.5 - playerPos.z;
@@ -65,7 +65,7 @@ public class TPPlace extends LacrymiraModule {
                                 Vec3d teleportPos = new Vec3d(
                                     targetPos.getX() + 0.5 + teleportOffset.x, targetPos.getY() + 0.5 + teleportOffset.y, targetPos.getZ() + 0.5 + teleportOffset.z
                                 );
-                                TPUtil.doTp(this.mc.player.getPos(), teleportPos, this.moveDistance.get(), false);
+                                TPUtil.doTp(this.mc.player.getEntityPos(), teleportPos, this.moveDistance.get(), false);
                                 BlockUtils.place(targetPos, Hand.MAIN_HAND, this.mc.player.getInventory().getSelectedSlot(), false, 50, true, true, false);
                                 this.placed = true;
                             }
