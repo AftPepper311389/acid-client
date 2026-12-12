@@ -320,7 +320,7 @@ public class ServerCrasher extends CompassionModule {
                     pages.add(page.toString());
                 }
 
-                this.mc.getNetworkHandler().sendPacket(new BookUpdateC2SPacket(this.mc.player.getInventory().selectedSlot, pages, Optional.of(title)));
+                this.mc.getNetworkHandler().sendPacket(new BookUpdateC2SPacket(this.mc.player.getInventory().getSelectedSlot(), pages, Optional.of(title)));
                 break;
             case Creative:
                 for (int i = 0; i < 5; i++) {
