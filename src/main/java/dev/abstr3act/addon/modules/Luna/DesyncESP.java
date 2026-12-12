@@ -119,7 +119,7 @@ public final class DesyncESP extends AbnormallyModule {
                         .modelPlayer
                         .animateModel(
                             this.mc.player,
-                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickProgress(true)),
+                            this.mc.player.limbAnimator.getPos(),
                             this.mc.player.limbAnimator.getSpeed(),
                             this.mc.getRenderTickCounter().getTickProgress(true)
                         );
@@ -127,7 +127,7 @@ public final class DesyncESP extends AbnormallyModule {
                         .modelPlayer
                         .setAngles(
                             this.mc.player,
-                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickProgress(true)),
+                            this.mc.player.limbAnimator.getPos(),
                             this.mc.player.limbAnimator.getSpeed(),
                             this.mc.player.age,
                             headYaw - bodyYaw,
@@ -157,7 +157,7 @@ public final class DesyncESP extends AbnormallyModule {
     }
 
     private class Model {
-        private final PlayerEntityModel modelPlayer = ((net.minecraft.client.render.entity.PlayerEntityRenderer) DesyncESP.this.mc.getEntityRenderDispatcher().getRenderer(MeteorClient.mc.player)).getModel();
+        private final PlayerEntityModel modelPlayer = (PlayerEntityModel) ((net.minecraft.client.render.entity.PlayerEntityRenderer) DesyncESP.this.mc.getEntityRenderDispatcher().getRenderer(MeteorClient.mc.player)).getModel();
 
         public Model() {
             this.modelPlayer.getHead().scale(new Vector3f(-0.3F, -0.3F, -0.3F));
