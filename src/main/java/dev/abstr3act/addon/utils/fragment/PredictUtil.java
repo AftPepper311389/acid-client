@@ -25,7 +25,7 @@ public class PredictUtil {
                 return positions;
             } else {
                 ClientPlayerEntity simulatedPlayer = new ClientPlayerEntity(
-                    MeteorClient.mc, world, player.networkHandler, player.getStatHandler(), player.getRecipeBook(), true, true
+                    MeteorClient.mc, world, player.networkHandler, player.getStatHandler(), player.getRecipeBook(), player.input.playerInput, player.isSneaking()
                 );
                 simulatedPlayer.setPosition(player.getX(), player.getY(), player.getZ());
                 simulatedPlayer.setYaw(player.getYaw());
