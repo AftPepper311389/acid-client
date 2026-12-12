@@ -514,7 +514,7 @@ public class NametagsV2 extends SeraphimModule {
         double pingWidth = text.getWidth(pingText, shadow);
         double distWidth = text.getWidth(distText, shadow);
         double width = nameWidth;
-        boolean renderPlayerDistance = player != this.mc.cameraEntity || Modules.get().isActive(Freecam.class);
+        boolean renderPlayerDistance = player != this.mc.getCameraEntity() || Modules.get().isActive(Freecam.class);
         if (this.displayHealth.get()) {
             width = nameWidth + healthWidth;
         }
