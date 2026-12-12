@@ -11,7 +11,6 @@ import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
@@ -188,7 +187,7 @@ public class NewArmorHud extends HudElement {
         int armorCount = 0;
 
         for (ItemStack armor : armorItems) {
-            if (!armor.isEmpty() && armor.getItem() instanceof ArmorItem) {
+            if (!armor.isEmpty()) {
                 int maxDurability = armor.getMaxDamage();
                 int currentDurability = maxDurability - armor.getDamage();
                 totalDurability += currentDurability;
