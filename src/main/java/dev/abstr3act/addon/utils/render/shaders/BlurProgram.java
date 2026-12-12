@@ -36,9 +36,7 @@ public class BlurProgram {
 
     public void setParameters(float x, float y, float width, float height, float r, Color c1, float blurStrenth, float blurOpacity) {
         if (this.input == null) {
-            this.input = new SimpleFramebuffer(
-                MeteorClient.mc.getWindow().getScaledWidth(), MeteorClient.mc.getWindow().getScaledHeight(), false, (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX)
-            );
+            this.input = new SimpleFramebuffer("BlurProgram", MeteorClient.mc.getWindow().getScaledWidth(), MeteorClient.mc.getWindow().getScaledHeight(), false);
         }
 
         float i = (float) MeteorClient.mc.getWindow().getScaleFactor();
@@ -62,7 +60,7 @@ public class BlurProgram {
             this.input.textureWidth != MeteorClient.mc.getWindow().getFramebufferWidth()
                 || this.input.textureHeight != MeteorClient.mc.getWindow().getFramebufferHeight()
         )) {
-            this.input.resize(MeteorClient.mc.getWindow().getFramebufferWidth(), MeteorClient.mc.getWindow().getFramebufferHeight(), (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
+            this.input.resize(MeteorClient.mc.getWindow().getFramebufferWidth(), MeteorClient.mc.getWindow().getFramebufferHeight());
         }
 
         this.inputResolution.set(buffer.textureWidth, buffer.textureHeight);
@@ -81,7 +79,7 @@ public class BlurProgram {
         this.sampler = BLUR.findSampler("InputSampler");
         WindowResizeCallback.EVENT.register((WindowResizeCallback) (client, window) -> {
             if (this.input != null) {
-                this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight(), (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
+                this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight());
             }
         });
     }
