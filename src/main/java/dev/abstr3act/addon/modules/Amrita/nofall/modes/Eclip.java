@@ -52,13 +52,13 @@ public class Eclip extends NoFallMode {
                 BlockHitResult result = this.mc
                     .world
                     .raycast(
-                        new RaycastContext(this.mc.player.getPos(), this.mc.player.getPos().subtract(0.0, 10.0, 0.0), ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player)
+                        new RaycastContext(this.mc.player.getEntityPos(), this.mc.player.getEntityPos().subtract(0.0, 10.0, 0.0), ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player)
                     );
                 if (result != null && result.getType() == Type.BLOCK) {
                     this.blocks = result.getBlockPos().add(0, 1, 0).getY();
                     this.cliped = true;
                 } else if (result == null || result.getType() == Type.MISS) {
-                    this.blocks = (int) this.mc.player.getPos().y - 10;
+                    this.blocks = (int) this.mc.player.getEntityPos().y - 10;
                     this.cliped = true;
                 }
             }

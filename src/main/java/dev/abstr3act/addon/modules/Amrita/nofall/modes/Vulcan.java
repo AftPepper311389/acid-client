@@ -58,8 +58,8 @@ public class Vulcan extends NoFallMode {
             PlayerMoveC2SPacketAccessor accessor = (PlayerMoveC2SPacketAccessor) packet;
             accessor.setOnGround(true);
             this.doSpoof = false;
-            accessor.setY(Math.round(this.mc.player.getPos().y * 2.0) / 2.0);
-            this.mc.player.setPosition(this.mc.player.getPos().x, ((PlayerMoveC2SPacket) event.packet).getY(this.mc.player.getPos().y), this.mc.player.getPos().z);
+            accessor.setY(Math.round(this.mc.player.getEntityPos().y * 2.0) / 2.0);
+            this.mc.player.setPosition(this.mc.player.getEntityPos().x, ((PlayerMoveC2SPacket) event.packet).getY(this.mc.player.getEntityPos().y), this.mc.player.getEntityPos().z);
         }
     }
 }

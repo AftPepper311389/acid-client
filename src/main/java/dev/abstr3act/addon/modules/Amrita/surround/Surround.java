@@ -492,7 +492,7 @@ public final class Surround extends AmritaModule {
             Box centerBox = new Box(
                 centerVec.getX() - 0.2, centerVec.getY() - 0.1, centerVec.getZ() - 0.2, centerVec.getX() + 0.2, centerVec.getY() + 0.1, centerVec.getZ() + 0.2
             );
-            if (this.center.get() == CenterMode.Motion && !centerBox.contains(this.mc.player.getPos())) {
+            if (this.center.get() == CenterMode.Motion && !centerBox.contains(this.mc.player.getEntityPos())) {
                 this.mc
                     .player
                     .move(MovementType.SELF, new Vec3d((centerVec.getX() - this.mc.player.getX()) / 2.0, 0.0, (centerVec.getZ() - this.mc.player.getZ()) / 2.0));
