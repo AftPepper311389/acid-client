@@ -66,7 +66,7 @@ public class TPPlace extends LacrymiraModule {
                                     targetPos.getX() + 0.5 + teleportOffset.x, targetPos.getY() + 0.5 + teleportOffset.y, targetPos.getZ() + 0.5 + teleportOffset.z
                                 );
                                 TPUtil.doTp(this.mc.player.getPos(), teleportPos, this.moveDistance.get(), false);
-                                BlockUtils.place(targetPos, Hand.MAIN_HAND, this.mc.player.getInventory().selectedSlot, false, 50, true, true, false);
+                                BlockUtils.place(targetPos, Hand.MAIN_HAND, this.mc.player.getInventory().getSelectedSlot(), false, 50, true, true, false);
                                 this.placed = true;
                             }
 
