@@ -82,7 +82,7 @@ public class AutoSprint extends CompassionModule {
                     .setSprinting(
                         this.mc.player.getHungerManager().getFoodLevel() > 6
                             && !this.mc.player.horizontalCollision
-                            && this.mc.player.input.movementForward > 0.0F
+                            && this.mc.player.input.getMovementInput().y > 0.0F
                             && (!this.mc.player.isSneaking() || ((NoSlow) Modules.get().get(NoSlow.class)).isActive())
                             && (!this.mc.player.isUsingItem() || !this.stopWhileUsing.get())
                     );
@@ -148,13 +148,13 @@ public class AutoSprint extends CompassionModule {
                     return true;
                 case Grim:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return this.mc.player.input.movementForward == 1.0F;
+                        return dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, = 1.0F);
                     }
 
                     return this.mc.options.forwardKey.isPressed() && MathHelper.angleBetween(this.mc.player.getYaw(), Compassion.ROTATION.rotationYaw) < 40.0F;
                 case Rotation:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return this.mc.player.input.movementForward == 1.0F;
+                        return dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, = 1.0F);
                     }
 
                     return MathHelper.angleBetween(this.getSprintYaw(this.mc.player.getYaw()), Compassion.ROTATION.rotationYaw) < 40.0F;

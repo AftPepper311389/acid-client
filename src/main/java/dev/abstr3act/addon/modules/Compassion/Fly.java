@@ -149,12 +149,12 @@ public class Fly extends CompassionModule {
         return this.mc.player != null
             && this.mc.world != null
             && this.mc.player.input != null
-            && (this.mc.player.input.movementForward != 0.0 || this.mc.player.input.movementSideways != 0.0);
+            && (this.mc.player.input.getMovementInput().y != 0.0 || this.mc.player.input.getMovementInput().x != 0.0);
     }
 
     public double[] forward(double d) {
-        float f = this.mc.player.input.movementForward;
-        float f2 = this.mc.player.input.movementSideways;
+        float f = this.mc.player.input.getMovementInput().y;
+        float f2 = this.mc.player.input.getMovementInput().x;
         float f3 = this.mc.player.getYaw();
         if (f != 0.0F) {
             if (f2 > 0.0F) {
