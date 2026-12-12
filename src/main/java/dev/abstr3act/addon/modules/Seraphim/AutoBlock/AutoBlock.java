@@ -11,7 +11,7 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ShieldItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.util.Hand;
@@ -101,7 +101,7 @@ public class AutoBlock extends SeraphimModule {
     @EventHandler
     private void onAttackEntity(AttackEntityEvent event) {
         this.target = event.entity;
-        if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem) {
+        if (this.mc.player.getMainHandStack().isIn(ItemTags.SWORDS)) {
             this.abTick++;
             switch ((Mode) this.mode.get()) {
                 case Vanilla:
