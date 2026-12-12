@@ -86,7 +86,7 @@ public class DurabilityAlert extends SeraphimModule {
 
         boolean flag = false;
 
-        for (ItemStack stackx : this.mc.dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(player)) {
+        for (ItemStack stackx : dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(this.mc.player)) {
             if (!stackx.isEmpty() && getDurability(stackx) < this.percent.get()) {
                 this.need_alert = true;
                 flag = true;
