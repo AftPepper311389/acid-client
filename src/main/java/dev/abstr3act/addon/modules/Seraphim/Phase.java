@@ -166,7 +166,7 @@ public class Phase extends SeraphimModule {
                     return;
                 }
 
-                int prevItem = this.mc.player.getInventory().selectedSlot;
+                int prevItem = this.mc.player.getInventory().getSelectedSlot();
                 this.mc.interactionManager.updateBlockBreakingProgress(blockToBreak, this.mc.player.getHorizontalFacing());
                 this.mc.player.swingHand(Hand.MAIN_HAND);
                 if (this.silent.get()) {
@@ -226,7 +226,7 @@ public class Phase extends SeraphimModule {
             }
 
             int epSlot = this.findEPSlot();
-            int prevItem = this.mc.player.getInventory().selectedSlot;
+            int prevItem = this.mc.player.getInventory().getSelectedSlot();
             if (epSlot != -1) {
                 InventoryUtility.switchTo(epSlot);
                 this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, this.mc.player.getYaw(), this.mc.player.getPitch()));
@@ -245,7 +245,7 @@ public class Phase extends SeraphimModule {
     private int findEPSlot() {
         int epSlot = -1;
         if (this.mc.player.getMainHandStack().getItem() == Items.ENDER_PEARL) {
-            epSlot = this.mc.player.getInventory().selectedSlot;
+            epSlot = this.mc.player.getInventory().getSelectedSlot();
         }
 
         if (epSlot == -1) {
