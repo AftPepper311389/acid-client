@@ -28,21 +28,8 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Download official Meteor Client 1.21.11 build 86
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p libs
-          curl --fail --location --retry 3 \
-            "https://meteorclient.com/api/download?version=1.21.11" \
-            --output libs/meteor-client.jar
-          test -s libs/meteor-client.jar
-          jar tf libs/meteor-client.jar >/dev/null
-          unzip -p libs/meteor-client.jar fabric.mod.json | tee /tmp/meteor-fabric.mod.json
-          grep -q '"id"[[:space:]]*:[[:space:]]*"meteor-client"' /tmp/meteor-fabric.mod.json
-          grep -q '1.21.11' /tmp/meteor-fabric.mod.json
-          echo "Meteor archive classes:"
-          jar tf libs/meteor-client.jar | grep -E 'meteordevelopment/(meteorclient/renderer/(GL|Mesh|Framebuffer)|orbit/EventHandler|starscript/Script)\\.class' || true
+      - name: Verify Meteor 1.21.11 Maven dependency
+        run: bash ./gradlew --no-daemon dependencyInsight --dependency meteordevelopment:meteor-client --configuration modCompileClasspath
 
       - name: Inspect resolved compile classpath
         run: bash ./gradlew --no-daemon dependencies --configuration compileClasspath
