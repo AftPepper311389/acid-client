@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.gui.DrawContext;
@@ -68,11 +67,11 @@ public class ConfirmExitButton extends Screen {
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, background);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, background);
         Render2DEngine.renderTextureX(
             context.getMatrices(), -maxOffsetX + offsetX, -maxOffsetY + offsetY, scaledWidth, scaledHeight, 0.0F, 0.0F, 1920.0, 1080.0, 1920.0, 1080.0
         );
-        RenderSystem.resetTextureMatrix();
+        
         GL13.glDisable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();

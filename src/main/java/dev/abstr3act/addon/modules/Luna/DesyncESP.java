@@ -115,30 +115,20 @@ public final class DesyncESP extends AbnormallyModule {
                     event.matrices.translate((float) x, (float) y, (float) z);
                     event.matrices.multiply(RotationAxis.POSITIVE_Y.rotation(MathUtils.rad(180.0F - bodyYaw)));
                     prepareScale(event.matrices);
-                    this.model
-                        .modelPlayer
-                        .animateModel(
-                            this.mc.player,
-                            this.mc.player.limbAnimator.getAnimationProgress(this.mc.getRenderTickCounter().getTickProgress(true)),
-                            this.mc.player.limbAnimator.getSpeed(),
-                            this.mc.getRenderTickCounter().getTickProgress(true)
-                        );
-                    this.model
-                        .modelPlayer
-                        .setAngles(
-                            this.mc.player,
-                            this.mc.player.limbAnimator.getAnimationProgress(this.mc.getRenderTickCounter().getTickProgress(true)),
-                            this.mc.player.limbAnimator.getSpeed(),
-                            this.mc.player.age,
-                            headYaw - bodyYaw,
-                            pitch
-                        );
+                    PlayerEntityRenderer renderer = (PlayerEntityRenderer) this.mc.getEntityRenderDispatcher().getRenderer(this.mc.player);
+                    PlayerEntityRenderState renderState = (PlayerEntityRenderState) renderer.getAndUpdateRenderState(
+                        this.mc.player, this.mc.getRenderTickCounter().getTickProgress(true)
+                    );
+                    renderState.bodyYaw = bodyYaw;
+                    renderState.relativeHeadYaw = headYaw - bodyYaw;
+                    renderState.pitch = pitch;
+                    this.model.modelPlayer.setAngles(renderState);
                     dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
                     GL11.glDisable(2929);
                     Tessellator tessellator = Tessellator.getInstance();
-                    BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
+                    BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
                     dev.abstr3act.addon.utils.RenderStateCompat.blendFuncSeparate(770, 771, 1, 0);
-                    RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+                    RenderStateCompat.setPipeline(RenderPipelines.GUI);
                     this.model.modelPlayer.render(event.matrices, buffer, 10, 0, new Color(255, 255, 255, 255).getRGB());
                     BufferRenderer.drawWithGlobalProgram(buffer.end());
                     dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
@@ -157,7 +147,7 @@ public final class DesyncESP extends AbnormallyModule {
     }
 
     private class Model {
-        private final PlayerEntityModel modelPlayer = (PlayerEntityModel) ((net.minecraft.client.render.entity.PlayerEntityRenderer) DesyncESP.this.mc.getEntityRenderDispatcher().getRenderer(MeteorClient.mc.player)).getModel();
+        private final PlayerEntityModel modelPlayer = (PlayerEntityModel) ((net.minecraft.client.render.entity.PlayerEntityRenderer) DesyncESP.this.mc.getEntityRenderDispatcher().getRenderer(DesyncESP.this.mc.player)).getModel();
 
         public Model() {
             this.modelPlayer.getHead().scale(new Vector3f(-0.3F, -0.3F, -0.3F));

@@ -142,8 +142,7 @@ public abstract class MixinInGameHud {
                 }
 
                 int finalJ = j;
-                context.draw(
-                    () -> {
+                {
                         int length = sidebarEntries.length;
                         int m = scoreboardHud.getNewY() + length * this.getHeight() + this.getHeight() + 3;
                         int o = scoreboardHud.getNewX() + 3;
@@ -176,7 +175,7 @@ public abstract class MixinInGameHud {
                             FontRenderers.monsterrat_8.drawString(context.getMatrices(), sidebarEntryx.score(), p - sidebarEntryx.scoreWidth(), u);
                         }
                     }
-                );
+                }
             }
         }
     }

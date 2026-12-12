@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.font.FontRenderers;
 import dev.abstr3act.addon.modules.Lacrymira.HUDSetting;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
@@ -121,7 +120,7 @@ public class MainMenuScreen extends Screen {
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, background);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, background);
         Render2DEngine.renderTextureX(
             context.getMatrices(),
             -maxOffsetX + offsetX,
@@ -136,7 +135,7 @@ public class MainMenuScreen extends Screen {
             ((HUDSetting.bg) hudSetting.background.get()).getHeight()
         );
         Identifier foreground = Identifier.of("acid", "gui/lg_3.png");
-        RenderSystem.setShaderTexture(0, foreground);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, foreground);
         Render2DEngine.renderTextureA(
             context.getMatrices(), halfOfWidth - 115.0F - 37.5F, halfOfHeight - 170.0F + 30.0F, 300.0, 70.0, 0.0F, 0.0F, 600.0, 140.0, 600.0, 140.0
         );

@@ -117,7 +117,7 @@ public abstract class MixinSplashOverlay {
 
             this.reloadCompleteTime = Util.getMeasuringTimeMs();
             if (mc.currentScreen != null) {
-                mc.currentScreen.init(mc, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
+                mc.currentScreen.init(mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
             }
         }
     }

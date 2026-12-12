@@ -3,12 +3,13 @@ package dev.abstr3act.addon.utils;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.render.BuiltBuffer;
-import net.minecraft.client.render.VertexFormats;
+import com.mojang.blaze3d.vertex.VertexFormats;
 import net.minecraft.client.texture.AbstractTexture;
 import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
@@ -58,20 +59,24 @@ public final class RenderStateCompat {
         GpuBuffer vertexBuffer = RenderSystem.getDevice().createBuffer(
             () -> "acid-legacy-vertex-buffer", GpuBuffer.USAGE_VERTEX, builtBuffer.getBuffer()
         );
-        RenderSystem.ShapeIndexBuffer sequential = RenderSystem.getSequentialBuffer(parameters.mode());
+        var sequential = RenderSystem.getSequentialBuffer(parameters.mode());
         GpuBuffer indexBuffer = sequential.getIndexBuffer(parameters.indexCount());
         Framebuffer framebuffer = MinecraftClient.getInstance().getFramebuffer();
+        var colorAttachment = RenderSystem.outputColorTextureOverride != null
+            ? RenderSystem.outputColorTextureOverride : framebuffer.getColorAttachmentView();
+        var depthAttachment = RenderSystem.outputDepthTextureOverride != null
+            ? RenderSystem.outputDepthTextureOverride : framebuffer.getDepthAttachmentView();
 
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
             () -> "acid-legacy-buffer-draw",
-            framebuffer.getColorAttachmentView(),
+            colorAttachment,
             OptionalInt.empty(),
-            framebuffer.getDepthAttachmentView(),
+            depthAttachment,
             OptionalDouble.empty()
         )) {
             pass.setPipeline(pipeline);
             RenderSystem.bindDefaultUniforms(pass);
-            pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(
+            pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().write(
                 RenderSystem.getModelViewMatrix(), SHADER_COLOR, new Vector3f(), new Matrix4f()
             ));
             pass.setVertexBuffer(0, vertexBuffer);
@@ -93,8 +98,8 @@ public final class RenderStateCompat {
         }
     }
 
-    private static RenderPipeline compatiblePipeline(net.minecraft.client.render.VertexFormat format,
-                                                      net.minecraft.client.render.VertexFormat.DrawMode mode) {
+    private static RenderPipeline compatiblePipeline(com.mojang.blaze3d.vertex.VertexFormat format,
+                                                      com.mojang.blaze3d.vertex.VertexFormat.DrawMode mode) {
         RenderPipeline base = requestedPipeline;
         if (base == null || !base.getVertexFormat().equals(format)) {
             base = format.equals(VertexFormats.POSITION_TEXTURE_COLOR)

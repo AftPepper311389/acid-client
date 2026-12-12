@@ -46,13 +46,13 @@ public abstract class MixinGameRenderer {
             RenderSystem.getModelViewStack().pushMatrix().mul(matrixStack.peek().getPositionMatrix());
             matrixStack.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
             matrixStack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(camera.getYaw() + 180.0F));
-            RenderSystem.applyModelViewMatrix();
-            Render3DEngine.lastProjMat.set(RenderSystem.getProjectionMatrix());
+            
+            Render3DEngine.lastProjMat.set(MeteorClient.mc.gameRenderer.getBasicProjectionMatrix(MeteorClient.mc.options.getFov().getValue()));
             Render3DEngine.lastModMat.set(RenderSystem.getModelViewMatrix());
             Render3DEngine.lastWorldSpaceMatrix.set(matrixStack.peek().getPositionMatrix());
             Render3DEngine.onRender3D(matrixStack);
             RenderSystem.getModelViewStack().popMatrix();
-            RenderSystem.applyModelViewMatrix();
+            
         }
     }
 }
