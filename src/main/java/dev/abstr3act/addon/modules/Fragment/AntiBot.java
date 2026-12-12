@@ -162,7 +162,7 @@ public class AntiBot extends LacrymiraModule {
 
     private boolean isFullyArmored(PlayerEntity entity) {
         for (int i = 0; i <= 3; i++) {
-            ItemStack stack = entity.getInventory().getArmorStack(i);
+            ItemStack stack = dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, i);
             if (stack.isEmpty() || !stack.hasEnchantments()) {
                 return false;
             }
