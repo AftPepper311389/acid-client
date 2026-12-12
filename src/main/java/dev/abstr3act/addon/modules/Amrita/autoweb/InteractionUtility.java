@@ -118,7 +118,7 @@ public final class InteractionUtility {
         boolean returnSlot,
         boolean ignoreEntities
     ) {
-        int prevItem = MeteorClient.mc.player.getInventory().selectedSlot;
+        int prevItem = MeteorClient.mc.player.getInventory().getSelectedSlot();
         if (slot != -1) {
             InventoryUtility.switchTo(slot);
             boolean result = placeBlock(bp, rotate, interact, mode, ignoreEntities);
@@ -142,7 +142,7 @@ public final class InteractionUtility {
         boolean returnSlot,
         boolean ignoreEntities
     ) {
-        int prevItem = MeteorClient.mc.player.getInventory().selectedSlot;
+        int prevItem = MeteorClient.mc.player.getInventory().getSelectedSlot();
         invResult.switchTo();
         boolean result = placeBlock(bp, rotate, interact, mode, ignoreEntities);
         if (returnSlot) {
