@@ -202,7 +202,7 @@ public class ServerCrasher extends CompassionModule {
                     this.j++;
                 } else {
                     ScreenHandler sh = this.mc.player.currentScreenHandler;
-                    ClickSlotC2SPacket p = new ClickSlotC2SPacket(
+                    ClickSlotC2SPacket p = dev.abstr3act.addon.utils.ClickSlotCompat.create(this.mc, 
                         sh.syncId,
                         sh.getRevision(),
                         36,

@@ -35,7 +35,7 @@ public class PaperDupe extends AbnormallyModule {
                     .player
                     .networkHandler
                     .sendPacket(
-                        new ClickSlotC2SPacket(
+                        dev.abstr3act.addon.utils.ClickSlotCompat.create(this.mc, 
                             this.mc.player.currentScreenHandler.syncId,
                             this.mc.player.currentScreenHandler.getRevision(),
                             i,

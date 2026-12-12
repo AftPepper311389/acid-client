@@ -88,7 +88,7 @@ public class TridentDupe extends SeraphimModule {
             Int2ObjectMap<ItemStack> modifiedStacks = new Int2ObjectOpenHashMap();
             modifiedStacks.put(3, this.mc.player.getInventory().getStack(this.mc.player.getInventory().getSelectedSlot()));
             modifiedStacks.put(36, this.mc.player.getInventory().getStack(this.mc.player.getInventory().getSelectedSlot()));
-            new ClickSlotC2SPacket(0, 15, 0, 0, SlotActionType.SWAP, new ItemStack(Items.AIR), modifiedStacks);
+            dev.abstr3act.addon.utils.ClickSlotCompat.create(this.mc, 0, 15, 0, 0, SlotActionType.SWAP, new ItemStack(Items.AIR), modifiedStacks);
             this.scheduledTasks.clear();
             this.dupe();
         }
