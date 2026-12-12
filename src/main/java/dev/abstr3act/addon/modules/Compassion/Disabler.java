@@ -220,7 +220,7 @@ public class Disabler extends CompassionModule {
                 this.mc
                     .player
                     .networkHandler
-                    .sendPacket(new PositionAndOnGround(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ, this.mc.player.isOnGround()));
+                    .sendPacket(new PositionAndOnGround(new net.minecraft.util.math.Vec3d(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ), this.mc.player.isOnGround()));
             }
 
             event.cancel();
@@ -255,7 +255,7 @@ public class Disabler extends CompassionModule {
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ, this.mc.player.isOnGround()));
+                                .sendPacket(new PositionAndOnGround(new net.minecraft.util.math.Vec3d(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ), this.mc.player.isOnGround()));
                         }
                     case MC1_16:
                         if (BlockUtil.isSafeBlock(BlockPos.ofFloored(packetVec))) {
