@@ -1,7 +1,7 @@
 package dev.abstr3act.addon.utils.render.shaders.satin.api.managed;
 
 import dev.abstr3act.addon.utils.render.shaders.satin.impl.ReloadableShaderEffectManager;
-import net.minecraft.client.render.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.util.Identifier;
 
 import java.util.function.Consumer;
