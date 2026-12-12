@@ -40,7 +40,7 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
         cancellable = true
     )
     public void test(EntityVelocityUpdateS2CPacket packet, CallbackInfo ci) {
-        NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client);
+        NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client.getPacketApplyBatcher());
         Entity entity = this.world.getEntityById(packet.getEntityId());
         if (entity != null && entity == MinecraftClient.getInstance().player) {
             EntityVelocityUpdateEvent event = new EntityVelocityUpdateEvent();
@@ -60,7 +60,7 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
     public void onPlayerPositionLook(PlayerPositionLookS2CPacket packet, CallbackInfo ci) {
         if (MoveFix.INSTANCE.isActive()) {
             ci.cancel();
-            NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client);
+            NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client.getPacketApplyBatcher());
             PlayerEntity playerEntity = this.client.player;
             Vec3d vec3d = playerEntity.getVelocity();
             boolean bl = packet.relatives().contains(PositionFlag.X);
@@ -70,12 +70,12 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
             double e;
             if (bl) {
                 d = vec3d.getX();
-                e = playerEntity.getX() + packet.getX();
-                playerEntity.lastRenderX = playerEntity.lastRenderX + packet.getX();
-                playerEntity.lastX = playerEntity.lastX + packet.getX();
+                e = playerEntity.getX() + packet.change().position().x;
+                playerEntity.lastRenderX = playerEntity.lastRenderX + packet.change().position().x;
+                playerEntity.lastX = playerEntity.lastX + packet.change().position().x;
             } else {
                 d = 0.0;
-                e = packet.getX();
+                e = packet.change().position().x;
                 playerEntity.lastRenderX = e;
                 playerEntity.lastX = e;
             }
@@ -84,12 +84,12 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
             double g;
             if (bl2) {
                 f = vec3d.getY();
-                g = playerEntity.getY() + packet.getY();
-                playerEntity.lastRenderY = playerEntity.lastRenderY + packet.getY();
-                playerEntity.lastY = playerEntity.lastY + packet.getY();
+                g = playerEntity.getY() + packet.change().position().y;
+                playerEntity.lastRenderY = playerEntity.lastRenderY + packet.change().position().y;
+                playerEntity.lastY = playerEntity.lastY + packet.change().position().y;
             } else {
                 f = 0.0;
-                g = packet.getY();
+                g = packet.change().position().y;
                 playerEntity.lastRenderY = g;
                 playerEntity.lastY = g;
             }
@@ -98,12 +98,12 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
             double i;
             if (bl3) {
                 h = vec3d.getZ();
-                i = playerEntity.getZ() + packet.getZ();
-                playerEntity.lastRenderZ = playerEntity.lastRenderZ + packet.getZ();
-                playerEntity.lastZ = playerEntity.lastZ + packet.getZ();
+                i = playerEntity.getZ() + packet.change().position().z;
+                playerEntity.lastRenderZ = playerEntity.lastRenderZ + packet.change().position().z;
+                playerEntity.lastZ = playerEntity.lastZ + packet.change().position().z;
             } else {
                 h = 0.0;
-                i = packet.getZ();
+                i = packet.change().position().z;
                 playerEntity.lastRenderZ = i;
                 playerEntity.lastZ = i;
             }
@@ -111,8 +111,8 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
             playerEntity.setPosition(e, g, i);
             playerEntity.setVelocity(d, f, h);
             if (MoveFix.INSTANCE.rotate.get()) {
-                float j = packet.getYaw();
-                float k = packet.getPitch();
+                float j = packet.change().yaw();
+                float k = packet.change().pitch();
                 if (packet.relatives().contains(PositionFlag.X_ROT)) {
                     playerEntity.setPitch(playerEntity.getPitch() + k);
                     playerEntity.lastPitch += k;
@@ -132,8 +132,8 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
                 this.connection.send(new TeleportConfirmC2SPacket(packet.teleportId()));
                 this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), playerEntity.getYaw(), playerEntity.getPitch(), false, false));
             } else if (MoveFix.INSTANCE.applyYaw.get()) {
-                float jx = packet.getYaw();
-                float kx = packet.getPitch();
+                float jx = packet.change().yaw();
+                float kx = packet.change().pitch();
                 if (packet.relatives().contains(PositionFlag.X_ROT)) {
                     kx += Compassion.ROTATION.lastYaw;
                 }

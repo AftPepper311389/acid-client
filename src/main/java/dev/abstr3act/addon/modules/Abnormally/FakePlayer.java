@@ -213,7 +213,7 @@ public class FakePlayer extends AbnormallyModule {
 
     public void onDeactivate() {
         if (this.fakePlayer != null) {
-            this.fakePlayer.kill();
+            this.fakePlayer.setRemoved(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
             this.fakePlayer.setRemoved(RemovalReason.KILLED);
             this.fakePlayer.onRemoved();
             this.fakePlayer = null;

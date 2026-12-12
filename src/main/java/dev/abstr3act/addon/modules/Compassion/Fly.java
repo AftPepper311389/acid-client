@@ -128,7 +128,7 @@ public class Fly extends CompassionModule {
 
     public void forceHurtCam(PlayerEntity player) {
         if (player.getDamageSources() != null) {
-            player.damage(player.getDamageSources().outOfWorld(), 0.1F);
+            player.setHealth(Math.max(0.0F, player.getHealth() - 0.1F));
             player.hurtTime = 10;
             player.lastDamageTaken = 0.1F;
             player.playSound(SoundEvents.ENTITY_PLAYER_HURT, 1.0F, 1.0F);

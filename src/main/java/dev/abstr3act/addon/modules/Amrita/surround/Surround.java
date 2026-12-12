@@ -408,7 +408,7 @@ public final class Surround extends AmritaModule {
             this.sendPacket(new HandSwingC2SPacket(Hand.MAIN_HAND));
             this.attackTimer.reset();
             if (this.remove.get()) {
-                entity.kill();
+                entity.setRemoved(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                 entity.setRemoved(RemovalReason.KILLED);
                 entity.onRemoved();
             }
