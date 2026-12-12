@@ -28,6 +28,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Download official Meteor Client 1.21.11 build 86
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p libs
+          curl --fail --location --retry 3 \
+            "https://meteorclient.com/api/download?version=1.21.11" \
+            --output libs/meteor-client.jar
+          test -s libs/meteor-client.jar
+          jar tf libs/meteor-client.jar >/dev/null
+          unzip -p libs/meteor-client.jar fabric.mod.json | tee /tmp/meteor-fabric.mod.json
+          grep -q '"id"[[:space:]]*:[[:space:]]*"meteor-client"' /tmp/meteor-fabric.mod.json
+          grep -q '1.21.11' /tmp/meteor-fabric.mod.json
+
       - name: Build remapped Fabric mod
         run: bash ./gradlew --no-daemon clean build
 
@@ -42,12 +56,12 @@ jobs:
             exit 1
           fi
           for jar in "${jars[@]}"; do
-            if jar tf "$jar" | grep -Eiq '\.(exe|dll|so|dylib)$'; then
+            if jar tf "$jar" | grep -Eiq '\\.(exe|dll|so|dylib)$'; then
               echo "Native executable/library detected in $jar"
               exit 1
             fi
           done
-          printf '%s\n' "${jars[@]}"
+          printf '%s\\n' "${jars[@]}"
 
       - name: Upload runnable mod JAR
         uses: actions/upload-artifact@v4
