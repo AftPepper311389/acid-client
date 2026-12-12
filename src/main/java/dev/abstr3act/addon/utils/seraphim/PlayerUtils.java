@@ -238,9 +238,9 @@ public final class PlayerUtils {
     }
 
     public static boolean isValidWeaknessItem(ItemStack itemStack) {
-        if (itemStack.getItem() instanceof ToolItem && !(itemStack.getItem() instanceof HoeItem)) {
-            ToolMaterial material = ((ToolItem) itemStack.getItem()).getMaterial();
-            return material == ToolMaterials.DIAMOND || material == ToolMaterials.NETHERITE;
+        String itemId = net.minecraft.registry.Registries.ITEM.getId(itemStack.getItem()).getPath();
+        if (itemStack.contains(net.minecraft.component.DataComponentTypes.TOOL) && !itemStack.isIn(net.minecraft.registry.tag.ItemTags.HOES)) {
+            return itemId.startsWith("diamond_") || itemId.startsWith("netherite_");
         } else {
             return false;
         }
@@ -264,7 +264,7 @@ public final class PlayerUtils {
             return false;
         } else {
             ItemStack item = player().getStackInHand(hand);
-            return item != null && item.getTranslationKey().toLowerCase().contains(contains.toLowerCase());
+            return item != null && net.minecraft.registry.Registries.ITEM.getId(item.getItem()).getPath().toLowerCase().contains(contains.toLowerCase());
         }
     }
 
@@ -273,12 +273,12 @@ public final class PlayerUtils {
             return false;
         } else {
             ItemStack item = player().getInventory().getStack(slot);
-            return item != null && item.getTranslationKey().toLowerCase().contains(contains.toLowerCase());
+            return item != null && net.minecraft.registry.Registries.ITEM.getId(item.getItem()).getPath().toLowerCase().contains(contains.toLowerCase());
         }
     }
 
     public static boolean nameContains(String contains, ItemStack itemStack) {
-        return invalid() ? false : itemStack != null && itemStack.getTranslationKey().toLowerCase().contains(contains.toLowerCase());
+        return invalid() ? false : itemStack != null && net.minecraft.registry.Registries.ITEM.getId(itemStack.getItem()).getPath().toLowerCase().contains(contains.toLowerCase());
     }
 
     public static boolean runOnNearestBlock(double range, Predicate<BlockState> filter, BiConsumer<BlockPos, BlockState> function) {
