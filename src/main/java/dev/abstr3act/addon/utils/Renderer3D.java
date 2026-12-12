@@ -1,7 +1,6 @@
 package dev.abstr3act.addon.utils;
 
 import meteordevelopment.meteorclient.renderer.*;
-import meteordevelopment.meteorclient.renderer.Mesh.Attrib;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.world.Dir;
 import net.minecraft.client.util.math.MatrixStack;
@@ -11,8 +10,8 @@ import net.minecraft.util.math.Vec3d;
 import org.jetbrains.annotations.NotNull;
 
 public class Renderer3D {
-    public static final Mesh lines = new ShaderMesh(Shaders.POS_COLOR, DrawMode.Lines, new Attrib[]{Attrib.Vec3, Attrib.Color});
-    public final Mesh triangles = new ShaderMesh(Shaders.POS_COLOR, DrawMode.Triangles, new Attrib[]{Attrib.Vec3, Attrib.Color});
+    public static final CompatMeshBuilder lines = new CompatMeshBuilder(MeteorRenderPipelines.WORLD_COLORED_LINES);
+    public final CompatMeshBuilder triangles = new CompatMeshBuilder(MeteorRenderPipelines.WORLD_COLORED);
 
     public static void line(double x1, double y1, double z1, double x2, double y2, double z2, Color color1, Color color2) {
         lines.line(lines.vec3(x1, y1, z1).color(color1).next(), lines.vec3(x2, y2, z2).color(color2).next());
