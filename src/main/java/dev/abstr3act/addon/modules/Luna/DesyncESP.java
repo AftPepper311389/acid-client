@@ -92,13 +92,13 @@ public final class DesyncESP extends AbnormallyModule {
                     RenderSystem.blendFuncSeparate(770, 771, 0, 1);
                     double x = this.mc.player.prevX
                         + (this.mc.player.getX() - this.mc.player.prevX) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        - this.mc.getEntityRenderDispatcher().camera.getPos().getX();
+                        - this.mc.getEntityRenderDispatcher().camera.getEntityPos().getX();
                     double y = this.mc.player.prevY
                         + (this.mc.player.getY() - this.mc.player.prevY) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        - this.mc.getEntityRenderDispatcher().camera.getPos().getY();
+                        - this.mc.getEntityRenderDispatcher().camera.getEntityPos().getY();
                     double z = this.mc.player.prevZ
                         + (this.mc.player.getZ() - this.mc.player.prevZ) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        - this.mc.getEntityRenderDispatcher().camera.getPos().getZ();
+                        - this.mc.getEntityRenderDispatcher().camera.getEntityPos().getZ();
                     float bodyYaw = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevRenderYawOffset()
                         + (RotateManager.getRenderYawOffset() - RotateManager.getPrevRenderYawOffset()) * this.mc.getRenderTickCounter().getTickDelta(true)

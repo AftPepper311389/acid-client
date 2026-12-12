@@ -102,7 +102,7 @@ public class MissHelper extends AbnormallyModule {
     }
 
     public void doAttack(double vclip, Entity entity, boolean first) {
-        Vec3d pos = this.mc.player.getPos();
+        Vec3d pos = this.mc.player.getEntityPos();
         TPUtil.doTp(pos.x, pos.y, pos.z, pos.x, pos.y + vclip, pos.z, (this.movedistance.get()).intValue(), false);
         TPUtil.doTp(pos.x, pos.y, pos.z, pos.x, pos.y + this.fallDistance.get(), pos.z, (this.movedistance.get()).intValue(), false);
 

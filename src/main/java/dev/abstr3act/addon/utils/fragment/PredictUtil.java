@@ -43,7 +43,7 @@ public class PredictUtil {
                     simulatedPlayer.input.movementForward = player.input.movementForward;
                     simulatedPlayer.input.movementSideways = player.input.movementSideways;
                     simulatedPlayer.tickMovement();
-                    positions.add(simulatedPlayer.getPos());
+                    positions.add(simulatedPlayer.getEntityPos());
                 }
 
                 predicting = false;

@@ -260,7 +260,7 @@ public class PlayerManager {
 
     public boolean isInWeb() {
         Box pBox = MeteorClient.mc.player.getBoundingBox();
-        BlockPos pBlockPos = BlockPos.ofFloored(MeteorClient.mc.player.getPos());
+        BlockPos pBlockPos = BlockPos.ofFloored(MeteorClient.mc.player.getEntityPos());
 
         for (int x = pBlockPos.getX() - 2; x <= pBlockPos.getX() + 2; x++) {
             for (int y = pBlockPos.getY() - 1; y <= pBlockPos.getY() + 4; y++) {
