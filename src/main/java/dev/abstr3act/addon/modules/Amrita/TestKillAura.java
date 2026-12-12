@@ -640,7 +640,7 @@ public class TestKillAura extends AmritaModule {
 
     private void resetPacketUnblocking() {
         if (this.wasPacketBlocking) {
-            int oldSlot = this.mc.player.getInventory().selectedSlot;
+            int oldSlot = this.mc.player.getInventory().getSelectedSlot();
             if (oldSlot == 0) {
                 PacketUtil.sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot + 1));
                 PacketUtil.sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot));
