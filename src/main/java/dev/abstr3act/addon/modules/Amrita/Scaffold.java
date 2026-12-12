@@ -494,9 +494,9 @@ public class Scaffold extends AmritaModule {
             if (this.mc.player.getOffHandStack().getItem() instanceof BlockItem bi && !bi.getBlock().getDefaultState().isReplaceable()) {
                 return -2;
             } else if (this.mc.player.getMainHandStack().getItem() instanceof BlockItem bi && !bi.getBlock().getDefaultState().isReplaceable()) {
-                return this.mc.player.getInventory().selectedSlot;
+                return this.mc.player.getInventory().getSelectedSlot();
             } else {
-                int prevSlot = this.mc.player.getInventory().selectedSlot;
+                int prevSlot = this.mc.player.getInventory().getSelectedSlot();
                 SearchInvResult hotbarResult = InventoryUtility.findInHotBar(
                     i -> i.getItem() instanceof BlockItem bi && !bi.getBlock().getDefaultState().isReplaceable()
                 );
@@ -515,7 +515,7 @@ public class Scaffold extends AmritaModule {
                                 this.mc
                                     .interactionManager
                                     .clickSlot(
-                                        this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player
+                                        this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player
                                     );
                                 this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                             }
@@ -538,7 +538,7 @@ public class Scaffold extends AmritaModule {
                 case Inventory:
                     this.mc
                         .interactionManager
-                        .clickSlot(this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player);
+                        .clickSlot(this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player);
                     this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
             }
         }
