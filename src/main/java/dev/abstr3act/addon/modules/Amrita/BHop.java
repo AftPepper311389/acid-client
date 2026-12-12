@@ -27,8 +27,8 @@ public class BHop extends AmritaModule {
     }
 
     private void applyBHop(ClientPlayerEntity player) {
-        boolean isMoving = player.input.pressingForward || player.input.pressingBack || player.input.pressingLeft || player.input.pressingRight;
-        if (player.isOnGround() && player.input.pressingForward) {
+        boolean isMoving = player.input.playerInput.forward() || player.input.playerInput.backward() || player.input.playerInput.left() || player.input.playerInput.right();
+        if (player.isOnGround() && player.input.playerInput.forward()) {
             player.jump();
         }
 
@@ -42,19 +42,19 @@ public class BHop extends AmritaModule {
         double speed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
         double moveX = 0.0;
         double moveZ = 0.0;
-        if (this.mc.player.input.pressingForward) {
+        if (this.mc.player.input.playerInput.forward()) {
             moveZ++;
         }
 
-        if (this.mc.player.input.pressingBack) {
+        if (this.mc.player.input.playerInput.backward()) {
             moveZ--;
         }
 
-        if (this.mc.player.input.pressingLeft) {
+        if (this.mc.player.input.playerInput.left()) {
             moveX--;
         }
 
-        if (this.mc.player.input.pressingRight) {
+        if (this.mc.player.input.playerInput.right()) {
             moveX++;
         }
 
