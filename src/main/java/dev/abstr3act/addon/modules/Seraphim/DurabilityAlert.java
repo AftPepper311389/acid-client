@@ -110,9 +110,8 @@ public class DurabilityAlert extends SeraphimModule {
                     new Color(16728128).getRGB()
                 );
             Color c1 = new Color(16733268);
-            RenderSystem.setShaderColor(c1.getRed() / 255.0F, c1.getGreen() / 255.0F, c1.getBlue() / 255.0F, 1.0F);
             context.drawContext
-                .drawTexture(
+                .drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED,
                     this.ICON,
                     (int) (this.mc.getWindow().getScaledWidth() / 2.0F - 40.0F) + this.offsetX.get(),
                     (int) (this.mc.getWindow().getScaledHeight() / 3.0F - 120.0F) + this.offsetY.get(),
@@ -120,12 +119,8 @@ public class DurabilityAlert extends SeraphimModule {
                     80,
                     0.0F,
                     0.0F,
-                    80,
-                    80,
-                    80,
-                    80
-                );
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    80, 80, 80, 80, c1.getRGB());
+            
         }
     }
 }

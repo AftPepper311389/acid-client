@@ -159,6 +159,8 @@ public class DripStoneESP extends AmritaModule {
         }
     }
 
+    public static float calculateDamage(double fallDistance, boolean hasHelmet) { return calculateDamage((float) fallDistance, hasHelmet); }
+
     public static float calculateDamage(float fallDistance, boolean hasHelmet) {
         if (fallDistance <= 2.0F) {
             return 0.0F;

@@ -318,7 +318,7 @@ public class Disabler extends CompassionModule {
     @EventHandler
     private void onTick(Post event) {
         if (this.cancelFallFlying.get() && ((Mode) this.mode.get()).equals(Mode.Vanilla)) {
-            this.mc.player.stopFallFlying();
+            this.mc.player.setGliding(false);
         }
 
         if (((Mode) this.mode.get()).equals(Mode.OldVulcanScaffold)

@@ -193,7 +193,7 @@ public class Fly extends CompassionModule {
         }
 
         if (((Mode) this.mode.get()).equals(Mode.VulcanElytra)) {
-            this.mc.player.stopFallFlying();
+            this.mc.player.setGliding(false);
             FindItemResult r = InvUtils.find(new Item[]{Items.ELYTRA});
             if (r.found()) {
                 if (this.t1 < this.swapDelay.get()) {

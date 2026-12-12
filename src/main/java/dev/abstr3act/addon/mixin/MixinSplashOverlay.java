@@ -96,15 +96,13 @@ public abstract class MixinSplashOverlay {
         int p = (int) (context.getScaledWindowHeight() * 0.5);
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderColor(0.1F, 0.1F, 0.1F, h);
-        context.drawTexture(LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, h);
+        context.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70, new Color(0.1F, 0.1F, 0.1F, h).getRGB());
         Render2DEngine.addWindow(context.getMatrices(), var20 - 150, p - 35, var20 - 150 + 300.0F * this.progress, p + 35, 1.0);
-        context.drawTexture(LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70);
+        context.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70, new Color(1.0F, 1.0F, 1.0F, h).getRGB());
         Render2DEngine.popWindow();
         float t = this.reload.getProgress();
         this.progress = MathHelper.clamp(this.progress * 0.95F + t * 0.050000012F, 0.0F, 1.0F);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         if (f >= 2.0F) {
