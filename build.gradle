@@ -20,11 +20,10 @@ loom {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    // Minecraft 1.21.11 is the final obfuscated release; use Mojang official mappings.
-    mappings loom.officialMojangMappings()
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    // Loom remaps Meteor and Fabric API into the selected Mojang namespace.
+    // Loom remaps Meteor and Fabric API into the selected Yarn namespace.
     modImplementation "meteordevelopment:meteor-client:${project.minecraft_version}-SNAPSHOT"
     implementation "meteordevelopment:orbit:0.2.4"
     implementation "meteordevelopment:starscript:0.2.2"
@@ -35,15 +34,6 @@ dependencies {
     implementation("org.json:json:20250107")
     implementation("org.apache.clerezza.ext:org.json.simple:0.4")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-}
-
-// CI migrates the complete original source tree from Yarn to Mojang names before compilation.
-sourceSets {
-    main {
-        java {
-            setSrcDirs(["src/migrated/java"])
-        }
-    }
 }
 
 tasks.processResources {
