@@ -367,7 +367,7 @@ public final class TriggerBot extends CompassionModule {
     }
 
     private int getAxeItem() {
-        int slotA = this.mc.player.getInventory().selectedSlot;
+        int slotA = this.mc.player.getInventory().getSelectedSlot();
 
         for (int i = 0; i < 9; i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
