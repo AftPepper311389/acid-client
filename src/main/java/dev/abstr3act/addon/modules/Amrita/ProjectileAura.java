@@ -342,7 +342,7 @@ public final class ProjectileAura extends AmritaModule {
 
     private Vec3d getResolvedPos(@NotNull Entity pl) {
         return new Vec3d(
-            pl.getX() + (pl.getX() - pl.prevX) * this.predict.get(), pl.getY(), pl.getZ() + (pl.getZ() - pl.prevZ) * this.predict.get()
+            pl.getX() + (pl.getX() - pl.lastX) * this.predict.get(), pl.getY(), pl.getZ() + (pl.getZ() - pl.lastZ) * this.predict.get()
         );
     }
 }
