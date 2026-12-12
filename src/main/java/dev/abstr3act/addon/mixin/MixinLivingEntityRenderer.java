@@ -44,17 +44,17 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
                 this.originalHeadYaw = livingEntity.headYaw;
                 this.originalBodyYaw = livingEntity.bodyYaw;
                 this.originalPitch = livingEntity.getPitch();
-                this.originalPrevYaw = livingEntity.prevYaw;
+                this.originalPrevYaw = livingEntity.lastYaw;
                 this.originalPrevHeadYaw = livingEntity.prevHeadYaw;
                 this.originalPrevBodyYaw = livingEntity.prevBodyYaw;
                 livingEntity.setYaw(RotationManager.getRenderYawOffset());
                 livingEntity.headYaw = RotationManager.getRotationYawHead();
                 livingEntity.bodyYaw = RotationManager.getRenderYawOffset();
                 livingEntity.setPitch(RotationManager.getRenderPitch());
-                livingEntity.prevYaw = RotationManager.getPrevRenderYawOffset();
+                livingEntity.lastYaw = RotationManager.getPrevRenderYawOffset();
                 livingEntity.prevHeadYaw = RotationManager.getPrevRotationYawHead();
                 livingEntity.prevBodyYaw = RotationManager.getPrevRenderYawOffset();
-                livingEntity.prevPitch = RotationManager.getPrevPitch();
+                livingEntity.lastPitch = RotationManager.getPrevPitch();
             }
 
             this.lastEntity = livingEntity;
@@ -74,10 +74,10 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
             livingEntity.headYaw = this.originalHeadYaw;
             livingEntity.bodyYaw = this.originalBodyYaw;
             livingEntity.setPitch(this.originalPitch);
-            livingEntity.prevYaw = this.originalPrevYaw;
+            livingEntity.lastYaw = this.originalPrevYaw;
             livingEntity.prevHeadYaw = this.originalPrevHeadYaw;
             livingEntity.prevBodyYaw = this.originalPrevBodyYaw;
-            livingEntity.prevPitch = this.originalPitch;
+            livingEntity.lastPitch = this.originalPitch;
         }
     }
 }
