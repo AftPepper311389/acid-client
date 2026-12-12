@@ -221,8 +221,8 @@ public class FakeLag extends AmritaModule {
                         return false;
                     } else {
                         boolean intersects = entities.stream().anyMatch(entity -> entity.getBoundingBox().intersects(playerBox));
-                        double serverDistance = entities.stream().mapToDouble(entity -> entity.getPos().distanceTo(firstPosition.getVec())).min().orElse(Double.MAX_VALUE);
-                        double clientDistance = entities.stream().mapToDouble(entity -> entity.getPos().distanceTo(this.mc.player.getPos())).min().orElse(Double.MAX_VALUE);
+                        double serverDistance = entities.stream().mapToDouble(entity -> entity.getEntityPos().distanceTo(firstPosition.getVec())).min().orElse(Double.MAX_VALUE);
+                        double clientDistance = entities.stream().mapToDouble(entity -> entity.getEntityPos().distanceTo(this.mc.player.getEntityPos())).min().orElse(Double.MAX_VALUE);
                         return serverDistance >= clientDistance && !intersects;
                     }
                 }

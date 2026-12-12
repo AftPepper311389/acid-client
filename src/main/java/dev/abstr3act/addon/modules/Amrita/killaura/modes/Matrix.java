@@ -152,7 +152,7 @@ public class Matrix extends KillAuraPlusMode {
 
     private void updateRotation(boolean attack, float rotationYawSpeed, float rotationPitchSpeed) {
         Vec3d vec = this.target
-            .getPos()
+            .getEntityPos()
             .add(
                 0.0,
                 MathHelper.clamp(

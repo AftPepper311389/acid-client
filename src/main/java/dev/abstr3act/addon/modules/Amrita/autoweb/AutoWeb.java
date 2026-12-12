@@ -288,7 +288,7 @@ public final class AutoWeb extends AmritaModule {
     private BlockPos getSequentialPos() {
         PlayerEntity target = TargetUtils.getPlayerTarget((this.range.get()).intValue(), (SortPriority) this.sort.get());
         if (target != null) {
-            BlockPos targetBp = BlockPos.ofFloored(target.getPos());
+            BlockPos targetBp = BlockPos.ofFloored(target.getEntityPos());
             ArrayList<BlockPos> positions = new ArrayList<>();
             if (this.leggs.get()) {
                 positions.add(targetBp);
