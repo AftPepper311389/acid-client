@@ -22,9 +22,9 @@ public class PredictUtils {
             return null;
         } else {
             Vec3d posVec = new Vec3d(entity.getX(), entity.getY(), entity.getZ());
-            double motionX = entity.getX() - entity.prevX;
-            double motionY = entity.getY() - entity.prevY;
-            double motionZ = entity.getZ() - entity.prevZ;
+            double motionX = entity.getX() - entity.lastX;
+            double motionY = entity.getY() - entity.lastY;
+            double motionZ = entity.getZ() - entity.lastZ;
             if (entity == MeteorClient.mc.player) {
                 motionY = 0.0;
             }
@@ -77,9 +77,9 @@ public class PredictUtils {
         };
         copyEntity.setPosition(posVec);
         copyEntity.setHealth(original.getHealth());
-        copyEntity.prevX = original.prevX;
-        copyEntity.prevZ = original.prevZ;
-        copyEntity.prevY = original.prevY;
+        copyEntity.lastX = original.lastX;
+        copyEntity.lastZ = original.lastZ;
+        copyEntity.lastY = original.lastY;
         copyEntity.getInventory().clone(original.getInventory());
 
         for (StatusEffectInstance se : original.getStatusEffects()) {
