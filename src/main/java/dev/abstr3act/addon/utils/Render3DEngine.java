@@ -6,7 +6,7 @@ import dev.abstr3act.addon.utils.render.Render2DEngine;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.util.math.MatrixStack.Entry;
 import net.minecraft.entity.Entity;
@@ -38,7 +38,7 @@ public class Render3DEngine {
     public static void drawCircle3D(MatrixStack stack, Entity ent, float radius, int color, int points, boolean hudColor, int colorOffset) {
         setupRender();
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.Mode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         double x = ent.prevX
             + (ent.getX() - ent.prevX) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
@@ -70,7 +70,7 @@ public class Render3DEngine {
     public static void onRender3D(MatrixStack stack) {
         if (!FILLED_QUEUE.isEmpty() || !FADE_QUEUE.isEmpty() || !FILLED_SIDE_QUEUE.isEmpty()) {
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder bufferBuilder = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+            BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
             RenderSystem.disableDepthTest();
             setupRender();
             RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -88,7 +88,7 @@ public class Render3DEngine {
         if (!OUTLINE_QUEUE.isEmpty() || !OUTLINE_SIDE_QUEUE.isEmpty()) {
             setupRender();
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(DrawMode.LINES, VertexFormats.LINES);
+            BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.LINES, VertexFormats.LINES);
             RenderSystem.disableCull();
             RenderSystem.disableDepthTest();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
@@ -111,7 +111,7 @@ public class Render3DEngine {
             setupRender();
             RenderSystem.disableDepthTest();
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.LINES);
+            BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.DEBUG_LINES, VertexFormats.LINES);
             RenderSystem.disableCull();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
             DEBUG_LINE_QUEUE.forEach(
@@ -140,7 +140,7 @@ public class Render3DEngine {
         if (!LINE_QUEUE.isEmpty()) {
             setupRender();
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(DrawMode.LINES, VertexFormats.LINES);
+            BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.LINES, VertexFormats.LINES);
             RenderSystem.disableCull();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
             RenderSystem.lineWidth(2.0F);

@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.hud;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Receive;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
@@ -122,7 +121,7 @@ public class PopNotifier extends HudElement {
         }
 
         this.setSize(347.0 * this.girlScale.get(), 347.0 * this.girlScale.get());
-        RenderSystem.setShaderTexture(0, this.img);
+        var texture = MeteorClient.mc.getTextureManager().getTexture(this.img);
         Renderer2D.TEXTURE.begin();
         Renderer2D.TEXTURE
             .texQuad(
@@ -132,7 +131,7 @@ public class PopNotifier extends HudElement {
                 this.girlScale.get() * 347.0,
                 new Color(255, 255, 255, 255)
             );
-        Renderer2D.TEXTURE.render();
+        Renderer2D.TEXTURE.render(texture.getGlTextureView(), texture.getSampler());
     }
 
     @EventHandler

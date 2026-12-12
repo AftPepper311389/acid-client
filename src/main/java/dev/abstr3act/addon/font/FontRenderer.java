@@ -8,7 +8,7 @@ import it.unimi.dsi.fastutil.chars.Char2IntArrayMap;
 import it.unimi.dsi.fastutil.chars.Char2ObjectArrayMap;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
@@ -19,6 +19,8 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
+import org.joml.Matrix3x2fStack;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
@@ -294,7 +296,7 @@ public class FontRenderer implements Closeable, Global {
                 Identifier identifier = (Identifier) var44.next();
                 RenderSystem.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (DrawEntry object : objects) {
                     float xo = object.atX;
@@ -414,7 +416,7 @@ public class FontRenderer implements Closeable, Global {
                 Identifier identifier = (Identifier) var51.next();
                 RenderSystem.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (DrawEntry object : objects) {
                     float xo = object.atX;
@@ -672,4 +674,81 @@ public class FontRenderer implements Closeable, Global {
 
     record DrawEntry(float atX, float atY, float r, float g, float b, Glyph toDraw) {
     }
+
+    public void drawString(Matrix3x2fStack stack, String s, double x, double y, int color) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawString(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawString(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, r, g, b, a);
+    }
+
+    public void drawString(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a, boolean gradient, int offset) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, r, g, b, a, gradient, offset);
+    }
+
+    public void drawStringBlur(Matrix3x2fStack stack, String s, float x, float y, int color) {
+        drawStringBlur(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringBlur(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a, boolean gradient, int offset) {
+        drawStringBlur(MatrixStackCompat.from(stack), s, x, y, r, g, b, a, gradient, offset);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, String s, double x, double y, int color) {
+        drawCenteredString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawCenteredString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringFix(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringFix(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawString(Matrix3x2fStack stack, Text text, double x, double y) {
+        drawString(MatrixStackCompat.from(stack), text, x, y);
+    }
+
+    public void drawString(Matrix3x2fStack stack, Text text, int x, int y) {
+        drawString(MatrixStackCompat.from(stack), text, x, y);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, Text text, float x, float y) {
+        drawCenteredString(MatrixStackCompat.from(stack), text, x, y);
+    }
+
+    public void drawStringLeft(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringLeft(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringRight(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringRight(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringLeftHalf(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringLeftHalf(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringRightHalf(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringRightHalf(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a) {
+        drawCenteredString(MatrixStackCompat.from(stack), s, x, y, r, g, b, a);
+    }
+
+    public void drawGradientString(Matrix3x2fStack stack, String s, float x, float y, int offset) {
+        drawGradientString(MatrixStackCompat.from(stack), s, x, y, offset);
+    }
+
+    public void drawGradientCenteredString(Matrix3x2fStack matrices, String s, float x, float y, int i) {
+        drawGradientCenteredString(MatrixStackCompat.from(matrices), s, x, y, i);
+    }
+
 }

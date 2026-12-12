@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 public class TPUtil {
     public static void sendMovePacket(double x, double y, double z, boolean onGround) {
         ClientPlayNetworkHandler networkHandler = MeteorClient.mc.player.networkHandler;
-        networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround));
+        networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround, false));
     }
 
     public static void sendClientMovePacket(double x, double y, double z, boolean onGround) {
@@ -42,7 +42,7 @@ public class TPUtil {
 
     public static void sendMovePacket(Vec3d vec3d, boolean onGround) {
         ClientPlayNetworkHandler networkHandler = MeteorClient.mc.player.networkHandler;
-        networkHandler.sendPacket(new PositionAndOnGround(vec3d.x, vec3d.y, vec3d.z, onGround));
+        networkHandler.sendPacket(new PositionAndOnGround(vec3d.x, vec3d.y, vec3d.z, onGround, false));
     }
 
     public static final void send(@NotNull Packet<?> packet) {

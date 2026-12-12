@@ -1,7 +1,5 @@
 package dev.abstr3act.addon.utils.render;
 
-import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.modules.Compassion.BlurSetting;
 import dev.abstr3act.addon.utils.render.shaders.BlurProgram;
@@ -11,7 +9,7 @@ import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.client.util.math.MatrixStack;
@@ -21,6 +19,7 @@ import net.minecraft.util.math.RotationAxis;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
+import org.joml.Matrix3x2fStack;
 import org.joml.Quaternionf;
 import org.joml.Vector4f;
 import org.lwjgl.BufferUtils;
@@ -194,7 +193,7 @@ public class Render2DEngine {
         matrices.push();
         matrices.scale(scale, scale, 1.0F);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION);
+        BufferBuilder buffer = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION);
         setRectanglePoints(buffer, matrix, x, y, x + width, y + height);
         return buffer;
     }
@@ -271,7 +270,7 @@ public class Render2DEngine {
 
     public static void drawRect(MatrixStack matrices, float x, float y, float width, float height, Color c) {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         bufferBuilder.vertex(matrix, x, y + height, 0.0F).color(c.getRGB());
@@ -287,7 +286,7 @@ public class Render2DEngine {
     ) {
         Color c = new Color(color.r, color.g, color.b, color.a);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         bufferBuilder.vertex(matrix, (float) x, (float) (y + height), 0.0F).color(c.getRGB());
@@ -300,7 +299,7 @@ public class Render2DEngine {
 
     public static void horizontalGradient(MatrixStack matrices, float x1, float y1, float x2, float y2, Color startColor, Color endColor) {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         bufferBuilder.vertex(matrix, x1, y1, 0.0F).color(startColor.getRGB());
@@ -313,7 +312,7 @@ public class Render2DEngine {
 
     public static void verticalGradient(MatrixStack matrices, float left, float top, float right, float bottom, Color startColor, Color endColor) {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         bufferBuilder.vertex(matrix, left, top, 0.0F).color(startColor.getRGB());
@@ -754,7 +753,7 @@ public class Render2DEngine {
     public static void renderRoundedQuadInternal(
         Matrix4f matrix, float cr, float cg, float cb, float ca, double fromX, double fromY, double toX, double toY, double radius, double samples
     ) {
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
         double[][] map = new double[][]{
             {toX - radius, toY - radius, radius},
             {toX - radius, fromY + radius, radius},
@@ -808,7 +807,7 @@ public class Render2DEngine {
         double toY,
         double radC1
     ) {
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
         double[][] map = new double[][]{
             {toX - radC1, toY - radC1, radC1}, {toX - radC1, fromY + radC1, radC1}, {fromX + radC1, fromY + radC1, radC1}, {fromX + radC1, toY - radC1, radC1}
         };
@@ -852,7 +851,7 @@ public class Render2DEngine {
         Color rightTopColor
     ) {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         bufferBuilder.vertex(matrix, right, top, 0.0F).color(rightTopColor.getRGB());
@@ -969,7 +968,7 @@ public class Render2DEngine {
         if (shadowCache1.containsKey(identifier)) {
             shadowCache1.get(identifier).bind();
             setupRender();
-            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
+            RenderSystem.blendFunc(770, 1);
             renderGradientTexture(
                 matrices,
                 var18,
@@ -1027,7 +1026,7 @@ public class Render2DEngine {
         Color c4
     ) {
         RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         renderGradientTextureInternal(bufferBuilder, matrices, x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
     }
@@ -1050,7 +1049,7 @@ public class Render2DEngine {
         SettingColor c4
     ) {
         RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         renderGradientTextureInternal(bufferBuilder, matrices, x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
     }
@@ -1121,7 +1120,7 @@ public class Render2DEngine {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         setupRender();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
 
         for (int i = 0; i <= 20; i++) {
             float x2 = (float) (Math.sin(i * 56.548656F / 180.0F) * r);
@@ -1135,7 +1134,7 @@ public class Render2DEngine {
 
     public static void drawStar(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
+        RenderSystem.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, star);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
@@ -1144,7 +1143,7 @@ public class Render2DEngine {
 
     public static void drawHeart(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
+        RenderSystem.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, heart);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
@@ -1153,7 +1152,7 @@ public class Render2DEngine {
 
     public static void drawBloom(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
+        RenderSystem.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, firefly);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
@@ -1162,7 +1161,7 @@ public class Render2DEngine {
 
     public static void drawPure(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
+        RenderSystem.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, pure);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 114.0, 108.0, 114.0, 128108.0, c, c, c, c);
@@ -1171,7 +1170,7 @@ public class Render2DEngine {
 
     public static void drawBubble(MatrixStack matrices, float angle, float factor) {
         setupRender();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
+        RenderSystem.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, bubble);
         matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(angle));
         float scale = factor * 2.0F;
@@ -1350,7 +1349,7 @@ public class Render2DEngine {
         RenderSystem.texParameter(3553, 34046, (int) Math.min(16.0F, maxAniso));
         RenderSystem.texParameter(3553, 10241, 9987);
         RenderSystem.texParameter(3553, 10240, 9729);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE);
         bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
@@ -1381,7 +1380,7 @@ public class Render2DEngine {
         double z = 0.0;
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE);
         bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
@@ -1410,7 +1409,7 @@ public class Render2DEngine {
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(GameRenderer::getPositionTexProgram);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE);
         bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
@@ -1446,7 +1445,7 @@ public class Render2DEngine {
 
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE);
         bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
@@ -1501,4 +1500,189 @@ public class Render2DEngine {
             return x >= this.x && x <= this.x1 && y >= this.y && y <= this.y1;
         }
     }
+
+    public static void drawMainMenuShader(Matrix3x2fStack matrices, float x, float y, float width, float height) {
+        drawMainMenuShader(MatrixStackCompat.from(matrices), x, y, width, height);
+    }
+
+    public static void addWindow(Matrix3x2fStack stack, float x, float y, float x1, float y1, double animation_factor) {
+        addWindow(MatrixStackCompat.from(stack), x, y, x1, y1, animation_factor);
+    }
+
+    public static void addWindow(Matrix3x2fStack stack, Rectangle r1) {
+        addWindow(MatrixStackCompat.from(stack), r1);
+    }
+
+    public static void drawHudBase2(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color color, float blurStrenth, float blurOpacity, float animationFactor) {
+        drawHudBase2(MatrixStackCompat.from(matrices), x, y, width, height, radius, color, blurStrenth, blurOpacity, animationFactor);
+    }
+
+    public static BufferBuilder preShaderDraw(Matrix3x2fStack matrices, float x, float y, float width, float height) {
+        return preShaderDraw(MatrixStackCompat.from(matrices), x, y, width, height);
+    }
+
+    public static void drawRoundedBlur(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1) {
+        drawRoundedBlur(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1);
+    }
+
+    public static void drawRoundedBlur2(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1) {
+        drawRoundedBlur2(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1);
+    }
+
+    public static void drawRoundedBlur2(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1, float blurStrenth, float blurOpacity) {
+        drawRoundedBlur2(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1, blurStrenth, blurOpacity);
+    }
+
+    public static void drawRoundedBlur(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1, float blurStrenth, float blurOpacity) {
+        drawRoundedBlur(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1, blurStrenth, blurOpacity);
+    }
+
+    public static void drawOutlineShader(Matrix3x2fStack matrices, float x, float y, float width, float height) {
+        drawOutlineShader(MatrixStackCompat.from(matrices), x, y, width, height);
+    }
+
+    public static void drawOutlineShader(Matrix3x2fStack matrices, float x, float y, float width, float height, float externalAlpha, float internalAlpha) {
+        drawOutlineShader(MatrixStackCompat.from(matrices), x, y, width, height, externalAlpha, internalAlpha);
+    }
+
+    public static void drawRect(Matrix3x2fStack matrices, float x, float y, float width, float height, Color c) {
+        drawRect(MatrixStackCompat.from(matrices), x, y, width, height, c);
+    }
+
+    public static void drawRect(Matrix3x2fStack matrices, double x, double y, double width, double height, meteordevelopment.meteorclient.utils.render.color.Color color) {
+        drawRect(MatrixStackCompat.from(matrices), x, y, width, height, color);
+    }
+
+    public static void horizontalGradient(Matrix3x2fStack matrices, float x1, float y1, float x2, float y2, Color startColor, Color endColor) {
+        horizontalGradient(MatrixStackCompat.from(matrices), x1, y1, x2, y2, startColor, endColor);
+    }
+
+    public static void verticalGradient(Matrix3x2fStack matrices, float left, float top, float right, float bottom, Color startColor, Color endColor) {
+        verticalGradient(MatrixStackCompat.from(matrices), left, top, right, bottom, startColor, endColor);
+    }
+
+    public static void drawBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color) {
+        drawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
+    }
+
+    public static void drawBlurredShadowMasked(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, float maskX, float maskY, float maskWidth, float maskHeight) {
+        drawBlurredShadowMasked(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, maskX, maskY, maskWidth, maskHeight);
+    }
+
+    public static void drawDirectedBlurredShadow(Matrix3x2fStack matrices, double x, double y, double width, double height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, BlurDirection direction) {
+        drawDirectedBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, direction);
+    }
+
+    public static void drawDirectedBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, BlurDirection direction) {
+        drawDirectedBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, direction);
+    }
+
+    public static void drawRound(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color color) {
+        drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
+    }
+
+    public static void drawRound(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, meteordevelopment.meteorclient.utils.render.color.Color color) {
+        drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
+    }
+
+    public static void drawRound(Matrix3x2fStack matrices, int x, int y, int width, int height, int radius, meteordevelopment.meteorclient.utils.render.color.Color color) {
+        drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
+    }
+
+    public static void renderRoundedQuad(Matrix3x2fStack matrices, Color c, double fromX, double fromY, double toX, double toY, double radius, double samples) {
+        renderRoundedQuad(MatrixStackCompat.from(matrices), c, fromX, fromY, toX, toY, radius, samples);
+    }
+
+    public static void renderRoundedQuad(Matrix3x2fStack matrices, meteordevelopment.meteorclient.utils.render.color.Color c, double fromX, double fromY, double toX, double toY, double radius, double samples) {
+        renderRoundedQuad(MatrixStackCompat.from(matrices), c, fromX, fromY, toX, toY, radius, samples);
+    }
+
+    public static void renderRoundedQuad2(Matrix3x2fStack matrices, Color c, Color c2, Color c3, Color c4, double fromX, double fromY, double toX, double toY, double radius) {
+        renderRoundedQuad2(MatrixStackCompat.from(matrices), c, c2, c3, c4, fromX, fromY, toX, toY, radius);
+    }
+
+    public static void draw2DGradientRect(Matrix3x2fStack matrices, float left, float top, float right, float bottom, Color leftBottomColor, Color leftTopColor, Color rightBottomColor, Color rightTopColor) {
+        draw2DGradientRect(MatrixStackCompat.from(matrices), left, top, right, bottom, leftBottomColor, leftTopColor, rightBottomColor, rightTopColor);
+    }
+
+    public static void drawGradientBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color1, Color color2, Color color3, Color color4) {
+        drawGradientBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color1, color2, color3, color4);
+    }
+
+    public static void drawGradientBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, SettingColor color1, SettingColor color2, SettingColor color3, SettingColor color4) {
+        drawGradientBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color1, color2, color3, color4);
+    }
+
+    public static void drawGradientBlurredShadow1(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color1, Color color2, Color color3, Color color4) {
+        drawGradientBlurredShadow1(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color1, color2, color3, color4);
+    }
+
+    public static void renderGradientTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, Color c1, Color c2, Color c3, Color c4) {
+        renderGradientTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
+    }
+
+    public static void renderGradientTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, SettingColor c1, SettingColor c2, SettingColor c3, SettingColor c4) {
+        renderGradientTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
+    }
+
+    public static void renderGradientTextureInternal(BufferBuilder buff, Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, Color c1, Color c2, Color c3, Color c4) {
+        renderGradientTextureInternal(buff, MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
+    }
+
+    public static void renderGradientTextureInternal(BufferBuilder buff, Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, SettingColor c1, SettingColor c2, SettingColor c3, SettingColor c4) {
+        renderGradientTextureInternal(buff, MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
+    }
+
+    public static void drawOrbiz(Matrix3x2fStack matrices, float z, double r, Color c) {
+        drawOrbiz(MatrixStackCompat.from(matrices), z, r, c);
+    }
+
+    public static void drawStar(Matrix3x2fStack matrices, Color c, float scale) {
+        drawStar(MatrixStackCompat.from(matrices), c, scale);
+    }
+
+    public static void drawHeart(Matrix3x2fStack matrices, Color c, float scale) {
+        drawHeart(MatrixStackCompat.from(matrices), c, scale);
+    }
+
+    public static void drawBloom(Matrix3x2fStack matrices, Color c, float scale) {
+        drawBloom(MatrixStackCompat.from(matrices), c, scale);
+    }
+
+    public static void drawPure(Matrix3x2fStack matrices, Color c, float scale) {
+        drawPure(MatrixStackCompat.from(matrices), c, scale);
+    }
+
+    public static void drawBubble(Matrix3x2fStack matrices, float angle, float factor) {
+        drawBubble(MatrixStackCompat.from(matrices), angle, factor);
+    }
+
+    public static void drawBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color) {
+        drawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
+    }
+
+    public static void drawBlurredShadowMasked2(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, float maskWidth, float maskHeight, Side side) {
+        drawBlurredShadowMasked2(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, maskWidth, maskHeight, side);
+    }
+
+    public static void RdrawBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color) {
+        RdrawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
+    }
+
+    public static void renderTextureX(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight) {
+        renderTextureX(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
+    }
+
+    public static void renderTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight) {
+        renderTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
+    }
+
+    public static void renderTextureA(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight) {
+        renderTextureA(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
+    }
+
+    public static void renderTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, boolean antiAliasing) {
+        renderTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, antiAliasing);
+    }
+
 }

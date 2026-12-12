@@ -16,7 +16,7 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.option.Perspective;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.render.entity.EntityRendererFactory.Context;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
@@ -136,7 +136,7 @@ public final class DesyncESP extends AbnormallyModule {
                     RenderSystem.enableBlend();
                     GL11.glDisable(2929);
                     Tessellator tessellator = Tessellator.getInstance();
-                    BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+                    BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
                     RenderSystem.blendFuncSeparate(770, 771, 1, 0);
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
                     this.model.modelPlayer.render(event.matrices, buffer, 10, 0, new Color(255, 255, 255, 255).getRGB());
