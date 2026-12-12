@@ -308,13 +308,13 @@ public class RotationManager {
     public void onReceivePacket(Receive event) {
         if (MeteorClient.mc.player != null) {
             if (event.packet instanceof PlayerPositionLookS2CPacket packet) {
-                if (packet.getFlags().contains(PositionFlag.X_ROT)) {
+                if (packet.relatives().contains(PositionFlag.X_ROT)) {
                     this.lastYaw = this.lastYaw + packet.getYaw();
                 } else {
                     this.lastYaw = packet.getYaw();
                 }
 
-                if (packet.getFlags().contains(PositionFlag.Y_ROT)) {
+                if (packet.relatives().contains(PositionFlag.Y_ROT)) {
                     this.lastPitch = this.lastPitch + packet.getPitch();
                 } else {
                     this.lastPitch = packet.getPitch();
