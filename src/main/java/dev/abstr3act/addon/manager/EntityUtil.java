@@ -9,7 +9,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.CloseHandledScreenC2SPacket;
 import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
 import net.minecraft.util.Hand;
@@ -24,7 +24,7 @@ import net.minecraft.world.RaycastContext.ShapeType;
 
 public class EntityUtil {
     public static boolean isHoldingWeapon(PlayerEntity player) {
-        return player.getMainHandStack().getItem() instanceof SwordItem || player.getMainHandStack().getItem() instanceof AxeItem;
+        return player.getMainHandStack().isIn(ItemTags.SWORDS) || player.getMainHandStack().getItem() instanceof AxeItem;
     }
 
     public static boolean isInsideBlock() {
