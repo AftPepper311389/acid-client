@@ -75,7 +75,7 @@ public class VulcanClip extends FlyMode {
     }
 
     private void clip(float dist, float y) {
-        float tickDelta = this.mc.getRenderTickCounter().getTickDelta(true);
+        float tickDelta = this.mc.getRenderTickCounter().getTickProgress(true;
         double yaw = Math.toRadians(this.mc.player.getYaw(tickDelta));
         double x = -Math.sin(yaw) * dist;
         double z = Math.cos(yaw) * dist;

@@ -258,7 +258,7 @@ public class Scaffold extends AmritaModule {
             }
 
             if (!this.wasTowering
-                && InputUtil.isKeyPressed(this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode())
+                && InputUtil.isKeyPressed(this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode())
             ) {
                 this.mc.options.jumpKey.setPressed(false);
             }
