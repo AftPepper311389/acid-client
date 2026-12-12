@@ -343,10 +343,10 @@ public final class AimBot extends CompassionModule {
         } else {
             if (this.target != null && (this.mc.player.canSee(this.target) || this.ignoreWalls.get())) {
                 if (this.rotation.get() == Rotation.Client) {
-                    this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.lastYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickDelta(true)));
+                    this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.lastYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickProgress(true)));
                     this.mc
                         .player
-                        .setPitch((float) Render2DEngine.interpolate(this.mc.player.lastPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickDelta(true)));
+                        .setPitch((float) Render2DEngine.interpolate(this.mc.player.lastPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickProgress(true)));
                 }
             } else if (this.mode.get() == Mode.CSAim) {
                 this.rotationYaw = this.mc.player.getYaw();
@@ -355,10 +355,10 @@ public final class AimBot extends CompassionModule {
 
             if (this.rotation.get() == Rotation.Client && this.mode.get() == Mode.BowAim && this.mc.player.getActiveItem().getItem() instanceof BowItem
             ) {
-                this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.lastYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickDelta(true)));
+                this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.lastYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickProgress(true)));
                 this.mc
                     .player
-                    .setPitch((float) Render2DEngine.interpolate(this.mc.player.lastPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickDelta(true)));
+                    .setPitch((float) Render2DEngine.interpolate(this.mc.player.lastPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickProgress(true)));
             }
         }
     }

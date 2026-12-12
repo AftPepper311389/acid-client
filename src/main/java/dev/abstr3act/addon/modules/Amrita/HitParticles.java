@@ -283,12 +283,12 @@ public class HitParticles extends AmritaModule {
         public void render(Render3DEvent matrixStack) {
             float size = (HitParticles.this.starsScale.get()).floatValue();
             float scale = ((Mode) HitParticles.this.mode.get()).equals(Mode.Text) ? 0.025F * size : 0.07F;
-            double posX = Render2DEngine.interpolate(this.px, this.x, HitParticles.this.mc.getRenderTickCounter().getTickDelta(true))
+            double posX = Render2DEngine.interpolate(this.px, this.x, HitParticles.this.mc.getRenderTickCounter().getTickProgress(true))
                 - HitParticles.this.mc.getEntityRenderDispatcher().camera.getEntityPos().getX();
-            double posY = Render2DEngine.interpolate(this.py, this.y, HitParticles.this.mc.getRenderTickCounter().getTickDelta(true))
+            double posY = Render2DEngine.interpolate(this.py, this.y, HitParticles.this.mc.getRenderTickCounter().getTickProgress(true))
                 + 0.1
                 - HitParticles.this.mc.getEntityRenderDispatcher().camera.getEntityPos().getY();
-            double posZ = Render2DEngine.interpolate(this.pz, this.z, HitParticles.this.mc.getRenderTickCounter().getTickDelta(true))
+            double posZ = Render2DEngine.interpolate(this.pz, this.z, HitParticles.this.mc.getRenderTickCounter().getTickProgress(true))
                 - HitParticles.this.mc.getEntityRenderDispatcher().camera.getEntityPos().getZ();
             matrixStack.matrices.push();
             matrixStack.matrices.translate(posX, posY, posZ);

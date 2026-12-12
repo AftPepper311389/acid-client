@@ -494,7 +494,7 @@ public final class SpeedMine extends CompassionModule {
                             minePosition.getX(), minePosition.getY(), minePosition.getZ(), minePosition.getX(), minePosition.getY(), minePosition.getZ()
                         );
                         float noom = (float) MathUtility.clamp(
-                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickDelta(true)), 0.0, 1.0
+                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickProgress(true)), 0.0, 1.0
                         );
                         this.render(event, minePosition, shrunkMineBox.shrink(noom, noom, noom).offset(0.5 + noom * 0.5, 0.5 + noom * 0.5, 0.5 + noom * 0.5));
                         Render3DEngine.FILLED_QUEUE
@@ -524,7 +524,7 @@ public final class SpeedMine extends CompassionModule {
                     }
                     case Grow: {
                         float noom = (float) MathUtility.clamp(
-                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickDelta(true)), 0.0, 1.0
+                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickProgress(true)), 0.0, 1.0
                         );
                         Box shrunkMineBox = new Box(
                             minePosition.getX(), minePosition.getY(), minePosition.getZ(), minePosition.getX() + 1, minePosition.getY() + noom, minePosition.getZ() + 1

@@ -31,11 +31,11 @@ public class TargetStrafe extends LacrymiraModule {
             return InputUtil.isKeyPressed(
                 this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
             )
-                && !InputUtil.isKeyPressed(this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.leftKey.getBoundKeyTranslationKey()).getCode())
+                && !InputUtil.isKeyPressed(this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.leftKey.getBoundKeyTranslationKey()).getCode())
                 && !InputUtil.isKeyPressed(
                 this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.rightKey.getBoundKeyTranslationKey()).getCode()
             )
-                && !InputUtil.isKeyPressed(this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.backKey.getBoundKeyTranslationKey()).getCode());
+                && !InputUtil.isKeyPressed(this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.backKey.getBoundKeyTranslationKey()).getCode());
         } else {
             direction = 1;
             return false;
