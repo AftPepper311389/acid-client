@@ -32,142 +32,100 @@ public class Render3DEngine {
     public static List<OutlineSideAction> OUTLINE_SIDE_QUEUE = new ArrayList<>();
     public static List<DebugLineAction> DEBUG_LINE_QUEUE = new ArrayList<>();
     public static List<LineAction> LINE_QUEUE = new ArrayList<>();
+    private static final Renderer3D renderer = new Renderer3D();
     private static float prevCircleStep;
     private static float circleStep;
 
     public static void drawCircle3D(MatrixStack stack, Entity ent, float radius, int color, int points, boolean hudColor, int colorOffset) {
-        setupRender();
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        double x = ent.lastX
-            + (ent.getX() - ent.lastX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
-        double y = ent.lastY
-            + (ent.getY() - ent.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY();
-        double z = ent.lastZ
-            + (ent.getZ() - ent.lastZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
-        stack.push();
-        stack.translate(x, y, z);
-        Matrix4f matrix = stack.peek().getPositionMatrix();
-
-        for (int i = 0; i <= points; i++) {
-            if (hudColor) {
-                color = CaptureMark.getColor(i * colorOffset).getRGB();
-            }
-
-            bufferBuilder.vertex(matrix, (float) (radius * Math.cos(i * 6.28 / points)), 0.0F, (float) (radius * Math.sin(i * 6.28 / points))).color(color);
+        Renderer3D circleRenderer = new Renderer3D();
+        circleRenderer.begin();
+        double tickDelta = MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
+        Vec3d camera = MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos();
+        double x = ent.lastX + (ent.getX() - ent.lastX) * tickDelta - camera.x;
+        double y = ent.lastY + (ent.getY() - ent.lastY) * tickDelta - camera.y;
+        double z = ent.lastZ + (ent.getZ() - ent.lastZ) * tickDelta - camera.z;
+        for (int i = 0; i < points; i++) {
+            double a = i * Math.PI * 2.0 / points;
+            double b = (i + 1) * Math.PI * 2.0 / points;
+            Color lineColor = hudColor ? CaptureMark.getColor(i * colorOffset) : new Color(color, true);
+            circleRenderer.line(x + radius * Math.cos(a), y, z + radius * Math.sin(a),
+                x + radius * Math.cos(b), y, z + radius * Math.sin(b),
+                new meteordevelopment.meteorclient.utils.render.color.Color(lineColor.getRed(), lineColor.getGreen(), lineColor.getBlue(), lineColor.getAlpha()));
         }
-
-        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        endRender();
-        stack.translate(-x, -y, -z);
-        stack.pop();
+        circleRenderer.end();
+        circleRenderer.render(stack, 1.0F);
     }
 
     public static void onRender3D(MatrixStack stack) {
-        if (!FILLED_QUEUE.isEmpty() || !FADE_QUEUE.isEmpty() || !FILLED_SIDE_QUEUE.isEmpty()) {
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
-            setupRender();
-            RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-            FILLED_QUEUE.forEach(action -> setFilledBoxVertexes(bufferBuilder, stack.peek().getPositionMatrix(), action.box(), action.color()));
-            FADE_QUEUE.forEach(action -> setFilledFadePoints(action.box(), bufferBuilder, stack.peek().getPositionMatrix(), action.color(), action.color2()));
-            FILLED_SIDE_QUEUE.forEach(action -> setFilledSidePoints(bufferBuilder, stack.peek().getPositionMatrix(), action.box, action.color(), action.side()));
-            BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-            endRender();
-            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-            FADE_QUEUE.clear();
-            FILLED_SIDE_QUEUE.clear();
-            FILLED_QUEUE.clear();
+        boolean hasWork = !FILLED_QUEUE.isEmpty() || !FADE_QUEUE.isEmpty() || !FILLED_SIDE_QUEUE.isEmpty()
+            || !OUTLINE_QUEUE.isEmpty() || !OUTLINE_SIDE_QUEUE.isEmpty() || !DEBUG_LINE_QUEUE.isEmpty() || !LINE_QUEUE.isEmpty();
+        if (!hasWork) return;
+
+        Vec3d camera = MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos();
+        renderer.begin();
+
+        for (FillAction action : FILLED_QUEUE) {
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Sides, 0);
+        }
+        for (FadeAction action : FADE_QUEUE) {
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color2()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Sides, 0);
+        }
+        for (FillSideAction action : FILLED_SIDE_QUEUE) {
+            int bit = directionBit(action.side());
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Sides, 126 ^ bit);
+        }
+        for (OutlineAction action : OUTLINE_QUEUE) {
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Lines, 0);
+        }
+        for (OutlineSideAction action : OUTLINE_SIDE_QUEUE) {
+            int bit = directionBit(action.side());
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Lines, 126 ^ bit);
+        }
+        for (DebugLineAction action : DEBUG_LINE_QUEUE) {
+            renderer.line(relativeVec(action.start(), camera), relativeVec(action.end(), camera), toRenderColor(action.color()));
+        }
+        for (LineAction action : LINE_QUEUE) {
+            renderer.line(relativeVec(action.start(), camera), relativeVec(action.end(), camera), toRenderColor(action.color()));
         }
 
-        if (!OUTLINE_QUEUE.isEmpty() || !OUTLINE_SIDE_QUEUE.isEmpty()) {
-            setupRender();
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
-            dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
-            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
-            RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            dev.abstr3act.addon.utils.RenderStateCompat.lineWidth(2.0F);
-            OUTLINE_QUEUE.forEach(
-                action -> setOutlinePoints(action.box(), matrixFrom(action.box().minX, action.box().minY, action.box().minZ), buffer, action.color())
-            );
-            OUTLINE_SIDE_QUEUE.forEach(
-                action -> setSideOutlinePoints(action.box, matrixFrom(action.box().minX, action.box().minY, action.box().minZ), buffer, action.color(), action.side())
-            );
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
-            dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
-            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-            endRender();
-            OUTLINE_QUEUE.clear();
-            OUTLINE_SIDE_QUEUE.clear();
-        }
+        renderer.end();
+        renderer.render(stack, 2.0F);
+        FILLED_QUEUE.clear();
+        FADE_QUEUE.clear();
+        FILLED_SIDE_QUEUE.clear();
+        OUTLINE_QUEUE.clear();
+        OUTLINE_SIDE_QUEUE.clear();
+        DEBUG_LINE_QUEUE.clear();
+        LINE_QUEUE.clear();
+    }
 
-        if (!DEBUG_LINE_QUEUE.isEmpty()) {
-            setupRender();
-            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.LINES);
-            dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
-            RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            DEBUG_LINE_QUEUE.forEach(
-                action -> {
-                    MatrixStack matrices = matrixFrom(action.start.getX(), action.start.getY(), action.start.getZ());
-                    vertexLine(
-                        matrices,
-                        buffer,
-                        0.0F,
-                        0.0F,
-                        0.0F,
-                        (float) (action.end.getX() - action.start.getX()),
-                        (float) (action.end.getY() - action.start.getY()),
-                        (float) (action.end.getZ() - action.start.getZ()),
-                        action.color
-                    );
-                }
-            );
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
-            dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
-            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-            endRender();
-            DEBUG_LINE_QUEUE.clear();
-        }
+    private static Box relativeBox(Box box, Vec3d camera) {
+        return new Box(box.minX - camera.x, box.minY - camera.y, box.minZ - camera.z,
+            box.maxX - camera.x, box.maxY - camera.y, box.maxZ - camera.z);
+    }
 
-        if (!LINE_QUEUE.isEmpty()) {
-            setupRender();
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
-            dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
-            RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            dev.abstr3act.addon.utils.RenderStateCompat.lineWidth(2.0F);
-            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
-            LINE_QUEUE.forEach(
-                action -> {
-                    MatrixStack matrices = matrixFrom(action.start.getX(), action.start.getY(), action.start.getZ());
-                    vertexLine(
-                        matrices,
-                        buffer,
-                        0.0F,
-                        0.0F,
-                        0.0F,
-                        (float) (action.end.getX() - action.start.getX()),
-                        (float) (action.end.getY() - action.start.getY()),
-                        (float) (action.end.getZ() - action.start.getZ()),
-                        action.color
-                    );
-                }
-            );
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
-            dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
-            dev.abstr3act.addon.utils.RenderStateCompat.lineWidth(1.0F);
-            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-            endRender();
-            LINE_QUEUE.clear();
-        }
+    private static Vec3d relativeVec(Vec3d vec, Vec3d camera) {
+        return new Vec3d(vec.x - camera.x, vec.y - camera.y, vec.z - camera.z);
+    }
+
+    private static int directionBit(Direction direction) {
+        return switch (direction) {
+            case UP -> 2;
+            case DOWN -> 4;
+            case WEST -> 8;
+            case EAST -> 16;
+            case NORTH -> 32;
+            case SOUTH -> 64;
+        };
+    }
+
+    private static meteordevelopment.meteorclient.utils.render.color.Color toRenderColor(Color color) {
+        return new meteordevelopment.meteorclient.utils.render.color.Color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
     }
 
     @Deprecated
