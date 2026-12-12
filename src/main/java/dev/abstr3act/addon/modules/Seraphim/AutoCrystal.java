@@ -20,7 +20,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -134,7 +134,7 @@ public final class AutoCrystal extends CompassionModule {
             } else if (this.mc.options.useKey.isPressed() || !this.onRightClick.get()) {
                 if ((this.mc.player.getMainHandStack().getItem().equals(Items.END_CRYSTAL) || !this.onCrystal.get())
                     && (this.mc.player.getMainHandStack().getItem().equals(Items.TOTEM_OF_UNDYING) || !this.onTotem.get())
-                    && (this.mc.player.getMainHandStack().getItem() instanceof SwordItem || !this.onSword.get())) {
+                    && (this.mc.player.getMainHandStack().isIn(ItemTags.SWORDS) || !this.onSword.get())) {
                     if (this.antiWeakness.get() && ((Mode) this.mode.get()).equals(Mode.Blatant) && this.swapped) {
                         this.swapped = false;
                         this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
@@ -255,7 +255,7 @@ public final class AutoCrystal extends CompassionModule {
     public int getSword() {
         for (int i = 0; i < this.mc.player.getInventory().size(); i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
-            if (!stack.isEmpty() && stack.getItem() instanceof SwordItem) {
+            if (!stack.isEmpty() && stack.isIn(ItemTags.SWORDS)) {
                 return i;
             }
         }
