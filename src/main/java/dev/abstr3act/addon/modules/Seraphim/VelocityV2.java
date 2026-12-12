@@ -286,9 +286,7 @@ public class VelocityV2 extends SeraphimModule {
                                 if (this.horizontal.get() == 0.0 && this.vertical.get() == 0.0) {
                                     event.cancel();
                                 } else {
-                                    ((IEntityVelocityUpdateS2CPacket) packet).setX((int) (packet.getVelocityX() * h));
-                                    ((IEntityVelocityUpdateS2CPacket) packet).setY((int) (packet.getVelocityY() * v));
-                                    ((IEntityVelocityUpdateS2CPacket) packet).setZ((int) (packet.getVelocityZ() * h));
+                                    ((IEntityVelocityUpdateS2CPacket) packet).setVelocity(new Vec3d(packet.getVelocity().x * h, packet.getVelocity().y * v, packet.getVelocity().z * h));
                                 }
                             }
                         } else {
@@ -345,7 +343,7 @@ public class VelocityV2 extends SeraphimModule {
                     && ((EntityVelocityUpdateS2CPacket) event.packet).getEntityId() == this.mc.player.getId()) {
                     event.cancel();
                     if (fallTicks >= 6 && this.mc.player.getVelocity().y >= 0.0 || this.mc.player.isOnGround()) {
-                        this.setVelocityY(((EntityVelocityUpdateS2CPacket) event.packet).getVelocityY() / 8000.0);
+                        this.setVelocityY(((EntityVelocityUpdateS2CPacket) event.packet).getVelocity().y);
                     }
                 }
             }
