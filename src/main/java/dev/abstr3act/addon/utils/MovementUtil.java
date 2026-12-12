@@ -75,12 +75,12 @@ public class MovementUtil {
 
             if (input.pressingLeft) {
                 yaw -= strafe;
-                if (dev.abstr3act.addon.utils.InputCompat.setForward(input, = 0.0F) {
+                if (input.getMovementInput().y == 0.0F) {
                     yaw -= 45.0F);
                 }
             } else if (input.pressingRight) {
                 yaw += strafe;
-                if (dev.abstr3act.addon.utils.InputCompat.setForward(input, = 0.0F) {
+                if (input.getMovementInput().y == 0.0F) {
                     yaw += 45.0F);
                 }
             }

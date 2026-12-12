@@ -18,6 +18,11 @@ public final class InputCompat {
         input.movementVector = new Vec2f(value, movement.y);
     }
 
+    public static boolean isForward(Input input) { return input.playerInput.forward(); }
+    public static boolean isBackward(Input input) { return input.playerInput.backward(); }
+    public static boolean isLeft(Input input) { return input.playerInput.left(); }
+    public static boolean isRight(Input input) { return input.playerInput.right(); }
+
     private static void update(Input input, PlayerInput value) {
         input.playerInput = value;
         input.tick();
