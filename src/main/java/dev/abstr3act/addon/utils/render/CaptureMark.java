@@ -47,8 +47,8 @@ public class CaptureMark {
         double tPosY = Render2DEngine.interpolate(target.lastY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
         double tPosZ = Render2DEngine.interpolate(target.lastZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
-        RenderSystem.disableDepthTest();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(camera.getYaw() + 180.0F));
         matrices.translate(tPosX, tPosY + target.getEyeHeight(target.getPose()) / 2.0F, tPosZ);
@@ -58,8 +58,8 @@ public class CaptureMark {
             RotationAxis.POSITIVE_Z
                 .rotationDegrees(Render2DEngine.interpolateFloat(prevEspValue, espValue, MeteorClient.mc.getRenderTickCounter().getTickProgress(true)))
         );
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, getCaptures(c));
         matrices.translate(-0.75, -0.75, -0.01);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
@@ -70,10 +70,10 @@ public class CaptureMark {
         bufferBuilder.vertex(matrix, 1.5F, 0.0F, 0.0F).texture(1.0F, 0.0F).color(getColor(180).getRGB());
         bufferBuilder.vertex(matrix, 0.0F, 0.0F, 0.0F).texture(0.0F, 0.0F).color(getColor(270).getRGB());
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.enableDepthTest();
-        RenderSystem.blendFunc(770, 771);
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
@@ -106,13 +106,13 @@ public class CaptureMark {
         double tPosY = Render2DEngine.interpolate(target.lastY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
         double tPosZ = Render2DEngine.interpolate(target.lastZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
-        RenderSystem.disableDepthTest();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         matrices.translate(tPosX, tPosY + target.getEyeHeight(target.getPose()) / 2.0F, tPosZ);
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, identifier);
         matrices.translate(x, y, z);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
@@ -122,14 +122,14 @@ public class CaptureMark {
         bufferBuilder.vertex(matrix, scale1, scale1, 0.0F).texture(scale2, 0.0F).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, scale1, 0.0F, 0.0F).texture(scale2, scale2).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, 0.0F, 0.0F, 0.0F).texture(0.0F, scale2).color(255, 255, 255, 255);
-        RenderSystem.disableBlend();
-        RenderSystem.enableDepthTest();
-        RenderSystem.blendFunc(1, 0);
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(1, 0);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.enableDepthTest();
-        RenderSystem.blendFunc(770, 771);
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 

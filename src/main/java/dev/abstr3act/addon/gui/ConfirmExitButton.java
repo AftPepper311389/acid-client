@@ -64,9 +64,9 @@ public class ConfirmExitButton extends Screen {
         offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, offsetX));
         offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, offsetY));
         Identifier background = Identifier.of("acid", "gui/bg_7.png");
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
         RenderSystem.setShaderTexture(0, background);
         Render2DEngine.renderTextureX(
@@ -74,9 +74,9 @@ public class ConfirmExitButton extends Screen {
         );
         RenderSystem.resetTextureMatrix();
         GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
-        RenderSystem.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         Color black = new Color(0, true);
         Render2DEngine.draw2DGradientRect(
             context.getMatrices(),

@@ -231,9 +231,9 @@ public class FontRenderer implements Closeable, Global {
         y -= 3.0F;
         stack.translate(roundToDecimal(x, 1), roundToDecimal(y, 1), 0.0);
         stack.scale(1.0F / this.scaleMul, 1.0F / this.scaleMul, 1.0F);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         GL11.glTexParameteri(3553, 10241, 9729);
         GL11.glTexParameteri(3553, 10240, 9729);
         RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
@@ -351,9 +351,9 @@ public class FontRenderer implements Closeable, Global {
         y -= 3.0F;
         stack.translate(roundToDecimal(x, 1), roundToDecimal(y, 1), 0.0);
         stack.scale(1.0F / this.scaleMul, 1.0F / this.scaleMul, 1.0F);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         GL11.glTexParameteri(3553, 10241, 9729);
         GL11.glTexParameteri(3553, 10240, 9729);
         RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);

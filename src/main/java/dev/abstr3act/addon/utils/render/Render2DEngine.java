@@ -105,7 +105,7 @@ public class Render2DEngine {
     }
 
     public static void endScissor() {
-        RenderSystem.disableScissor();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableScissor();
     }
 
     public static void addWindow(MatrixStack stack, float x, float y, float x1, float y1, double animation_factor) {
@@ -161,7 +161,7 @@ public class Render2DEngine {
         height = Math.max(0.0, height);
         float d = (float) MeteorClient.mc.getWindow().getScaleFactor();
         int ay = (int) ((MeteorClient.mc.getWindow().getScaledHeight() - (y + height)) * d);
-        RenderSystem.enableScissor((int) (x * d), ay, (int) (width * d), (int) (height * d));
+        dev.abstr3act.addon.utils.RenderStateCompat.enableScissor((int) (x * d), ay, (int) (width * d), (int) (height * d));
     }
 
     public static void drawHudBase2(
@@ -174,8 +174,8 @@ public class Render2DEngine {
     }
 
     public static void setupRender() {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
@@ -968,7 +968,7 @@ public class Render2DEngine {
         if (shadowCache1.containsKey(identifier)) {
             shadowCache1.get(identifier).bind();
             setupRender();
-            RenderSystem.blendFunc(770, 1);
+            dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
             renderGradientTexture(
                 matrices,
                 var18,
@@ -1134,7 +1134,7 @@ public class Render2DEngine {
 
     public static void drawStar(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, star);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
@@ -1143,7 +1143,7 @@ public class Render2DEngine {
 
     public static void drawHeart(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, heart);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
@@ -1152,7 +1152,7 @@ public class Render2DEngine {
 
     public static void drawBloom(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, firefly);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
@@ -1161,7 +1161,7 @@ public class Render2DEngine {
 
     public static void drawPure(MatrixStack matrices, Color c, float scale) {
         setupRender();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, pure);
         RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 114.0, 108.0, 114.0, 128108.0, c, c, c, c);
@@ -1170,7 +1170,7 @@ public class Render2DEngine {
 
     public static void drawBubble(MatrixStack matrices, float angle, float factor) {
         setupRender();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderTexture(0, bubble);
         matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(angle));
         float scale = factor * 2.0F;
@@ -1299,8 +1299,8 @@ public class Render2DEngine {
     }
 
     public static void endRender() {
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
@@ -1340,9 +1340,9 @@ public class Render2DEngine {
         double y1 = y0 + height;
         double z = 0.0;
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(770, 771);
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
         RenderSystem.setShader(GameRenderer::getPositionTexProgram);
         float maxAniso = GL11.glGetFloat(34047);
@@ -1357,9 +1357,9 @@ public class Render2DEngine {
         bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         GL13.glDisable(32925);
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
     }
 
     public static void renderTexture(
@@ -1405,8 +1405,8 @@ public class Render2DEngine {
         double x1 = x0 + width;
         double y1 = y0 + height;
         double z = 0.0;
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         RenderSystem.setShader(GameRenderer::getPositionTexProgram);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
@@ -1416,7 +1416,7 @@ public class Render2DEngine {
         bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
     }
 
     public static void renderTexture(
@@ -1436,9 +1436,9 @@ public class Render2DEngine {
         double x1 = x0 + width;
         double y1 = y0 + height;
         double z = 0.0;
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         if (antiAliasing) {
             GL13.glEnable(32925);
         }
@@ -1452,8 +1452,8 @@ public class Render2DEngine {
         bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         if (antiAliasing) {
             GL13.glDisable(32925);
         }
