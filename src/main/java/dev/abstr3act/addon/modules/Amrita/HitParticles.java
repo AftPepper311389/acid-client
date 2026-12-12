@@ -174,14 +174,14 @@ public class HitParticles extends AmritaModule {
 
     @EventHandler
     public void onRender3D(Render3DEvent stack) {
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         if (this.mc.player != null && this.mc.world != null) {
             for (Particle particle : this.particles) {
                 particle.render(stack);
             }
         }
 
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
     }
 
     public static enum ColorMode {

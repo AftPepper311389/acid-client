@@ -94,8 +94,8 @@ public abstract class MixinSplashOverlay {
 
         int var20 = (int) (context.getScaledWindowWidth() * 0.5);
         int p = (int) (context.getScaledWindowHeight() * 0.5);
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
         RenderSystem.setShaderColor(0.1F, 0.1F, 0.1F, h);
         context.drawTexture(LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, h);
@@ -105,8 +105,8 @@ public abstract class MixinSplashOverlay {
         float t = this.reload.getProgress();
         this.progress = MathHelper.clamp(this.progress * 0.95F + t * 0.050000012F, 0.0F, 1.0F);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         if (f >= 2.0F) {
             mc.setOverlay(null);
         }

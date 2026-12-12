@@ -87,9 +87,9 @@ public final class DesyncESP extends AbnormallyModule {
         if (!this.nullCheck() && this.model != null) {
             if (this.mc.options.getPerspective() != Perspective.FIRST_PERSON) {
                 if (!(Math.abs(this.lastYaw - this.mc.player.getYaw()) < 1.0F) || !(Math.abs(this.lastPitch - this.mc.player.getPitch()) < 1.0F)) {
-                    RenderSystem.depthMask(false);
-                    RenderSystem.enableBlend();
-                    RenderSystem.blendFuncSeparate(770, 771, 0, 1);
+                    dev.abstr3act.addon.utils.RenderStateCompat.depthMask(false);
+                    dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.blendFuncSeparate(770, 771, 0, 1);
                     double x = this.mc.player.lastX
                         + (this.mc.player.getX() - this.mc.player.lastX) * this.mc.getRenderTickCounter().getTickProgress(true)
                         - this.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
@@ -133,19 +133,19 @@ public final class DesyncESP extends AbnormallyModule {
                             headYaw - bodyYaw,
                             pitch
                         );
-                    RenderSystem.enableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
                     GL11.glDisable(2929);
                     Tessellator tessellator = Tessellator.getInstance();
                     BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
-                    RenderSystem.blendFuncSeparate(770, 771, 1, 0);
+                    dev.abstr3act.addon.utils.RenderStateCompat.blendFuncSeparate(770, 771, 1, 0);
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
                     this.model.modelPlayer.render(event.matrices, buffer, 10, 0, new Color(255, 255, 255, 255).getRGB());
                     BufferRenderer.drawWithGlobalProgram(buffer.end());
-                    RenderSystem.disableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
                     GL11.glEnable(2929);
                     event.matrices.pop();
-                    RenderSystem.disableBlend();
-                    RenderSystem.depthMask(true);
+                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.depthMask(true);
                 }
             }
         }
