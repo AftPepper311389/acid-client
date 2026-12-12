@@ -62,3 +62,9 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
     options.release = 21
 }
+
+tasks.register("printCompileClasspath") {
+    doLast {
+        sourceSets.main.compileClasspath.files.each { println("COMPILE_CLASSPATH_FILE=" + it.absolutePath) }
+    }
+}
