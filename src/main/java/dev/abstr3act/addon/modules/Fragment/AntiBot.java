@@ -92,7 +92,7 @@ public class AntiBot extends LacrymiraModule {
                     if (suspectList.contains(entity.getUuid())) {
                         Iterable<ItemStack> armor = null;
                         if (!this.isFullyArmored(entity)) {
-                            armor = entity.getArmorItems();
+                            armor = dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(entity);
                             this.armorChecker = true;
                         }
 
@@ -172,7 +172,7 @@ public class AntiBot extends LacrymiraModule {
     }
 
     private boolean updatesArmor(PlayerEntity entity, Iterable<ItemStack> prevArmor) {
-        return !Objects.equals(prevArmor, entity.getArmorItems());
+        return !Objects.equals(prevArmor, dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(entity));
     }
 
     static enum Mode {

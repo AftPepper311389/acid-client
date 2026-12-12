@@ -181,7 +181,7 @@ public class NewArmorHud extends HudElement {
         );
 
     public static float getAverage(PlayerEntity player) {
-        Iterable<ItemStack> armorItems = player.getArmorItems();
+        Iterable<ItemStack> armorItems = dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(player);
         int totalDurability = 0;
         int totalMaxDurability = 0;
         int armorCount = 0;
