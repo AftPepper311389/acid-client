@@ -24,7 +24,7 @@ public class OPLagAura extends SeraphimModule {
     }
 
     public void onActivate() {
-        String targetName = ForceTargetCommand.target != null ? ForceTargetCommand.target.getGameProfile().getName() : (String) this.target.get();
+        String targetName = ForceTargetCommand.target != null ? ForceTargetCommand.target.getGameProfile().name() : (String) this.target.get();
         ChatUtils.sendPlayerMsg(((String) this.command.get()).replace("%t", targetName));
         this.toggle("Successfully send crash exploit to " + targetName);
     }

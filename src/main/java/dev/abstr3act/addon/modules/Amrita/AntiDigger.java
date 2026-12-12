@@ -64,7 +64,7 @@ public class AntiDigger extends AmritaModule {
                         && e.handSwinging
                         && blockState.getBlock() != null
                         && !(blockState.getBlock() instanceof AirBlock)) {
-                        ChatUtils.sendPlayerMsg(((String) this.string.get()).replace("%s", e.getGameProfile().getName()));
+                        ChatUtils.sendPlayerMsg(((String) this.string.get()).replace("%s", e.getGameProfile().name()));
                         this.i = this.delay.get();
                     }
                 }

@@ -65,9 +65,9 @@ public class AntiBot extends LacrymiraModule {
         if (this.mc.player != null) {
             if ("hypixel".equalsIgnoreCase(((Mode) this.mode.get()).name)) {
                 List<UUID> listPlayerProfiles = new ArrayList<>();
-                this.mc.getNetworkHandler().getPlayerList().forEach(i -> listPlayerProfiles.add(i.getProfile().getId()));
+                this.mc.getNetworkHandler().getPlayerList().forEach(i -> listPlayerProfiles.add(i.getProfile().id()));
                 this.mc.world.getPlayers().forEach(i -> {
-                    UUID profile = i.getGameProfile().getId();
+                    UUID profile = i.getGameProfile().id();
                     if (profile != null) {
                         if (!listPlayerProfiles.contains(profile) && !botList.contains(profile)) {
                             botList.add(profile);
@@ -145,7 +145,7 @@ public class AntiBot extends LacrymiraModule {
             .getNetworkHandler()
             .getPlayerList()
             .stream()
-            .filter(entry -> entry.getProfile().getName().equals(originalProfile.getName()) && entry.getProfile().getId().equals(originalProfile.getId()))
+            .filter(entry -> entry.getProfile().name().equals(originalProfile.name()) && entry.getProfile().id().equals(originalProfile.id()))
             .count()
             == 1L;
     }
@@ -155,7 +155,7 @@ public class AntiBot extends LacrymiraModule {
             .getNetworkHandler()
             .getPlayerList()
             .stream()
-            .filter(entry -> entry.getProfile().getName().equals(originalProfile.getName()) && !entry.getProfile().getId().equals(originalProfile.getId()))
+            .filter(entry -> entry.getProfile().name().equals(originalProfile.name()) && !entry.getProfile().id().equals(originalProfile.id()))
             .count()
             == 1L;
     }

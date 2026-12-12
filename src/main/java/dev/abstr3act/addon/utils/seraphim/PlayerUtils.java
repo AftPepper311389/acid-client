@@ -43,7 +43,7 @@ public final class PlayerUtils {
         if (!invalid() && player != null) {
             ClientPlayerEntity p = MeteorClient.mc.player;
             GameProfile profile = player.getGameProfile();
-            PlayerListEntry entry = p.networkHandler.getPlayerListEntry(profile.getId());
+            PlayerListEntry entry = p.networkHandler.getPlayerListEntry(profile.id());
             return entry != null;
         } else {
             return false;
@@ -85,7 +85,7 @@ public final class PlayerUtils {
             return -1L;
         } else {
             GameProfile p = player().getGameProfile();
-            PlayerListEntry entry = player().networkHandler.getPlayerListEntry(p.getId());
+            PlayerListEntry entry = player().networkHandler.getPlayerListEntry(p.id());
             return entry == null ? -1L : entry.getLatency();
         }
     }

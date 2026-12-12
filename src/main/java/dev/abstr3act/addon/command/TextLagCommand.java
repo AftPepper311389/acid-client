@@ -36,7 +36,7 @@ public class TextLagCommand extends Command {
     public void build(LiteralArgumentBuilder<CommandSource> builder) {
         builder.then(literal("start").then(argument("player", PlayerListEntryArgumentType.create()).executes(context -> {
             GameProfile profile = PlayerListEntryArgumentType.get(context).getProfile();
-            this.friend = new Friend(profile.getName(), profile.getId());
+            this.friend = new Friend(profile.name(), profile.id());
             this.textLag.target.set(this.friend.getName());
             this.textLag.whitelist.set(List.of(this.friend.getName()));
             AChatUtils.sendMsg("hewwo thewe, " + this.friend.getName() + ", why awe you making my heawt beat so fast? >w< x3 ");
