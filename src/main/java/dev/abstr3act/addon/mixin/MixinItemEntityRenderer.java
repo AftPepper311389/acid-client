@@ -68,7 +68,7 @@ public abstract class MixinItemEntityRenderer extends EntityRenderer<ItemEntity>
             ItemStack itemStack = itemEntity.getStack();
             int j = itemStack.isEmpty() ? 187 : Item.getRawId(itemStack.getItem()) + itemStack.getDamage();
             this.random.setSeed(j);
-            BakedModel bakedModel = this.itemRenderer.getModel(itemStack, itemEntity.getWorld(), null, itemEntity.getId());
+            BakedModel bakedModel = this.itemRenderer.getModel(itemStack, itemEntity.getEntityWorld(), null, itemEntity.getId());
             boolean bl = bakedModel.hasDepth();
             int k = this.getRenderedAmount(itemStack);
             float l = MathHelper.sin((itemEntity.getItemAge() + g) / 10.0F + itemEntity.uniqueOffset) * 0.1F + 0.1F;
