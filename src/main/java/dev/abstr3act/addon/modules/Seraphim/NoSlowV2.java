@@ -127,7 +127,7 @@ public class NoSlowV2 extends AmritaModule {
         if (this.mc.player.isUsingItem() && !this.mc.player.isRiding() && !this.mc.player.isFallFlying()) {
             switch ((Mode) this.mode.get()) {
                 case StrictNCP:
-                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     break;
                 case Matrix:
                     if (this.mc.player.isOnGround() && !this.mc.options.jumpKey.isPressed()) {
@@ -138,8 +138,8 @@ public class NoSlowV2 extends AmritaModule {
                     break;
                 case Grim:
                     if (this.mc.player.getActiveHand() == Hand.OFF_HAND) {
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot % 8 + 1));
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot() % 8 + 1));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     } else if (this.mainHand.get()) {
                         this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id, this.mc.player.getYaw(), this.mc.player.getPitch()));
                     }
@@ -152,8 +152,8 @@ public class NoSlowV2 extends AmritaModule {
                     break;
                 case GrimNew:
                     if (this.mc.player.getActiveHand() == Hand.OFF_HAND) {
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot % 8 + 1));
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot() % 8 + 1));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     } else if (this.mainHand.get() && (this.mc.player.getItemUseTime() <= 3 || this.mc.player.age % 2 == 0)) {
                         this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id, this.mc.player.getYaw(), this.mc.player.getPitch()));
                     }
