@@ -630,7 +630,7 @@ public class HotBar extends HudElement {
             Render2DEngine.drawRect(
                 matrices,
                 i - 176
-                    + MeteorClient.mc.player.getInventory().selectedSlot * (this.factor1.get()).floatValue() * 2.0F
+                    + MeteorClient.mc.player.getInventory().getSelectedSlot() * (this.factor1.get()).floatValue() * 2.0F
                     + (this.offsetX6.get()).intValue(),
                 (float) (j - 48 + this.offsetY6.get()),
                 (float) (34 + this.width6.get()),
@@ -640,7 +640,7 @@ public class HotBar extends HudElement {
             Render2DEngine.drawRect(
                 renderer.drawContext.getMatrices(),
                 i - 176
-                    + MeteorClient.mc.player.getInventory().selectedSlot * (this.factor1.get()).floatValue() * 2.0F
+                    + MeteorClient.mc.player.getInventory().getSelectedSlot() * (this.factor1.get()).floatValue() * 2.0F
                     + (this.offsetX6.get()).intValue()
                     + (this.offsetX10.get()).intValue(),
                 (float) (j - 48 + this.offsetY6.get() + this.offsetY10.get()),
@@ -693,10 +693,10 @@ public class HotBar extends HudElement {
 
             for (int m = 0; m < 9; m++) {
                 int n = i - (180 + this.var2.get()) + m * (40 + this.var3.get()) + 4 + this.var4.get();
-                if (m == MeteorClient.mc.player.getInventory().selectedSlot) {
-                    this.renderHotbarItem(context, n, o - 14 + this.var5.get(), (ItemStack) playerEntity.getInventory().main.get(m));
+                if (m == MeteorClient.mc.player.getInventory().getSelectedSlot()) {
+                    this.renderHotbarItem(context, n, o - 14 + this.var5.get(), (ItemStack) playerEntity.getInventory().getStack(m));
                 } else {
-                    this.renderHotbarItem(context, n, o - 10 + this.var6.get(), (ItemStack) playerEntity.getInventory().main.get(m));
+                    this.renderHotbarItem(context, n, o - 10 + this.var6.get(), (ItemStack) playerEntity.getInventory().getStack(m));
                 }
             }
         }

@@ -18,7 +18,7 @@ public record SearchInvResult(int slot, boolean found, ItemStack stack) {
     }
 
     public boolean isHolding() {
-        return MeteorClient.mc.player == null ? false : MeteorClient.mc.player.getInventory().selectedSlot == this.slot;
+        return MeteorClient.mc.player == null ? false : MeteorClient.mc.player.getInventory().getSelectedSlot() == this.slot;
     }
 
     public boolean isInHotBar() {

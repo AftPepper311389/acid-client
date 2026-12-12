@@ -237,7 +237,7 @@ public class RotationManager {
         float pitchDelta = (float) (
             -Math.toDegrees(
                 Math.atan2(
-                    vec.y - (MeteorClient.mc.player.getPos().y + MeteorClient.mc.player.getEyeHeight(MeteorClient.mc.player.getPose())),
+                    vec.y - (MeteorClient.mc.player.getY() + MeteorClient.mc.player.getEyeHeight(MeteorClient.mc.player.getPose())),
                     Math.sqrt(Math.pow(vec.x - MeteorClient.mc.player.getX(), 2.0) + Math.pow(vec.z - MeteorClient.mc.player.getZ(), 2.0))
                 )
             )

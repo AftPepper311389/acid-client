@@ -8,31 +8,31 @@ import net.minecraft.util.math.Vec3d;
 
 public class PositionUtils {
     public static boolean sendFakePosB(double x, double y, double z, boolean onGround) {
-        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround));
+        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround, false));
         return true;
     }
 
     public static void sendFakePos(double x, double y, double z, boolean onGround) {
-        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround));
+        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround, false));
     }
 
     public static void sendFakePos(Vec3d vec3d, boolean onGround) {
-        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(vec3d.x, vec3d.y, vec3d.z, onGround));
+        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(vec3d.x, vec3d.y, vec3d.z, onGround, false));
     }
 
     public static void sendFakePos(BlockPos blockPos, boolean onGround) {
-        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(blockPos.getX(), blockPos.getY(), blockPos.getZ(), onGround));
+        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(blockPos.getX(), blockPos.getY(), blockPos.getZ(), onGround, false));
     }
 
     public static void sendFakeY(double y, boolean onGround) {
-        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(MeteorClient.mc.player.getX(), y, MeteorClient.mc.player.getZ(), onGround));
+        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(MeteorClient.mc.player.getX(), y, MeteorClient.mc.player.getZ(), onGround, false));
     }
 
     public static void sendBack(boolean onGround) {
         MeteorClient.mc
             .player
             .networkHandler
-            .sendPacket(new PositionAndOnGround(MeteorClient.mc.player.getX(), MeteorClient.mc.player.getY(), MeteorClient.mc.player.getZ(), onGround));
+            .sendPacket(new PositionAndOnGround(MeteorClient.mc.player.getX(), MeteorClient.mc.player.getY(), MeteorClient.mc.player.getZ(), onGround, false));
     }
 
     public static void syncClientPosInt() {

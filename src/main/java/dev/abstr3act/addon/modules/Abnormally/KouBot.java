@@ -483,7 +483,7 @@ public class KouBot extends Module {
     public void doClip(int clipValue, boolean downClipWhenSneak, int protectY, boolean voidProtect, Double moveDistance, boolean feedBack) {
         MinecraftClient mc = MinecraftClient.getInstance();
         double clipY = clipValue;
-        Vec3d finalVec = mc.player.getPos();
+        Vec3d finalVec = new Vec3d(mc.player.getX(), mc.player.getY(), mc.player.getZ());
         int offsetY = 0;
         int n = (int) clipY;
         if (offsetY <= n) {
@@ -508,7 +508,7 @@ public class KouBot extends Module {
             finalVec = new Vec3d(finalVec.x, -128.0, finalVec.z);
         }
 
-        Vec3d vec3d = mc.player.getPos();
+        Vec3d vec3d = new Vec3d(mc.player.getX(), mc.player.getY(), mc.player.getZ());
         TPUtil.doTp(vec3d, finalVec, moveDistance, true);
         mc.player.setPosition(finalVec);
         if (feedBack) {

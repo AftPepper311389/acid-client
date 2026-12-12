@@ -68,7 +68,7 @@ public class PlayerManager {
                     .clickSlot(
                         MeteorClient.mc.player.currentScreenHandler.syncId,
                         axeSlot,
-                        MeteorClient.mc.player.getInventory().selectedSlot,
+                        MeteorClient.mc.player.getInventory().getSelectedSlot(),
                         SlotActionType.SWAP,
                         MeteorClient.mc.player
                     );
@@ -80,7 +80,7 @@ public class PlayerManager {
                     .clickSlot(
                         MeteorClient.mc.player.currentScreenHandler.syncId,
                         axeSlot,
-                        MeteorClient.mc.player.getInventory().selectedSlot,
+                        MeteorClient.mc.player.getInventory().getSelectedSlot(),
                         SlotActionType.SWAP,
                         MeteorClient.mc.player
                     );
@@ -89,7 +89,7 @@ public class PlayerManager {
                 PlayerUtils.sendPacket(new UpdateSelectedSlotC2SPacket(axeSlot));
                 MeteorClient.mc.interactionManager.attackEntity(MeteorClient.mc.player, target);
                 Wrapper.swingHand(false);
-                PlayerUtils.sendPacket(new UpdateSelectedSlotC2SPacket(MeteorClient.mc.player.getInventory().selectedSlot));
+                PlayerUtils.sendPacket(new UpdateSelectedSlotC2SPacket(MeteorClient.mc.player.getInventory().getSelectedSlot()));
             }
 
             return true;

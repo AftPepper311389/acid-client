@@ -169,7 +169,7 @@ public final class InventoryUtility {
     }
 
     public static int findBedItem(PlayerInventory inventory) {
-        for (int i = 9; i < inventory.main.size(); i++) {
+        for (int i = 9; i < inventory.getMainStacks().size(); i++) {
             ItemStack stack = inventory.getStack(i);
             if (stack.getItem() instanceof BedItem) {
                 return i;

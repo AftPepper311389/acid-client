@@ -131,7 +131,7 @@ public final class PlayerUtils {
     }
 
     public static int getChestPlate() {
-        int slot = MeteorClient.mc.player.getInventory().selectedSlot;
+        int slot = MeteorClient.mc.player.getInventory().getSelectedSlot();
 
         for (int i = 0; i < 9; i++) {
             ItemStack stack = MeteorClient.mc.player.getInventory().getStack(i);

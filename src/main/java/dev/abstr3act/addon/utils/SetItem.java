@@ -9,7 +9,7 @@ public class SetItem {
     }
 
     public static void setMainHand(ItemStack item) {
-        MeteorClient.mc.interactionManager.clickCreativeStack(item, 36 + MeteorClient.mc.player.getInventory().selectedSlot);
+        MeteorClient.mc.interactionManager.clickCreativeStack(item, 36 + MeteorClient.mc.player.getInventory().getSelectedSlot());
     }
 
     public static void setOffHand(ItemStack item) {

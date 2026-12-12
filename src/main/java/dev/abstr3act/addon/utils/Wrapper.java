@@ -31,7 +31,7 @@ public class Wrapper {
     }
 
     public static void updateSlot(int newSlot) {
-        MeteorClient.mc.player.getInventory().selectedSlot = newSlot;
+        MeteorClient.mc.player.getInventory().setSelectedSlot(newSlot);
     }
 
     public static void swingHand(boolean offhand) {
