@@ -40,14 +40,14 @@ public class Render3DEngine {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        double x = ent.prevX
-            + (ent.getX() - ent.prevX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double x = ent.lastX
+            + (ent.getX() - ent.lastX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
-        double y = ent.prevY
-            + (ent.getY() - ent.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double y = ent.lastY
+            + (ent.getY() - ent.lastY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY();
-        double z = ent.prevZ
-            + (ent.getZ() - ent.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+        double z = ent.lastZ
+            + (ent.getZ() - ent.lastZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
         stack.push();
         stack.translate(x, y, z);
