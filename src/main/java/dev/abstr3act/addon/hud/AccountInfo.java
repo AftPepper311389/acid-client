@@ -538,7 +538,7 @@ public class AccountInfo extends HudElement {
 
     private void updateSpeedList() {
         this.currentPlayerSpeed = (float) Math.hypot(
-            MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ
+            MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ
         );
         if (this.speedResult.size() > 20) {
             this.speedResult.poll();
@@ -555,9 +555,9 @@ public class AccountInfo extends HudElement {
         if (this.lastTick != MeteorClient.mc.player.age) {
             this.lastTick = MeteorClient.mc.player.age;
             double z2 = MeteorClient.mc.player.getZ();
-            double z1 = MeteorClient.mc.player.prevZ;
+            double z1 = MeteorClient.mc.player.lastZ;
             double x2 = MeteorClient.mc.player.getX();
-            double x1 = MeteorClient.mc.player.prevX;
+            double x1 = MeteorClient.mc.player.lastX;
             double speed = Math.sqrt((z2 - z1) * (z2 - z1) + (x2 - x1) * (x2 - x1));
             this.speedList.add(speed);
 
