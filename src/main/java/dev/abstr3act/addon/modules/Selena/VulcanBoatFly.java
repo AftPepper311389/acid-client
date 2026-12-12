@@ -62,7 +62,7 @@ public class VulcanBoatFly extends SelenaModule {
         if (this.mc.world.getBlockCollisions(null, boundingBox).iterator().hasNext()) {
             return false;
         } else {
-            this.mc.player.getVehicle().setPosition(this.mc.player.getVehicle().getPos().add(0.0, amount, 0.0));
+            this.mc.player.getVehicle().setPosition(this.mc.player.getVehicle().getEntityPos().add(0.0, amount, 0.0));
             return true;
         }
     }
@@ -106,7 +106,7 @@ public class VulcanBoatFly extends SelenaModule {
                 velY -= this.downwardSpeed.get() / 20.0 * 1.2;
             }
 
-            Vec3d boatPosAfter = event.boat.getPos().add(velX, velY, velZ);
+            Vec3d boatPosAfter = event.boat.getEntityPos().add(velX, velY, velZ);
             ChunkPos cp = new ChunkPos(new BlockPos((int) boatPosAfter.x, (int) boatPosAfter.y, (int) boatPosAfter.z));
             if (this.mc.world.getChunkManager().isChunkLoaded(cp.x, cp.z)) {
                 ((IVec3d) event.boat.getVelocity()).set(velX, velY, velZ);

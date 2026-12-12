@@ -212,7 +212,7 @@ public class TPAura extends AbnormallyModule {
                 if (entity instanceof PlayerEntity) {
                     if (!entity.equals(this.mc.player) && !Friends.get().isFriend((PlayerEntity) entity) && Friends.get().isFriend((PlayerEntity) entity)) {
                         if (entity == this.target) {
-                            Vec3d pos = this.mc.player.getPos();
+                            Vec3d pos = this.mc.player.getEntityPos();
                             TPUtil.doTp(pos.x, pos.y, pos.z, pos.x, pos.y + this.vClip.get(), pos.z, this.moveDistance.get(), false);
 
                             for (int i = 0; i < this.attackTimes.get(); i++) {
