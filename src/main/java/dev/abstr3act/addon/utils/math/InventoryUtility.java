@@ -78,7 +78,7 @@ public final class InventoryUtility {
     }
 
     public static int getElytra() {
-        for (ItemStack stack : MeteorClient.mc.player.getInventory().armor) {
+        for (ItemStack stack : dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(MeteorClient.mc.player)) {
             if (stack.getItem() == Items.ELYTRA && stack.getDamage() < 430) {
                 return -2;
             }

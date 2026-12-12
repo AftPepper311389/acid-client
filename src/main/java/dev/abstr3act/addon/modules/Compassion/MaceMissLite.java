@@ -255,7 +255,7 @@ public class MaceMissLite extends CompassionModule {
         int remainingArmorCount = 0;
 
         for (int i = 0; i < 4; i++) {
-            ItemStack armorItem = (ItemStack) inventory.armor.get(i);
+            ItemStack armorItem = (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(player, i);
             if (!armorItem.isEmpty()) {
                 remainingArmorCount++;
             }

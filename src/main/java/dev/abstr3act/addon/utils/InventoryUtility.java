@@ -85,7 +85,7 @@ public final class InventoryUtility {
                 baseDamage,
                 MeteorClient.mc.world.getDamageSources().generic(),
                 ent.getArmor(),
-                (float) ent.getAttributeInstance(EntityAttributes.GENERIC_ARMOR_TOUGHNESS).getValue()
+                (float) ent.getAttributeInstance(EntityAttributes.ARMOR_TOUGHNESS).getValue()
             );
         }
     }
@@ -159,7 +159,7 @@ public final class InventoryUtility {
         int remainingArmorCount = 0;
 
         for (int i = 0; i < 4; i++) {
-            ItemStack armorItem = (ItemStack) inventory.armor.get(i);
+            ItemStack armorItem = (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(ent, i);
             if (!armorItem.isEmpty()) {
                 remainingArmorCount++;
             }

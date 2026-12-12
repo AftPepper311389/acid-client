@@ -74,7 +74,7 @@ public class DurabilityAlert extends SeraphimModule {
         if (this.friends.get()) {
             for (PlayerEntity player : this.mc.world.getPlayers()) {
                 if (Friends.get().isFriend(player) && player != this.mc.player) {
-                    for (ItemStack stack : player.getInventory().armor) {
+                    for (ItemStack stack : dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(player)) {
                         if (!stack.isEmpty() && getDurability(stack) < this.percent.get() && this.timer.passedMs(30000L)) {
                             this.mc.player.networkHandler.sendChatCommand("msg " + player.getName().getString() + "Low armor durability detected, fix ur armor rn");
                             this.timer.reset();
@@ -86,7 +86,7 @@ public class DurabilityAlert extends SeraphimModule {
 
         boolean flag = false;
 
-        for (ItemStack stackx : this.mc.player.getInventory().armor) {
+        for (ItemStack stackx : this.mc.dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(player)) {
             if (!stackx.isEmpty() && getDurability(stackx) < this.percent.get()) {
                 this.need_alert = true;
                 flag = true;

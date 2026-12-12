@@ -741,10 +741,10 @@ public class NametagsV2 extends SeraphimModule {
     private ItemStack getItem(PlayerEntity entity, int index) {
         return switch (index) {
             case 0 -> entity.getMainHandStack();
-            case 1 -> (ItemStack) entity.getInventory().armor.get(3);
-            case 2 -> (ItemStack) entity.getInventory().armor.get(2);
-            case 3 -> (ItemStack) entity.getInventory().armor.get(1);
-            case 4 -> (ItemStack) entity.getInventory().armor.get(0);
+            case 1 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 3);
+            case 2 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 2);
+            case 3 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 1);
+            case 4 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 0);
             case 5 -> entity.getOffHandStack();
             default -> ItemStack.EMPTY;
         };
