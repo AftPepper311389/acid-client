@@ -140,7 +140,7 @@ public class InvManager extends AmritaModule {
                     PlayerInventory inventory = player.getInventory();
                     ItemStack[] hotbarTargets = new ItemStack[9];
 
-                    for (int i = 0; i < inventory.main.size(); i++) {
+                    for (int i = 0; i < inventory.getMainStacks().size(); i++) {
                         ItemStack stack = inventory.getStack(i);
                         Integer slot = this.itemSlots.get(stack.getItem());
                         if (slot != null) {
@@ -158,7 +158,7 @@ public class InvManager extends AmritaModule {
                             if (hotbarIndex != slot) {
                                 int inventoryIndex = -1;
 
-                                for (int ix = 0; ix < inventory.main.size(); ix++) {
+                                for (int ix = 0; ix < inventory.getMainStacks().size(); ix++) {
                                     ItemStack stack = inventory.getStack(ix);
                                     if (stack.getItem() == targetStack.getItem() && this.compareItems(stack, targetStack) == 0) {
                                         inventoryIndex = ix;
