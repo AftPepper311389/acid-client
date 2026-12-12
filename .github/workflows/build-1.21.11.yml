@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - upgrade/mc-1.21.11-mobile
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
