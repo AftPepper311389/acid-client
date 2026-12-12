@@ -82,8 +82,8 @@ public class Radar extends HudElement {
 
         for (PlayerEntity entityPlayer : MeteorClient.mc.world.getPlayers()) {
             if (entityPlayer != MeteorClient.mc.player) {
-                float posX = (float) (entityPlayer.prevX + (entityPlayer.prevX - entityPlayer.getX()) * getTickDelta() - MeteorClient.mc.player.getX()) * 2.0F;
-                float posZ = (float) (entityPlayer.prevZ + (entityPlayer.prevZ - entityPlayer.getZ()) * getTickDelta() - MeteorClient.mc.player.getZ()) * 2.0F;
+                float posX = (float) (entityPlayer.lastX + (entityPlayer.lastX - entityPlayer.getX()) * getTickDelta() - MeteorClient.mc.player.getX()) * 2.0F;
+                float posZ = (float) (entityPlayer.lastZ + (entityPlayer.lastZ - entityPlayer.getZ()) * getTickDelta() - MeteorClient.mc.player.getZ()) * 2.0F;
                 float cos = (float) Math.cos(MeteorClient.mc.player.getYaw(getTickDelta()) * 0.017453292);
                 float sin = (float) Math.sin(MeteorClient.mc.player.getYaw(getTickDelta()) * 0.017453292);
                 float rotY = -(posZ * cos - posX * sin);
