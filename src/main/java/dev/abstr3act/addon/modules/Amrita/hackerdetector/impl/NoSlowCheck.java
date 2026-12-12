@@ -28,8 +28,8 @@ public class NoSlowCheck extends Check {
                 return;
             }
 
-            double dx = player.prevX - player.getX();
-            double dz = player.prevZ - player.getZ();
+            double dx = player.lastX - player.getX();
+            double dz = player.lastZ - player.getZ();
             if (dx * dx + dz * dz > 0.07 && ++this.motionBuffer > 10 && player.hurtTime == 0) {
                 this.flag(player, "Not sprinting but keep in sprint motion when blocking [motionBuffer = " + this.motionBuffer + "]");
                 this.motionBuffer = 7;
