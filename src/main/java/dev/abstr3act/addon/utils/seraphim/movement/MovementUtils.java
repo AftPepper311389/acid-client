@@ -71,7 +71,7 @@ public class MovementUtils {
     }
 
     private static boolean isMoving(ClientPlayerEntity player) {
-        return player.input.pressingForward || player.input.pressingBack || player.input.pressingLeft || player.input.pressingRight;
+        return player.input.playerInput.forward() || player.input.playerInput.backward() || player.input.playerInput.left() || player.input.playerInput.right();
     }
 
     public static double direction() {
@@ -105,10 +105,10 @@ public class MovementUtils {
         boolean right;
 
         public DirectionalInput(Input input) {
-            this.forwards = input.pressingForward;
-            this.backwards = input.pressingBack;
-            this.left = input.pressingLeft;
-            this.right = input.pressingRight;
+            this.forwards = input.playerInput.forward();
+            this.backwards = input.playerInput.backward();
+            this.left = input.playerInput.left();
+            this.right = input.playerInput.right();
         }
     }
 }

@@ -73,12 +73,12 @@ public class MovementUtil {
                 yaw += 180.0F;
             }
 
-            if (input.pressingLeft) {
+            if (input.playerInput.left()) {
                 yaw -= strafe;
                 if (input.getMovementInput().y == 0.0F) {
                     yaw -= 45.0F);
                 }
-            } else if (input.pressingRight) {
+            } else if (input.playerInput.right()) {
                 yaw += strafe;
                 if (input.getMovementInput().y == 0.0F) {
                     yaw += 45.0F);
