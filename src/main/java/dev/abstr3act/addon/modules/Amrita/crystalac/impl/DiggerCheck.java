@@ -23,14 +23,14 @@ public class DiggerCheck extends Check {
         Vec3d startPos = player.getCameraPosVec(1.0F);
         Vec3d lookVec = player.getRotationVec(1.0F);
         Vec3d endPos = startPos.add(lookVec.multiply(maxDistance));
-        return player.getWorld().raycast(new RaycastContext(startPos, endPos, ShapeType.OUTLINE, FluidHandling.NONE, player));
+        return player.getEntityWorld().raycast(new RaycastContext(startPos, endPos, ShapeType.OUTLINE, FluidHandling.NONE, player));
     }
 
     @Override
     public void onUpdate(PlayerEntity player) {
         BlockHitResult hitResult = getTargetBlock(player, MeteorClient.mc.player.getEntityInteractionRange());
         BlockPos blockPos = hitResult.getBlockPos();
-        BlockState blockState = MeteorClient.mc.player.getWorld().getBlockState(blockPos);
+        BlockState blockState = MeteorClient.mc.player.getEntityWorld().getBlockState(blockPos);
         if (player.getMainHandStack().isIn(ItemTags.PICKAXES)
             && player.getPitch() >= 21.0F
             && player.handSwinging

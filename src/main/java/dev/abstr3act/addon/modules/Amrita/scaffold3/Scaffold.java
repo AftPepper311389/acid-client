@@ -857,7 +857,7 @@ public class Scaffold extends AmritaModule {
                             hitPos = hitPos.add(side.getOffsetX() * 0.5, side.getOffsetY() * 0.5, side.getOffsetZ() * 0.5);
                         }
 
-                        Vec3d playerPos = this.mc.player.getPos();
+                        Vec3d playerPos = this.mc.player.getEntityPos();
                         if (playerPos.x % 1.0 == 0.5) {
                             hitPos = hitPos.add(playerPos.x > pos.getX() ? 0.5 : -0.5, 0.0, 0.0);
                         }
