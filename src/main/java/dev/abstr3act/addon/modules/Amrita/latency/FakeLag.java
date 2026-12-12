@@ -196,7 +196,7 @@ public class FakeLag extends AmritaModule {
                 && (velocityPacket.getVelocity().x != 0.0 || velocityPacket.getVelocity().y != 0.0 || velocityPacket.getVelocity().z != 0.0)) {
                 return false;
             } else if (packet instanceof ExplosionS2CPacket explosionPacket
-                && (explosionPacket.getPlayerVelocityX() != 0.0F || explosionPacket.getPlayerVelocityY() != 0.0F || explosionPacket.getPlayerVelocityZ() != 0.0F)) {
+                && (explosionPacket.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).x != 0.0F || explosionPacket.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).y != 0.0F || explosionPacket.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).z != 0.0F)) {
                 return false;
             } else if (packet instanceof HealthUpdateS2CPacket) {
                 return false;

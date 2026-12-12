@@ -309,15 +309,15 @@ public class RotationManager {
         if (MeteorClient.mc.player != null) {
             if (event.packet instanceof PlayerPositionLookS2CPacket packet) {
                 if (packet.relatives().contains(PositionFlag.X_ROT)) {
-                    this.lastYaw = this.lastYaw + packet.getYaw();
+                    this.lastYaw = this.lastYaw + packet.change().yaw();
                 } else {
-                    this.lastYaw = packet.getYaw();
+                    this.lastYaw = packet.change().yaw();
                 }
 
                 if (packet.relatives().contains(PositionFlag.Y_ROT)) {
-                    this.lastPitch = this.lastPitch + packet.getPitch();
+                    this.lastPitch = this.lastPitch + packet.change().pitch();
                 } else {
-                    this.lastPitch = packet.getPitch();
+                    this.lastPitch = packet.change().pitch();
                 }
 
                 this.setRenderRotation(this.lastYaw, this.lastPitch, true);
