@@ -58,7 +58,7 @@ public final class InventoryUtility {
             return 0.0F;
         } else {
             float baseDamage = 1.0F;
-            if (weapon.getItem() instanceof SwordItem swordItem) {
+            if (weapon.isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                 baseDamage = 7.0F;
             }
 
@@ -193,7 +193,7 @@ public final class InventoryUtility {
     public static int findSwordItem(PlayerInventory inventory) {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = inventory.getStack(i);
-            if (stack.getItem() instanceof SwordItem) {
+            if (stack.isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                 return i;
             }
         }

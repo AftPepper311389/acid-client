@@ -67,7 +67,7 @@ public final class ToolUtil {
 
             for (int i = 0; i <= 8; i++) {
                 ItemStack stack = player.getInventory().getStack(i);
-                if (stack.getItem() instanceof SwordItem) {
+                if (stack.isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                     int strength = materialStrength.getOrDefault(stack.getItem(), 0);
                     if (strength > highestStrength) {
                         highestStrength = strength;
@@ -81,8 +81,8 @@ public final class ToolUtil {
     }
 
     public static int getItemSlotId(ItemStack itemStack) {
-        if (itemStack.getItem() instanceof ArmorItem armorItem) {
-            EquipmentSlot slot = armorItem.getSlotType();
+        if (itemStack.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE)) {
+            EquipmentSlot slot = itemStack.get(net.minecraft.component.DataComponentTypes.EQUIPPABLE).slot();
             if (slot == EquipmentSlot.HEAD) {
                 return 5;
             }
@@ -104,7 +104,7 @@ public final class ToolUtil {
     }
 
     public static boolean isBetterArmor(ItemStack newArmor, ItemStack currentArmor) {
-        if (newArmor.getItem() instanceof ArmorItem && currentArmor.getItem() instanceof ArmorItem) {
+        if (newArmor.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE) && currentArmor.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE)) {
             int newArmorValue = getArmorScore(newArmor);
             int currentArmorValue = getArmorScore(currentArmor);
             return newArmorValue > currentArmorValue;
@@ -115,7 +115,7 @@ public final class ToolUtil {
 
     @NotNull
     public static EquipmentSlot getArmorEquipmentSlot(ItemStack stack) {
-        return stack.getItem() instanceof ArmorItem armorItem ? armorItem.getSlotType() : null;
+        return stack.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE) ? stack.get(net.minecraft.component.DataComponentTypes.EQUIPPABLE).slot() : null;
     }
 
     private static int getArmorScore(ItemStack itemStack) {

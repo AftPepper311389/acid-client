@@ -307,7 +307,7 @@ public final class TriggerBot extends CompassionModule {
     }
 
     public boolean isWeapon(Item item) {
-        return item instanceof AxeItem || item instanceof SwordItem || item instanceof MaceItem;
+        return item instanceof AxeItem || new net.minecraft.item.ItemStack(item).isIn(net.minecraft.registry.tag.ItemTags.SWORDS) || item instanceof MaceItem;
     }
 
     @EventHandler

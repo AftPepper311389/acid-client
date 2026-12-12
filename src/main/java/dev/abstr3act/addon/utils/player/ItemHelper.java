@@ -75,7 +75,7 @@ public class ItemHelper {
     }
 
     public static FindItemResult findSword() {
-        return InvUtils.findInHotbar(itemStack -> itemStack.getItem() instanceof SwordItem);
+        return InvUtils.findInHotbar(itemStack -> itemStack.isIn(net.minecraft.registry.tag.ItemTags.SWORDS));
     }
 
     public static FindItemResult findAxe() {

@@ -127,7 +127,7 @@ public final class TPAttack extends LacrymiraModule {
     }
 
     public boolean isWeapon(Item item) {
-        return item instanceof AxeItem || item instanceof SwordItem || item instanceof MaceItem;
+        return item instanceof AxeItem || new net.minecraft.item.ItemStack(item).isIn(net.minecraft.registry.tag.ItemTags.SWORDS) || item instanceof MaceItem;
     }
 
     public Entity getRtxTarget(float yaw, float pitch, float distance, boolean ignoreWalls) {
