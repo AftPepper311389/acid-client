@@ -81,20 +81,22 @@ jobs:
           set -euo pipefail
           minecraft_jar=$(find .gradle/loom-cache/minecraftMaven/net/minecraft -name 'minecraft-merged-*.jar' -print -quit)
           test -n "$minecraft_jar"
-          for class in \\
-            com.mojang.blaze3d.systems.RenderSystem \\
-            net.minecraft.client.gui.DrawContext \\
-            net.minecraft.client.gl.Framebuffer \\
-            net.minecraft.client.gl.SimpleFramebuffer \\
-            net.minecraft.client.gl.RenderPipelines \\
-            net.minecraft.client.gl.PostEffectProcessor \\
-            net.minecraft.client.gl.PostEffectPass \\
-            net.minecraft.client.gl.ShaderProgram \\
-            net.minecraft.entity.LimbAnimator \\
-            net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket \\
-            net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket \\
-            net.minecraft.network.packet.s2c.play.ExplosionS2CPacket \\
-            net.minecraft.registry.Registry; do
+          classes=(
+            com.mojang.blaze3d.systems.RenderSystem
+            net.minecraft.client.gui.DrawContext
+            net.minecraft.client.gl.Framebuffer
+            net.minecraft.client.gl.SimpleFramebuffer
+            net.minecraft.client.gl.RenderPipelines
+            net.minecraft.client.gl.PostEffectProcessor
+            net.minecraft.client.gl.PostEffectPass
+            net.minecraft.client.gl.ShaderProgram
+            net.minecraft.entity.LimbAnimator
+            net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket
+            net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket
+            net.minecraft.network.packet.s2c.play.ExplosionS2CPacket
+            net.minecraft.registry.Registry
+          )
+          for class in "${classes[@]}"; do
             echo "=== API: $class"
             javap -classpath "$minecraft_jar" "$class" 2>&1 || true
           done
