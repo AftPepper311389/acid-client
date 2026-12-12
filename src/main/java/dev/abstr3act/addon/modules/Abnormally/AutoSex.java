@@ -322,7 +322,7 @@ public class AutoSex extends AbnormallyModule {
 
             for (int i = 0; i < 360; i++) {
                 Color c1 = new Color(255, 0, 255, 255);
-                Vec3d tp = this.target.getPos();
+                Vec3d tp = this.target.getEntityPos();
                 double rad = Math.toRadians(i);
                 double sin = Math.sin(rad);
                 double cos = Math.cos(rad);

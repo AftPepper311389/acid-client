@@ -248,7 +248,7 @@ public class MaceAura extends AbnormallyModule {
             InvUtils.swap(mace.slot(), true);
             BlockPos vec3d = this.mc.player.getBlockPos();
             BlockPos vecUp = BlockUtil.findVclipHole(vec3d, vclip);
-            Vec3d vec3d2 = this.mc.player.getPos();
+            Vec3d vec3d2 = this.mc.player.getEntityPos();
             TPUtil.doTp(vec3d2, Vec3d.of(vecUp), this.moveDistance.get(), false, 8, null);
             TPUtil.sendMovePacket(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), false);
             int n = Math.min(entityList.size(), 1);

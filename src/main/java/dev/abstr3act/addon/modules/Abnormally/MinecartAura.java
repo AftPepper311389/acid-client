@@ -207,15 +207,15 @@ public class MinecartAura extends AbnormallyModule {
 
     public void rotateToEntityType(EntityType en) {
         double closest = Double.MAX_VALUE;
-        Vec3d pos = this.mc.player.getPos();
+        Vec3d pos = this.mc.player.getEntityPos();
         Vec3d nearest = null;
 
         for (Entity entity : this.mc.world.getEntities()) {
             if (entity.getType() == en) {
-                double distance = entity.getPos().squaredDistanceTo(pos);
+                double distance = entity.getEntityPos().squaredDistanceTo(pos);
                 if (distance < closest) {
                     closest = distance;
-                    nearest = entity.getPos();
+                    nearest = entity.getEntityPos();
                 }
             }
         }
