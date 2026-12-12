@@ -31,6 +31,31 @@ jobs:
       - name: Migrate all project sources from Yarn to Mojang mappings
         run: bash ./gradlew --no-daemon migrateMappings --mappings "net.minecraft:mappings:1.21.11" --input src/main/java --output src/migrated/java
 
+      - name: Preserve third-party imports during Minecraft mapping migration
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("src/main/java")
+          migrated = Path("src/migrated/java")
+          for original in source.rglob("*.java"):
+              target = migrated / original.relative_to(source)
+              if not target.exists():
+                  continue
+              old = original.read_text(encoding="utf-8")
+              new = target.read_text(encoding="utf-8")
+              old_imports = re.findall(r"^import\\s+(?:static\\s+)?[^;]+;", old, re.M)
+              new_imports = re.findall(r"^import\\s+(?:static\\s+)?[^;]+;", new, re.M)
+              preserved = [item for item in old_imports if not item.startswith("import net.minecraft.")]
+              mapped = [item for item in new_imports if item.startswith("import net.minecraft.")]
+              imports = list(dict.fromkeys(preserved + mapped))
+              new = re.sub(r"^(package\\s+[^;]+;\\s*)?(?:import\\s+[^;]+;\\s*)*",
+                           lambda m: (m.group(1) or "") + "\\n".join(imports) + "\\n",
+                           new, count=1, flags=re.M)
+              target.write_text(new, encoding="utf-8")
+          PY
+
       - name: Verify Meteor 1.21.11 Maven dependency
         run: bash ./gradlew --no-daemon dependencyInsight --dependency meteordevelopment:meteor-client --configuration modCompileClasspath
 
