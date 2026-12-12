@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.mixin;
 
-import dev.abstr3act.addon.mixin.accessor.IPostProcessShader;
 import dev.abstr3act.addon.utils.shader.IShaderEffect;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.PostEffectProcessor;
@@ -16,10 +15,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-@Mixin({PostEffectProcessor.class})
+@Mixin(PostEffectProcessor.class)
 public class MixinShaderEffect implements IShaderEffect {
     @Unique
     private final List<String> fakedBufferNames = new ArrayList<>();
+
     @Shadow
     @Final
     private Map<String, Framebuffer> targetsByName;
@@ -29,11 +29,6 @@ public class MixinShaderEffect implements IShaderEffect {
         Framebuffer previousFramebuffer = this.targetsByName.get(name);
         if (previousFramebuffer != buffer) {
             if (previousFramebuffer != null) {
-                    if (pass.output == previousFramebuffer) {
-                        ((IPostProcessShader) pass).setOutput(buffer);
-                    }
-                }
-
                 this.targetsByName.remove(name);
                 this.fakedBufferNames.remove(name);
             }
@@ -43,13 +38,11 @@ public class MixinShaderEffect implements IShaderEffect {
         }
     }
 
-    @Inject(
-        method = {"close"},
-        at = {@At("HEAD")}
-    )
-    void deleteFakeBuffersHook(CallbackInfo ci) {
+    @Inject(method = "close", at = @At("HEAD"))
+    private void deleteFakeBuffersHook(CallbackInfo ci) {
         for (String fakedBufferName : this.fakedBufferNames) {
             this.targetsByName.remove(fakedBufferName);
         }
+        this.fakedBufferNames.clear();
     }
 }
