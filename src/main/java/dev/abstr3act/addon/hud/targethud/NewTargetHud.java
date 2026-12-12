@@ -9,6 +9,7 @@ import dev.abstr3act.addon.utils.HashUtils;
 import dev.abstr3act.addon.utils.TargetUtils;
 import dev.abstr3act.addon.utils.notifications.DrawUtils;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
 import dev.abstr3act.addon.utils.render.shaders.AnimationUtility;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.renderer.Renderer2D;
@@ -391,9 +392,9 @@ public class NewTargetHud extends HudElement {
 
     public void render(HudRenderer renderer) {
         super.render(renderer);
-        renderer.drawContext.getMatrices().push();
+        renderer.drawContext.getMatrices().pushMatrix();
         this.animation = AnimationUtility.ease(this.animation, 1.0F, (this.animationFactor.get()).floatValue());
-        renderer.drawContext.getMatrices().scale(this.animation, this.animation, this.animation);
+        renderer.drawContext.getMatrices().scale(this.animation, this.animation);
         this.t1 = this.t1 + this.rainbowSpeed.get() * renderer.delta;
         if (this.t1 > 1.0) {
             this.t1--;
@@ -410,7 +411,7 @@ public class NewTargetHud extends HudElement {
         }
 
         this.rainbowHue2 = this.rainbowHue1;
-        MatrixStack context = renderer.drawContext.getMatrices();
+        MatrixStack context = MatrixStackCompat.from(renderer.drawContext.getMatrices());
         this.calculateSize();
         this.rainbowHue1 = this.rainbowHue1 + this.rainbowSpeed.get() * renderer.delta;
         if (this.rainbowHue1 > 1.0) {
@@ -483,7 +484,7 @@ public class NewTargetHud extends HudElement {
                         0.0F,
                         new java.awt.Color(((SettingColor) this.backgroundColor.get()).getPacked())
                     );
-                    DrawUtils.renderer.render(null);
+                    DrawUtils.renderer.render();
                     context.push();
                     RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                     RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -508,12 +509,12 @@ public class NewTargetHud extends HudElement {
                     context.push();
                     this.xAnimation = AnimationUtility.ease(this.xAnimation, (float) (x + this.phx.get()), (this.animationFactor.get()).floatValue());
                     this.yAnimation = AnimationUtility.ease(this.yAnimation, (float) (y + this.phy.get()), (this.animationFactor.get()).floatValue());
-                    drawPlayerHead(renderer.drawContext.getMatrices(), this.playerEntity, this.xAnimation, y + this.phy.get(), this.hAnimation3, this.vAnimation3);
+                    drawPlayerHead(context, this.playerEntity, this.xAnimation, y + this.phy.get(), this.hAnimation3, this.vAnimation3);
                     if (this.playerEntity == null) {
                         if (this.isInEditor()) {
                             renderer.line(x, y, x + this.getWidth(), y + this.getHeight(), Color.GRAY);
                             renderer.line(x + this.getWidth(), y, x, y + this.getHeight(), Color.GRAY);
-                            Renderer2D.COLOR.render(null);
+                            Renderer2D.COLOR.render();
                         }
                     } else {
                         Renderer2D.COLOR.render(null);
