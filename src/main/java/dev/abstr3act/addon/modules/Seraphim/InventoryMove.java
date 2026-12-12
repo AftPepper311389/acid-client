@@ -121,7 +121,7 @@ public class InventoryMove extends SeraphimModule {
                         }
                         break;
                     case GrimSwap:
-                        if (click.getActionType() != SlotActionType.PICKUP && click.getActionType() != SlotActionType.PICKUP_ALL) {
+                        if (click.actionType() != SlotActionType.PICKUP && click.actionType() != SlotActionType.PICKUP_ALL) {
                             this.sendPacket(new CloseHandledScreenC2SPacket(0));
                         }
                         break;
