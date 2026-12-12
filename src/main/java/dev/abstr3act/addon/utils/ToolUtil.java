@@ -129,7 +129,7 @@ public final class ToolUtil {
                 AttributeModifiersComponent component = (AttributeModifiersComponent) itemStack.get(DataComponentTypes.ATTRIBUTE_MODIFIERS);
 
                 for (Entry modifier : component.modifiers()) {
-                    if (modifier.attribute() == EntityAttributes.GENERIC_ARMOR || modifier.attribute() == EntityAttributes.GENERIC_ARMOR_TOUGHNESS) {
+                    if (modifier.attribute() == EntityAttributes.GENERIC_ARMOR || modifier.attribute() == EntityAttributes.ARMOR_TOUGHNESS) {
                         double value = modifier.modifier().value();
                         switch (modifier.modifier().operation()) {
                             case ADD_VALUE:
