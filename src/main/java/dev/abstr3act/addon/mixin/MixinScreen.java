@@ -29,15 +29,15 @@ public abstract class MixinScreen {
             float maxOffsetX = (scaledWidth - screenWidth) / 2.0F;
             float maxOffsetY = (scaledHeight - screenHeight) / 2.0F;
             Identifier background = Identifier.of("acid", "gui/bg_7.png");
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.enableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
             GL13.glEnable(32925);
             RenderSystem.setShaderTexture(0, background);
             Render2DEngine.renderTextureX(context.getMatrices(), -maxOffsetX, -maxOffsetY, scaledWidth, scaledHeight, 0.0F, 0.0F, 1920.0, 1080.0, 1920.0, 1080.0);
             GL13.glDisable(32925);
-            RenderSystem.disableBlend();
-            RenderSystem.disableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
             ci.cancel();
         }
     }

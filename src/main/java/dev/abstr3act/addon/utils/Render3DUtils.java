@@ -39,9 +39,9 @@ public class Render3DUtils {
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + sinAnim * target.getHeight();
         matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -64,8 +64,8 @@ public class Render3DUtils {
         }
 
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         matrix.pop();
     }
 
@@ -83,9 +83,9 @@ public class Render3DUtils {
             ? customRadius
             : (target.getBoundingBox().maxX - target.getBoundingBox().minX + target.getBoundingBox().maxZ - target.getBoundingBox().minZ) * 0.5;
         matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.LINE_STRIP, VertexFormats.POSITION_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -98,8 +98,8 @@ public class Render3DUtils {
         }
 
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         matrix.pop();
     }
 
@@ -122,9 +122,9 @@ public class Render3DUtils {
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + sinAnim * target.getHeight();
         matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -154,8 +154,8 @@ public class Render3DUtils {
         }
 
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         matrix.pop();
     }
 
@@ -178,9 +178,9 @@ public class Render3DUtils {
             - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY()
             + sinAnim * target.getHeight();
         matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -227,8 +227,8 @@ public class Render3DUtils {
         }
 
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         matrix.pop();
     }
 

@@ -33,14 +33,14 @@ public class PostShader {
     public void render(float tickDelta) {
         PostEffectProcessor sg = this.getShader();
         if (sg != null) {
-            RenderSystem.disableBlend();
-            RenderSystem.disableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
             RenderSystem.resetTextureMatrix();
             sg.render(tickDelta);
             MinecraftClient.getInstance().getFramebuffer().beginWrite(true);
-            RenderSystem.disableBlend();
-            RenderSystem.blendFunc(770, 771);
-            RenderSystem.enableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         }
     }
 

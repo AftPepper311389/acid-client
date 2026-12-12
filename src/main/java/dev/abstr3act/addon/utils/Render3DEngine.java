@@ -71,7 +71,7 @@ public class Render3DEngine {
         if (!FILLED_QUEUE.isEmpty() || !FADE_QUEUE.isEmpty() || !FILLED_SIDE_QUEUE.isEmpty()) {
             Tessellator tessellator = Tessellator.getInstance();
             BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-            RenderSystem.disableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
             setupRender();
             RenderSystem.setShader(GameRenderer::getPositionColorProgram);
             FILLED_QUEUE.forEach(action -> setFilledBoxVertexes(bufferBuilder, stack.peek().getPositionMatrix(), action.box(), action.color()));
@@ -79,7 +79,7 @@ public class Render3DEngine {
             FILLED_SIDE_QUEUE.forEach(action -> setFilledSidePoints(bufferBuilder, stack.peek().getPositionMatrix(), action.box, action.color(), action.side()));
             BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
             endRender();
-            RenderSystem.enableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
             FADE_QUEUE.clear();
             FILLED_SIDE_QUEUE.clear();
             FILLED_QUEUE.clear();
@@ -89,10 +89,10 @@ public class Render3DEngine {
             setupRender();
             Tessellator tessellator = Tessellator.getInstance();
             BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
-            RenderSystem.disableCull();
-            RenderSystem.disableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            RenderSystem.lineWidth(2.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.lineWidth(2.0F);
             OUTLINE_QUEUE.forEach(
                 action -> setOutlinePoints(action.box(), matrixFrom(action.box().minX, action.box().minY, action.box().minZ), buffer, action.color())
             );
@@ -100,8 +100,8 @@ public class Render3DEngine {
                 action -> setSideOutlinePoints(action.box, matrixFrom(action.box().minX, action.box().minY, action.box().minZ), buffer, action.color(), action.side())
             );
             BufferRenderer.drawWithGlobalProgram(buffer.end());
-            RenderSystem.enableCull();
-            RenderSystem.enableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
             endRender();
             OUTLINE_QUEUE.clear();
             OUTLINE_SIDE_QUEUE.clear();
@@ -109,10 +109,10 @@ public class Render3DEngine {
 
         if (!DEBUG_LINE_QUEUE.isEmpty()) {
             setupRender();
-            RenderSystem.disableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
             Tessellator tessellator = Tessellator.getInstance();
             BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.LINES);
-            RenderSystem.disableCull();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
             DEBUG_LINE_QUEUE.forEach(
                 action -> {
@@ -131,8 +131,8 @@ public class Render3DEngine {
                 }
             );
             BufferRenderer.drawWithGlobalProgram(buffer.end());
-            RenderSystem.enableCull();
-            RenderSystem.enableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
             endRender();
             DEBUG_LINE_QUEUE.clear();
         }
@@ -141,10 +141,10 @@ public class Render3DEngine {
             setupRender();
             Tessellator tessellator = Tessellator.getInstance();
             BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
-            RenderSystem.disableCull();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            RenderSystem.lineWidth(2.0F);
-            RenderSystem.disableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.lineWidth(2.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
             LINE_QUEUE.forEach(
                 action -> {
                     MatrixStack matrices = matrixFrom(action.start.getX(), action.start.getY(), action.start.getZ());
@@ -162,9 +162,9 @@ public class Render3DEngine {
                 }
             );
             BufferRenderer.drawWithGlobalProgram(buffer.end());
-            RenderSystem.enableCull();
-            RenderSystem.lineWidth(1.0F);
-            RenderSystem.enableDepthTest();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+            dev.abstr3act.addon.utils.RenderStateCompat.lineWidth(1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
             endRender();
             LINE_QUEUE.clear();
         }
@@ -446,12 +446,12 @@ public class Render3DEngine {
     }
 
     public static void setupRender() {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
     }
 
     public static void endRender() {
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
     }
 
     public static void drawLineDebug(Vec3d start, Vec3d end, Color color) {
