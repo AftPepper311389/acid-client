@@ -90,27 +90,27 @@ public final class DesyncESP extends AbnormallyModule {
                     RenderSystem.depthMask(false);
                     RenderSystem.enableBlend();
                     RenderSystem.blendFuncSeparate(770, 771, 0, 1);
-                    double x = this.mc.player.prevX
-                        + (this.mc.player.getX() - this.mc.player.prevX) * this.mc.getRenderTickCounter().getTickProgress(true)
+                    double x = this.mc.player.lastX
+                        + (this.mc.player.getX() - this.mc.player.lastX) * this.mc.getRenderTickCounter().getTickProgress(true)
                         - this.mc.getEntityRenderDispatcher().camera.getEntityPos().getX();
-                    double y = this.mc.player.prevY
-                        + (this.mc.player.getY() - this.mc.player.prevY) * this.mc.getRenderTickCounter().getTickProgress(true)
+                    double y = this.mc.player.lastY
+                        + (this.mc.player.getY() - this.mc.player.lastY) * this.mc.getRenderTickCounter().getTickProgress(true)
                         - this.mc.getEntityRenderDispatcher().camera.getEntityPos().getY();
-                    double z = this.mc.player.prevZ
-                        + (this.mc.player.getZ() - this.mc.player.prevZ) * this.mc.getRenderTickCounter().getTickProgress(true)
+                    double z = this.mc.player.lastZ
+                        + (this.mc.player.getZ() - this.mc.player.lastZ) * this.mc.getRenderTickCounter().getTickProgress(true)
                         - this.mc.getEntityRenderDispatcher().camera.getEntityPos().getZ();
                     float bodyYaw = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevRenderYawOffset()
                         + (RotateManager.getRenderYawOffset() - RotateManager.getPrevRenderYawOffset()) * this.mc.getRenderTickCounter().getTickProgress(true)
-                        : this.mc.player.prevBodyYaw + (this.mc.player.bodyYaw - this.mc.player.prevBodyYaw) * this.mc.getRenderTickCounter().getTickProgress(true));
+                        : this.mc.player.lastBodyYaw + (this.mc.player.bodyYaw - this.mc.player.lastBodyYaw) * this.mc.getRenderTickCounter().getTickProgress(true);
                     float headYaw = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevRotationYawHead()
                         + (RotateManager.getRotationYawHead() - RotateManager.getPrevRotationYawHead()) * this.mc.getRenderTickCounter().getTickProgress(true)
-                        : this.mc.player.prevHeadYaw + (this.mc.player.headYaw - this.mc.player.prevHeadYaw) * this.mc.getRenderTickCounter().getTickProgress(true));
+                        : this.mc.player.lastHeadYaw + (this.mc.player.headYaw - this.mc.player.lastHeadYaw) * this.mc.getRenderTickCounter().getTickProgress(true);
                     float pitch = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevPitch()
                         + (RotateManager.getRenderPitch() - RotateManager.getPrevPitch()) * this.mc.getRenderTickCounter().getTickProgress(true)
-                        : this.mc.player.prevPitch + (this.mc.player.getPitch() - this.mc.player.prevPitch) * this.mc.getRenderTickCounter().getTickProgress(true));
+                        : this.mc.player.lastPitch + (this.mc.player.getPitch() - this.mc.player.lastPitch) * this.mc.getRenderTickCounter().getTickProgress(true);
                     event.matrices.push();
                     event.matrices.translate((float) x, (float) y, (float) z);
                     event.matrices.multiply(RotationAxis.POSITIVE_Y.rotation(MathUtils.rad(180.0F - bodyYaw)));
@@ -119,16 +119,16 @@ public final class DesyncESP extends AbnormallyModule {
                         .modelPlayer
                         .animateModel(
                             this.mc.player,
-                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickProgress(true),
-                            this.mc.player.limbAnimator.getSpeed(this.mc.getRenderTickCounter().getTickProgress(true),
+                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickProgress(true)),
+                            this.mc.player.limbAnimator.getSpeed(this.mc.getRenderTickCounter().getTickProgress(true)),
                             this.mc.getRenderTickCounter().getTickProgress(true)
                         );
                     this.model
                         .modelPlayer
                         .setAngles(
                             this.mc.player,
-                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickProgress(true),
-                            this.mc.player.limbAnimator.getSpeed(this.mc.getRenderTickCounter().getTickProgress(true),
+                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickProgress(true)),
+                            this.mc.player.limbAnimator.getSpeed(this.mc.getRenderTickCounter().getTickProgress(true)),
                             this.mc.player.age,
                             headYaw - bodyYaw,
                             pitch
