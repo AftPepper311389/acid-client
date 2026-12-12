@@ -265,7 +265,7 @@ public class ClientBoard extends HudElement {
                         Color.WHITE,
                         true
                     );
-                TextRenderer.get().end(null);
+                TextRenderer.get().end();
                 TextRenderer.get().begin(this.scale.get(), false, true);
                 y1 = (int) (y1 + this.space.get());
                 TextRenderer.get().render(formattedTime, x1 + this.spaceX.get(), y1, new Color(255, 255, 255), true);
@@ -276,7 +276,7 @@ public class ClientBoard extends HudElement {
                 y1 = (int) (y1 + this.space.get());
                 TextRenderer.get().render("Ping: " + getPing() + "ms", x1 + this.spaceX.get(), y1, new Color(255, 255, 255), true);
                 this.setSize(TextRenderer.get().getWidth(total), 10.0 * this.scale.get());
-                TextRenderer.get().end(null);
+                TextRenderer.get().end();
             }
         );
     }
