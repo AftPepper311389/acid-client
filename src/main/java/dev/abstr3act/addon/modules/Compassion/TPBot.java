@@ -420,7 +420,7 @@ public class TPBot extends CompassionModule {
 
     private void teleport(double targetX, double targetY, double targetZ) {
         if (this.mc.player.squaredDistanceTo(targetX, targetY, targetZ) <= this.maxMoveDistance.get() * this.maxMoveDistance.get()) {
-            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(targetX, targetY, targetZ, false));
+            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(targetX, targetY, targetZ, false, false));
             this.mc.player.setPosition(targetX, targetY, targetZ);
         }
     }

@@ -181,7 +181,7 @@ public class Fly extends CompassionModule {
     @EventHandler
     private void onPostTick(Post event) {
         if (((Mode) this.mode.get()).equals(Mode.GrimFlag) && this.isMoving()) {
-            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 1.0, this.mc.player.getZ(), true));
+            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 1.0, this.mc.player.getZ(), true, false));
             this.mc.player.setPosition(this.mc.player.getX(), this.mc.player.getY() + 1.0, this.mc.player.getZ());
         }
 

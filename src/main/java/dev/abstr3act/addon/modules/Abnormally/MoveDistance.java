@@ -32,8 +32,8 @@ public class MoveDistance extends AbnormallyModule {
             this.mc
                 .player
                 .networkHandler
-                .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + this.timer, this.mc.player.getZ(), false));
-            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), false));
+                .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + this.timer, this.mc.player.getZ(), false, false));
+            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), false, false));
             this.timer++;
         }
     }

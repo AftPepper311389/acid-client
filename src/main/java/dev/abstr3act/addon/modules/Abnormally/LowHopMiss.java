@@ -145,7 +145,7 @@ public class LowHopMiss extends AbnormallyModule {
         double x = this.mc.player.getX();
         double y = this.mc.player.getY();
         double z = this.mc.player.getZ();
-        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, onGround);
+        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, onGround, false);
         ((IPlayerMoveC2SPacket) packet).setTag(1337);
         this.mc.player.networkHandler.sendPacket(packet);
     }
@@ -154,7 +154,7 @@ public class LowHopMiss extends AbnormallyModule {
         double x = this.mc.player.getX();
         double y = this.mc.player.getY();
         double z = this.mc.player.getZ();
-        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, false);
+        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, false, false);
         ((IPlayerMoveC2SPacket) packet).setTag(1337);
         this.mc.player.networkHandler.sendPacket(packet);
     }

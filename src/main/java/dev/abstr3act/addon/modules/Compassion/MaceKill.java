@@ -118,9 +118,9 @@ public class MaceKill extends CompassionModule {
         }
 
         if (pos != null) {
-            this.sendPacket(new PositionAndOnGround(pos.x, pos.y, pos.z, onGround));
+            this.sendPacket(new PositionAndOnGround(pos.x, pos.y, pos.z, onGround, false));
         } else {
-            this.sendPacket(new OnGroundOnly(onGround));
+            this.sendPacket(new OnGroundOnly(onGround, false));
         }
 
         this.debug("warp entity: " + pos + ", onGround = " + onGround);
@@ -181,13 +181,13 @@ public class MaceKill extends CompassionModule {
                             this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
                         } else {
                             for (int packetNumber = 0; packetNumber < packetsRequired - 1; packetNumber++) {
-                                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                             }
 
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ(), false));
+                                .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ(), false, false));
                         }
 
                         if (this.mc.player.hasVehicle()) {
@@ -199,11 +199,11 @@ public class MaceKill extends CompassionModule {
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false, false));
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false, false));
                         }
                     }
                     break;
@@ -303,13 +303,13 @@ public class MaceKill extends CompassionModule {
                                     this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
                                 } else {
                                     for (int packetNumber = 0; packetNumber < packetsRequired - 1; packetNumber++) {
-                                        this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                                        this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                                     }
 
                                     this.mc
                                         .player
                                         .networkHandler
-                                        .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ(), false));
+                                        .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ(), false, false));
                                 }
 
                                 if (this.mc.player.hasVehicle()) {
@@ -321,11 +321,11 @@ public class MaceKill extends CompassionModule {
                                     this.mc
                                         .player
                                         .networkHandler
-                                        .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                        .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false, false));
                                     this.mc
                                         .player
                                         .networkHandler
-                                        .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                        .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false, false));
                                 }
                             }
                             break;

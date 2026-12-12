@@ -65,17 +65,17 @@ public class Eclip extends SpiderMode {
                     InvUtils.move().from(this.slot).toArmor(2);
                     this.ticks++;
                 case 1:
-                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                     this.ticks++;
                 case 2:
-                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                     this.ticks++;
                 case 3:
                     ElytraUtils.startFly();
                     this.ticks++;
                 case 4:
                     player.setPosition(player.getX(), player.getY() + this.blocks, player.getZ());
-                    this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(player.getX(), player.getY() + this.blocks, player.getZ(), false));
+                    this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(player.getX(), player.getY() + this.blocks, player.getZ(), false, false));
                     this.ticks++;
                 case 5:
                     ElytraUtils.startFly();

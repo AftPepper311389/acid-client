@@ -168,7 +168,7 @@ public class ServerCrasher extends CompassionModule {
                             this.mc
                                 .getNetworkHandler()
                                 .sendPacket(
-                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true)
+                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true, false)
                                 );
                         }
                         break;
@@ -179,12 +179,12 @@ public class ServerCrasher extends CompassionModule {
                                 .sendPacket(
                                     new PositionAndOnGround(
                                         this.mc.player.getX() + 500000.0 * i, this.mc.player.getY() + 500000.0 * i, this.mc.player.getZ() + 500000.0 * i, true
-                                    )
+                                    , false)
                                 );
                         }
                         break;
                     case OLD:
-                        this.mc.getNetworkHandler().sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true));
+                        this.mc.getNetworkHandler().sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true, false));
                 }
 
                 if (this.autoDisable.get()) {
@@ -223,7 +223,7 @@ public class ServerCrasher extends CompassionModule {
                             this.mc
                                 .getNetworkHandler()
                                 .sendPacket(
-                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true)
+                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true, false)
                                 );
                         }
                         break;
@@ -234,7 +234,7 @@ public class ServerCrasher extends CompassionModule {
                                 .sendPacket(
                                     new PositionAndOnGround(
                                         this.mc.player.getX() + 500000.0 * i, this.mc.player.getY() + 500000.0 * i, this.mc.player.getZ() + 500000.0 * i, true
-                                    )
+                                    , false)
                                 );
                         }
                         break;
@@ -242,7 +242,7 @@ public class ServerCrasher extends CompassionModule {
                         for (double i = 0.0; i < (this.amount.get()).intValue(); i++) {
                             this.mc
                                 .getNetworkHandler()
-                                .sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true));
+                                .sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true, false));
                         }
                 }
             }
