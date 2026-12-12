@@ -162,7 +162,7 @@ public class PlayerManager {
     @EventHandler
     public void onTick(Post e) {
         this.currentPlayerSpeed = (float) Math.hypot(
-            MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ
+            MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ
         );
         if (this.speedResult.size() > 20) {
             this.speedResult.poll();
@@ -237,8 +237,8 @@ public class PlayerManager {
     }
 
     private float getBodyYaw() {
-        double x = MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX;
-        double z = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ;
+        double x = MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX;
+        double z = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ;
         float offset = this.bodyYaw;
         if (x * x + z * z > 0.0025000002F) {
             offset = (float) (MathHelper.atan2(z, x) * 180.0F / (float) Math.PI - 90.0);
