@@ -14,7 +14,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.math.BlockPos;
 
 import java.util.Objects;
@@ -115,7 +115,7 @@ public class CrystalObiAssist extends SeraphimModule {
     }
 
     public boolean switchable(Item item) {
-        return item instanceof SwordItem
+        return item.getDefaultStack().isIn(ItemTags.SWORDS)
             || item.equals(Items.TOTEM_OF_UNDYING)
             || item.equals(Items.END_CRYSTAL)
             || item.equals(Items.OBSIDIAN)
