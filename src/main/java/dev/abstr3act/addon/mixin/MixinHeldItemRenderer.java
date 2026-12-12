@@ -11,10 +11,10 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ShieldItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.item.ItemTags;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
-import net.minecraft.util.UseAction;
+import net.minecraft.item.consume.UseAction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At.Shift;
@@ -49,7 +49,7 @@ public abstract class MixinHeldItemRenderer {
             && hand == Hand.OFF_HAND
             && item.getItem() instanceof ShieldItem
             && !player.getStackInHand(Hand.MAIN_HAND).isEmpty()
-            && player.getStackInHand(Hand.MAIN_HAND).getItem() instanceof SwordItem) {
+            && player.getStackInHand(Hand.MAIN_HAND).isIn(ItemTags.SWORDS)) {
             ci.cancel();
         }
     }
@@ -58,13 +58,13 @@ public abstract class MixinHeldItemRenderer {
         method = {"renderFirstPersonItem"},
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/item/ItemStack;getUseAction()Lnet/minecraft/util/UseAction;",
+            target = "Lnet/minecraft/item/ItemStack;getUseAction()Lnet/minecraft/item/consume/UseAction;",
             ordinal = 0
         )
     )
     private UseAction hookUseAction(ItemStack instance) {
         Item item = instance.getItem();
-        return item instanceof SwordItem
+        return item.getDefaultStack().isIn(ItemTags.SWORDS)
             && KillAura.wasTargeting
             && !((KillAura.AutoBlock) ((KillAura) Modules.get().get(KillAura.class)).autoBlockMode.get()).equals(KillAura.AutoBlock.None)
             ? UseAction.BLOCK
