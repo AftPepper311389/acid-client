@@ -50,7 +50,7 @@ if (!new Box(
                 .intersects(target.getBoundingBox())) {
                 return 0.0F;
             } else {
-                if (!target.getType().isIn(net.minecraft.registry.tag.EntityTypeTags.IMMUNE_TO_EXPLOSIONS) && !target.isInvulnerable()) {
+                if (!target.isImmuneToExplosion(null) && !target.isInvulnerable()) {
                     double distExposure = (float) target.squaredDistanceTo(explosionPos) / 144.0;
                     if (distExposure <= 1.0) {
                         double exposure = getExposure(explosionPos, target.getBoundingBox(), optimized);
@@ -106,7 +106,7 @@ if (!new Box(
                 .intersects(predict)) {
                 return 0.0F;
             } else {
-                if (!target.getType().isIn(net.minecraft.registry.tag.EntityTypeTags.IMMUNE_TO_EXPLOSIONS) && !target.isInvulnerable()) {
+                if (!target.isImmuneToExplosion(null) && !target.isInvulnerable()) {
                     double distExposure = predict.getCenter().add(0.0, -0.9, 0.0).squaredDistanceTo(explosionPos) / 144.0;
                     if (distExposure <= 1.0) {
                         double exposure = getExposure(explosionPos, predict, optimized);
@@ -187,7 +187,7 @@ double maxDist = 12.0;
                 .intersects(target.getBoundingBox())) {
                 return 0.0F;
             } else {
-                if (!target.getType().isIn(net.minecraft.registry.tag.EntityTypeTags.IMMUNE_TO_EXPLOSIONS) && !target.isInvulnerable()) {
+                if (!target.isImmuneToExplosion(null) && !target.isInvulnerable()) {
                     double distExposure = target.squaredDistanceTo(explosionPos) / 144.0;
                     if (distExposure <= 1.0) {
                         double exposure = getExposureGhost(explosionPos, target, bp);

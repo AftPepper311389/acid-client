@@ -107,14 +107,14 @@ public class FakePlayer extends AbnormallyModule {
                         + this.fakePlayer.getAbsorptionAmount()
                         - DamageUtils.explosionDamage(
                         this.fakePlayer,
-                        this.fakePlayer.getEntityPos(),
+                        this.fakePlayer.getPos(),
                         this.fakePlayer.getBoundingBox(),
                         new Vec3d(explosion.center().x, explosion.center().y, explosion.center().z),
                         6.0F,
                         DamageUtils.HIT_FACTORY
                     )
                 );
-            if (this.fakePlayer.isDead() && this.fakePlayer.tryUseDeathProtector(this.mc.world.getDamageSources().generic())) {
+            if (this.fakePlayer.isDead() && this.consumeFakeDeathProtector()) {
                 this.fakePlayer.setHealth(10.0F);
                 MeteorClient.EVENT_BUS.post(new EventTotemPop(this.fakePlayer, 1));
             }
@@ -206,11 +206,22 @@ public class FakePlayer extends AbnormallyModule {
                 this.fakePlayer.setHealth(this.fakePlayer.getHealth() + this.fakePlayer.getAbsorptionAmount() - 1.0F);
             }
 
-            if (this.fakePlayer.isDead() && this.fakePlayer.tryUseDeathProtector(this.mc.world.getDamageSources().generic())) {
+            if (this.fakePlayer.isDead() && this.consumeFakeDeathProtector()) {
                 this.fakePlayer.setHealth(10.0F);
                 new EntityStatusS2CPacket(this.fakePlayer, (byte) 35).apply(this.mc.player.networkHandler);
             }
         }
+    }
+
+    private boolean consumeFakeDeathProtector() {
+        for (net.minecraft.util.Hand hand : net.minecraft.util.Hand.values()) {
+            net.minecraft.item.ItemStack stack = this.fakePlayer.getStackInHand(hand);
+            if (stack.contains(net.minecraft.component.DataComponentTypes.DEATH_PROTECTION)) {
+                stack.decrement(1);
+                return true;
+            }
+        }
+        return false;
     }
 
     public void onDeactivate() {
