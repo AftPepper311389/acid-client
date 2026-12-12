@@ -722,7 +722,7 @@ public class HotBar extends HudElement {
     }
 
     private void renderExperienceBar(DrawContext context, int x) {
-        MeteorClient.mc.getProfiler().push("expBar");
+        net.minecraft.util.profiler.Profilers.get().push("expBar");
         int i = MeteorClient.mc.player.getNextLevelExperience();
         if (i > 0) {
             int k = (int) (MeteorClient.mc.player.experienceProgress * 183.0F);
@@ -736,7 +736,7 @@ public class HotBar extends HudElement {
             RenderSystem.disableBlend();
         }
 
-        MeteorClient.mc.getProfiler().pop();
+        net.minecraft.util.profiler.Profilers.get().pop();
     }
 
     public static enum Mode {
