@@ -237,8 +237,8 @@ public class LongJump extends SeraphimModule {
                     return;
                 }
 
-                double xDist = this.mc.player.getX() - this.mc.player.prevX;
-                double zDist = this.mc.player.getZ() - this.mc.player.prevZ;
+                double xDist = this.mc.player.getX() - this.mc.player.lastX;
+                double zDist = this.mc.player.getZ() - this.mc.player.lastZ;
                 double lastDist = Math.sqrt(xDist * xDist + zDist * zDist);
                 if (PlayerUtils.isMoving()
                     && (!this.onJump.get() || this.mc.options.jumpKey.isPressed())
