@@ -348,7 +348,7 @@ public class AutoSex extends AbnormallyModule {
             .getPlayerList()
             .stream()
             .map(PlayerListEntry::getProfile)
-            .<String>map(GameProfile::getName)
+            .<String>map(GameProfile::name)
             .toList();
         if (!playerNamesList.contains(EntityUtils.getName(this.target)) && this.targetMode.get() == Mode.Automatic) {
             this.target = null;

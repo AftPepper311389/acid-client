@@ -186,7 +186,7 @@ public class SuperSpammer extends AbnormallyModule {
             .getPlayerList()
             .stream()
             .map(PlayerListEntry::getProfile)
-            .<String>map(GameProfile::getName)
+            .<String>map(GameProfile::name)
             .collect(Collectors.toList());
     }
 

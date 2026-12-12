@@ -47,7 +47,7 @@ public class KillEffects extends AbnormallyModule {
                     for (int i = 0; i < entity.getHeight() * 10.0F; i++) {
                         for (int j = 0; j < entity.getWidth() * 10.0F; j++) {
                             for (int k = 0; k < entity.getWidth() * 10.0F; k++) {
-                                this.mc.world.addParticle(ParticleTypes.FALLING_LAVA, false, false, entity.getX() + j * 0.1, entity.getY() + i * 0.1, entity.getZ() + k * 0.1, 0.0, 0.0, 0.0);
+                                this.mc.world.addParticle(ParticleTypes.FALLING_LAVA, false, entity.getX() + j * 0.1, entity.getY() + i * 0.1, entity.getZ() + k * 0.1, 0.0, 0.0, 0.0);
                             }
                         }
                     }
