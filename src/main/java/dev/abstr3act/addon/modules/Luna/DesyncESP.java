@@ -157,19 +157,7 @@ public final class DesyncESP extends AbnormallyModule {
     }
 
     private class Model {
-        private final PlayerEntityModel modelPlayer = new PlayerEntityModel(
-            new Context(
-                DesyncESP.this.mc.getEntityRenderDispatcher(),
-                DesyncESP.this.mc.getItemRenderer(),
-                DesyncESP.this.mc.getBlockRenderManager(),
-                DesyncESP.this.mc.getEntityRenderDispatcher().getHeldItemRenderer(),
-                DesyncESP.this.mc.getResourceManager(),
-                DesyncESP.this.mc.getEntityModelLoader(),
-                DesyncESP.this.mc.textRenderer
-            )
-                .getPart(EntityModelLayers.PLAYER),
-            false
-        );
+        private final PlayerEntityModel modelPlayer = ((net.minecraft.client.render.entity.PlayerEntityRenderer) DesyncESP.this.mc.getEntityRenderDispatcher().getRenderer(MeteorClient.mc.player)).getModel();
 
         public Model() {
             this.modelPlayer.getHead().scale(new Vector3f(-0.3F, -0.3F, -0.3F));
