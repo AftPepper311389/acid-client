@@ -253,9 +253,9 @@ public class DripStoneESP extends AmritaModule {
 
         for (Entity entity : this.mc.world.getEntities()) {
             if (entity instanceof FallingBlockEntity && ((FallingBlockEntity) entity).getBlockState().getBlock() instanceof PointedDripstoneBlock) {
-                double tPosX = Render2DEngine.interpolate(entity.lastX, entity.getX(), this.mc.getRenderTickCounter().getTickDelta(true));
-                double tPosY = Render2DEngine.interpolate(entity.lastY, entity.getY(), this.mc.getRenderTickCounter().getTickDelta(true));
-                double tPosZ = Render2DEngine.interpolate(entity.lastZ, entity.getZ(), this.mc.getRenderTickCounter().getTickDelta(true));
+                double tPosX = Render2DEngine.interpolate(entity.lastX, entity.getX(), this.mc.getRenderTickCounter().getTickProgress(true));
+                double tPosY = Render2DEngine.interpolate(entity.lastY, entity.getY(), this.mc.getRenderTickCounter().getTickProgress(true));
+                double tPosZ = Render2DEngine.interpolate(entity.lastZ, entity.getZ(), this.mc.getRenderTickCounter().getTickProgress(true));
                 this.vec3.set(tPosX, tPosY + this.y2.get(), tPosZ);
                 if (NametagUtils.to2D(this.vec3, this.damageTextScale.get())) {
                     NametagUtils.begin(this.vec3);

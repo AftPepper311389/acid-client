@@ -108,8 +108,8 @@ public class Matrix extends KillAuraPlusMode {
                     return false;
                 } else if (this.settings.ignoreTamed.get()
                     && entity instanceof Tameable tameable
-                    && tameable.getOwnerUuid() != null
-                    && tameable.getOwnerUuid().equals(this.mc.player.getUuid())) {
+                    && tameable.getOwner() != null
+                    && tameable.getOwner().getUuid().equals(this.mc.player.getUuid())) {
                     return false;
                 } else {
                     if (this.settings.ignorePassive.get()) {
@@ -135,7 +135,7 @@ public class Matrix extends KillAuraPlusMode {
                             return false;
                         }
 
-                        if (this.settings.shieldMode.get() == ShieldMode.Ignore && player.blockedByShield(this.mc.world.getDamageSources().playerAttack(this.mc.player))) {
+                        if (this.settings.shieldMode.get() == ShieldMode.Ignore && player.isBlocking()) {
                             return false;
                         }
                     }
@@ -152,7 +152,7 @@ public class Matrix extends KillAuraPlusMode {
 
     private void updateRotation(boolean attack, float rotationYawSpeed, float rotationPitchSpeed) {
         Vec3d vec = this.target
-            .getEntityPos()
+            .getPos()
             .add(
                 0.0,
                 MathHelper.clamp(

@@ -45,15 +45,15 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
                 this.originalBodyYaw = livingEntity.bodyYaw;
                 this.originalPitch = livingEntity.getPitch();
                 this.originalPrevYaw = livingEntity.lastYaw;
-                this.originalPrevHeadYaw = livingEntity.prevHeadYaw;
-                this.originalPrevBodyYaw = livingEntity.prevBodyYaw;
+                this.originalPrevHeadYaw = livingEntity.lastHeadYaw;
+                this.originalPrevBodyYaw = livingEntity.lastBodyYaw;
                 livingEntity.setYaw(RotationManager.getRenderYawOffset());
                 livingEntity.headYaw = RotationManager.getRotationYawHead();
                 livingEntity.bodyYaw = RotationManager.getRenderYawOffset();
                 livingEntity.setPitch(RotationManager.getRenderPitch());
                 livingEntity.lastYaw = RotationManager.getPrevRenderYawOffset();
-                livingEntity.prevHeadYaw = RotationManager.getPrevRotationYawHead();
-                livingEntity.prevBodyYaw = RotationManager.getPrevRenderYawOffset();
+                livingEntity.lastHeadYaw = RotationManager.getPrevRotationYawHead();
+                livingEntity.lastBodyYaw = RotationManager.getPrevRenderYawOffset();
                 livingEntity.lastPitch = RotationManager.getPrevPitch();
             }
 
@@ -75,8 +75,8 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
             livingEntity.bodyYaw = this.originalBodyYaw;
             livingEntity.setPitch(this.originalPitch);
             livingEntity.lastYaw = this.originalPrevYaw;
-            livingEntity.prevHeadYaw = this.originalPrevHeadYaw;
-            livingEntity.prevBodyYaw = this.originalPrevBodyYaw;
+            livingEntity.lastHeadYaw = this.originalPrevHeadYaw;
+            livingEntity.lastBodyYaw = this.originalPrevBodyYaw;
             livingEntity.lastPitch = this.originalPitch;
         }
     }

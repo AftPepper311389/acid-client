@@ -255,8 +255,8 @@ public class Aura extends SeraphimModule {
                     )
                         && (
                         !(this.ignoreTamed.get() && e instanceof Tameable tameable)
-                            || tameable.getOwnerUuid() == null
-                            || !tameable.getOwnerUuid().equals(this.mc.player.getUuid())
+                            || tameable.getOwner() == null
+                            || !tameable.getOwner().getUuid().equals(this.mc.player.getUuid())
                     )
                         && (!(this.ignoreFriends.get() && e instanceof PlayerEntity player) || Friends.get().shouldAttack(player))
                 );
