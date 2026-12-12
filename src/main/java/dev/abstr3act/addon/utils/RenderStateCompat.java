@@ -1,8 +1,133 @@
 package dev.abstr3act.addon.utils;
 
+import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.Framebuffer;
+import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.util.Identifier;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.joml.Vector4f;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
+import java.util.concurrent.ConcurrentHashMap;
+
 /** OpenGL state bridge for legacy render helpers on the 1.21.11 render backend. */
 public final class RenderStateCompat {
+    private static final Map<String, RenderPipeline> PIPELINE_CACHE = new ConcurrentHashMap<>();
+    private static final Vector4f SHADER_COLOR = new Vector4f(1.0F, 1.0F, 1.0F, 1.0F);
+    private static volatile Identifier shaderTexture;
+    private static volatile RenderPipeline requestedPipeline;
+
     private RenderStateCompat() {}
+
+    public static void setShaderColor(float red, float green, float blue, float alpha) {
+        SHADER_COLOR.set(red, green, blue, alpha);
+    }
+
+    public static void setShaderTexture(int slot, Identifier texture) {
+        if (slot == 0) shaderTexture = texture;
+    }
+
+    public static void setShaderTexture(int slot, int legacyTextureId) {
+        if (slot == 0) shaderTexture = null;
+    }
+
+    public static void setPipeline(RenderPipeline pipeline) {
+        requestedPipeline = pipeline;
+    }
+
+    public static void draw(BuiltBuffer builtBuffer) {
+        if (builtBuffer == null) return;
+        BuiltBuffer.DrawParameters parameters = builtBuffer.getDrawParameters();
+        if (parameters.indexCount() <= 0) {
+            builtBuffer.close();
+            return;
+        }
+
+        RenderPipeline pipeline = compatiblePipeline(parameters.format(), parameters.mode());
+        GpuBuffer vertexBuffer = RenderSystem.getDevice().createBuffer(
+            () -> "acid-legacy-vertex-buffer", GpuBuffer.USAGE_VERTEX, builtBuffer.getBuffer()
+        );
+        RenderSystem.ShapeIndexBuffer sequential = RenderSystem.getSequentialBuffer(parameters.mode());
+        GpuBuffer indexBuffer = sequential.getIndexBuffer(parameters.indexCount());
+        Framebuffer framebuffer = MinecraftClient.getInstance().getFramebuffer();
+
+        try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
+            () -> "acid-legacy-buffer-draw",
+            framebuffer.getColorAttachmentView(),
+            OptionalInt.empty(),
+            framebuffer.getDepthAttachmentView(),
+            OptionalDouble.empty()
+        )) {
+            pass.setPipeline(pipeline);
+            RenderSystem.bindDefaultUniforms(pass);
+            pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(
+                RenderSystem.getModelViewMatrix(), SHADER_COLOR, new Vector3f(), new Matrix4f()
+            ));
+            pass.setVertexBuffer(0, vertexBuffer);
+            pass.setIndexBuffer(indexBuffer, sequential.getIndexType());
+
+            if (pipeline.getSamplers().contains("Sampler0")) {
+                AbstractTexture texture = shaderTexture == null
+                    ? null
+                    : MinecraftClient.getInstance().getTextureManager().getTexture(shaderTexture);
+                pass.bindTexture("Sampler0",
+                    texture == null ? null : texture.getGlTextureView(),
+                    texture == null ? null : texture.getSampler());
+            }
+
+            pass.drawIndexed(0, 0, parameters.indexCount(), 1);
+        } finally {
+            vertexBuffer.close();
+            builtBuffer.close();
+        }
+    }
+
+    private static RenderPipeline compatiblePipeline(net.minecraft.client.render.VertexFormat format,
+                                                      net.minecraft.client.render.VertexFormat.DrawMode mode) {
+        RenderPipeline base = requestedPipeline;
+        if (base == null || !base.getVertexFormat().equals(format)) {
+            base = format.equals(VertexFormats.POSITION_TEXTURE_COLOR)
+                ? RenderPipelines.GUI_TEXTURED
+                : RenderPipelines.GUI;
+        }
+        if (base.getVertexFormat().equals(format) && base.getVertexFormatMode() == mode) return base;
+
+        String key = base.getLocation() + "_" + Integer.toHexString(format.hashCode()) + "_" + mode.name();
+        RenderPipeline selectedBase = base;
+        return PIPELINE_CACHE.computeIfAbsent(key, ignored -> {
+            RenderPipeline.Snippet snippet = new RenderPipeline.Snippet(
+                Optional.of(selectedBase.getVertexShader()),
+                Optional.of(selectedBase.getFragmentShader()),
+                Optional.of(selectedBase.getShaderDefines()),
+                Optional.of(selectedBase.getSamplers()),
+                Optional.of(selectedBase.getUniforms()),
+                selectedBase.getBlendFunction(),
+                Optional.of(selectedBase.getDepthTestFunction()),
+                Optional.of(selectedBase.getPolygonMode()),
+                Optional.of(selectedBase.isCull()),
+                Optional.of(selectedBase.isWriteColor()),
+                Optional.of(selectedBase.isWriteAlpha()),
+                Optional.of(selectedBase.isWriteDepth()),
+                Optional.of(selectedBase.getColorLogic()),
+                Optional.of(format),
+                Optional.of(mode)
+            );
+            return RenderPipeline.builder(snippet)
+                .withLocation(Identifier.of("acid", "compat/" + Integer.toHexString(key.hashCode())))
+                .build();
+        });
+    }
 
     public static void enableBlend() { org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_BLEND); }
     public static void disableBlend() { org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_BLEND); }

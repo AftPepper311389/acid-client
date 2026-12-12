@@ -2,6 +2,8 @@ package dev.abstr3act.addon.utils.render;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.modules.Compassion.BlurSetting;
+import dev.abstr3act.addon.utils.RenderStateCompat;
+import net.minecraft.client.gl.RenderPipelines;
 import dev.abstr3act.addon.utils.render.shaders.BlurProgram;
 import dev.abstr3act.addon.utils.render.shaders.HudShader;
 import dev.abstr3act.addon.utils.render.shaders.MainMenuProgram;
@@ -176,7 +178,7 @@ public class Render2DEngine {
     public static void setupRender() {
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     public static void setRectanglePoints(BufferBuilder buffer, Matrix4f matrix, float x, float y, float x1, float y1) {
@@ -193,7 +195,7 @@ public class Render2DEngine {
         matrices.push();
         matrices.scale(scale, scale, 1.0F);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
+        BufferBuilder buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         setRectanglePoints(buffer, matrix, x, y, x + width, y + height);
         return buffer;
     }
@@ -272,7 +274,7 @@ public class Render2DEngine {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         bufferBuilder.vertex(matrix, x, y + height, 0.0F).color(c.getRGB());
         bufferBuilder.vertex(matrix, x + width, y + height, 0.0F).color(c.getRGB());
         bufferBuilder.vertex(matrix, x + width, y, 0.0F).color(c.getRGB());
@@ -288,7 +290,7 @@ public class Render2DEngine {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         bufferBuilder.vertex(matrix, (float) x, (float) (y + height), 0.0F).color(c.getRGB());
         bufferBuilder.vertex(matrix, (float) ((float) x + width), (float) ((float) y + height), 0.0F).color(c.getRGB());
         bufferBuilder.vertex(matrix, (float) ((float) x + width), (float) y, 0.0F).color(c.getRGB());
@@ -301,7 +303,7 @@ public class Render2DEngine {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         bufferBuilder.vertex(matrix, x1, y1, 0.0F).color(startColor.getRGB());
         bufferBuilder.vertex(matrix, x1, y2, 0.0F).color(startColor.getRGB());
         bufferBuilder.vertex(matrix, x2, y2, 0.0F).color(endColor.getRGB());
@@ -314,7 +316,7 @@ public class Render2DEngine {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         bufferBuilder.vertex(matrix, left, top, 0.0F).color(startColor.getRGB());
         bufferBuilder.vertex(matrix, left, bottom, 0.0F).color(endColor.getRGB());
         bufferBuilder.vertex(matrix, right, bottom, 0.0F).color(endColor.getRGB());
@@ -490,7 +492,7 @@ public class Render2DEngine {
         if (shadowCache.containsKey(identifier)) {
             shadowCache.get(identifier).bind();
             setupRender();
-            RenderSystem.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
+            RenderStateCompat.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
             renderTexture(matrices, var12, var13, var14, var15, 0.0F, 0.0F, var14, var15, var14, var15);
             endRender();
         } else {
@@ -527,7 +529,7 @@ public class Render2DEngine {
             if (shadowCache.containsKey(identifier)) {
                 shadowCache.get(identifier).bind();
                 setupRender();
-                RenderSystem.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
+                RenderStateCompat.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
                 renderTexture(matrices, var16, var17, var18, var19, 0.0F, 0.0F, var18, var19, var18, var19);
                 endRender();
             } else {
@@ -576,7 +578,7 @@ public class Render2DEngine {
             if (shadowCache.containsKey(identifier)) {
                 shadowCache.get(identifier).bind();
                 setupRender();
-                RenderSystem.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
+                RenderStateCompat.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
                 renderTexture(matrices, x, y, width, height, 0.0F, 0.0F, width, height, width, height);
                 endRender();
             } else {
@@ -636,7 +638,7 @@ public class Render2DEngine {
             if (shadowCache.containsKey(identifier)) {
                 shadowCache.get(identifier).bind();
                 setupRender();
-                RenderSystem.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
+                RenderStateCompat.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
                 renderTexture(matrices, x, y, width, height, 0.0F, 0.0F, width, height, width, height);
                 endRender();
             } else {
@@ -683,7 +685,7 @@ public class Render2DEngine {
 
     public static void renderRoundedQuad(MatrixStack matrices, Color c, double fromX, double fromY, double toX, double toY, double radius, double samples) {
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         renderRoundedQuadInternal(
             matrices.peek().getPositionMatrix(),
             c.getRed() / 255.0F,
@@ -711,7 +713,7 @@ public class Render2DEngine {
         double samples
     ) {
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         renderRoundedQuadInternal(
             matrices.peek().getPositionMatrix(), c.r / 255.0F, c.g / 255.0F, c.b / 255.0F, c.a / 255.0F, fromX, fromY, toX, toY, radius, samples
         );
@@ -722,7 +724,7 @@ public class Render2DEngine {
         MatrixStack matrices, Color c, Color c2, Color c3, Color c4, double fromX, double fromY, double toX, double toY, double radius
     ) {
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         renderRoundedQuadInternal2(
             matrices.peek().getPositionMatrix(),
             c.getRed() / 255.0F,
@@ -853,7 +855,7 @@ public class Render2DEngine {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         bufferBuilder.vertex(matrix, right, top, 0.0F).color(rightTopColor.getRGB());
         bufferBuilder.vertex(matrix, left, top, 0.0F).color(leftTopColor.getRGB());
         bufferBuilder.vertex(matrix, left, bottom, 0.0F).color(leftBottomColor.getRGB());
@@ -1025,7 +1027,7 @@ public class Render2DEngine {
         Color c3,
         Color c4
     ) {
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI_TEXTURED);
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         renderGradientTextureInternal(bufferBuilder, matrices, x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
@@ -1048,7 +1050,7 @@ public class Render2DEngine {
         SettingColor c3,
         SettingColor c4
     ) {
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI_TEXTURED);
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         renderGradientTextureInternal(bufferBuilder, matrices, x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
@@ -1119,7 +1121,7 @@ public class Render2DEngine {
     public static void drawOrbiz(MatrixStack matrices, float z, double r, Color c) {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         setupRender();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI);
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
 
         for (int i = 0; i <= 20; i++) {
@@ -1135,8 +1137,8 @@ public class Render2DEngine {
     public static void drawStar(MatrixStack matrices, Color c, float scale) {
         setupRender();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderTexture(0, star);
-        RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
+        RenderStateCompat.setShaderTexture(0, star);
+        RenderStateCompat.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
         endRender();
     }
@@ -1144,8 +1146,8 @@ public class Render2DEngine {
     public static void drawHeart(MatrixStack matrices, Color c, float scale) {
         setupRender();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderTexture(0, heart);
-        RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
+        RenderStateCompat.setShaderTexture(0, heart);
+        RenderStateCompat.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
         endRender();
     }
@@ -1153,8 +1155,8 @@ public class Render2DEngine {
     public static void drawBloom(MatrixStack matrices, Color c, float scale) {
         setupRender();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderTexture(0, firefly);
-        RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
+        RenderStateCompat.setShaderTexture(0, firefly);
+        RenderStateCompat.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 128.0, 128.0, 128.0, 128.0, c, c, c, c);
         endRender();
     }
@@ -1162,8 +1164,8 @@ public class Render2DEngine {
     public static void drawPure(MatrixStack matrices, Color c, float scale) {
         setupRender();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderTexture(0, pure);
-        RenderSystem.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
+        RenderStateCompat.setShaderTexture(0, pure);
+        RenderStateCompat.setShaderColor(c.getRed() / 255.0F, c.getGreen() / 255.0F, c.getBlue() / 255.0F, c.getAlpha() / 255.0F);
         renderGradientTexture(matrices, 0.0, 0.0, scale, scale, 0.0F, 0.0F, 114.0, 108.0, 114.0, 128108.0, c, c, c, c);
         endRender();
     }
@@ -1171,7 +1173,7 @@ public class Render2DEngine {
     public static void drawBubble(MatrixStack matrices, float angle, float factor) {
         setupRender();
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
-        RenderSystem.setShaderTexture(0, bubble);
+        RenderStateCompat.setShaderTexture(0, bubble);
         matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(angle));
         float scale = factor * 2.0F;
         renderGradientTexture(
@@ -1203,7 +1205,7 @@ public class Render2DEngine {
         if (shadowCache.containsKey(identifier)) {
             shadowCache.get(identifier).bind();
             setupRender();
-            RenderSystem.setShaderColor(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, color.getAlpha() / 255.0F);
+            RenderStateCompat.setShaderColor(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, color.getAlpha() / 255.0F);
             renderTexture(matrices, var12, var13, var14, var15, 0.0F, 0.0F, var14, var15, var14, var15);
             endRender();
         } else {
@@ -1239,7 +1241,7 @@ public class Render2DEngine {
             if (shadowCache.containsKey(identifier)) {
                 shadowCache.get(identifier).bind();
                 setupRender();
-                RenderSystem.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
+                RenderStateCompat.setShaderColor(color.r / 255.0F, color.g / 255.0F, color.b / 255.0F, color.a / 255.0F);
                 switch (side) {
                     case Top:
                         renderTexture(
@@ -1277,7 +1279,7 @@ public class Render2DEngine {
         if (shadowCache.containsKey(identifier)) {
             shadowCache.get(identifier).bind();
             setupRender();
-            RenderSystem.setShaderColor(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, color.getAlpha() / 255.0F);
+            RenderStateCompat.setShaderColor(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, color.getAlpha() / 255.0F);
             matrices.push();
             matrices.translate(var12 + var14 / 2.0F, var13 + var15 / 2.0F, 0.0F);
             Quaternionf var16 = new Quaternionf().rotateZ((float) Math.toRadians(45.0));
@@ -1301,7 +1303,7 @@ public class Render2DEngine {
     public static void endRender() {
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     public static void registerBufferedImageTexture(Texture i, BufferedImage bi) {
@@ -1344,17 +1346,17 @@ public class Render2DEngine {
         dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
-        RenderSystem.setShader(GameRenderer::getPositionTexProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI_TEXTURED);
         float maxAniso = GL11.glGetFloat(34047);
         RenderSystem.texParameter(3553, 34046, (int) Math.min(16.0F, maxAniso));
         RenderSystem.texParameter(3553, 10241, 9987);
         RenderSystem.texParameter(3553, 10240, 9729);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).color(255, 255, 255, 255).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         GL13.glDisable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
@@ -1379,13 +1381,13 @@ public class Render2DEngine {
         double y1 = y0 + height;
         double z = 0.0;
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI_TEXTURED);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).color(255, 255, 255, 255).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
     }
 
@@ -1407,14 +1409,14 @@ public class Render2DEngine {
         double z = 0.0;
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
-        RenderSystem.setShader(GameRenderer::getPositionTexProgram);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI_TEXTURED);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).color(255, 255, 255, 255).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
     }
@@ -1444,13 +1446,13 @@ public class Render2DEngine {
         }
 
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
+        RenderStateCompat.setPipeline(RenderPipelines.GUI_TEXTURED);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
-        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).color(255, 255, 255, 255).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
+        bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
@@ -1491,7 +1493,7 @@ public class Render2DEngine {
         }
 
         public void bind() {
-            RenderSystem.setShaderTexture(0, this.id.getId());
+            RenderStateCompat.setShaderTexture(0, this.id.getId());
         }
     }
 
