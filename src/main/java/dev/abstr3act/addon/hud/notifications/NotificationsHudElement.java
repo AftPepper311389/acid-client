@@ -456,15 +456,15 @@ public class NotificationsHudElement extends HudElement {
                     icons = Identifier.of("acid", "icons/notification/question.png");
             }
 
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
             GL13.glEnable(32925);
             RenderSystem.setShaderTexture(0, icons);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0, true);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             GL13.glDisable(32925);
-            RenderSystem.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         }
     }
 

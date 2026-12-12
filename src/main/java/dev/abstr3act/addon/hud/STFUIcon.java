@@ -43,9 +43,9 @@ public class STFUIcon extends HudElement {
         if (this.i != null) {
             try {
                 this.setSize(180.0, 180.0);
-                RenderSystem.enableBlend();
-                RenderSystem.defaultBlendFunc();
-                RenderSystem.enableDepthTest();
+                dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+                dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+                dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
                 GL13.glEnable(32925);
                 this.i = Identifier.of("acid", "icons/" + ((icons) this.icon.get()).icons);
                 RenderSystem.setShaderTexture(0, this.i);
@@ -69,9 +69,9 @@ public class STFUIcon extends HudElement {
                     ((icons) this.icon.get()).height
                 );
                 GL13.glDisable(32925);
-                RenderSystem.disableDepthTest();
-                RenderSystem.defaultBlendFunc();
-                RenderSystem.disableBlend();
+                dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+                dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+                dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
             } catch (InvalidIdentifierException var3) {
                 var3.printStackTrace();
             }

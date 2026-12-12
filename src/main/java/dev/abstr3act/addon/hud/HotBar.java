@@ -727,13 +727,13 @@ public class HotBar extends HudElement {
         if (i > 0) {
             int k = (int) (MeteorClient.mc.player.experienceProgress * 183.0F);
             int l = context.getScaledWindowHeight() - 32 + 3;
-            RenderSystem.enableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
             Render2DEngine.drawRect(context.getMatrices(), (float) x, (float) l, 182.0F, 5.0F, new java.awt.Color(0, 0, 0, 150));
             if (k > 0) {
                 Render2DEngine.drawRect(context.getMatrices(), (float) x, (float) l, (float) k, 5.0F, new java.awt.Color(72, 255, 60, 150));
             }
 
-            RenderSystem.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         }
 
         net.minecraft.util.profiler.Profilers.get().pop();

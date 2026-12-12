@@ -146,9 +146,9 @@ public class CatGirl extends HudElement {
     }
 
     private void renderIconAt(HudRenderer renderer, float renderX) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
         RenderSystem.setShaderTexture(0, ((chars) this.image.get()).icons);
         RenderSystem.setShaderColor(
@@ -185,8 +185,8 @@ public class CatGirl extends HudElement {
             360.0
         );
         GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
     }
 
     public static enum SideMode {

@@ -201,9 +201,9 @@ public class Welcomer extends HudElement {
             )
         );
         RenderSystem.setShaderTexture(0, ((bg) this.BG.get()).icons);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
         Render2DEngine.renderTexture(
             renderer.drawContext.getMatrices(),
@@ -248,8 +248,8 @@ public class Welcomer extends HudElement {
             59.5 * this.rating_scale.get()
         );
         GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         int global = this.rating_text_shadow_global_offset.get();
         renderer.text(
             (String) this.rating_text.get(),
