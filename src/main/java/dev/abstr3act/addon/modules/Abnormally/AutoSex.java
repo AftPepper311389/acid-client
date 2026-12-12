@@ -219,7 +219,7 @@ public class AutoSex extends AbnormallyModule {
     }
 
     @EventHandler
-    private void onMouseButton(MouseButtonEvent event) {
+    private void onMouseButton(MouseClickEvent event) {
         if (this.targetMode.get() == Mode.MiddleClick && event.action == KeyAction.Press && event.button() == 2 && this.mc.currentScreen == null) {
             if (this.mc.targetedEntity instanceof PlayerEntity) {
                 this.target = this.mc.targetedEntity;
