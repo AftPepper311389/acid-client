@@ -88,7 +88,7 @@ public class VulcanBoatJump extends SelenaModule {
             Vec3d boatPosAfter = event.boat.getEntityPos().add(0.0, velY, 0.0);
             ChunkPos cp = new ChunkPos(new BlockPos((int) boatPosAfter.x, (int) boatPosAfter.y, (int) boatPosAfter.z));
             if (this.mc.world.getChunkManager().isChunkLoaded(cp.x, cp.z)) {
-                ((IVec3d) event.boat.getVelocity()).set(0.0, velY, 0.0);
+                event.boat.setVelocity(0.0, velY, 0.0);
             }
         }
     }

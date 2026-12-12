@@ -138,7 +138,7 @@ public class AutoWither extends AbnormallyModule {
 
             this.withers.clear();
             BlockIterator.register(this.horizontalRadius.get(), this.verticalRadius.get(), (blockPos, blockState) -> {
-                Direction dir = Direction.fromRotation(Rotations.getYaw(blockPos)).getOpposite();
+                Direction dir = Direction.fromHorizontalDegrees(Rotations.getYaw(blockPos)).getOpposite();
                 if (this.isValidSpawn(blockPos, dir)) {
                     this.withers.add(((Wither) this.witherPool.get()).set(blockPos, dir));
                 }

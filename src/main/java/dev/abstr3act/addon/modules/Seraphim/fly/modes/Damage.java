@@ -59,9 +59,9 @@ public class Damage extends FlyMode {
             }
 
             if (this.ticks_up < workingUpTicks) {
-                ((IVec3d) this.mc.player.getVelocity()).set(velX, speedUp, velZ);
+                this.mc.player.setVelocity(velX, speedUp, velZ);
             } else {
-                ((IVec3d) this.mc.player.getVelocity()).set(velX, 0.0, velZ);
+                this.mc.player.setVelocity(velX, 0.0, velZ);
             }
 
             this.ticks++;

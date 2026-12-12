@@ -109,7 +109,7 @@ public class VulcanBoatFly extends SelenaModule {
             Vec3d boatPosAfter = event.boat.getEntityPos().add(velX, velY, velZ);
             ChunkPos cp = new ChunkPos(new BlockPos((int) boatPosAfter.x, (int) boatPosAfter.y, (int) boatPosAfter.z));
             if (this.mc.world.getChunkManager().isChunkLoaded(cp.x, cp.z)) {
-                ((IVec3d) event.boat.getVelocity()).set(velX, velY, velZ);
+                event.boat.setVelocity(velX, velY, velZ);
             }
         }
     }

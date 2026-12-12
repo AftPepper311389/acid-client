@@ -668,7 +668,7 @@ public final class SpeedMine extends CompassionModule {
                 if (slot != -1) {
                     ItemStack itemstack = this.mc.player.getInventory().getStack(slot);
                     int efficiencyModifier = EnchantmentHelper.getLevel(
-                        (RegistryEntry) this.mc.world.getRegistryManager().get(Enchantments.PROTECTION.getRegistryRef()).getEntry(Enchantments.EFFICIENCY).get(), itemstack
+                        (RegistryEntry) this.mc.world.getRegistryManager().getOrThrow(Enchantments.EFFICIENCY.getRegistryRef()).getEntry(Enchantments.EFFICIENCY), itemstack
                     );
                     if (efficiencyModifier > 0 && !itemstack.isEmpty()) {
                         digSpeed += (float) (StrictMath.pow(efficiencyModifier, 2.0) + 1.0);

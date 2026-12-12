@@ -119,7 +119,7 @@ public final class DesyncESP extends AbnormallyModule {
                         .modelPlayer
                         .animateModel(
                             this.mc.player,
-                            this.mc.player.limbAnimator.getPos(),
+                            this.mc.player.limbAnimator.getAnimationProgress(this.mc.getRenderTickCounter().getTickProgress(true)),
                             this.mc.player.limbAnimator.getSpeed(),
                             this.mc.getRenderTickCounter().getTickProgress(true)
                         );
@@ -127,7 +127,7 @@ public final class DesyncESP extends AbnormallyModule {
                         .modelPlayer
                         .setAngles(
                             this.mc.player,
-                            this.mc.player.limbAnimator.getPos(),
+                            this.mc.player.limbAnimator.getAnimationProgress(this.mc.getRenderTickCounter().getTickProgress(true)),
                             this.mc.player.limbAnimator.getSpeed(),
                             this.mc.player.age,
                             headYaw - bodyYaw,

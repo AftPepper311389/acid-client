@@ -50,7 +50,7 @@ public class MatrixZoom extends JesusMode {
             .getBlock()
             == Blocks.WATER
             && !this.mc.player.horizontalCollision) {
-            ((IVec3d) this.mc.player.getVelocity()).set(velX, 0.0, velZ);
+            this.mc.player.setVelocity(velX, 0.0, velZ);
         }
     }
 }

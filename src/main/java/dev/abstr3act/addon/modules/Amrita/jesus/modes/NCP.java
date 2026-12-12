@@ -71,7 +71,7 @@ public class NCP extends JesusMode {
                 velZ = (this.settings.limit_speed.get()).floatValue();
             }
 
-            ((IVec3d) this.mc.player.getVelocity()).set(velX, 0.0, velZ);
+            this.mc.player.setVelocity(velX, 0.0, velZ);
             this.mc.player.setSneaking(true);
         }
     }
@@ -93,11 +93,11 @@ public class NCP extends JesusMode {
         float forward = this.mc.player.forwardSpeed;
         float yaw = this.mc.player.getYaw();
         if (forward == 0.0F) {
-            ((IVec3d) this.mc.player.getVelocity()).set(0.0, this.mc.player.getVelocity().y, 0.0);
+            this.mc.player.setVelocity(0.0, this.mc.player.getVelocity().y, 0.0);
         } else {
             double x = forward * motion * Math.cos(Math.toRadians(yaw + 90.0F)) * motion * Math.sin(Math.toRadians(yaw + 90.0F));
             double z = forward * motion * Math.sin(Math.toRadians(yaw + 90.0F)) * motion * Math.cos(Math.toRadians(yaw + 90.0F));
-            ((IVec3d) this.mc.player.getVelocity()).set(x, this.mc.player.getVelocity().y, z);
+            this.mc.player.setVelocity(x, this.mc.player.getVelocity().y, z);
         }
     }
 }

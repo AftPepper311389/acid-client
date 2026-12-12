@@ -96,8 +96,8 @@ public class Matrix extends KillAuraPlusMode {
             if (!(entity instanceof LivingEntity livingEntity && livingEntity.isDead()) && entity.isAlive()) {
                 Box hitbox = entity.getBoundingBox();
                 if (!PlayerUtils.isWithin(
-                    MathHelper.clamp(this.mc.player.x(), hitbox.minX, hitbox.maxX),
-                    MathHelper.clamp(this.mc.player.y(), hitbox.minY, hitbox.maxY),
+                    MathHelper.clamp(this.mc.player.getX(), hitbox.minX, hitbox.maxX),
+                    MathHelper.clamp(this.mc.player.getY(), hitbox.minY, hitbox.maxY),
                     MathHelper.clamp(this.mc.player.getZ(), hitbox.minZ, hitbox.maxZ),
                     this.settings.range.get()
                 )) {
@@ -152,7 +152,7 @@ public class Matrix extends KillAuraPlusMode {
 
     private void updateRotation(boolean attack, float rotationYawSpeed, float rotationPitchSpeed) {
         Vec3d vec = this.target
-            .getPos()
+            .getEntityPos()
             .add(
                 0.0,
                 MathHelper.clamp(

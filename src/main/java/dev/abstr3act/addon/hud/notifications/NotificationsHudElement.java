@@ -29,6 +29,7 @@ import org.lwjgl.opengl.GL13;
 
 import java.awt.*;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.List;
 
 public class NotificationsHudElement extends HudElement {
@@ -43,7 +44,7 @@ public class NotificationsHudElement extends HudElement {
             ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) new meteordevelopment.meteorclient.settings.ModuleListSetting.Builder()
                 .name("Modules to display"))
                 .description("The modules to display in the notifications."))
-                .defaultValue(Modules.get().getAll()))
+                .defaultValue(new ArrayList<>(Modules.get().getAll())))
                 .build()
         );    public final Setting<Integer> timeToDisplay = this.sgGeneral
         .add(

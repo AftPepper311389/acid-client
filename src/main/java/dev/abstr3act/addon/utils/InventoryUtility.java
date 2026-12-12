@@ -35,7 +35,7 @@ public final class InventoryUtility {
                     float f1 = (axe.getComponents().get(DataComponentTypes.MAX_DAMAGE)).intValue();
                     float var7 = f1
                         + EnchantmentHelper.getLevel(
-                        (RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.SHARPNESS.getRegistryRef()).getEntryOrThrow(Enchantments.SHARPNESS),
+                        (RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.SHARPNESS.getRegistryRef()).getEntry(Enchantments.SHARPNESS),
                         itemStack
                     );
                     if (var7 > f) {
@@ -113,7 +113,7 @@ public final class InventoryUtility {
         return stack.getItem().equals(Items.MACE)
             && stack.hasEnchantments()
             && stack.getEnchantments()
-            .getLevel((RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.BREACH.getRegistryRef()).getEntryOrThrow(Enchantments.BREACH))
+            .getLevel((RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.BREACH.getRegistryRef()).getEntry(Enchantments.BREACH))
             != 0;
     }
 

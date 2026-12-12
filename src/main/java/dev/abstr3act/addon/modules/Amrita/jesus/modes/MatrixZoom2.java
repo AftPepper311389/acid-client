@@ -52,9 +52,9 @@ public class MatrixZoom2 extends JesusMode {
             == Blocks.WATER
             && !this.mc.player.horizontalCollision) {
             if (this.tick == 0) {
-                ((IVec3d) this.mc.player.getVelocity()).set(velX, 0.030091, velZ);
+                this.mc.player.setVelocity(velX, 0.030091, velZ);
             } else if (this.tick == 1) {
-                ((IVec3d) this.mc.player.getVelocity()).set(velX, -0.030091, velZ);
+                this.mc.player.setVelocity(velX, -0.030091, velZ);
             }
         }
     }
