@@ -180,7 +180,7 @@ public class InvManager extends AmritaModule {
 
                     for (int ixx = 0; ixx <= 35; ixx++) {
                         ItemStack stack = inventory.getStack(ixx);
-                        if (stack.getItem() instanceof ArmorItem) {
+                        if (stack.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE)) {
                             EquipmentSlot armorEquipSlot = ToolUtil.getArmorEquipmentSlot(stack);
                             Pair<ItemStack, Integer> currentBest = armorCandidates.get(armorEquipSlot);
                             if (currentBest == null || ToolUtil.isBetterArmor(stack, (ItemStack) currentBest.getFirst())) {
@@ -327,7 +327,7 @@ public class InvManager extends AmritaModule {
         Item item2 = stack2.getItem();
         int rank1 = 0;
         int rank2 = 0;
-        if (item1 instanceof SwordItem) {
+        if (new net.minecraft.item.ItemStack(item1).isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
             rank1 = this.swordMaterialRank.get(item1);
             rank2 = this.swordMaterialRank.get(item2);
         }

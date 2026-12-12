@@ -107,12 +107,12 @@ public class AutoBlock extends SeraphimModule {
                 case Vanilla:
                     if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                         PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
-                    } else if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && !this.wasPacketBlocking) {
+                    } else if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && !this.wasPacketBlocking) {
                         PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                     }
                     break;
                 case HypixelFull:
-                    if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.abTick >= 1) {
+                    if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.abTick >= 1) {
                         BlinkUtil.doBlink();
                         PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                         this.wasBlinking = true;

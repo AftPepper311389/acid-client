@@ -328,11 +328,11 @@ public class KillAura extends SeraphimModule {
     }
 
     public boolean isWeapon(Item item) {
-        return item instanceof AxeItem || item instanceof SwordItem || item instanceof MaceItem || item instanceof TridentItem;
+        return item instanceof AxeItem || new net.minecraft.item.ItemStack(item).isIn(net.minecraft.registry.tag.ItemTags.SWORDS) || item instanceof MaceItem || item instanceof TridentItem;
     }
 
     public boolean shouldAnimate() {
-        if (!this.animation && this.mc.player != null && this.mc.player.getMainHandStack().getItem() instanceof SwordItem) {
+        if (!this.animation && this.mc.player != null && this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
             this.mc.gameRenderer.firstPersonRenderer.resetEquipProgress(Hand.MAIN_HAND);
         }
 
@@ -426,7 +426,7 @@ public class KillAura extends SeraphimModule {
                                 this.abTick++;
                                 switch ((AutoBlock) this.autoBlockMode.get()) {
                                     case HypixelFull:
-                                        if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.abTick >= 1) {
+                                        if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.abTick >= 1) {
                                             BlinkUtil.doBlink();
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                             this.wasBlinking = true;
@@ -440,7 +440,7 @@ public class KillAura extends SeraphimModule {
                                     case Vanilla:
                                         if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
-                                        } else if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && !this.wasPacketBlocking) {
+                                        } else if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && !this.wasPacketBlocking) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                         }
                                 }
@@ -448,7 +448,7 @@ public class KillAura extends SeraphimModule {
                                 this.attackToEntity(closestEntity, this.tpReach.get() && this.mc.player.distanceTo(closestEntity) >= this.attackRange.get());
                                 switch ((AutoBlock) this.autoBlockMode.get()) {
                                     case HypixelFull:
-                                        if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.abTick >= 1) {
+                                        if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.abTick >= 1) {
                                             BlinkUtil.sync(true, true);
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                             BlinkUtil.stopBlink();
@@ -463,7 +463,7 @@ public class KillAura extends SeraphimModule {
                                     case Vanilla:
                                         if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
-                                        } else if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.wasPacketBlocking) {
+                                        } else if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.wasPacketBlocking) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                         }
 
@@ -524,7 +524,7 @@ public class KillAura extends SeraphimModule {
             this.unBlockTick++;
             switch (this.unBlockTick) {
                 case 5:
-                    if (this.mc.player != null && this.mc.player.getMainHandStack().getItem() instanceof SwordItem) {
+                    if (this.mc.player != null && this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                         this.mc.gameRenderer.firstPersonRenderer.resetEquipProgress(Hand.MAIN_HAND);
                     }
 

@@ -29,9 +29,9 @@ public class RapidFire extends SeraphimModule {
             this.i++;
         } else {
             if (this.mc.options.useKey.isPressed()
-                && this.mc.player.getMainHandStack().getItem() instanceof ToolItem
+                && this.mc.player.getMainHandStack().contains(net.minecraft.component.DataComponentTypes.TOOL)
                 && !(this.mc.player.getMainHandStack().getItem() instanceof AxeItem)
-                && !(this.mc.player.getMainHandStack().getItem() instanceof SwordItem)
+                && !(this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS))
                 && !this.mc.player.getMainHandStack().isEmpty()) {
                 if (this.mc.player.getMainHandStack().getDamage() > 0) {
                     this.status = "Reloading";
