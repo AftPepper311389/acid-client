@@ -239,7 +239,7 @@ public class TPAura extends AbnormallyModule {
             if (!(this.mc.player.distanceTo(this.target) > this.range.get())) {
                 Vec3d targetVec = EntityMovementUtil.getPrevPos(this.target, this.prev.get());
                 this.attackTimer.reset();
-                Vec3d playerPos = new Vec3d(this.mc.player.prevX, this.mc.player.prevY, this.mc.player.prevZ);
+                Vec3d playerPos = new Vec3d(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ);
                 Vec3d vec3d = TPUtil.findVClipVecToMove(playerPos, targetVec, 1.8, false);
                 Vec3d miss = TPUtil.findVClipVecToMove(playerPos, targetVec.add(0.0, -1.0, 0.0), 1.8, false);
                 if (vec3d != null) {
