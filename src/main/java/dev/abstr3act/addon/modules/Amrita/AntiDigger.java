@@ -12,7 +12,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.AirBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.PickaxeItem;
+import net.minecraft.item.ItemTags;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -59,7 +59,7 @@ public class AntiDigger extends AmritaModule {
                     BlockHitResult hitResult = getTargetBlock(e, this.mc.player.getEntityInteractionRange());
                     BlockPos blockPos = hitResult.getBlockPos();
                     BlockState blockState = this.mc.player.getWorld().getBlockState(blockPos);
-                    if (e.getMainHandStack().getItem() instanceof PickaxeItem
+                    if (e.getMainHandStack().isIn(ItemTags.PICKAXES)
                         && e.getPitch() >= (this.triggerPitch.get()).intValue()
                         && e.handSwinging
                         && blockState.getBlock() != null
