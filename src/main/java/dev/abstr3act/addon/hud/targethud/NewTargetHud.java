@@ -491,9 +491,9 @@ public class NewTargetHud extends HudElement {
                     context.pop();
                     RenderSystem.setShaderTexture(0, ((background) this.bg.get()).identifier);
                     context.push();
-                    RenderSystem.enableBlend();
-                    RenderSystem.defaultBlendFunc();
-                    RenderSystem.disableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
                     RenderSystem.setShaderColor(0.3F, 0.3F, 0.3F, (this.amAlpha.get()).floatValue());
                     GL30.glEnable(32925);
                     this.hAnimation2 = AnimationUtility.ease(this.hAnimation2, this.getWidth(), (this.animationFactor.get()).floatValue());

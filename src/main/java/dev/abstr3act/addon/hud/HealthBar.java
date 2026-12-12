@@ -409,7 +409,7 @@ public class HealthBar extends HudElement {
             int k = (int) this.xpBarAnimation;
             int l = this.y + this.oY5.get();
             int x = this.x + this.oX5.get();
-            RenderSystem.enableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
             Render2DEngine.drawRect(context.getMatrices(), x, l, this.factor2.get(), this.factor3.get(), (Color) this.bgColor.get());
             if (k > 0) {
                 Render2DEngine.drawRect(
@@ -417,7 +417,7 @@ public class HealthBar extends HudElement {
                 );
             }
 
-            RenderSystem.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         }
 
         net.minecraft.util.profiler.Profilers.get().pop();

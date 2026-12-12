@@ -171,9 +171,9 @@ public class ClientBoard extends HudElement {
 
     public void drawIcon(MatrixStack stack, int x, int y) {
         int y1 = (int) (y + this.tiY.get());
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
         RenderSystem.setShaderTexture(0, TextureStorage.time);
         Render2DEngine.renderTextureX(
@@ -195,8 +195,8 @@ public class ClientBoard extends HudElement {
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
         GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
     }
 
     public void render(HudRenderer renderer) {
