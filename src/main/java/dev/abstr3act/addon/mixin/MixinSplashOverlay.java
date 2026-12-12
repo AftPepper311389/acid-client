@@ -1,7 +1,6 @@
 package dev.abstr3act.addon.mixin;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -87,8 +86,7 @@ public abstract class MixinSplashOverlay {
             float m = (k >> 16 & 0xFF) / 255.0F;
             float n = (k >> 8 & 0xFF) / 255.0F;
             float o = (k & 0xFF) / 255.0F;
-            RenderSystem.clearColor(m, n, o, 1.0F);
-            RenderSystem.clear(16384, (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
+            RenderSystem.getDevice().createCommandEncoder().clearColorTexture(mc.getFramebuffer().getColorAttachment(), k);
             h = 1.0F;
         }
 
