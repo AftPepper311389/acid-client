@@ -43,9 +43,9 @@ public class CaptureMark {
 
     public static void render(Entity target, Captures c) {
         Camera camera = MeteorClient.mc.gameRenderer.getCamera();
-        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().x;
-        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().y;
-        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().z;
+        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
+        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
+        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
         RenderSystem.disableDepthTest();
         RenderSystem.disableCull();
@@ -56,7 +56,7 @@ public class CaptureMark {
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         matrices.multiply(
             RotationAxis.POSITIVE_Z
-                .rotationDegrees(Render2DEngine.interpolateFloat(prevEspValue, espValue, MeteorClient.mc.getRenderTickCounter().getTickDelta(true)))
+                .rotationDegrees(Render2DEngine.interpolateFloat(prevEspValue, espValue, MeteorClient.mc.getRenderTickCounter().getTickProgress(true)))
         );
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(770, 1);
@@ -64,7 +64,7 @@ public class CaptureMark {
         matrices.translate(-0.75, -0.75, -0.01);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         bufferBuilder.vertex(matrix, 0.0F, 1.5F, 0.0F).texture(0.0F, 1.0F).color(getColor(90).getRGB());
         bufferBuilder.vertex(matrix, 1.5F, 1.5F, 0.0F).texture(1.0F, 1.0F).color(getColor(0).getRGB());
         bufferBuilder.vertex(matrix, 1.5F, 0.0F, 0.0F).texture(1.0F, 0.0F).color(getColor(180).getRGB());
@@ -102,9 +102,9 @@ public class CaptureMark {
 
     public static void renderUwU(Entity target, double x, double y, double z, Identifier identifier, float scale1, float scale2) {
         Camera camera = MeteorClient.mc.gameRenderer.getCamera();
-        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().x;
-        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().y;
-        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().z;
+        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
+        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
+        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
         RenderSystem.disableDepthTest();
         RenderSystem.disableCull();
@@ -116,7 +116,7 @@ public class CaptureMark {
         RenderSystem.setShaderTexture(0, identifier);
         matrices.translate(x, y, z);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
         bufferBuilder.vertex(matrix, 0.0F, scale1, 0.0F).texture(0.0F, 0.0F).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, scale1, scale1, 0.0F).texture(scale2, 0.0F).color(255, 255, 255, 255);

@@ -296,7 +296,7 @@ public class FontRenderer implements Closeable, Global {
                 Identifier identifier = (Identifier) var44.next();
                 RenderSystem.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (DrawEntry object : objects) {
                     float xo = object.atX;
@@ -416,7 +416,7 @@ public class FontRenderer implements Closeable, Global {
                 Identifier identifier = (Identifier) var51.next();
                 RenderSystem.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (DrawEntry object : objects) {
                     float xo = object.atX;

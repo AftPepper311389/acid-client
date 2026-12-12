@@ -81,7 +81,7 @@ public class GappleHUD extends HudElement {
                 .multiply(
                     RotationAxis.NEGATIVE_Z
                         .rotation(
-                            (float) Math.toRadians(-Render2DEngine.interpolateFloat(this.prevAngle, this.angle, MeteorClient.mc.getRenderTickCounter().getTickDelta(true)))
+                            (float) Math.toRadians(-Render2DEngine.interpolateFloat(this.prevAngle, this.angle, MeteorClient.mc.getRenderTickCounter().getTickProgress(true)))
                         )
                 );
             context.getMatrices().translate(-xPos, -yPos, 0.0F);

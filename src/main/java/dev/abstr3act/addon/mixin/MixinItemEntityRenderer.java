@@ -74,9 +74,9 @@ public abstract class MixinItemEntityRenderer extends EntityRenderer<ItemEntity>
             float l = MathHelper.sin((itemEntity.getItemAge() + g) / 10.0F + itemEntity.uniqueOffset) * 0.1F + 0.1F;
             float m = bakedModel.getTransformation().getTransformation(ModelTransformationMode.GROUND).scale.y();
             matrixStack.translate(0.0F, l + 0.25F * m, 0.0F);
-            double cameraX = MeteorClient.mc.gameRenderer.getCamera().getPos().x;
-            double cameraY = MeteorClient.mc.gameRenderer.getCamera().getPos().y;
-            double cameraZ = MeteorClient.mc.gameRenderer.getCamera().getPos().z;
+            double cameraX = MeteorClient.mc.gameRenderer.getCamera().getCameraPos().x;
+            double cameraY = MeteorClient.mc.gameRenderer.getCamera().getCameraPos().y;
+            double cameraZ = MeteorClient.mc.gameRenderer.getCamera().getCameraPos().z;
             double dx = itemEntity.getX() - cameraX;
             double dy = itemEntity.getY() - cameraY;
             double dz = itemEntity.getZ() - cameraZ;

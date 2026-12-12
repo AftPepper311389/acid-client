@@ -30,7 +30,7 @@ public class ElytraIndicator extends HudElement {
     }
 
     public static float getTickDelta() {
-        return MeteorClient.mc.getRenderTickCounter().getTickDelta(true);
+        return MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
     }
 
     public void render(HudRenderer renderer) {

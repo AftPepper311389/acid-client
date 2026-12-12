@@ -38,17 +38,17 @@ public class Render3DEngine {
     public static void drawCircle3D(MatrixStack stack, Entity ent, float radius, int color, int points, boolean hudColor, int colorOffset) {
         setupRender();
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.Mode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         double x = ent.prevX
-            + (ent.getX() - ent.prevX) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX();
+            + (ent.getX() - ent.prevX) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+            - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
         double y = ent.prevY
-            + (ent.getY() - ent.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY();
+            + (ent.getY() - ent.prevY) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+            - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY();
         double z = ent.prevZ
-            + (ent.getZ() - ent.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ();
+            + (ent.getZ() - ent.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+            - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
         stack.push();
         stack.translate(x, y, z);
         Matrix4f matrix = stack.peek().getPositionMatrix();
@@ -70,7 +70,7 @@ public class Render3DEngine {
     public static void onRender3D(MatrixStack stack) {
         if (!FILLED_QUEUE.isEmpty() || !FADE_QUEUE.isEmpty() || !FILLED_SIDE_QUEUE.isEmpty()) {
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.Mode.QUADS, VertexFormats.POSITION_COLOR);
+            BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
             RenderSystem.disableDepthTest();
             setupRender();
             RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -88,7 +88,7 @@ public class Render3DEngine {
         if (!OUTLINE_QUEUE.isEmpty() || !OUTLINE_SIDE_QUEUE.isEmpty()) {
             setupRender();
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.LINES, VertexFormats.LINES);
+            BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
             RenderSystem.disableCull();
             RenderSystem.disableDepthTest();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
@@ -111,7 +111,7 @@ public class Render3DEngine {
             setupRender();
             RenderSystem.disableDepthTest();
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.DEBUG_LINES, VertexFormats.LINES);
+            BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.LINES);
             RenderSystem.disableCull();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
             DEBUG_LINE_QUEUE.forEach(
@@ -140,7 +140,7 @@ public class Render3DEngine {
         if (!LINE_QUEUE.isEmpty()) {
             setupRender();
             Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(VertexFormat.Mode.LINES, VertexFormats.LINES);
+            BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
             RenderSystem.disableCull();
             RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
             RenderSystem.lineWidth(2.0F);
@@ -176,12 +176,12 @@ public class Render3DEngine {
     }
 
     public static void setFilledBoxVertexes(@NotNull BufferBuilder bufferBuilder, Matrix4f m, @NotNull Box box, @NotNull Color c) {
-        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
+        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
+        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
         bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB());
         bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB());
         bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB());
@@ -225,12 +225,12 @@ public class Render3DEngine {
     }
 
     public static void setFilledSidePoints(BufferBuilder buffer, Matrix4f matrix, Box box, Color c, Direction dir) {
-        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
+        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
+        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
         if (dir == Direction.DOWN) {
             buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB());
             buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB());
@@ -281,9 +281,9 @@ public class Render3DEngine {
         int[] viewport = new int[4];
         GL11.glGetIntegerv(2978, viewport);
         Vector3f target = new Vector3f();
-        double deltaX = pos.x - camera.getPos().x;
-        double deltaY = pos.y - camera.getPos().y;
-        double deltaZ = pos.z - camera.getPos().z;
+        double deltaX = pos.x - camera.getCameraPos().x;
+        double deltaY = pos.y - camera.getCameraPos().y;
+        double deltaZ = pos.z - camera.getCameraPos().z;
         Vector4f transformedCoordinates = new Vector4f((float) deltaX, (float) deltaY, (float) deltaZ, 1.0F).mul(lastWorldSpaceMatrix);
         Matrix4f matrixProj = new Matrix4f(lastProjMat);
         Matrix4f matrixModel = new Matrix4f(lastModMat);
@@ -301,12 +301,12 @@ public class Render3DEngine {
     }
 
     public static void setFilledFadePoints(Box box, BufferBuilder buffer, Matrix4f posMatrix, Color c, Color c1) {
-        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
+        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
+        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
         buffer.vertex(posMatrix, minX, minY, minZ).color(c.getRGB());
         buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB());
         buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB());
@@ -441,7 +441,7 @@ public class Render3DEngine {
         Camera camera = MinecraftClient.getInstance().gameRenderer.getCamera();
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(camera.getYaw() + 180.0F));
-        matrices.translate(x - camera.getPos().x, y - camera.getPos().y, z - camera.getPos().z);
+        matrices.translate(x - camera.getCameraPos().x, y - camera.getCameraPos().y, z - camera.getCameraPos().z);
         return matrices;
     }
 
