@@ -482,7 +482,7 @@ public class AccountInfo extends HudElement {
             int blue = (int) (redColor.b * (1.0 - progress) + whiteColor.b * progress);
             this.rainbow.set(red, green, blue, 255);
             Render2DEngine.drawRoundedBlur(
-                renderer.drawContext.getMatrices(),
+                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                 x1,
                 y1,
                 (this.sizeX.get()).floatValue(),
@@ -491,7 +491,7 @@ public class AccountInfo extends HudElement {
                 new java.awt.Color(((SettingColor) this.bg1.get()).getPacked())
             );
             this.draw(
-                renderer.drawContext.getMatrices(),
+                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                 x1 + this.offsetX.get(),
                 y1 + this.offsetY.get(),
                 this.random.get() ? this.identifier : ((Avatar) this.avatar.get()).getIdentifier()

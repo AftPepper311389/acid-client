@@ -292,7 +292,7 @@ public class Compassion extends HudElement {
             int x1 = this.x;
             int y1 = this.y;
             Render2DEngine.drawRoundedBlur(
-                renderer.drawContext.getMatrices(),
+                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                 x1,
                 y1,
                 (this.sizeX.get()).floatValue(),
@@ -300,7 +300,7 @@ public class Compassion extends HudElement {
                 50.0F,
                 new Color(((SettingColor) this.bg1.get()).getPacked())
             );
-            this.draw(renderer.drawContext.getMatrices(), x1 + this.offsetX.get(), y1 + this.offsetY.get(), this.identifier);
+            this.draw(dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()), x1 + this.offsetX.get(), y1 + this.offsetY.get(), this.identifier);
             this.drawString(
                 renderer,
                 x1 + this.offsetX1.get(),

@@ -533,7 +533,7 @@ public class NotificationsHudElement extends HudElement {
                                 renderer.drawContext.getMatrices().pushMatrix();
                                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
-                                    renderer.drawContext.getMatrices(),
+                                    dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                     (float) (x + (this.tx1.get()).floatValue() - value),
                                     (float) y + (this.ty1.get()).floatValue(),
                                     this.getWidth() + value + (this.tx2.get()).floatValue(),
@@ -547,7 +547,7 @@ public class NotificationsHudElement extends HudElement {
                                 renderer.drawContext.getMatrices().pushMatrix();
                                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
-                                    renderer.drawContext.getMatrices(),
+                                    dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                     (float) (x + (this.tx1.get()).floatValue() - value),
                                     (float) y + (this.ty1.get()).floatValue(),
                                     this.getWidth() + value + (this.tx2.get()).floatValue(),
@@ -638,7 +638,7 @@ public class NotificationsHudElement extends HudElement {
                             }
 
                             drawIcon(
-                                renderer.drawContext.getMatrices(),
+                                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                 x + (this.icon_x_offset.get()).intValue() - value,
                                 y + (this.icon_y_offset.get()).intValue(),
                                 (this.icon_width.get()).intValue(),
