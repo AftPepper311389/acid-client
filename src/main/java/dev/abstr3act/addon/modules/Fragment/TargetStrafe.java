@@ -29,11 +29,11 @@ public class TargetStrafe extends LacrymiraModule {
     private boolean shouldDoStrafe() {
         if (this.mc.player != null && ((KillAura) Modules.get().get(KillAura.class)).getTarget() != null) {
             return InputUtil.isKeyPressed(
-                this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
+                this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
             )
                 && !InputUtil.isKeyPressed(this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.leftKey.getBoundKeyTranslationKey()).getCode())
                 && !InputUtil.isKeyPressed(
-                this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.rightKey.getBoundKeyTranslationKey()).getCode()
+                this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.rightKey.getBoundKeyTranslationKey()).getCode()
             )
                 && !InputUtil.isKeyPressed(this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.backKey.getBoundKeyTranslationKey()).getCode());
         } else {

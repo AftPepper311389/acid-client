@@ -433,7 +433,7 @@ public class Scaffold extends AmritaModule {
                     && !MovementUtil.isMoving()
                     || ((TowerWhen) this.towerWhen.get()).equals(TowerWhen.Moving) && MovementUtil.isMoving()) {
                     if (InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
                     )) {
                         if (!((TowerMode) this.towerMode.get()).equals(TowerMode.Hypixel) || this.mc.player.isOnGround()) {
                             this.wasTowering = true;
@@ -570,7 +570,7 @@ public class Scaffold extends AmritaModule {
                 if (this.keepY.get()) {
                     if (this.keepYOnlySpeed.get()
                         && InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
                     )
                         && (this.wasTowering || MovementUtil.fallTicks >= 4)) {
                         this.launchY = this.mc.player.getBlockPos().getY();
@@ -585,7 +585,7 @@ public class Scaffold extends AmritaModule {
 
                 if (this.down.get()
                     && InputUtil.isKeyPressed(
-                    this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
+                    this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
                 )
                     && !this.wasTowering) {
                     this.launchY = this.mc.player.getBlockPos().getY() - 1;
@@ -744,7 +744,7 @@ public class Scaffold extends AmritaModule {
                     ArrayList<BlockPos> extendedRange = new ArrayList<>();
                     int range = this.down.get()
                         && InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
                     )
                         ? 1
                         : this.searchRange.get();
@@ -804,7 +804,7 @@ public class Scaffold extends AmritaModule {
 
                     if (this.down.get()
                         && InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
                     )) {
                         for (BlockPos offsetx : upperRange) {
                             BlockPos neighbourPos = pos.add(offsetx);
