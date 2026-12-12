@@ -85,9 +85,7 @@ public class TextLagCommand extends Command {
                         Style.EMPTY
                             .withColor(TextColor.fromRgb(((SettingColor) this.textLag.feedbackColor.get()).getPacked()))
                             .withHoverEvent(
-                                new HoverEvent(
-                                    Action.SHOW_TEXT,
-                                    Text.literal(wrap.toString())
+                                new HoverEvent.ShowText(Text.literal(wrap.toString())
                                         .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(((SettingColor) this.textLag.feedbackColor.get()).getPacked())))
                                 )
                             )
