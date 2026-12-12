@@ -4,7 +4,7 @@ import dev.abstr3act.addon.Compassion;
 import dev.abstr3act.addon.module.SeraphimModule;
 import dev.abstr3act.addon.utils.timers.Timer;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
-import meteordevelopment.meteorclient.mixininterface.IMinecraftClient;
+
 import meteordevelopment.meteorclient.settings.IntSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -62,7 +62,7 @@ public final class AutoRegen extends SeraphimModule {
 
                     this.isActive = true;
                     if (this.mc.currentScreen != null && !this.mc.player.isUsingItem()) {
-                        ((IMinecraftClient) this.mc).meteor_client$rightClick();
+                        this.mc.interactionManager.interactItem(this.mc.player, Hand.MAIN_HAND);
                     } else {
                         this.mc.options.useKey.setPressed(true);
                     }

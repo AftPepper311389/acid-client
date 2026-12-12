@@ -1,6 +1,7 @@
 package dev.abstr3act.addon.modules.Compassion;
 
 import dev.abstr3act.addon.Compassion;
+import dev.abstr3act.addon.mixin.accessor.IEntity;
 import dev.abstr3act.addon.events.legacy.WorldEvent;
 import dev.abstr3act.addon.module.CompassionModule;
 import dev.abstr3act.addon.utils.abnormally.AChatUtils;
@@ -318,7 +319,7 @@ public class Disabler extends CompassionModule {
     @EventHandler
     private void onTick(Post event) {
         if (this.cancelFallFlying.get() && ((Mode) this.mode.get()).equals(Mode.Vanilla)) {
-            this.mc.player.setGliding(false);
+            ((IEntity) this.mc.player).invokeSetFlag(7, false);
         }
 
         if (((Mode) this.mode.get()).equals(Mode.OldVulcanScaffold)

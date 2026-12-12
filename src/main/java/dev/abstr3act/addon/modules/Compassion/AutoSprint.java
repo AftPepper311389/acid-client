@@ -8,7 +8,8 @@ import dev.abstr3act.addon.events.madcat.SprintEvent;
 import dev.abstr3act.addon.module.CompassionModule;
 import dev.abstr3act.addon.utils.seraphim.PlayerUtils;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
-import meteordevelopment.meteorclient.mixininterface.IPlayerInteractEntityC2SPacket;
+import dev.abstr3act.addon.mixin.accessor.IPlayerInteractEntityC2SPacketAccessor;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -18,7 +19,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
-import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket.InteractType;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 
@@ -110,7 +111,7 @@ public class AutoSprint extends CompassionModule {
     @EventHandler
     private void onPacketSend(Send event) {
         if (!((Mode) this.mode.get()).equals(Mode.Normal)) {
-            if (this.unsprintOnHit.get() && event.packet instanceof IPlayerInteractEntityC2SPacket packet && packet.getType() == InteractType.ATTACK) {
+            if (this.unsprintOnHit.get() && event.packet instanceof PlayerInteractEntityC2SPacket packet && ((IPlayerInteractEntityC2SPacketAccessor) packet).acid$isAttack()) {
                 this.mc
                     .getNetworkHandler()
                     .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING));

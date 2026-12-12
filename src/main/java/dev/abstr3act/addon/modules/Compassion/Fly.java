@@ -1,6 +1,7 @@
 package dev.abstr3act.addon.modules.Compassion;
 
 import dev.abstr3act.addon.Compassion;
+import dev.abstr3act.addon.mixin.accessor.IEntity;
 import dev.abstr3act.addon.module.CompassionModule;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
@@ -193,7 +194,7 @@ public class Fly extends CompassionModule {
         }
 
         if (((Mode) this.mode.get()).equals(Mode.VulcanElytra)) {
-            this.mc.player.setGliding(false);
+            ((IEntity) this.mc.player).invokeSetFlag(7, false);
             FindItemResult r = InvUtils.find(new Item[]{Items.ELYTRA});
             if (r.found()) {
                 if (this.t1 < this.swapDelay.get()) {

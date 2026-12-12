@@ -5,13 +5,14 @@ import dev.abstr3act.addon.module.SeraphimModule;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Sent;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
-import meteordevelopment.meteorclient.mixininterface.IPlayerInteractEntityC2SPacket;
+import dev.abstr3act.addon.mixin.accessor.IPlayerInteractEntityC2SPacketAccessor;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
-import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket.InteractType;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 
 public class NewSprint extends SeraphimModule {
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
@@ -68,7 +69,7 @@ public class NewSprint extends SeraphimModule {
 
     @EventHandler
     private void onPacketSend(Send event) {
-        if (this.unsprintOnHit.get() && event.packet instanceof IPlayerInteractEntityC2SPacket packet && packet.getType() == InteractType.ATTACK) {
+        if (this.unsprintOnHit.get() && event.packet instanceof PlayerInteractEntityC2SPacket packet && ((IPlayerInteractEntityC2SPacketAccessor) packet).acid$isAttack()) {
             this.mc
                 .getNetworkHandler()
                 .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING));
@@ -79,7 +80,7 @@ public class NewSprint extends SeraphimModule {
     @EventHandler
     private void onPacketSent(Sent event) {
         if (this.unsprintOnHit.get() && this.keepSprint.get()) {
-            if (event.packet instanceof IPlayerInteractEntityC2SPacket packet && packet.getType() == InteractType.ATTACK) {
+            if (event.packet instanceof PlayerInteractEntityC2SPacket packet && ((IPlayerInteractEntityC2SPacketAccessor) packet).acid$isAttack()) {
                 if (this.shouldSprint() && !this.mc.player.isSprinting()) {
                     this.mc
                         .getNetworkHandler()

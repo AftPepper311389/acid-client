@@ -431,8 +431,8 @@ public class TargetStrafe extends SeraphimModule {
                 return;
             }
 
-            int vX = (int) velocity.getVelocityX();
-            int vZ = (int) velocity.getVelocityZ();
+            int vX = (int) velocity.getVelocity().x;
+            int vZ = (int) velocity.getVelocity().z;
             if (vX < 0) {
                 vX *= -1;
             }

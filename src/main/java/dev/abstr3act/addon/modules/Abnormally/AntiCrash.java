@@ -30,8 +30,8 @@ public class AntiCrash extends AbnormallyModule {
                 || packet.center().x < -3.0E7
                 || packet.center().y < -3.0E7
                 || packet.center().z < -3.0E7
-                || packet.getRadius() > 1000.0F
-                || packet.getAffectedBlocks().size() > 100000
+                || packet.radius() > 1000.0F
+                || packet.blockCount() > 100000
                 || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).x > 3.0E7F
                 || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).y > 3.0E7F
                 || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).z > 3.0E7F

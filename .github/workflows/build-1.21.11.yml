@@ -30,27 +30,6 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Verify Meteor 1.21.11 Maven dependency (retry transient repository throttling)
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in 1 2 3 4; do
-            echo "Dependency verification attempt $attempt/4"
-            if bash ./gradlew --no-daemon --max-workers=2 dependencyInsight --dependency meteordevelopment:meteor-client --configuration modCompileClasspath; then
-              exit 0
-            fi
-            if [ "$attempt" -lt 4 ]; then
-              delay=$((attempt * 20))
-              echo "Dependency resolution failed; retrying in ${delay}s (repository may be rate-limiting)."
-              sleep "$delay"
-            fi
-          done
-          echo "Dependency verification failed after 4 attempts."
-          exit 1
-
-      - name: Inspect resolved compile classpath
-        run: bash ./gradlew --no-daemon dependencies --configuration compileClasspath
-
       - name: Inspect mapped Minecraft and Meteor class entries
         shell: bash
         run: |
