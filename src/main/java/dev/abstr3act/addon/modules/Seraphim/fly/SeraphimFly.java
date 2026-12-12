@@ -6,7 +6,6 @@ import dev.abstr3act.addon.modules.Seraphim.fly.modes.Damage;
 import dev.abstr3act.addon.modules.Seraphim.fly.modes.MatrixExploit;
 import dev.abstr3act.addon.modules.Seraphim.fly.modes.MatrixExploit2;
 import dev.abstr3act.addon.modules.Seraphim.fly.modes.VulcanClip;
-import meteordevelopment.meteorclient.events.entity.DamageEvent;
 import meteordevelopment.meteorclient.events.entity.player.CanWalkOnFluidEvent;
 import meteordevelopment.meteorclient.events.entity.player.PlayerMoveEvent;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Receive;
@@ -170,11 +169,6 @@ public class SeraphimFly extends SeraphimModule {
     @EventHandler
     private void onPlayerMoveSendPre(meteordevelopment.meteorclient.events.entity.player.SendMovementPacketsEvent.Pre event) {
         this.currentMode.onPlayerMoveSendPre(event);
-    }
-
-    @EventHandler
-    private void onDamage(DamageEvent event) {
-        this.currentMode.onDamage(event);
     }
 
     private void onFlyModeChanged(FlyModes mode) {
