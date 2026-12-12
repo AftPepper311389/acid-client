@@ -37,7 +37,7 @@ public class BlurProgram {
     public void setParameters(float x, float y, float width, float height, float r, Color c1, float blurStrenth, float blurOpacity) {
         if (this.input == null) {
             this.input = new SimpleFramebuffer(
-                MeteorClient.mc.getWindow().getScaledWidth(), MeteorClient.mc.getWindow().getScaledHeight(), false, MinecraftClient.IS_SYSTEM_MAC
+                MeteorClient.mc.getWindow().getScaledWidth(), MeteorClient.mc.getWindow().getScaledHeight(), false, (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX)
             );
         }
 
@@ -48,7 +48,7 @@ public class BlurProgram {
         this.brightness.set(blurOpacity);
         this.quality.set(blurStrenth);
         this.color1.set(c1.getRed() / 255.0F, c1.getGreen() / 255.0F, c1.getBlue() / 255.0F, 1.0F);
-        this.sampler.set(this.input.getColorAttachment());
+        this.sampler.set(this.input);
     }
 
     public void use() {
@@ -62,11 +62,11 @@ public class BlurProgram {
             this.input.textureWidth != MeteorClient.mc.getWindow().getFramebufferWidth()
                 || this.input.textureHeight != MeteorClient.mc.getWindow().getFramebufferHeight()
         )) {
-            this.input.resize(MeteorClient.mc.getWindow().getFramebufferWidth(), MeteorClient.mc.getWindow().getFramebufferHeight(), MinecraftClient.IS_SYSTEM_MAC);
+            this.input.resize(MeteorClient.mc.getWindow().getFramebufferWidth(), MeteorClient.mc.getWindow().getFramebufferHeight(), (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
         }
 
         this.inputResolution.set(buffer.textureWidth, buffer.textureHeight);
-        this.sampler.set(this.input.getColorAttachment());
+        this.sampler.set(this.input);
         RenderSystem.setShader(BLUR::getProgram);
     }
 
@@ -81,7 +81,7 @@ public class BlurProgram {
         this.sampler = BLUR.findSampler("InputSampler");
         WindowResizeCallback.EVENT.register((WindowResizeCallback) (client, window) -> {
             if (this.input != null) {
-                this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight(), MinecraftClient.IS_SYSTEM_MAC);
+                this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight(), (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
             }
         });
     }

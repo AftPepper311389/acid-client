@@ -88,7 +88,7 @@ public abstract class MixinSplashOverlay {
             float n = (k >> 8 & 0xFF) / 255.0F;
             float o = (k & 0xFF) / 255.0F;
             GlStateManager._clearColor(m, n, o, 1.0F);
-            GlStateManager._clear(16384, MinecraftClient.IS_SYSTEM_MAC);
+            GlStateManager._clear(16384, (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
             h = 1.0F;
         }
 

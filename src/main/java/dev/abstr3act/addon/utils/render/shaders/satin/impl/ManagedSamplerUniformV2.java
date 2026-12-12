@@ -19,7 +19,7 @@ public final class ManagedSamplerUniformV2 extends ManagedSamplerUniformBase imp
 
     @Override
     public void set(Framebuffer textureFbo) {
-        this.set(textureFbo::getColorAttachment);
+        this.set(() -> ((net.minecraft.client.texture.GlTexture) textureFbo.getColorAttachment()).getGlId());
     }
 
     @Override
