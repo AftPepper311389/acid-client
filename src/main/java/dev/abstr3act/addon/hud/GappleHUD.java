@@ -75,9 +75,9 @@ public class GappleHUD extends HudElement {
             context.getMatrices().translate(xPos, yPos);
             context.getMatrices().scale((this.scaleFactor.get()).floatValue(), (this.scaleFactor.get()).floatValue());
             context.getMatrices().translate(-xPos, -yPos);
-            context.getMatrices().translate(xPos, yPos, 0.0F);
+            context.getMatrices().translate(xPos, yPos);
             context.getMatrices().rotate((float) Math.toRadians(-Render2DEngine.interpolateFloat(this.prevAngle, this.angle, MeteorClient.mc.getRenderTickCounter().getTickProgress(true))));
-            context.getMatrices().translate(-xPos, -yPos, 0.0F);
+            context.getMatrices().translate(-xPos, -yPos);
             context.setShaderColor(0.3F, 0.3F, 0.3F, 1.0F);
             context.getMatrices().translate(xPos + 20.0F, yPos - 9.0F);
             context.drawItem(targetItem.getDefaultStack(), 0, 0);
