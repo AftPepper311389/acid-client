@@ -15,8 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.AxeItem;
-import net.minecraft.item.SwordItem;
-import net.minecraft.item.ToolItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
@@ -67,9 +66,9 @@ public final class AutoFire extends CompassionModule {
                     return;
                 }
 
-                if (this.mc.player.getMainHandStack().getItem() instanceof ToolItem
-                    && !(this.mc.player.getMainHandStack().getItem() instanceof AxeItem)
-                    && !(this.mc.player.getMainHandStack().getItem() instanceof SwordItem)
+                if ((this.mc.player.getMainHandStack().isIn(ItemTags.PICKAXES)
+                    || this.mc.player.getMainHandStack().isIn(ItemTags.HOES)
+                    || this.mc.player.getMainHandStack().isIn(ItemTags.SHOVELS))
                     && !this.mc.player.getMainHandStack().isEmpty()) {
                     CaptureESP.target = ent;
                     this.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
