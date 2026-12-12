@@ -384,7 +384,7 @@ public class TargetStrafe extends SeraphimModule {
 
     @EventHandler
     public void updateValues(EventSync e) {
-        oldSpeed = Math.hypot(this.mc.player.getX() - this.mc.player.prevX, this.mc.player.getZ() - this.mc.player.prevZ) * contextFriction;
+        oldSpeed = Math.hypot(this.mc.player.getX() - this.mc.player.lastX, this.mc.player.getZ() - this.mc.player.lastZ) * contextFriction;
         if (this.mc.player.isOnGround() && this.jump.get() && KillAura.closestEntity != null && this.ticks <= 0) {
             if (this.lowHop.get()) {
                 this.mc.player.setVelocity(this.mc.player.getVelocity().x, this.motion.get(), this.mc.player.getVelocity().z);
