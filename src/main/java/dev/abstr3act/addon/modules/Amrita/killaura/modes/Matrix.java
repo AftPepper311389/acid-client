@@ -156,7 +156,7 @@ public class Matrix extends KillAuraPlusMode {
             .add(
                 0.0,
                 MathHelper.clamp(
-                    this.mc.player.getEyeHeight(this.mc.player.getPose()) - this.target.y(),
+                    this.mc.player.getEyeHeight(this.mc.player.getPose()) - this.target.getY(),
                     0.0,
                     this.target.getHeight() * (this.mc.player.distanceTo(this.target) / this.settings.range.get())
                 ),

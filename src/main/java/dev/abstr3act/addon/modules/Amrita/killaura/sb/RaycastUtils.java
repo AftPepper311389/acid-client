@@ -28,7 +28,7 @@ public class RaycastUtils {
         Box box = camera.getBoundingBox().stretch(rotation.multiply(range)).expand(boxexpand, boxexpand, boxexpand);
         return ProjectileUtil.raycast(camera, cameraVec, vec3d3, box, new Predicate<Entity>() {
             public boolean test(Entity entity) {
-                return !entity.isSpectator() && entity.isCollidable();
+                return !entity.isSpectator() && entity.isCollidable(MeteorClient.mc.player);
             }
         }, 0.0);
     }

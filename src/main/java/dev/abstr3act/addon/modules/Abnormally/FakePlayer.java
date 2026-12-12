@@ -114,7 +114,7 @@ public class FakePlayer extends AbnormallyModule {
                         DamageUtils.HIT_FACTORY
                     )
                 );
-            if (this.fakePlayer.isDead() && this.fakePlayer.tryUseTotem(this.mc.world.getDamageSources().generic())) {
+            if (this.fakePlayer.isDead() && this.fakePlayer.tryUseDeathProtector(this.mc.world.getDamageSources().generic())) {
                 this.fakePlayer.setHealth(10.0F);
                 MeteorClient.EVENT_BUS.post(new EventTotemPop(this.fakePlayer, 1));
             }
@@ -142,7 +142,9 @@ public class FakePlayer extends AbnormallyModule {
                     this.fakePlayer.setPitch(p.pitch);
                     this.fakePlayer.setHeadYaw(p.yaw);
                     this.fakePlayer.updateTrackedPosition(p.x, p.y, p.z);
-                    this.fakePlayer.updateTrackedPositionAndAngles(p.x, p.y, p.z, p.yaw, p.pitch, 3);
+                    this.fakePlayer.setPosition(p.x, p.y, p.z);
+                    this.fakePlayer.setYaw(p.yaw);
+                    this.fakePlayer.setPitch(p.pitch);
                 } else {
                     this.movementTick = 0;
                 }
@@ -204,7 +206,7 @@ public class FakePlayer extends AbnormallyModule {
                 this.fakePlayer.setHealth(this.fakePlayer.getHealth() + this.fakePlayer.getAbsorptionAmount() - 1.0F);
             }
 
-            if (this.fakePlayer.isDead() && this.fakePlayer.tryUseTotem(this.mc.world.getDamageSources().generic())) {
+            if (this.fakePlayer.isDead() && this.fakePlayer.tryUseDeathProtector(this.mc.world.getDamageSources().generic())) {
                 this.fakePlayer.setHealth(10.0F);
                 new EntityStatusS2CPacket(this.fakePlayer, (byte) 35).apply(this.mc.player.networkHandler);
             }
