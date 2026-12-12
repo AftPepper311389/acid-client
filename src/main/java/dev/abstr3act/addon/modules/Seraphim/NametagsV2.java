@@ -401,7 +401,7 @@ public class NametagsV2 extends SeraphimModule {
         this.entityList.clear();
         boolean freecamNotActive = !Modules.get().isActive(Freecam.class);
         boolean notThirdPerson = this.mc.options.getPerspective().isFirstPerson();
-        Vec3d cameraPos = this.mc.gameRenderer.getCamera().getPos();
+        Vec3d cameraPos = this.mc.gameRenderer.getCamera().getEntityPos();
 
         for (Entity entity : this.mc.world.getEntities()) {
             EntityType<?> type = entity.getType();

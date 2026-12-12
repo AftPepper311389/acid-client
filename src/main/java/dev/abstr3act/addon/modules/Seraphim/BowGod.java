@@ -59,13 +59,13 @@ public class BowGod extends SeraphimModule {
         this.doBeforeShoot();
         Entity target = TargetUtils.getPlayerTarget(500.0, SortPriority.LowestDistance);
         if (target != null) {
-            Vec3d farVec = this.getFarVec3d(this.mc.player.getPos(), target.getPos(), -this.powerDistance.get());
-            this.doSpoofs(this.mc.player.getPos(), farVec);
+            Vec3d farVec = this.getFarVec3d(this.mc.player.getEntityPos(), target.getEntityPos(), -this.powerDistance.get());
+            this.doSpoofs(this.mc.player.getEntityPos(), farVec);
         }
     }
 
     public void doBeforeShoot() {
-        Vec3d playerPos = this.mc.player.getPos();
+        Vec3d playerPos = this.mc.player.getEntityPos();
         TPUtil.sendMovePacket(playerPos.x, playerPos.y + 1.0E-4, playerPos.z, false);
     }
 

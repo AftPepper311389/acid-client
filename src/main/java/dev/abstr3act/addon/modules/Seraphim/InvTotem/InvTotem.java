@@ -484,14 +484,14 @@ public class InvTotem extends SeraphimModule {
         if (!this.checkCrystals.get()) {
             return false;
         } else {
-            World world = player.getWorld();
+            World world = player.getEntityWorld();
             Box detectionBox = new Box(
                 player.getX() - radius, player.getY() - radius, player.getZ() - radius, player.getX() + radius, player.getY() + radius, player.getZ() + radius
             );
 
             for (Entity entity : world.getOtherEntities(player, detectionBox)) {
                 if (entity instanceof EndCrystalEntity
-                    && DamageUtils.crystalDamage(this.mc.player, entity.getPos())
+                    && DamageUtils.crystalDamage(this.mc.player, entity.getEntityPos())
                     >= (this.mc.player.getHealth() + this.mc.player.getAbsorptionAmount()) * this.damageFactor.get()) {
                     return true;
                 }
@@ -505,11 +505,11 @@ public class InvTotem extends SeraphimModule {
         if (!this.checkPlayers.get()) {
             return false;
         } else if (this.mc.player != null && this.mc.world != null) {
-            Vec3d playerPos = this.mc.player.getPos();
+            Vec3d playerPos = this.mc.player.getEntityPos();
 
             for (Entity entity : this.mc.world.getEntities()) {
                 if (entity instanceof PlayerEntity && entity != this.mc.player) {
-                    Vec3d entityPos = entity.getPos();
+                    Vec3d entityPos = entity.getEntityPos();
                     if (playerPos.distanceTo(entityPos) <= range
                         && DamageUtils.getAttackDamage((LivingEntity) entity, this.mc.player)
                         >= (this.mc.player.getHealth() + this.mc.player.getAbsorptionAmount()) * this.damageFactor.get()) {
@@ -526,11 +526,11 @@ public class InvTotem extends SeraphimModule {
 
     public boolean checkY(double range) {
         if (this.mc.player != null && this.mc.world != null) {
-            Vec3d playerPos = this.mc.player.getPos();
+            Vec3d playerPos = this.mc.player.getEntityPos();
 
             for (Entity entity : this.mc.world.getEntities()) {
                 if (entity instanceof PlayerEntity && entity != this.mc.player) {
-                    Vec3d entityPos = entity.getPos();
+                    Vec3d entityPos = entity.getEntityPos();
                     if (playerPos.distanceTo(entityPos) <= range && this.mc.player.getY() - entityPos.y > 0.0) {
                         return true;
                     }
@@ -561,7 +561,7 @@ public class InvTotem extends SeraphimModule {
         if (!this.checkAnchors.get()) {
             return false;
         } else {
-            World world = this.mc.player.getWorld();
+            World world = this.mc.player.getEntityWorld();
             BlockPos playerPos = this.mc.player.getBlockPos();
 
             for (int x = -6; x <= 6; x++) {

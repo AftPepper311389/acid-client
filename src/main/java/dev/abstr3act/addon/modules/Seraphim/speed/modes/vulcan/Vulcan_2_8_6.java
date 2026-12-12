@@ -40,7 +40,7 @@ public class Vulcan_2_8_6 extends SpeedMode {
             }
 
             if (this.ticks == 4) {
-                Vec3d vel = this.mc.player.getPos();
+                Vec3d vel = this.mc.player.getEntityPos();
                 this.mc.player.setPos(vel.x, vel.y - 0.376, vel.z);
             }
 
