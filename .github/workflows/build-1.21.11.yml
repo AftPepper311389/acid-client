@@ -86,3 +86,5 @@ jobs:
           path: build/libs/acid-client-1.21.11-port.1.jar
           if-no-files-found: error
           retention-days: 30
+
+# Trigger full compile after the latest 1.21.11 API migration fixes.
