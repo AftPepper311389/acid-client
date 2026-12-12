@@ -398,7 +398,7 @@ public class MaceMissLite extends CompassionModule {
                         Vec3d newMiss = Vec3d.ofBottomCenter(BlockUtil.findVclipHole(this.mc.player.getBlockPos(), attackVclip));
                         FindItemResult mace = InvUtils.find(new Item[]{Items.MACE});
                         if (InvUtils.find(new Item[]{Items.MACE}).found()) {
-                            InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().selectedSlot);
+                            InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().getSelectedSlot());
                         }
 
                         TPUtil.doTp(playerPos, newMiss, this.moveDistance.get(), false);
@@ -408,7 +408,7 @@ public class MaceMissLite extends CompassionModule {
                         }
 
                         this.mc.interactionManager.attackEntity(this.mc.player, target);
-                        InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(mace.slot());
+                        InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(mace.slot());
                     }
 
                     TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);
@@ -447,7 +447,7 @@ public class MaceMissLite extends CompassionModule {
                     Vec3d newMiss = Vec3d.ofBottomCenter(BlockUtil.findVclipHole(this.mc.player.getBlockPos(), attackVclip));
                     FindItemResult mace = InvUtils.find(new Item[]{Items.MACE});
                     if (InvUtils.find(new Item[]{Items.MACE}).found()) {
-                        InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().selectedSlot);
+                        InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().getSelectedSlot());
                     }
 
                     TPUtil.doTp(playerPos, newMiss, this.moveDistance.get(), false);
@@ -457,7 +457,7 @@ public class MaceMissLite extends CompassionModule {
                     }
 
                     this.mc.interactionManager.attackEntity(this.mc.player, target);
-                    InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(mace.slot());
+                    InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(mace.slot());
                 }
 
                 TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);
