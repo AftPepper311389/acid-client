@@ -489,7 +489,7 @@ public class LongJump extends SeraphimModule {
     private void onPacketEvent(Receive event) {
         if (((JumpMode) this.jumpMode.get()).equals(JumpMode.Explosion)
             && event.packet instanceof ExplosionS2CPacket packet
-            && this.mc.player.squaredDistanceTo(packet.getX(), packet.getY(), packet.getZ()) <= 10.0) {
+            && this.mc.player.squaredDistanceTo(packet.center()) <= 10.0) {
             this.updateY(this.boostFactor_Y.get());
             MovementUtil.strafe((this.boostFactor.get()).floatValue());
             this.toggle();
