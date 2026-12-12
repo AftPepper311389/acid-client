@@ -344,7 +344,7 @@ public final class AutoWeb extends AmritaModule {
         if (mainhandStack != ItemStack.EMPTY && mainhandStack.getItem() instanceof BlockItem) {
             Block blockFromMainhandItem = ((BlockItem) mainhandStack.getItem()).getBlock();
             if (canUseBlocks.contains(blockFromMainhandItem)) {
-                slot = this.mc.player.getInventory().selectedSlot;
+                slot = this.mc.player.getInventory().getSelectedSlot();
             }
         }
 
