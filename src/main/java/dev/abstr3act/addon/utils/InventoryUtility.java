@@ -35,7 +35,7 @@ public final class InventoryUtility {
                     float f1 = (axe.getComponents().get(DataComponentTypes.MAX_DAMAGE)).intValue();
                     float var7 = f1
                         + EnchantmentHelper.getLevel(
-                        (RegistryEntry) MeteorClient.mc.world.getRegistryManager().get(Enchantments.SHARPNESS.getRegistryRef()).getEntry(Enchantments.SHARPNESS).get(),
+                        (RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.SHARPNESS.getRegistryRef()).getEntryOrThrow(Enchantments.SHARPNESS),
                         itemStack
                     );
                     if (var7 > f) {
@@ -113,7 +113,7 @@ public final class InventoryUtility {
         return stack.getItem().equals(Items.MACE)
             && stack.hasEnchantments()
             && stack.getEnchantments()
-            .getLevel((RegistryEntry) MeteorClient.mc.world.getRegistryManager().get(Enchantments.BREACH.getRegistryRef()).getEntry(Enchantments.BREACH).get())
+            .getLevel((RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.BREACH.getRegistryRef()).getEntryOrThrow(Enchantments.BREACH))
             != 0;
     }
 
@@ -159,7 +159,7 @@ public final class InventoryUtility {
         int remainingArmorCount = 0;
 
         for (int i = 0; i < 4; i++) {
-            ItemStack armorItem = (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(ent, i);
+            ItemStack armorItem = (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(player, i);
             if (!armorItem.isEmpty()) {
                 remainingArmorCount++;
             }
