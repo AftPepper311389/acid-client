@@ -22,7 +22,8 @@ import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.MaceItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemTags;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -265,7 +266,7 @@ public class Aura extends SeraphimModule {
                         PlayerManager.shieldBreaker(this.instant.get(), entity);
                     }
 
-                    if (!this.onlyWeapon.get() || this.isWeapon(this.mc.player.getMainHandStack().getItem())) {
+                    if (!this.onlyWeapon.get() || this.isWeapon(this.mc.player.getMainHandStack())) {
                         LivingEntity livingEntity = (LivingEntity) entity;
                         if (livingEntity.getHealth() > 0.0F) {
                             this.mc.interactionManager.attackEntity(this.mc.player, livingEntity);
@@ -291,8 +292,9 @@ public class Aura extends SeraphimModule {
         }
     }
 
-    public boolean isWeapon(Item item) {
-        return item instanceof AxeItem || item instanceof SwordItem || item instanceof MaceItem;
+    public boolean isWeapon(ItemStack stack) {
+        Item item = stack.getItem();
+        return item instanceof AxeItem || stack.isIn(ItemTags.SWORDS) || item instanceof MaceItem;
     }
 
     public HitResult getCrosshairTarget(Entity entity, double range, boolean ignoreBlocks, Predicate<Entity> filter) {
