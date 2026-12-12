@@ -159,7 +159,7 @@ public class MaceKill extends CompassionModule {
                         return;
                     }
 
-                    this.previouspos = this.mc.player.getPos();
+                    this.previouspos = this.mc.player.getEntityPos();
                     int blocks = this.getMaxHeightAbovePlayer();
                     int packetsRequired = (int) Math.ceil(Math.abs(blocks / 10));
                     if (packetsRequired > 20) {
@@ -230,8 +230,8 @@ public class MaceKill extends CompassionModule {
                         this.warp(null, this.mc.player.isOnGround());
                     }
 
-                    this.warp(this.mc.player.getPos().add(0.0, height, 0.0), false);
-                    this.warp(this.mc.player.getPos(), false);
+                    this.warp(this.mc.player.getEntityPos().add(0.0, height, 0.0), false);
+                    this.warp(this.mc.player.getEntityPos(), false);
                     break;
                 case Vulcan:
                     LivingEntity targetEntityx = (LivingEntity) event.entity;
@@ -281,7 +281,7 @@ public class MaceKill extends CompassionModule {
                                 return;
                             }
 
-                            this.previouspos = this.mc.player.getPos();
+                            this.previouspos = this.mc.player.getEntityPos();
                             int blocks = this.getMaxHeightAbovePlayer();
                             int packetsRequired = (int) Math.ceil(Math.abs(blocks / 10));
                             if (packetsRequired > 20) {
@@ -349,8 +349,8 @@ public class MaceKill extends CompassionModule {
                                     this.warp(null, this.mc.player.isOnGround());
                                 }
 
-                                this.warp(this.mc.player.getPos().add(0.0, height, 0.0), false);
-                                this.warp(this.mc.player.getPos(), false);
+                                this.warp(this.mc.player.getEntityPos().add(0.0, height, 0.0), false);
+                                this.warp(this.mc.player.getEntityPos(), false);
                                 break;
                             }
 
@@ -441,8 +441,8 @@ public class MaceKill extends CompassionModule {
                     this.warp(null, this.mc.player.isOnGround());
                 }
 
-                this.warp(this.mc.player.getPos().add(0.0, height, 0.0), false);
-                this.warp(this.mc.player.getPos(), false);
+                this.warp(this.mc.player.getEntityPos().add(0.0, height, 0.0), false);
+                this.warp(this.mc.player.getEntityPos(), false);
                 if (this.attackPacket == null || this.swingPacket == null) {
                     return;
                 }

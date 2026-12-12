@@ -97,7 +97,7 @@ public class AutoSprint extends CompassionModule {
             || this.mc.player.isFallFlying()
             || this.mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
             || this.mc.player.isHoldingOntoLadder()
-            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getPos())).getBlock() == Blocks.COBWEB;
+            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getEntityPos())).getBlock() == Blocks.COBWEB;
         if (this.mc.player.fallDistance > 1.0F && this.mc.player.fallDistance < 1.14F) {
             return false;
         } else if (this.mc.player.isInLava()) {

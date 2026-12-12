@@ -85,7 +85,7 @@ public class NewBlink extends CompassionModule {
     public void onActivate() {
         if (this.mc.player != null && this.mc.world != null && !this.mc.isIntegratedServerRunning() && this.mc.getNetworkHandler() != null) {
             this.storedTransactions.clear();
-            lastPos = this.mc.player.getPos();
+            lastPos = this.mc.player.getEntityPos();
             this.prevVelocity = this.mc.player.getVelocity();
             this.prevYaw = this.mc.player.getYaw();
             this.prevSprinting = this.mc.player.isSprinting();

@@ -396,7 +396,7 @@ public final class AimBot extends CompassionModule {
                 float delta_pitch = (float) (
                     -Math.toDegrees(
                         Math.atan2(
-                            targetVec.y - (this.mc.player.getPos().y + this.mc.player.getEyeHeight(this.mc.player.getPose())),
+                            targetVec.y - (this.mc.player.getEntityPos().y + this.mc.player.getEyeHeight(this.mc.player.getPose())),
                             Math.sqrt(Math.pow(targetVec.x - this.mc.player.getX(), 2.0) + Math.pow(targetVec.z - this.mc.player.getZ(), 2.0))
                         )
                     )

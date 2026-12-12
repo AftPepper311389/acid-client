@@ -112,7 +112,7 @@ public class AutoItem extends CompassionModule {
 
     public boolean isInWeb() {
         Box pBox = this.mc.player.getBoundingBox();
-        BlockPos pBlockPos = BlockPos.ofFloored(this.mc.player.getPos());
+        BlockPos pBlockPos = BlockPos.ofFloored(this.mc.player.getEntityPos());
 
         for (int x = pBlockPos.getX() - 2; x <= pBlockPos.getX() + 2; x++) {
             for (int y = pBlockPos.getY() - 1; y <= pBlockPos.getY() + 4; y++) {
