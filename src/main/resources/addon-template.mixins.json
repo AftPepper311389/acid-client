@@ -64,7 +64,6 @@
     "accessor.IRenderPhaseMixin",
     "accessor.IScreen",
     "accessor.ISPacketEntityVelocity",
-    "accessor.MeshMixin",
     "accessor.PlayerMoveC2SPacketAccessor",
     "accessor.PlayerPositionLookS2CPacketAccessor",
     "accessor.ShaderProgramAccessor"
