@@ -194,7 +194,7 @@ public final class AutoBuff extends SeraphimModule {
 
                 if (this.blatantRotation.get()) {
                     this.sendSequencedPacket(
-                        id -> new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), 90.0F, this.mc.player.isOnGround())
+                        id -> new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), 90.0F, this.mc.player.isOnGround(), false)
                     );
                 }
 
@@ -239,7 +239,7 @@ public final class AutoBuff extends SeraphimModule {
                             this.mc.player.getYaw(),
                             this.mc.player.getPitch(),
                             this.mc.player.isOnGround()
-                        )
+                        , false)
                     );
                 }
 

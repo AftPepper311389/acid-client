@@ -65,7 +65,7 @@ public class GrimCancel_v2 extends VelocityMode {
                             this.mc.player.getYaw(),
                             this.mc.player.getPitch(),
                             this.mc.player.isOnGround()
-                        )
+                        , false)
                     );
                 this.mc.getNetworkHandler().sendPacket(new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, this.mc.player.getBlockPos(), Direction.UP));
             }

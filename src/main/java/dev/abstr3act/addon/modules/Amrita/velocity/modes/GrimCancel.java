@@ -59,7 +59,7 @@ public class GrimCancel extends VelocityMode {
                                 this.mc.player.getYaw(),
                                 this.mc.player.getPitch(),
                                 this.mc.player.isOnGround()
-                            )
+                            , false)
                         );
                     this.mc
                         .getNetworkHandler()

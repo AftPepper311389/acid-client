@@ -906,7 +906,7 @@ public class Scaffold extends AmritaModule {
         Integer maxStackSlot = null;
         int maxStackSize = 0;
 
-        for (int i = 0; i < inv.main.size(); i++) {
+        for (int i = 0; i < inv.getMainStacks().size(); i++) {
             if (i >= 0 && i <= 8) {
                 ItemStack stack = inv.getStack(i);
                 if (!stack.isEmpty() && stack.getItem() instanceof BlockItem) {

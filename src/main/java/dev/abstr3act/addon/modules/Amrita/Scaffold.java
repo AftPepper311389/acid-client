@@ -384,7 +384,7 @@ public class Scaffold extends AmritaModule {
 
                     if (((Mode) this.mode.get()).equals(Mode.Grim)) {
                         this.sendPacket(
-                            new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), rotations[0], rotations[1], this.mc.player.isOnGround())
+                            new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), rotations[0], rotations[1], this.mc.player.isOnGround(), false)
                         );
                     }
 
@@ -413,7 +413,7 @@ public class Scaffold extends AmritaModule {
                                 this.mc.player.getYaw(),
                                 this.mc.player.getPitch(),
                                 this.mc.player.isOnGround()
-                            )
+                            , false)
                         );
                     }
 

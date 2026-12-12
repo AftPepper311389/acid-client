@@ -267,7 +267,7 @@ public final class RageBot extends CompassionModule {
                     this.mc.player.setPitch(this.rotationPitch);
                 } else {
                     this.sendPacket(
-                        new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround())
+                        new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround(), false)
                     );
                 }
 

@@ -38,7 +38,7 @@ public class InteractFix extends AmritaModule {
             this.sendPacket(
                 new Full(
                     this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), this.mc.player.getPitch(), this.mc.player.isOnGround()
-                )
+                , false)
             );
         }
 
@@ -46,7 +46,7 @@ public class InteractFix extends AmritaModule {
             this.sendPacket(
                 new Full(
                     this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), this.mc.player.getPitch(), this.mc.player.isOnGround()
-                )
+                , false)
             );
             this.mc.player.stopUsingItem();
         }
@@ -55,7 +55,7 @@ public class InteractFix extends AmritaModule {
             this.sendPacket(
                 new Full(
                     this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), this.mc.player.getPitch(), this.mc.player.isOnGround()
-                )
+                , false)
             );
         }
 
@@ -63,7 +63,7 @@ public class InteractFix extends AmritaModule {
             this.sendPacket(
                 new Full(
                     this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), this.mc.player.getPitch(), this.mc.player.isOnGround()
-                )
+                , false)
             );
         }
     }

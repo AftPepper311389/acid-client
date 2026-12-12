@@ -286,7 +286,7 @@ public final class ProjectileAura extends AmritaModule {
                     && this.mc.player.age % this.delay.get() == 0) {
                     this.sendPacket(new UpdateSelectedSlotC2SPacket(InventoryUtility.findProjectileInHotBar().slot()));
                     this.sendPacket(
-                        new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround())
+                        new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround(), false)
                     );
                     this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, this.mc.player.getYaw(), this.mc.player.getPitch()));
                     this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
