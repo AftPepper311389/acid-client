@@ -85,7 +85,7 @@ public class LowHopMiss extends AbnormallyModule {
                 return;
             }
 
-            Entity entity = packet.getEntity();
+            Entity entity = this.mc.world.getEntityById(packet.getEntityId());
             if (!(entity instanceof LivingEntity)) {
                 return;
             }

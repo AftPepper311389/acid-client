@@ -272,10 +272,10 @@ public class MaceKill extends CompassionModule {
                 Enum<?> interactType = (Enum<?>) getTypeMethod.invoke(packet);
                 if (interactType.name().equals("ATTACK")
                     && this.mc.player.getInventory().getMainHandStack().getItem() == Items.MACE
-                    && packet.getEntity() instanceof LivingEntity) {
+                    && this.mc.world.getEntityById(packet.getEntityId()) instanceof LivingEntity) {
                     switch ((Mode) this.mode.get()) {
                         case Normal:
-                            LivingEntity targetEntityxx = (LivingEntity) packet.getEntity();
+                            LivingEntity targetEntityxx = (LivingEntity) this.mc.world.getEntityById(packet.getEntityId());
                             if (this.packetDisable.get()
                                 && (targetEntityxx.isBlocking() && targetEntityxx.blockedByShield(targetEntityxx.getRecentDamageSource()) || targetEntityxx.isInvulnerable())) {
                                 return;
@@ -330,7 +330,7 @@ public class MaceKill extends CompassionModule {
                             }
                             break;
                         case Strict:
-                            LivingEntity targetEntityx = (LivingEntity) packet.getEntity();
+                            LivingEntity targetEntityx = (LivingEntity) this.mc.world.getEntityById(packet.getEntityId());
                             if (this.skipCrit()) {
                                 return;
                             }
@@ -356,7 +356,7 @@ public class MaceKill extends CompassionModule {
 
                             return;
                         case Vulcan:
-                            LivingEntity targetEntity = (LivingEntity) packet.getEntity();
+                            LivingEntity targetEntity = (LivingEntity) this.mc.world.getEntityById(packet.getEntityId());
                             if (this.skipCrit()) {
                                 return;
                             }
@@ -369,7 +369,7 @@ public class MaceKill extends CompassionModule {
                             if (!this.sendPackets) {
                                 this.sendPackets = true;
                                 this.sendTimer = ((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump) ? 2 : 4;
-                                this.target = packet.getEntity();
+                                this.target = this.mc.world.getEntityById(packet.getEntityId());
                                 this.attackPacket = (PlayerInteractEntityC2SPacket) event.packet;
                                 if (((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump)) {
                                     ((IVec3d) this.mc.player.getVelocity()).setY(0.25);
