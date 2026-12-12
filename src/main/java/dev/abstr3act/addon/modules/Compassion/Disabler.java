@@ -209,9 +209,9 @@ public class Disabler extends CompassionModule {
 
             double distance = MathHelper.sqrt(
                 (float) (
-                    Math.pow(this.mc.player.getX() - this.mc.player.prevX, 2.0)
-                        + Math.pow(this.mc.player.getY() - this.mc.player.prevY, 2.0)
-                        + Math.pow(this.mc.player.getZ() - this.mc.player.prevZ, 2.0)
+                    Math.pow(this.mc.player.getX() - this.mc.player.lastX, 2.0)
+                        + Math.pow(this.mc.player.getY() - this.mc.player.lastY, 2.0)
+                        + Math.pow(this.mc.player.getZ() - this.mc.player.lastZ, 2.0)
                 )
             );
             int packets = (int) (distance / this.moveDistance.get());
@@ -220,7 +220,7 @@ public class Disabler extends CompassionModule {
                 this.mc
                     .player
                     .networkHandler
-                    .sendPacket(new PositionAndOnGround(this.mc.player.prevX, this.mc.player.prevY, this.mc.player.prevZ, this.mc.player.isOnGround()));
+                    .sendPacket(new PositionAndOnGround(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ, this.mc.player.isOnGround()));
             }
 
             event.cancel();
@@ -244,9 +244,9 @@ public class Disabler extends CompassionModule {
                     case MC1_21:
                         double distance = MathHelper.sqrt(
                             (float) (
-                                Math.pow(this.mc.player.getX() - this.mc.player.prevX, 2.0)
-                                    + Math.pow(this.mc.player.getY() - this.mc.player.prevY, 2.0)
-                                    + Math.pow(this.mc.player.getZ() - this.mc.player.prevZ, 2.0)
+                                Math.pow(this.mc.player.getX() - this.mc.player.lastX, 2.0)
+                                    + Math.pow(this.mc.player.getY() - this.mc.player.lastY, 2.0)
+                                    + Math.pow(this.mc.player.getZ() - this.mc.player.lastZ, 2.0)
                             )
                         );
                         int packets = (int) (distance / this.moveDistance.get());
@@ -255,7 +255,7 @@ public class Disabler extends CompassionModule {
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.mc.player.prevX, this.mc.player.prevY, this.mc.player.prevZ, this.mc.player.isOnGround()));
+                                .sendPacket(new PositionAndOnGround(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ, this.mc.player.isOnGround()));
                         }
                     case MC1_16:
                         if (BlockUtil.isSafeBlock(BlockPos.ofFloored(packetVec))) {
