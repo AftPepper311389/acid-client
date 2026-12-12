@@ -114,7 +114,7 @@ public class MaceKill extends CompassionModule {
 
             this.debug("vehicle entity found: " + vehicle);
             vehicle.setPosition(pos);
-            this.sendPacket(new VehicleMoveC2SPacket(vehicle));
+            this.sendPacket(VehicleMoveC2SPacket.fromVehicle(vehicle));
         }
 
         if (pos != null) {
