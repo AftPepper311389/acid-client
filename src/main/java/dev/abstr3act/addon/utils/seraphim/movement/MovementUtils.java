@@ -20,7 +20,7 @@ public class MovementUtils {
     }
 
     public static boolean isMoving(Entity player) {
-        return player.getZ() - player.prevZ == 0.0 && player.getX() - player.prevX == 0.0;
+        return player.getZ() - player.lastZ == 0.0 && player.getX() - player.lastX == 0.0;
     }
 
     public static void strafe(float yaw, double speed, double strength) {
