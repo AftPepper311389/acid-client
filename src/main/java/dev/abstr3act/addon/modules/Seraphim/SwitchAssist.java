@@ -13,7 +13,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 
 public class SwitchAssist extends SeraphimModule {
@@ -41,7 +41,7 @@ public class SwitchAssist extends SeraphimModule {
             FindItemResult mace = InvUtils.find(new Item[]{Items.MACE});
             if (InventoryUtility.findSwordItem(this.mc.player.getInventory()) != -1 && mace.found()) {
                 if (InventoryUtility.findMace() >= 0) {
-                    if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem) {
+                    if (this.mc.player.getMainHandStack().isIn(ItemTags.SWORDS)) {
                         wait(() -> {
                             if (this.silent.get()) {
                                 this.sendPacket(new UpdateSelectedSlotC2SPacket(InventoryUtility.findMace()));
