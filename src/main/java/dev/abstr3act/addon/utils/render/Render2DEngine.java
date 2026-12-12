@@ -1463,7 +1463,7 @@ public class Render2DEngine {
         try {
             ByteBuffer data = BufferUtils.createByteBuffer(content.length).put(content);
             data.flip();
-            NativeImageBackedTexture tex = new NativeImageBackedTexture(NativeImage.read(data));
+            NativeImageBackedTexture tex = new NativeImageBackedTexture(() -> "acid-dynamic-texture", NativeImage.read(data));
             MeteorClient.mc.execute(() -> MeteorClient.mc.getTextureManager().registerTexture(i.getId(), tex));
         } catch (Exception var4) {
         }

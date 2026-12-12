@@ -97,9 +97,7 @@ public class NewBlink extends CompassionModule {
                         this.mc.world,
                         this.mc.getNetworkHandler(),
                         this.mc.player.getStatHandler(),
-                        this.mc.player.getRecipeBook(),
-                        this.mc.player.lastSprinting,
-                        this.mc.player.isSneaking()
+                        this.mc.player.getRecipeBook(), this.mc.player.input.playerInput, this.mc.player.isSneaking()
                     )
                 );
             this.sending.set(false);
