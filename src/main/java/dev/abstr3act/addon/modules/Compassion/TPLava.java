@@ -243,7 +243,7 @@ public class TPLava extends CompassionModule {
                                 }
 
                                 if (InvUtils.find(new Item[]{Items.LAVA_BUCKET}).found()) {
-                                    InvUtils.move().from(item.slot()).to(this.mc.player.getInventory().selectedSlot);
+                                    InvUtils.move().from(item.slot()).to(this.mc.player.getInventory().getSelectedSlot());
                                 }
 
                                 this.placed = true;
@@ -254,7 +254,7 @@ public class TPLava extends CompassionModule {
                                 }
 
                                 if (InvUtils.find(new Item[]{Items.BUCKET}).found()) {
-                                    InvUtils.move().from(item.slot()).to(this.mc.player.getInventory().selectedSlot);
+                                    InvUtils.move().from(item.slot()).to(this.mc.player.getInventory().getSelectedSlot());
                                 }
 
                                 this.placed = false;
@@ -267,7 +267,7 @@ public class TPLava extends CompassionModule {
                             this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false));
                             this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                             this.sendPacket(new LookAndOnGround(this.mc.player.getYaw(), this.mc.player.getPitch(), false));
-                            InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(item.slot());
+                            InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(item.slot());
                             InvUtils.swapBack();
                             TPUtil.doTp(targetVec.add(0.0, this.y_prev.get(), 0.0), playerPos, this.moveDistance.get(), false);
                         }
