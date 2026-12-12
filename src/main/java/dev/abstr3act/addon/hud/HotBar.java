@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.modules.Lacrymira.SilentTotemTest;
 import dev.abstr3act.addon.utils.math.InventoryUtility;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -574,7 +575,7 @@ public class HotBar extends HudElement {
     public void render(HudRenderer renderer) {
         this.setSize(201.0, 20.0);
         if (MeteorClient.mc.player != null) {
-            MatrixStack matrices = renderer.drawContext.getMatrices();
+            MatrixStack matrices = MatrixStackCompat.from(renderer.drawContext.getMatrices());
             int i = this.getX();
             int j = this.getY();
             if (MeteorClient.mc.player.getOffHandStack().isEmpty()) {

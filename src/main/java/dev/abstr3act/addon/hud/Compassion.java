@@ -6,6 +6,7 @@ import dev.abstr3act.addon.hud.storage.Chars;
 import dev.abstr3act.addon.module.BaseModule;
 import dev.abstr3act.addon.modules.Seraphim.acidbot.AcidUtils;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
 import meteordevelopment.meteorclient.events.game.SendMessageEvent;
@@ -311,7 +312,7 @@ public class Compassion extends HudElement {
     }
 
     public void drawString(HudRenderer hudRenderer, int x, int y, int space, meteordevelopment.meteorclient.utils.render.color.Color color) {
-        MatrixStack matrixStack = hudRenderer.drawContext.getMatrices();
+        MatrixStack matrixStack = MatrixStackCompat.from(hudRenderer.drawContext.getMatrices());
         if (this.requesting) {
             this.message = "Requesting...";
         }
