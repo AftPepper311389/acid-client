@@ -57,6 +57,6 @@ public class MainMenuProgram {
         this.Time = MAIN_MENU.findUniform2f("Time");
         this.color = MAIN_MENU.findUniform2f("color");
         Window window = MinecraftClient.getInstance().getWindow();
-        this.input = new SimpleFramebuffer(window.getFramebufferWidth(), window.getFramebufferHeight(), false, MinecraftClient.IS_SYSTEM_MAC);
+        this.input = new SimpleFramebuffer(window.getFramebufferWidth(), window.getFramebufferHeight(), false, (net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
     }
 }

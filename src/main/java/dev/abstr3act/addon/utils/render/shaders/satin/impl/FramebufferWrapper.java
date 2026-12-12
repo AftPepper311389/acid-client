@@ -57,7 +57,7 @@ public final class FramebufferWrapper implements ManagedFramebuffer {
 
     @Override
     public void clear() {
-        this.clear(MinecraftClient.IS_SYSTEM_MAC);
+        this.clear((net.minecraft.util.Util.getOperatingSystem() == net.minecraft.util.Util.OperatingSystem.OSX));
     }
 
     @Override
