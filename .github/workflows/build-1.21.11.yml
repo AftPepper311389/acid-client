@@ -28,6 +28,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Migrate all project sources from Yarn to Mojang mappings
+        run: bash ./gradlew --no-daemon migrateMappings --mappings "net.minecraft:mappings:1.21.11" --input src/main/java --output src/migrated/java
+
       - name: Verify Meteor 1.21.11 Maven dependency
         run: bash ./gradlew --no-daemon dependencyInsight --dependency meteordevelopment:meteor-client --configuration modCompileClasspath
 
