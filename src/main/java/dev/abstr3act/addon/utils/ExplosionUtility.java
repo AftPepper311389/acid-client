@@ -37,7 +37,7 @@ public final class ExplosionUtility {
     public static float getExplosionDamage(Vec3d explosionPos, PlayerEntity target, boolean optimized) {
         if (MeteorClient.mc.world.getDifficulty() != Difficulty.PEACEFUL && target != null) {
             if (explosion == null) {
-                explosion = new Explosion(MeteorClient.mc.world, MeteorClient.mc.player, 1.0, 33.0, 7.0, 6.0F, false, DestructionType.DESTROY);
+                explosion = new Explosion(MeteorClient.mc.world, MeteorClient.mc.player, 1.0, 33.0, 7.0, 6.0F, false, DestructionType.DESTROY) {};
             }
 
             ((IExplosion) explosion).setX(explosionPos.x);
@@ -76,7 +76,7 @@ public final class ExplosionUtility {
                             toDamage,
                             ((IExplosion) explosion).getDamageSource(),
                             target.getArmor(),
-                            (float) target.getAttributeInstance(EntityAttributes.GENERIC_ARMOR_TOUGHNESS).getValue()
+                            (float) target.getAttributeInstance(EntityAttributes.ARMOR_TOUGHNESS).getValue()
                         );
                         if (target.hasStatusEffect(StatusEffects.RESISTANCE)) {
                             int resistance = 25 - (target.getStatusEffect(StatusEffects.RESISTANCE).getAmplifier() + 1) * 5;
@@ -100,7 +100,7 @@ public final class ExplosionUtility {
             return 0.0F;
         } else if (target != null && predict != null) {
             if (explosion == null) {
-                explosion = new Explosion(MeteorClient.mc.world, MeteorClient.mc.player, 1.0, 33.0, 7.0, 6.0F, false, DestructionType.DESTROY);
+                explosion = new Explosion(MeteorClient.mc.world, MeteorClient.mc.player, 1.0, 33.0, 7.0, 6.0F, false, DestructionType.DESTROY) {};
             }
 
             ((IExplosion) explosion).setX(explosionPos.x);
