@@ -100,7 +100,7 @@ public final class RenderStateCompat {
             new Vector4f(SHADER_COLOR),
             new Matrix4f(RenderSystem.getModelViewMatrix())
         );
-        RenderSystem.recordRenderCall(() -> drawNow(builtBuffer, state));
+        RenderSystem.queueFencedTask(() -> drawNow(builtBuffer, state));
     }
 
     private static void drawNow(BuiltBuffer builtBuffer, DrawState state) {
