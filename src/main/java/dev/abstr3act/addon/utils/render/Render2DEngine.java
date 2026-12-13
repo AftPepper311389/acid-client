@@ -253,6 +253,7 @@ public class Render2DEngine {
         BLUR_PROGRAM.setParameters(x, y, width, height, radius, c1, blurStrenth, blurOpacity);
         BLUR_PROGRAM.use();
         BufferRenderer.drawWithGlobalProgram(bb2.end());
+        endRender();
     }
 
     public static void drawOutlineShader(MatrixStack matrices, float x, float y, float width, float height) {
@@ -260,6 +261,7 @@ public class Render2DEngine {
         HUD_SHADER.setParameters(x, y, width, height, 1.0F, 0.7F, 0.0F);
         HUD_SHADER.use();
         BufferRenderer.drawWithGlobalProgram(bb.end());
+        endRender();
     }
 
     public static void drawOutlineShader(MatrixStack matrices, float x, float y, float width, float height, float externalAlpha, float internalAlpha) {
@@ -267,6 +269,7 @@ public class Render2DEngine {
         HUD_SHADER.setParameters(x, y, width, height, 0.0F, externalAlpha, internalAlpha);
         HUD_SHADER.use();
         BufferRenderer.drawWithGlobalProgram(bb.end());
+        endRender();
     }
 
     public static void drawRect(MatrixStack matrices, float x, float y, float width, float height, Color c) {
