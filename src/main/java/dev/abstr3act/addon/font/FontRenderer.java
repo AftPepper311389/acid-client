@@ -299,8 +299,24 @@ public class FontRenderer implements Closeable, Global {
                 Identifier identifier = (Identifier) var44.next();
                 dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                if (MobileHudRenderer.isActive()) {
+                    double baseX = roundToDecimal(x, 1);
+                    double baseY = roundToDecimal(y, 1) - 3.0;
+                    for (DrawEntry object : objects) {
+                        Glyph glyph = object.toDraw;
+                        GlyphMap owner = glyph.owner();
+                        int glyphColor = new Color(object.r, object.g, object.b, a).getRGB();
+                        MobileHudRenderer.texture(identifier,
+                            baseX + object.atX / this.scaleMul,
+                            baseY + object.atY / this.scaleMul,
+                            glyph.width() / (double) this.scaleMul,
+                            glyph.height() / (double) this.scaleMul,
+                            glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glyphColor);
+                    }
+                    continue;
+                }
 
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
                 for (DrawEntry object : objects) {
                     float xo = object.atX;
                     float yo = object.atY;
@@ -320,24 +336,7 @@ public class FontRenderer implements Closeable, Global {
                     bb.vertex(mat, xo + w, yo + 0.0F, 0.0F).texture(u2, v1).color(cr, cg, cb, a);
                     bb.vertex(mat, xo + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, a);
                 }
-
-                if (MobileHudRenderer.isActive()) {
-                    double baseX = roundToDecimal(x, 1);
-                    double baseY = roundToDecimal(y, 1) - 3.0;
-                    for (DrawEntry object : objects) {
-                        Glyph glyph = object.toDraw;
-                        GlyphMap owner = glyph.owner();
-                        int glyphColor = new Color(object.r, object.g, object.b, a).getRGB();
-                        MobileHudRenderer.texture(identifier,
-                            baseX + object.atX / this.scaleMul,
-                            baseY + object.atY / this.scaleMul,
-                            glyph.width() / (double) this.scaleMul,
-                            glyph.height() / (double) this.scaleMul,
-                            glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glyphColor);
-                    }
-                } else {
-                    BufferRenderer.drawWithGlobalProgram(bb.end());
-                }
+                BufferRenderer.drawWithGlobalProgram(bb.end());
             }
 
             this.GLYPH_PAGE_CACHE.clear();
@@ -437,42 +436,6 @@ public class FontRenderer implements Closeable, Global {
                 Identifier identifier = (Identifier) var51.next();
                 dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-
-                for (DrawEntry object : objects) {
-                    float xo = object.atX;
-                    float yo = object.atY;
-                    float cr = object.r;
-                    float cg = object.g;
-                    float cb = object.b;
-                    Glyph glyph = object.toDraw;
-                    GlyphMap owner = glyph.owner();
-                    float w = glyph.width();
-                    float h = glyph.height();
-                    float u1 = (float) glyph.u() / owner.width;
-                    float v1 = (float) glyph.v() / owner.height;
-                    float u2 = (float) (glyph.u() + glyph.width()) / owner.width;
-                    float v2 = (float) (glyph.v() + glyph.height()) / owner.height;
-                    float glowRadius = 10.0F;
-                    float glowAlpha = 0.7F;
-                    int glowPasses = 8;
-
-                    for (int ix = 0; ix < glowPasses; ix++) {
-                        float angle = (float) (ix * ((Math.PI * 2) / glowPasses));
-                        float glowOffsetX = (float) (Math.cos(angle) * glowRadius);
-                        float glowOffsetY = (float) (Math.sin(angle) * glowRadius);
-                        bb.vertex(mat, xo + glowOffsetX + 0.0F, yo + glowOffsetY + h, 0.0F).texture(u1, v2).color(cr, cg, cb, glowAlpha);
-                        bb.vertex(mat, xo + glowOffsetX + w, yo + glowOffsetY + h, 0.0F).texture(u2, v2).color(cr, cg, cb, glowAlpha);
-                        bb.vertex(mat, xo + glowOffsetX + w, yo + glowOffsetY + 0.0F, 0.0F).texture(u2, v1).color(cr, cg, cb, glowAlpha);
-                        bb.vertex(mat, xo + glowOffsetX + 0.0F, yo + glowOffsetY + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, glowAlpha);
-                    }
-
-                    bb.vertex(mat, xo + 0.0F, yo + h, 0.0F).texture(u1, v2).color(cr, cg, cb, a);
-                    bb.vertex(mat, xo + w, yo + h, 0.0F).texture(u2, v2).color(cr, cg, cb, a);
-                    bb.vertex(mat, xo + w, yo + 0.0F, 0.0F).texture(u2, v1).color(cr, cg, cb, a);
-                    bb.vertex(mat, xo + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, a);
-                }
-
                 if (MobileHudRenderer.isActive()) {
                     double baseX = roundToDecimal(x, 1);
                     double baseY = roundToDecimal(y, 1) - 3.0;
@@ -500,9 +463,44 @@ public class FontRenderer implements Closeable, Global {
                             glyph.height() / (double) this.scaleMul,
                             glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glyphColor);
                     }
-                } else {
-                    BufferRenderer.drawWithGlobalProgram(bb.end());
+                    continue;
                 }
+
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                for (DrawEntry object : objects) {
+                    float xo = object.atX;
+                    float yo = object.atY;
+                    float cr = object.r;
+                    float cg = object.g;
+                    float cb = object.b;
+                    Glyph glyph = object.toDraw;
+                    GlyphMap owner = glyph.owner();
+                    float w = glyph.width();
+                    float h = glyph.height();
+                    float u1 = (float) glyph.u() / owner.width;
+                    float v1 = (float) glyph.v() / owner.height;
+                    float u2 = (float) (glyph.u() + glyph.width()) / owner.width;
+                    float v2 = (float) (glyph.v() + glyph.height()) / owner.height;
+                    float glowRadius = 10.0F;
+                    float glowAlpha = 0.7F;
+                    int glowPasses = 8;
+
+                    for (int ix = 0; ix < glowPasses; ix++) {
+                        float angle = (float) (ix * ((Math.PI * 2) / glowPasses));
+                        float glowOffsetX = (float) (Math.cos(angle) * glowRadius);
+                        float glowOffsetY = (float) (Math.sin(angle) * glowRadius);
+                        bb.vertex(mat, xo + glowOffsetX + 0.0F, yo + glowOffsetY + h, 0.0F).texture(u1, v2).color(cr, cg, cb, glowAlpha);
+                        bb.vertex(mat, xo + glowOffsetX + w, yo + glowOffsetY + h, 0.0F).texture(u2, v2).color(cr, cg, cb, glowAlpha);
+                        bb.vertex(mat, xo + glowOffsetX + w, yo + 0.0F, 0.0F).texture(u2, v1).color(cr, cg, cb, glowAlpha);
+                        bb.vertex(mat, xo + glowOffsetX + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, glowAlpha);
+                    }
+
+                    bb.vertex(mat, xo + 0.0F, yo + h, 0.0F).texture(u1, v2).color(cr, cg, cb, a);
+                    bb.vertex(mat, xo + w, yo + h, 0.0F).texture(u2, v2).color(cr, cg, cb, a);
+                    bb.vertex(mat, xo + w, yo + 0.0F, 0.0F).texture(u2, v1).color(cr, cg, cb, a);
+                    bb.vertex(mat, xo + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, a);
+                }
+                BufferRenderer.drawWithGlobalProgram(bb.end());
             }
 
             this.GLYPH_PAGE_CACHE.clear();
