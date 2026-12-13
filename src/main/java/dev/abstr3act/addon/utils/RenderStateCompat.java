@@ -23,6 +23,7 @@ import org.joml.Vector4f;
 import java.nio.ByteBuffer;
 import org.lwjgl.system.MemoryUtil;
 import java.util.Map;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -105,14 +106,25 @@ public final class RenderStateCompat {
         ByteBuffer vertexData = MemoryUtil.memAlloc(source.remaining());
         vertexData.put(source.duplicate()).flip();
 
+        ManagedCoreShader coreShader = requestedCoreShader;
+        Map<String, GpuBuffer> uniformBuffers = coreShader == null
+            ? Map.of() : Map.copyOf(coreShader.getUniformBuffers());
+        Map<String, Object> samplerValues = coreShader == null
+            ? Map.of() : Map.copyOf(coreShader.getSamplerValues());
         DrawState state = new DrawState(
             requestedPipeline,
-            requestedCoreShader,
+            uniformBuffers,
+            samplerValues,
             shaderTexture,
             new Vector4f(SHADER_COLOR),
             new Matrix4f(RenderSystem.getModelViewMatrix())
         );
-        RenderSystem.queueFencedTask(() -> drawNow(vertexData, parameters, state));
+        try {
+            RenderSystem.queueFencedTask(() -> drawNow(vertexData, parameters, state));
+        } catch (RuntimeException | Error exception) {
+            MemoryUtil.memFree(vertexData);
+            throw exception;
+        }
     }
 
     private static void drawNow(ByteBuffer vertexData, BuiltBuffer.DrawParameters parameters, DrawState state) {
@@ -140,12 +152,9 @@ public final class RenderStateCompat {
         )) {
             pass.setPipeline(pipeline);
             RenderSystem.bindDefaultUniforms(pass);
-            ManagedCoreShader coreShader = state.coreShader;
-            if (coreShader != null) {
-                coreShader.getUniformBuffers().forEach(pass::setUniform);
-                coreShader.getSamplerValues().forEach((name, value) ->
-                    bindSampler(pass, name, value, temporarySamplerViews));
-            }
+            state.uniformBuffers.forEach(pass::setUniform);
+            state.samplerValues.forEach((name, value) ->
+                bindSampler(pass, name, value, temporarySamplerViews));
             pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().write(
                 state.modelViewMatrix, state.shaderColor, new Vector3f(), new Matrix4f()
             ));
@@ -172,15 +181,18 @@ public final class RenderStateCompat {
 
     private static final class DrawState {
         private final RenderPipeline pipeline;
-        private final ManagedCoreShader coreShader;
+        private final Map<String, GpuBuffer> uniformBuffers;
+        private final Map<String, Object> samplerValues;
         private final Identifier texture;
         private final Vector4f shaderColor;
         private final Matrix4f modelViewMatrix;
 
-        private DrawState(RenderPipeline pipeline, ManagedCoreShader coreShader, Identifier texture,
+        private DrawState(RenderPipeline pipeline, Map<String, GpuBuffer> uniformBuffers,
+                          Map<String, Object> samplerValues, Identifier texture,
                           Vector4f shaderColor, Matrix4f modelViewMatrix) {
             this.pipeline = pipeline;
-            this.coreShader = coreShader;
+            this.uniformBuffers = uniformBuffers;
+            this.samplerValues = samplerValues;
             this.texture = texture;
             this.shaderColor = shaderColor;
             this.modelViewMatrix = modelViewMatrix;
