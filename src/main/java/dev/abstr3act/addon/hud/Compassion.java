@@ -301,7 +301,7 @@ public class Compassion extends HudElement {
                 50.0F,
                 new Color(((SettingColor) this.bg1.get()).getPacked())
             );
-            this.draw(dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()), x1 + this.offsetX.get(), y1 + this.offsetY.get(), this.identifier);
+            this.draw(renderer.drawContext.getMatrices(), x1 + this.offsetX.get(), y1 + this.offsetY.get(), this.identifier);
             this.drawString(
                 renderer,
                 x1 + this.offsetX1.get(),
