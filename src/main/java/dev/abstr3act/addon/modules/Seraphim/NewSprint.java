@@ -5,7 +5,7 @@ import dev.abstr3act.addon.module.SeraphimModule;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Sent;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
-import dev.abstr3act.addon.mixin.accessor.IPlayerInteractEntityC2SPacketAccessor;
+import dev.abstr3act.addon.utils.PacketCompat;
 import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -69,7 +69,7 @@ public class NewSprint extends SeraphimModule {
 
     @EventHandler
     private void onPacketSend(Send event) {
-        if (this.unsprintOnHit.get() && event.packet instanceof PlayerInteractEntityC2SPacket packet && ((IPlayerInteractEntityC2SPacketAccessor) packet).acid$isAttack()) {
+        if (this.unsprintOnHit.get() && event.packet instanceof PlayerInteractEntityC2SPacket packet && PacketCompat.isAttack(packet)) {
             this.mc
                 .getNetworkHandler()
                 .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING));
@@ -80,7 +80,7 @@ public class NewSprint extends SeraphimModule {
     @EventHandler
     private void onPacketSent(Sent event) {
         if (this.unsprintOnHit.get() && this.keepSprint.get()) {
-            if (event.packet instanceof PlayerInteractEntityC2SPacket packet && ((IPlayerInteractEntityC2SPacketAccessor) packet).acid$isAttack()) {
+            if (event.packet instanceof PlayerInteractEntityC2SPacket packet && PacketCompat.isAttack(packet)) {
                 if (this.shouldSprint() && !this.mc.player.isSprinting()) {
                     this.mc
                         .getNetworkHandler()

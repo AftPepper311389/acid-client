@@ -8,7 +8,7 @@ import dev.abstr3act.addon.events.madcat.SprintEvent;
 import dev.abstr3act.addon.module.CompassionModule;
 import dev.abstr3act.addon.utils.seraphim.PlayerUtils;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
-import dev.abstr3act.addon.mixin.accessor.IPlayerInteractEntityC2SPacketAccessor;
+import dev.abstr3act.addon.utils.PacketCompat;
 import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -111,7 +111,7 @@ public class AutoSprint extends CompassionModule {
     @EventHandler
     private void onPacketSend(Send event) {
         if (!((Mode) this.mode.get()).equals(Mode.Normal)) {
-            if (this.unsprintOnHit.get() && event.packet instanceof PlayerInteractEntityC2SPacket packet && ((IPlayerInteractEntityC2SPacketAccessor) packet).acid$isAttack()) {
+            if (this.unsprintOnHit.get() && event.packet instanceof PlayerInteractEntityC2SPacket packet && PacketCompat.isAttack(packet)) {
                 this.mc
                     .getNetworkHandler()
                     .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING));

@@ -25,6 +25,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.math.BlockPos;
@@ -443,9 +444,7 @@ public class TargetStrafe extends SeraphimModule {
 
             oldSpeed = (vX + vZ) / (this.velReduction.get() * 1000.0);
             oldSpeed = Math.min(oldSpeed, this.maxVelocitySpeed.get());
-            ((ISPacketEntityVelocity) velocity).setMotionX(0);
-            ((ISPacketEntityVelocity) velocity).setMotionY(0);
-            ((ISPacketEntityVelocity) velocity).setMotionZ(0);
+            ((ISPacketEntityVelocity) velocity).setVelocity(Vec3d.ZERO);
         }
     }
 

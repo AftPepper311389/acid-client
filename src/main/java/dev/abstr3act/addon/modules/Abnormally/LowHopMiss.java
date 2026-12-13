@@ -5,8 +5,8 @@ import dev.abstr3act.addon.module.AbnormallyModule;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
-import dev.abstr3act.addon.mixin.accessor.IPlayerInteractEntityC2SPacketAccessor;
 import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
+import dev.abstr3act.addon.utils.PacketCompat;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -80,7 +80,7 @@ public class LowHopMiss extends AbnormallyModule {
 
     @EventHandler
     private void onSendPacket(Send event) {
-        if (event.packet instanceof PlayerInteractEntityC2SPacket packet && ((IPlayerInteractEntityC2SPacketAccessor) packet).acid$isAttack()) {
+        if (event.packet instanceof PlayerInteractEntityC2SPacket packet && PacketCompat.isAttack(packet)) {
             if (this.skip()) {
                 return;
             }
@@ -146,7 +146,7 @@ public class LowHopMiss extends AbnormallyModule {
         double y = this.mc.player.getY();
         double z = this.mc.player.getZ();
         PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, onGround, false);
-        ((PlayerMoveC2SPacketAccessor) packet).setTag(1337);
+        PacketCompat.setTag(packet, 1337);
         this.mc.player.networkHandler.sendPacket(packet);
     }
 
@@ -155,7 +155,7 @@ public class LowHopMiss extends AbnormallyModule {
         double y = this.mc.player.getY();
         double z = this.mc.player.getZ();
         PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, false, false);
-        ((PlayerMoveC2SPacketAccessor) packet).setTag(1337);
+        PacketCompat.setTag(packet, 1337);
         this.mc.player.networkHandler.sendPacket(packet);
     }
 

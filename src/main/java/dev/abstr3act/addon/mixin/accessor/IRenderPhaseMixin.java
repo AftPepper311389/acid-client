@@ -9,8 +9,4 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface IRenderPhaseMixin {
     @Accessor("location")
     Identifier getLocation();
-
-    default String getName() {
-        return this.getLocation().toString();
-    }
 }

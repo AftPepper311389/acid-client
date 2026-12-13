@@ -14,19 +14,4 @@ public interface ISPacketEntityVelocity {
     @Mutable
     @Accessor("velocity")
     void setVelocity(Vec3d velocity);
-
-    default void setMotionX(int value) {
-        Vec3d velocity = this.getVelocity();
-        this.setVelocity(new Vec3d(value, velocity.y, velocity.z));
-    }
-
-    default void setMotionY(int value) {
-        Vec3d velocity = this.getVelocity();
-        this.setVelocity(new Vec3d(velocity.x, value, velocity.z));
-    }
-
-    default void setMotionZ(int value) {
-        Vec3d velocity = this.getVelocity();
-        this.setVelocity(new Vec3d(velocity.x, velocity.y, value));
-    }
 }
