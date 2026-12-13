@@ -491,7 +491,7 @@ public class AccountInfo extends HudElement {
                 new java.awt.Color(((SettingColor) this.bg1.get()).getPacked())
             );
             this.draw(
-                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
+                renderer.drawContext.getMatrices(),
                 x1 + this.offsetX.get(),
                 y1 + this.offsetY.get(),
                 this.random.get() ? this.identifier : ((Avatar) this.avatar.get()).getIdentifier()
