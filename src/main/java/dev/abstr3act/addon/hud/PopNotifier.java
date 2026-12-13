@@ -4,6 +4,7 @@ import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Receive;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.renderer.Renderer2D;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 import meteordevelopment.meteorclient.settings.DoubleSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -121,17 +122,18 @@ public class PopNotifier extends HudElement {
         }
 
         this.setSize(347.0 * this.girlScale.get(), 347.0 * this.girlScale.get());
-        var texture = MeteorClient.mc.getTextureManager().getTexture(this.img);
-        Renderer2D.TEXTURE.begin();
-        Renderer2D.TEXTURE
-            .texQuad(
-                this.x + (this.side.get() == SideMode.Left ? this.girlScale.get() * 347.0 : 0.0),
-                this.y,
-                this.girlScale.get() * (this.side.get() == SideMode.Left ? this.girlScale.get() * -347.0 : 347.0),
-                this.girlScale.get() * 347.0,
-                new Color(255, 255, 255, 255)
-            );
-        Renderer2D.TEXTURE.render(texture.getGlTextureView(), texture.getSampler());
+        double drawX = this.x + (this.side.get() == SideMode.Left ? this.girlScale.get() * 347.0 : 0.0);
+        double drawWidth = this.girlScale.get() * (this.side.get() == SideMode.Left ? this.girlScale.get() * -347.0 : 347.0);
+        double drawHeight = this.girlScale.get() * 347.0;
+        if (MobileHudRenderer.isActive()) {
+            MobileHudRenderer.texture(this.img, drawX, this.y, drawWidth, drawHeight,
+                0.0F, 0.0F, 1.0, 1.0, 1.0, 1.0, 0xFFFFFFFF);
+        } else {
+            var texture = MeteorClient.mc.getTextureManager().getTexture(this.img);
+            Renderer2D.TEXTURE.begin();
+            Renderer2D.TEXTURE.texQuad(drawX, this.y, drawWidth, drawHeight, new Color(255, 255, 255, 255));
+            Renderer2D.TEXTURE.render(texture.getGlTextureView(), texture.getSampler());
+        }
     }
 
     @EventHandler
