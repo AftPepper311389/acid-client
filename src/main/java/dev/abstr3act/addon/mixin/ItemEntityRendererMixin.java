@@ -3,6 +3,7 @@ package dev.abstr3act.addon.mixin;
 import dev.abstr3act.addon.modules.Compassion.AutoLag;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
+import net.minecraft.client.render.entity.ItemEntityRenderer;
 import net.minecraft.client.render.entity.state.ItemEntityRenderState;
 import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.client.util.math.MatrixStack;
