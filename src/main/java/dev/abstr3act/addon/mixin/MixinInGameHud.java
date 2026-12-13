@@ -7,6 +7,7 @@ import dev.abstr3act.addon.hud.NewHudElement;
 import dev.abstr3act.addon.hud.ScoreboardHud;
 import dev.abstr3act.addon.interfaces.SidebarEntry;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.gui.tabs.builtin.HudTab.HudScreen;
 import meteordevelopment.meteorclient.systems.hud.Hud;
@@ -50,7 +51,12 @@ public abstract class MixinInGameHud {
     public void renderHook(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         if (MeteorClient.mc.world != null && MeteorClient.mc.player != null && NewHudElement.INSTANCE != null) {
             if (Hud.get().active || MeteorClient.mc.currentScreen instanceof HudEditorScreen || MeteorClient.mc.currentScreen instanceof HudScreen) {
-                NewHudElement.INSTANCE.onRender2D(context);
+                MobileHudRenderer.begin(context);
+                try {
+                    NewHudElement.INSTANCE.onRender2D(context);
+                } finally {
+                    MobileHudRenderer.end();
+                }
             }
         }
     }
