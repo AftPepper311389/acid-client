@@ -16,7 +16,7 @@ import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.util.math.MatrixStack;
+import org.joml.Matrix3x2fStack;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -575,7 +575,7 @@ public class HotBar extends HudElement {
     public void render(HudRenderer renderer) {
         this.setSize(201.0, 20.0);
         if (MeteorClient.mc.player != null) {
-            MatrixStack matrices = MatrixStackCompat.from(renderer.drawContext.getMatrices());
+            Matrix3x2fStack matrices = renderer.drawContext.getMatrices();
             int i = this.getX();
             int j = this.getY();
             if (MeteorClient.mc.player.getOffHandStack().isEmpty()) {
@@ -657,7 +657,7 @@ public class HotBar extends HudElement {
         }
     }
 
-    private void drawSlot(MatrixStack matrices, int i, int j, Color c, int slot) {
+    private void drawSlot(Matrix3x2fStack matrices, int i, int j, Color c, int slot) {
         Render2DEngine.drawRect(
             matrices,
             (i - 176 + slot * (this.factor1.get()).floatValue() * 2.0F + (this.offsetX6.get()).intValue()),
