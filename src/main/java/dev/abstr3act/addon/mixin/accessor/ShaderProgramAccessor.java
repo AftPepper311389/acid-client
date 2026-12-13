@@ -1,14 +1,13 @@
 package dev.abstr3act.addon.mixin.accessor;
 
-import net.minecraft.client.gl.GlUniform;
-import net.minecraft.client.gl.ShaderProgram;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-import java.util.Map;
+import java.util.List;
 
-@Mixin({ShaderProgram.class})
+@Mixin({RenderPipeline.class})
 public interface ShaderProgramAccessor {
-    @Accessor("uniformsByName")
-    Map<String, GlUniform> getUniformsHook();
+    @Accessor("uniforms")
+    List<RenderPipeline.UniformDescription> getUniformsHook();
 }

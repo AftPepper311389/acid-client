@@ -2,43 +2,57 @@ package dev.abstr3act.addon.mixin.accessor;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import net.minecraft.world.explosion.Explosion;
+import net.minecraft.world.explosion.ExplosionImpl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin({Explosion.class})
+@Mixin({ExplosionImpl.class})
 public interface IExplosion {
-    @Mutable
-    @Accessor("x")
-    void setX(double var1);
+    @Accessor("pos")
+    Vec3d getPosition();
 
     @Mutable
-    @Accessor("y")
-    void setY(double var1);
-
-    @Mutable
-    @Accessor("z")
-    void setZ(double var1);
+    @Accessor("pos")
+    void setPosition(Vec3d position);
 
     @Mutable
     @Accessor("entity")
-    void setEntity(Entity var1);
+    void setEntity(Entity entity);
 
-    @Mutable
     @Accessor("power")
     float getPower();
 
-    @Mutable
     @Accessor("world")
-    World getWorld();
+    ServerWorld getWorld();
 
     @Mutable
     @Accessor("world")
-    void setWorld(World var1);
+    void setWorld(ServerWorld world);
 
     @Mutable
     @Accessor("damageSource")
     DamageSource getDamageSource();
+
+    default void setX(double value) {
+        Vec3d position = this.getPosition();
+        this.setPosition(new Vec3d(value, position.y, position.z));
+    }
+
+    default void setY(double value) {
+        Vec3d position = this.getPosition();
+        this.setPosition(new Vec3d(position.x, value, position.z));
+    }
+
+    default void setZ(double value) {
+        Vec3d position = this.getPosition();
+        this.setPosition(new Vec3d(position.x, position.y, value));
+    }
+
+    default void setWorld(World world) {
+        this.setWorld((ServerWorld) world);
+    }
 }

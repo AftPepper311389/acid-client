@@ -9,6 +9,7 @@ import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.network.ClientConnection;
 import net.minecraft.network.OffThreadException;
+import net.minecraft.network.PacketCallbacks;
 import net.minecraft.network.listener.PacketListener;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.BundleS2CPacket;
@@ -63,11 +64,11 @@ public class MixinClientConnection {
     }
 
     @Inject(
-        method = {"send(Lnet/minecraft/network/packet/Packet;)V"},
+        method = {"send(Lnet/minecraft/network/packet/Packet;Lnet/minecraft/network/PacketCallbacks;)V"},
         at = {@At("HEAD")},
         cancellable = true
     )
-    private void hookSendingPacket(Packet<?> packet, CallbackInfo callbackInfo) {
+    private void hookSendingPacket(Packet<?> packet, PacketCallbacks callbacks, CallbackInfo callbackInfo) {
         EventPacket event = new EventPacket(TransferOrigin.SEND, packet, true);
         MeteorClient.EVENT_BUS.post(event);
         if (event.isCancelled()) {

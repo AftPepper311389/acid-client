@@ -35,7 +35,7 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
     @Shadow
     public double lastX;
     @Shadow
-    public double lastBaseY;
+    private double lastYClient;
     @Shadow
     public double lastZ;
     @Shadow

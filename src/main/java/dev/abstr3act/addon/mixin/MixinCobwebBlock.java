@@ -6,6 +6,7 @@ import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.CobwebBlock;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCollisionHandler;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
 import net.minecraft.util.math.BlockPos;
@@ -23,7 +24,8 @@ public class MixinCobwebBlock {
         at = {@At("HEAD")},
         cancellable = true
     )
-    public void onEntityCollisionHook(BlockState state, World world, BlockPos pos, Entity entity, CallbackInfo ci) {
+    public void onEntityCollisionHook(BlockState state, World world, BlockPos pos, Entity entity,
+                                      EntityCollisionHandler handler, boolean firstCollision, CallbackInfo ci) {
         if (((AntiWeb) Modules.get().get(AntiWeb.class)).isActive()
             && ((AntiWeb) Modules.get().get(AntiWeb.class)).mode.get() == AntiWeb.Mode.Ignore
             && entity == MeteorClient.mc.player) {

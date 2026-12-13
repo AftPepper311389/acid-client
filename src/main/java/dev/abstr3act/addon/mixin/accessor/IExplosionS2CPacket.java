@@ -1,30 +1,46 @@
 package dev.abstr3act.addon.mixin.accessor;
 
 import net.minecraft.network.packet.s2c.play.ExplosionS2CPacket;
+import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
+import java.util.Optional;
+
 @Mixin({ExplosionS2CPacket.class})
 public interface IExplosionS2CPacket {
-    @Mutable
-    @Accessor("playerVelocityX")
-    void setVelocityX(float var1);
+    @Accessor("playerKnockback")
+    Optional<Vec3d> getPlayerKnockback();
 
     @Mutable
-    @Accessor("playerVelocityY")
-    void setVelocityY(float var1);
+    @Accessor("playerKnockback")
+    void setPlayerKnockback(Optional<Vec3d> knockback);
 
-    @Mutable
-    @Accessor("playerVelocityZ")
-    void setVelocityZ(float var1);
+    default void setVelocityX(float value) {
+        Vec3d velocity = this.getPlayerKnockback().orElse(Vec3d.ZERO);
+        this.setPlayerKnockback(Optional.of(new Vec3d(value, velocity.y, velocity.z)));
+    }
 
-    @Accessor("playerVelocityX")
-    float getX();
+    default void setVelocityY(float value) {
+        Vec3d velocity = this.getPlayerKnockback().orElse(Vec3d.ZERO);
+        this.setPlayerKnockback(Optional.of(new Vec3d(velocity.x, value, velocity.z)));
+    }
 
-    @Accessor("playerVelocityY")
-    float getY();
+    default void setVelocityZ(float value) {
+        Vec3d velocity = this.getPlayerKnockback().orElse(Vec3d.ZERO);
+        this.setPlayerKnockback(Optional.of(new Vec3d(velocity.x, velocity.y, value)));
+    }
 
-    @Accessor("playerVelocityZ")
-    float getZ();
+    default float getX() {
+        return (float) this.getPlayerKnockback().map(Vec3d::x).orElse(0.0);
+    }
+
+    default float getY() {
+        return (float) this.getPlayerKnockback().map(Vec3d::y).orElse(0.0);
+    }
+
+    default float getZ() {
+        return (float) this.getPlayerKnockback().map(Vec3d::z).orElse(0.0);
+    }
 }
