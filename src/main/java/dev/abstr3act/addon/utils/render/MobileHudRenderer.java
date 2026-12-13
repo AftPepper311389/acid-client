@@ -48,7 +48,7 @@ public final class MobileHudRenderer {
     public static void gradient(double x, double y, double width, double height, Color start, Color end, boolean horizontal) {
         DrawContext ctx = context();
         if (ctx == null || width <= 0 || height <= 0) return;
-        int steps = Math.max(1, Math.min(96, (int) Math.ceil(horizontal ? width : height)));
+        int steps = Math.max(1, Math.min(64, (int) Math.ceil(horizontal ? width : height)));
         for (int i = 0; i < steps; i++) {
             float t0 = i / (float) steps;
             float t1 = (i + 1) / (float) steps;
@@ -72,9 +72,10 @@ public final class MobileHudRenderer {
             rect(x, y, width, height, color);
             return;
         }
-        int rows = Math.max(1, (int) Math.ceil(height));
+        int rows = Math.max(1, Math.min(48, (int) Math.ceil(height)));
+        double rowHeight = height / rows;
         for (int row = 0; row < rows; row++) {
-            double py = row + 0.5;
+            double py = (row + 0.5) * rowHeight;
             double inset = 0;
             if (py < r) {
                 double dy = r - py;
@@ -83,7 +84,7 @@ public final class MobileHudRenderer {
                 double dy = py - (height - r);
                 inset = r - Math.sqrt(Math.max(0, r * r - dy * dy));
             }
-            rect(x + inset, y + row, Math.max(0, width - inset * 2), 1.1, color);
+            rect(x + inset, y + row * rowHeight, Math.max(0, width - inset * 2), rowHeight + 0.25, color);
         }
     }
 
@@ -97,7 +98,7 @@ public final class MobileHudRenderer {
     }
 
     public static void shadow(double x, double y, double width, double height, int radius, Color color) {
-        int layers = Math.max(1, Math.min(24, radius));
+        int layers = Math.max(1, Math.min(10, radius));
         for (int i = layers; i >= 1; i--) {
             float fade = (layers - i + 1) / (float) (layers * layers) * 2.0f;
             int alpha = Math.min(255, Math.round(color.getAlpha() * fade));
@@ -147,13 +148,17 @@ public final class MobileHudRenderer {
     public static void gradientRect(double left, double top, double right, double bottom,
                                     Color leftBottom, Color leftTop, Color rightBottom, Color rightTop) {
         DrawContext ctx = context();
-        if (ctx == null) return;
-        int steps = Math.max(1, Math.min(96, (int) Math.ceil(right - left)));
+        if (ctx == null || right <= left || bottom <= top) return;
+        int steps = Math.max(1, Math.min(32, (int) Math.ceil(right - left)));
         for (int i = 0; i < steps; i++) {
-            float t = (i + 0.5f) / steps;
-            Color upper = mix(leftTop, rightTop, t);
-            Color lower = mix(leftBottom, rightBottom, t);
-            gradient(left + (right - left) * i / steps, top, (right - left) / steps, bottom - top, upper, lower, false);
+            float t0 = i / (float) steps;
+            float t1 = (i + 1) / (float) steps;
+            float tm = (t0 + t1) * 0.5f;
+            Color upper = mix(leftTop, rightTop, tm);
+            Color lower = mix(leftBottom, rightBottom, tm);
+            int x1 = left(left + (right - left) * t0);
+            int x2 = right(left + (right - left) * t1);
+            ctx.fillGradient(x1, top(top), x2, bottom(bottom), upper.getRGB(), lower.getRGB());
         }
     }
 
