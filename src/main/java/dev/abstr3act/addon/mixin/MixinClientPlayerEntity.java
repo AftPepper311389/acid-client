@@ -33,15 +33,7 @@ import java.util.List;
 )
 public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity {
     @Shadow
-    public double lastX;
-    @Shadow
     private double lastYClient;
-    @Shadow
-    public double lastZ;
-    @Shadow
-    public float lastYaw;
-    @Shadow
-    public float lastPitch;
     @Shadow
     public boolean lastOnGround;
     @Final
