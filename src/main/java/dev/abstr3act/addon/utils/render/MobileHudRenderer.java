@@ -121,6 +121,16 @@ public final class MobileHudRenderer {
         rounded(centerX - radius, centerY - radius, radius * 2, radius * 2, radius, color);
     }
 
+    public static void enableScissor(int x, int y, int width, int height) {
+        DrawContext ctx = context();
+        if (ctx != null) ctx.enableScissor(x, y, x + width, y + height);
+    }
+
+    public static void disableScissor() {
+        DrawContext ctx = context();
+        if (ctx != null) ctx.disableScissor();
+    }
+
     public static double text(String value, double x, double y, int color, boolean shadow) {
         DrawContext ctx = context();
         if (ctx == null || value == null || value.isEmpty()) return 0;
@@ -141,6 +151,7 @@ public final class MobileHudRenderer {
             rect(x, y, width, height, color);
             return;
         }
+        color = RenderStateCompat.applyShaderColor(color);
         ctx.drawTexture(RenderPipelines.GUI_TEXTURED, texture,
             left(x), top(y), u, v, right(width), bottom(height),
             right(regionWidth), bottom(regionHeight), right(textureWidth), bottom(textureHeight), color);
