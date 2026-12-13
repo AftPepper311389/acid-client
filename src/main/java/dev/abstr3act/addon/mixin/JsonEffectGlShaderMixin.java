@@ -142,9 +142,12 @@ public abstract class JsonEffectGlShaderMixin implements SamplerAccess {
         }
 
         private void close() {
-            if (this.temporaryView != null) {
-                this.temporaryView.close();
-                this.temporaryView = null;
+            GpuTextureView retired = this.temporaryView;
+            this.temporaryView = null;
+            if (retired != null) {
+                // A submitted post-effect pass can still reference this view after
+                // postRender returns. Release it only after the GPU fence completes.
+                RenderSystem.queueFencedTask(retired::close);
             }
         }
     }
