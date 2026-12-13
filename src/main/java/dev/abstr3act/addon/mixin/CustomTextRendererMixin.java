@@ -110,6 +110,11 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
         if (!this.building) {
             throw new RuntimeException("CustomTextRenderer.end() called without calling begin()");
         } else {
+            if (MobileHudRenderer.isActive()) {
+                this.building = false;
+                this.scale = 1.0;
+                return;
+            }
             if (!this.scaleOnly) {
                 this.mesh.end();
                 MeshRenderer.begin()
@@ -132,8 +137,9 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
     @Overwrite
     public double render(String text, double x, double y, Color color, boolean shadow) {
         if (MobileHudRenderer.isActive()) {
-            return MobileHudRenderer.text(text, x, y,
+            MobileHudRenderer.text(text, x, y,
                 new java.awt.Color(color.r, color.g, color.b, color.a).getRGB(), shadow);
+            return this.getWidth(text, text.length(), shadow);
         }
         boolean wasBuilding = this.building;
         if (!wasBuilding) {
