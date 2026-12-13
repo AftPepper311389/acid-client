@@ -1509,8 +1509,14 @@ public class Render2DEngine {
         }
     }
 
+
+    // Minecraft 1.21.11 mobile HUD path. When called from a HUD extraction callback,
+    // record elements into DrawContext instead of converting to legacy MatrixStack and
+    // issuing an immediate BufferRenderer draw.
     public static void drawMainMenuShader(Matrix3x2fStack matrices, float x, float y, float width, float height) {
-        drawMainMenuShader(MatrixStackCompat.from(matrices), x, y, width, height);
+        if (MobileHudRenderer.isActive()) {
+            MobileHudRenderer.gradient(x, y, width, height, new Color(18, 18, 24, 220), new Color(8, 8, 12, 220), false);
+        } else drawMainMenuShader(MatrixStackCompat.from(matrices), x, y, width, height);
     }
 
     public static void addWindow(Matrix3x2fStack stack, float x, float y, float x1, float y1, double animation_factor) {
@@ -1522,7 +1528,8 @@ public class Render2DEngine {
     }
 
     public static void drawHudBase2(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color color, float blurStrenth, float blurOpacity, float animationFactor) {
-        drawHudBase2(MatrixStackCompat.from(matrices), x, y, width, height, radius, color, blurStrenth, blurOpacity, animationFactor);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.roundedBlur(x, y, width, height, radius, color, blurStrenth, blurOpacity * animationFactor);
+        else drawHudBase2(MatrixStackCompat.from(matrices), x, y, width, height, radius, color, blurStrenth, blurOpacity, animationFactor);
     }
 
     public static BufferBuilder preShaderDraw(Matrix3x2fStack matrices, float x, float y, float width, float height) {
@@ -1530,107 +1537,133 @@ public class Render2DEngine {
     }
 
     public static void drawRoundedBlur(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1) {
-        drawRoundedBlur(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.roundedBlur(x, y, width, height, radius, c1, 8, 0.55f);
+        else drawRoundedBlur(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1);
     }
 
     public static void drawRoundedBlur2(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1) {
-        drawRoundedBlur2(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.roundedBlur(x, y, width, height, radius, c1, 6, 0.4f);
+        else drawRoundedBlur2(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1);
     }
 
     public static void drawRoundedBlur2(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1, float blurStrenth, float blurOpacity) {
-        drawRoundedBlur2(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1, blurStrenth, blurOpacity);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.roundedBlur(x, y, width, height, radius, c1, blurStrenth, blurOpacity);
+        else drawRoundedBlur2(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1, blurStrenth, blurOpacity);
     }
 
     public static void drawRoundedBlur(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color c1, float blurStrenth, float blurOpacity) {
-        drawRoundedBlur(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1, blurStrenth, blurOpacity);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.roundedBlur(x, y, width, height, radius, c1, blurStrenth, blurOpacity);
+        else drawRoundedBlur(MatrixStackCompat.from(matrices), x, y, width, height, radius, c1, blurStrenth, blurOpacity);
     }
 
     public static void drawOutlineShader(Matrix3x2fStack matrices, float x, float y, float width, float height) {
-        drawOutlineShader(MatrixStackCompat.from(matrices), x, y, width, height);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.outline(x, y, width, height, 3, 0xFFFFFFFF, 1);
+        else drawOutlineShader(MatrixStackCompat.from(matrices), x, y, width, height);
     }
 
     public static void drawOutlineShader(Matrix3x2fStack matrices, float x, float y, float width, float height, float externalAlpha, float internalAlpha) {
-        drawOutlineShader(MatrixStackCompat.from(matrices), x, y, width, height, externalAlpha, internalAlpha);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.outline(x, y, width, height, 3, new Color(255, 255, 255, Math.max(0, Math.min(255, Math.round(255 * externalAlpha)))).getRGB(), 1);
+        else drawOutlineShader(MatrixStackCompat.from(matrices), x, y, width, height, externalAlpha, internalAlpha);
     }
 
     public static void drawRect(Matrix3x2fStack matrices, float x, float y, float width, float height, Color c) {
-        drawRect(MatrixStackCompat.from(matrices), x, y, width, height, c);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rect(x, y, width, height, c.getRGB());
+        else drawRect(MatrixStackCompat.from(matrices), x, y, width, height, c);
     }
 
     public static void drawRect(Matrix3x2fStack matrices, double x, double y, double width, double height, meteordevelopment.meteorclient.utils.render.color.Color color) {
-        drawRect(MatrixStackCompat.from(matrices), x, y, width, height, color);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rect(x, y, width, height, color.getPacked());
+        else drawRect(MatrixStackCompat.from(matrices), x, y, width, height, color);
     }
 
     public static void horizontalGradient(Matrix3x2fStack matrices, float x1, float y1, float x2, float y2, Color startColor, Color endColor) {
-        horizontalGradient(MatrixStackCompat.from(matrices), x1, y1, x2, y2, startColor, endColor);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.gradient(x1, y1, x2 - x1, y2 - y1, startColor, endColor, true);
+        else horizontalGradient(MatrixStackCompat.from(matrices), x1, y1, x2, y2, startColor, endColor);
     }
 
     public static void verticalGradient(Matrix3x2fStack matrices, float left, float top, float right, float bottom, Color startColor, Color endColor) {
-        verticalGradient(MatrixStackCompat.from(matrices), left, top, right, bottom, startColor, endColor);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.gradient(left, top, right - left, bottom - top, startColor, endColor, false);
+        else verticalGradient(MatrixStackCompat.from(matrices), left, top, right, bottom, startColor, endColor);
     }
 
     public static void drawBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color) {
-        drawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.shadow(x, y, width, height, blurRadius, new Color(color.r, color.g, color.b, color.a));
+        else drawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
     }
 
     public static void drawBlurredShadowMasked(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, float maskX, float maskY, float maskWidth, float maskHeight) {
-        drawBlurredShadowMasked(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, maskX, maskY, maskWidth, maskHeight);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.shadow(x + maskX, y + maskY, maskWidth, maskHeight, blurRadius, new Color(color.r, color.g, color.b, color.a));
+        else drawBlurredShadowMasked(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, maskX, maskY, maskWidth, maskHeight);
     }
 
     public static void drawDirectedBlurredShadow(Matrix3x2fStack matrices, double x, double y, double width, double height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, BlurDirection direction) {
-        drawDirectedBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, direction);
+        if (MobileHudRenderer.isActive()) {
+            double dx = direction == BlurDirection.LEFT ? -blurRadius : direction == BlurDirection.RIGHT ? blurRadius : 0;
+            double dy = direction == BlurDirection.UP ? -blurRadius : direction == BlurDirection.DOWN ? blurRadius : 0;
+            MobileHudRenderer.shadow(x + dx, y + dy, width, height, blurRadius, new Color(color.r, color.g, color.b, color.a));
+        } else drawDirectedBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, direction);
     }
 
     public static void drawDirectedBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, BlurDirection direction) {
-        drawDirectedBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, direction);
+        drawDirectedBlurredShadow(matrices, (double) x, y, width, height, blurRadius, color, direction);
     }
 
     public static void drawRound(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, Color color) {
-        drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rounded(x, y, width, height, radius, color.getRGB());
+        else drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
     }
 
     public static void drawRound(Matrix3x2fStack matrices, float x, float y, float width, float height, float radius, meteordevelopment.meteorclient.utils.render.color.Color color) {
-        drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rounded(x, y, width, height, radius, color.getPacked());
+        else drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
     }
 
     public static void drawRound(Matrix3x2fStack matrices, int x, int y, int width, int height, int radius, meteordevelopment.meteorclient.utils.render.color.Color color) {
-        drawRound(MatrixStackCompat.from(matrices), x, y, width, height, radius, color);
+        drawRound(matrices, (float) x, y, width, height, radius, color);
     }
 
     public static void renderRoundedQuad(Matrix3x2fStack matrices, Color c, double fromX, double fromY, double toX, double toY, double radius, double samples) {
-        renderRoundedQuad(MatrixStackCompat.from(matrices), c, fromX, fromY, toX, toY, radius, samples);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rounded(fromX, fromY, toX - fromX, toY - fromY, radius, c.getRGB());
+        else renderRoundedQuad(MatrixStackCompat.from(matrices), c, fromX, fromY, toX, toY, radius, samples);
     }
 
     public static void renderRoundedQuad(Matrix3x2fStack matrices, meteordevelopment.meteorclient.utils.render.color.Color c, double fromX, double fromY, double toX, double toY, double radius, double samples) {
-        renderRoundedQuad(MatrixStackCompat.from(matrices), c, fromX, fromY, toX, toY, radius, samples);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rounded(fromX, fromY, toX - fromX, toY - fromY, radius, c.getPacked());
+        else renderRoundedQuad(MatrixStackCompat.from(matrices), c, fromX, fromY, toX, toY, radius, samples);
     }
 
     public static void renderRoundedQuad2(Matrix3x2fStack matrices, Color c, Color c2, Color c3, Color c4, double fromX, double fromY, double toX, double toY, double radius) {
-        renderRoundedQuad2(MatrixStackCompat.from(matrices), c, c2, c3, c4, fromX, fromY, toX, toY, radius);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.gradientRect(fromX, fromY, toX, toY, c, c2, c3, c4);
+        else renderRoundedQuad2(MatrixStackCompat.from(matrices), c, c2, c3, c4, fromX, fromY, toX, toY, radius);
     }
 
     public static void draw2DGradientRect(Matrix3x2fStack matrices, float left, float top, float right, float bottom, Color leftBottomColor, Color leftTopColor, Color rightBottomColor, Color rightTopColor) {
-        draw2DGradientRect(MatrixStackCompat.from(matrices), left, top, right, bottom, leftBottomColor, leftTopColor, rightBottomColor, rightTopColor);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.gradientRect(left, top, right, bottom, leftBottomColor, leftTopColor, rightBottomColor, rightTopColor);
+        else draw2DGradientRect(MatrixStackCompat.from(matrices), left, top, right, bottom, leftBottomColor, leftTopColor, rightBottomColor, rightTopColor);
     }
 
     public static void drawGradientBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color1, Color color2, Color color3, Color color4) {
-        drawGradientBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color1, color2, color3, color4);
+        if (MobileHudRenderer.isActive()) {
+            MobileHudRenderer.shadow(x, y, width, height, blurRadius, new Color((color1.getRed() + color2.getRed() + color3.getRed() + color4.getRed()) / 4, (color1.getGreen() + color2.getGreen() + color3.getGreen() + color4.getGreen()) / 4, (color1.getBlue() + color2.getBlue() + color3.getBlue() + color4.getBlue()) / 4, (color1.getAlpha() + color2.getAlpha() + color3.getAlpha() + color4.getAlpha()) / 4));
+        } else drawGradientBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color1, color2, color3, color4);
     }
 
     public static void drawGradientBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, SettingColor color1, SettingColor color2, SettingColor color3, SettingColor color4) {
-        drawGradientBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color1, color2, color3, color4);
+        drawGradientBlurredShadow(matrices, x, y, width, height, blurRadius, getAwtColor(color1), getAwtColor(color2), getAwtColor(color3), getAwtColor(color4));
     }
 
     public static void drawGradientBlurredShadow1(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color1, Color color2, Color color3, Color color4) {
-        drawGradientBlurredShadow1(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color1, color2, color3, color4);
+        drawGradientBlurredShadow(matrices, x, y, width, height, blurRadius, color1, color2, color3, color4);
     }
 
     public static void renderGradientTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, Color c1, Color c2, Color c3, Color c4) {
-        renderGradientTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.textureGradient(x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
+        else renderGradientTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
     }
 
     public static void renderGradientTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, SettingColor c1, SettingColor c2, SettingColor c3, SettingColor c4) {
-        renderGradientTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.textureGradient(x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, getAwtColor(c1), getAwtColor(c2), getAwtColor(c3), getAwtColor(c4));
+        else renderGradientTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, c1, c2, c3, c4);
     }
 
     public static void renderGradientTextureInternal(BufferBuilder buff, Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, Color c1, Color c2, Color c3, Color c4) {
@@ -1642,55 +1675,67 @@ public class Render2DEngine {
     }
 
     public static void drawOrbiz(Matrix3x2fStack matrices, float z, double r, Color c) {
-        drawOrbiz(MatrixStackCompat.from(matrices), z, r, c);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.circle(0, 0, r, c.getRGB());
+        else drawOrbiz(MatrixStackCompat.from(matrices), z, r, c);
     }
 
     public static void drawStar(Matrix3x2fStack matrices, Color c, float scale) {
-        drawStar(MatrixStackCompat.from(matrices), c, scale);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB());
+        else drawStar(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawHeart(Matrix3x2fStack matrices, Color c, float scale) {
-        drawHeart(MatrixStackCompat.from(matrices), c, scale);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB());
+        else drawHeart(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawBloom(Matrix3x2fStack matrices, Color c, float scale) {
-        drawBloom(MatrixStackCompat.from(matrices), c, scale);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB());
+        else drawBloom(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawPure(Matrix3x2fStack matrices, Color c, float scale) {
-        drawPure(MatrixStackCompat.from(matrices), c, scale);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 114, 108, 114, 128, c.getRGB());
+        else drawPure(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawBubble(Matrix3x2fStack matrices, float angle, float factor) {
-        drawBubble(MatrixStackCompat.from(matrices), angle, factor);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(-factor, -factor, factor * 2, factor * 2, 0, 0, 128, 128, 128, 128, 0xFFFFFFFF);
+        else drawBubble(MatrixStackCompat.from(matrices), angle, factor);
     }
 
     public static void drawBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color) {
-        drawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.shadow(x, y, width, height, blurRadius, color);
+        else drawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
     }
 
     public static void drawBlurredShadowMasked2(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, meteordevelopment.meteorclient.utils.render.color.Color color, float maskWidth, float maskHeight, Side side) {
-        drawBlurredShadowMasked2(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, maskWidth, maskHeight, side);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.shadow(x, y, maskWidth, maskHeight, blurRadius, new Color(color.r, color.g, color.b, color.a));
+        else drawBlurredShadowMasked2(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color, maskWidth, maskHeight, side);
     }
 
     public static void RdrawBlurredShadow(Matrix3x2fStack matrices, float x, float y, float width, float height, int blurRadius, Color color) {
-        RdrawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.shadow(x, y, width, height, blurRadius, color);
+        else RdrawBlurredShadow(MatrixStackCompat.from(matrices), x, y, width, height, blurRadius, color);
     }
 
     public static void renderTextureX(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight) {
-        renderTextureX(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, 0xFFFFFFFF);
+        else renderTextureX(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
     }
 
     public static void renderTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight) {
-        renderTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, 0xFFFFFFFF);
+        else renderTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
     }
 
     public static void renderTextureA(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight) {
-        renderTextureA(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, 0xFFFFFFFF);
+        else renderTextureA(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight);
     }
 
     public static void renderTexture(Matrix3x2fStack matrices, double x0, double y0, double width, double height, float u, float v, double regionWidth, double regionHeight, double textureWidth, double textureHeight, boolean antiAliasing) {
-        renderTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, antiAliasing);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, 0xFFFFFFFF);
+        else renderTexture(MatrixStackCompat.from(matrices), x0, y0, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, antiAliasing);
     }
-
 }
