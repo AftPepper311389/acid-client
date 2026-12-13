@@ -4,7 +4,7 @@ import dev.abstr3act.addon.modules.Seraphim.KillAura;
 import dev.abstr3act.addon.modules.Seraphim.SwingAnimation;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.component.DataComponentTypes;
@@ -39,7 +39,7 @@ public abstract class MixinHeldItemRenderer {
         ItemStack item,
         float equipProgress,
         MatrixStack matrices,
-        VertexConsumerProvider vertexConsumers,
+        OrderedRenderCommandQueue vertexConsumers,
         int light,
         CallbackInfo ci
     ) {
@@ -146,7 +146,7 @@ public abstract class MixinHeldItemRenderer {
         ItemStack item,
         float equipProgress,
         MatrixStack matrices,
-        VertexConsumerProvider vertexConsumers,
+        OrderedRenderCommandQueue vertexConsumers,
         int light,
         CallbackInfo ci
     ) {
