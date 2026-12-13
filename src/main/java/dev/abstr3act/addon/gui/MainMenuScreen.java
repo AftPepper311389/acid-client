@@ -130,7 +130,7 @@ public class MainMenuScreen extends Screen {
         context.drawTexture(
             RenderPipelines.GUI_TEXTURED,
             foreground,
-            Math.round(halfOfWidth - 152.5F),
+            Math.round(halfOfWidth - 150.0F),
             Math.round(halfOfHeight - 140.0F),
             0.0F,
             0.0F,

@@ -220,6 +220,7 @@ public class Compassion extends MeteorAddon {
         Modules.get().add(new Avoid());
         Modules.get().add(new Freeze());
         Modules.get().add(new HUDSetting());
+        Modules.get().add(new Language());
         Modules.get().add(new Media());
         Modules.get().add(new AntiBot());
         Modules.get().add(new PathFinder());

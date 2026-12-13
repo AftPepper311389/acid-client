@@ -1,6 +1,8 @@
 package dev.abstr3act.addon.utils;
 
 import net.minecraft.client.resource.language.I18n;
+import meteordevelopment.meteorclient.systems.modules.Module;
+import meteordevelopment.meteorclient.systems.modules.Modules;
 
 import java.util.Locale;
 
@@ -28,6 +30,12 @@ public final class ModuleLocalization {
 
     public static String categoryTitle(String name) {
         return translate("category." + moduleKey(name), name);
+    }
+
+    public static void refreshModuleTitles() {
+        for (Module module : Modules.get().getAll()) {
+            ((ModuleLocalizationAccess) module).acid$refreshLocalization();
+        }
     }
 
     private static String translate(String path, String fallback) {

@@ -115,6 +115,7 @@
   "acid.module.jesusv2.name": "水上行走 V2",
   "acid.module.jumpreset.name": "跳跃重置",
   "acid.module.kill_effects.name": "击杀特效",
+  "acid.module.language.name": "语言切换",
   "acid.module.killaurav2.name": "自动攻击 V2",
   "acid.module.killaurav3.name": "自动攻击 V3",
   "acid.module.koubot.name": "Kou 机器人",
@@ -274,5 +275,6 @@
   "acid.setting.min_delay.description": "两次操作之间的最短延迟。",
   "acid.setting.max_delay.description": "两次操作之间的最长延迟。",
   "acid.setting.range.description": "功能生效的最大距离。",
-  "acid.setting.mode.description": "选择此功能使用的模式。"
+  "acid.setting.mode.description": "选择此功能使用的模式。",
+  "acid.setting.language.name": "界面语言"
 }

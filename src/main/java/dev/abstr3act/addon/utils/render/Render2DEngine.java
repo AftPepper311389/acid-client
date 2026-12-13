@@ -182,18 +182,15 @@ public class Render2DEngine {
     }
 
     public static void setRectanglePoints(BufferBuilder buffer, Matrix4f matrix, float x, float y, float x1, float y1) {
-        buffer.vertex(matrix, x, y, 0.0F);
-        buffer.vertex(matrix, x, y1, 0.0F);
-        buffer.vertex(matrix, x1, y1, 0.0F);
-        buffer.vertex(matrix, x1, y, 0.0F);
+        buffer.vertex(matrix, x, y, 0.0F).color(255, 255, 255, 255);
+        buffer.vertex(matrix, x, y1, 0.0F).color(255, 255, 255, 255);
+        buffer.vertex(matrix, x1, y1, 0.0F).color(255, 255, 255, 255);
+        buffer.vertex(matrix, x1, y, 0.0F).color(255, 255, 255, 255);
     }
 
     public static BufferBuilder preShaderDraw(MatrixStack matrices, float x, float y, float width, float height) {
-        int scale = 1;
-        x += (float) (0.5 * scale);
-        y += (float) (0.5 * scale);
-        matrices.push();
-        matrices.scale(scale, scale, 1.0F);
+        x += 0.5F;
+        y += 0.5F;
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         setRectanglePoints(buffer, matrix, x, y, x + width, y + height);
