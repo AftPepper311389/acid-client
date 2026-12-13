@@ -121,6 +121,14 @@ public final class MobileHudRenderer {
         rounded(centerX - radius, centerY - radius, radius * 2, radius * 2, radius, color);
     }
 
+    public static double text(String value, double x, double y, int color, boolean shadow) {
+        DrawContext ctx = context();
+        if (ctx == null || value == null || value.isEmpty()) return 0;
+        net.minecraft.client.font.TextRenderer renderer = net.minecraft.client.MinecraftClient.getInstance().textRenderer;
+        ctx.drawText(renderer, value, left(x), top(y), color, shadow);
+        return renderer.getWidth(value);
+    }
+
     public static void texture(double x, double y, double width, double height, float u, float v,
                                double regionWidth, double regionHeight, double textureWidth, double textureHeight, int color) {
         texture(RenderStateCompat.getShaderTexture(), x, y, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, color);
