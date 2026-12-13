@@ -52,6 +52,8 @@ public class Render2DEngine {
     public static void initShaders() {
         HUD_SHADER = new HudShader();
         BLUR_PROGRAM = new BlurProgram();
+        dev.abstr3act.addon.utils.render.shaders.satin.impl.ReloadableShaderEffectManager.INSTANCE
+            .reload(MeteorClient.mc.getResourceManager());
     }
 
     public static boolean isHovered(double mouseX, double mouseY, double x, double y, double width, double height) {
