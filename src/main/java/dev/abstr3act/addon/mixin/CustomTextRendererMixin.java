@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
+import java.io.IOException;
 import java.nio.ByteBuffer;
 
 @Mixin(
@@ -28,6 +28,9 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
     @Final
     private MeshBuilder mesh;
     @Shadow
+    @Final
+    public FontFace fontFace;
+    @Shadow
     private boolean building;
     @Shadow
     private boolean scaleOnly;
@@ -40,10 +43,10 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
 
     @Inject(
         method = {"<init>"},
-        at = {@At("RETURN")},
-        locals = LocalCapture.CAPTURE_FAILHARD
+        at = {@At("RETURN")}
     )
-    public void onInit(FontFace fontFace, CallbackInfo ci, byte[] bytes, ByteBuffer buffer) {
+    public void onInit(FontFace fontFace, CallbackInfo ci) throws IOException {
+        ByteBuffer buffer = this.fontFace.readToDirectByteBuffer();
         for (int i = 0; i < this.fixedFonts.length; i++) {
             this.fixedFonts[i] = new FontFix(buffer, (int) Math.round(27.0 * (i * 0.5 + 1.0)));
         }
