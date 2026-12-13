@@ -101,15 +101,15 @@ public final class RenderStateCompat {
         BuiltBuffer.DrawParameters parameters = builtBuffer.getDrawParameters();
         if (parameters.indexCount() <= 0) return;
 
-        ByteBuffer source = builtBuffer.getBuffer();
-        ByteBuffer vertexData = MemoryUtil.memAlloc(source.remaining());
-        vertexData.put(source.duplicate()).flip();
-
         ManagedCoreShader coreShader = requestedCoreShader;
         Map<String, GpuBuffer> uniformBuffers = coreShader == null
             ? Map.of() : Map.copyOf(coreShader.getUniformBuffers());
         Map<String, Object> samplerValues = coreShader == null
             ? Map.of() : Map.copyOf(coreShader.getSamplerValues());
+        ByteBuffer source = builtBuffer.getBuffer();
+        ByteBuffer vertexData = MemoryUtil.memAlloc(source.remaining());
+        vertexData.put(source.duplicate()).flip();
+
         DrawState state = new DrawState(
             requestedPipeline,
             uniformBuffers,
@@ -172,8 +172,16 @@ public final class RenderStateCompat {
             pass.drawIndexed(0, 0, parameters.indexCount(), 1);
             }
         } finally {
-            temporarySamplerViews.forEach(GpuTextureView::close);
-            if (vertexBuffer != null) vertexBuffer.close();
+            // RenderPass submission may outlive the Java scope. Keep GPU resources valid
+            // until the following fence confirms that submitted commands no longer use them.
+            List<GpuTextureView> retiredViews = List.copyOf(temporarySamplerViews);
+            if (!retiredViews.isEmpty()) {
+                RenderSystem.queueFencedTask(() -> retiredViews.forEach(GpuTextureView::close));
+            }
+            GpuBuffer retiredVertexBuffer = vertexBuffer;
+            if (retiredVertexBuffer != null) {
+                RenderSystem.queueFencedTask(retiredVertexBuffer::close);
+            }
             MemoryUtil.memFree(vertexData);
         }
     }
