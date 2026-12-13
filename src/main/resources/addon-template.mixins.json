@@ -59,6 +59,7 @@
     "accessor.INativeImage",
     "accessor.INClientPlayerInteractionManagerMixin",
     "accessor.InputAccessor",
+    "accessor.IPostEffectPass",
     "accessor.IPlayerInteractEntityC2SPacketAccessor",
     "accessor.IPostEffectProcessor",
     "accessor.IPostProcessShader",
