@@ -111,6 +111,7 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
             throw new RuntimeException("CustomTextRenderer.end() called without calling begin()");
         } else {
             if (MobileHudRenderer.isActive()) {
+                if (!this.scaleOnly) this.mesh.end();
                 this.building = false;
                 this.scale = 1.0;
                 return;
