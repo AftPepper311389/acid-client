@@ -235,8 +235,10 @@ public class FontRenderer implements Closeable, Global {
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
-        GL11.glTexParameteri(3553, 10241, 9729);
-        GL11.glTexParameteri(3553, 10240, 9729);
+        if (!MobileHudRenderer.isActive()) {
+            GL11.glTexParameteri(3553, 10241, 9729);
+            GL11.glTexParameteri(3553, 10240, 9729);
+        }
         dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         Matrix4f mat = stack.peek().getPositionMatrix();
         char[] chars = s.toCharArray();
@@ -371,8 +373,10 @@ public class FontRenderer implements Closeable, Global {
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
-        GL11.glTexParameteri(3553, 10241, 9729);
-        GL11.glTexParameteri(3553, 10240, 9729);
+        if (!MobileHudRenderer.isActive()) {
+            GL11.glTexParameteri(3553, 10241, 9729);
+            GL11.glTexParameteri(3553, 10240, 9729);
+        }
         dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         Matrix4f mat = stack.peek().getPositionMatrix();
         char[] chars = s.toCharArray();
