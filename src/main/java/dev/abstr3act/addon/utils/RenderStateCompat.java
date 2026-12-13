@@ -48,6 +48,10 @@ public final class RenderStateCompat {
         if (slot == 0) shaderTexture = texture;
     }
 
+    public static Identifier getShaderTexture() {
+        return shaderTexture;
+    }
+
     public static void setShaderTexture(int slot, int legacyTextureId) {
         if (slot == 0) {
             throw new IllegalArgumentException("Raw OpenGL texture IDs cannot be bound through the GPU render pipeline");
