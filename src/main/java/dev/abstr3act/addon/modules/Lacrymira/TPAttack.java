@@ -94,10 +94,10 @@ public final class TPAttack extends LacrymiraModule {
                             }
                         }
 
-                        TPUtil.doTp(this.mc.player.getPos(), ent.getPos(), this.moveDistance.get(), false);
+                        TPUtil.doTp(this.mc.player.getEntityPos(), ent.getEntityPos(), this.moveDistance.get(), false);
                         this.mc.interactionManager.attackEntity(this.mc.player, ent);
                         this.mc.player.swingHand(Hand.MAIN_HAND);
-                        TPUtil.doTp(ent.getPos(), this.mc.player.getPos(), this.moveDistance.get(), false);
+                        TPUtil.doTp(ent.getEntityPos(), this.mc.player.getEntityPos(), this.moveDistance.get(), false);
                         this.mc.options.attackKey.setPressed(false);
                     }
                 }
@@ -127,13 +127,13 @@ public final class TPAttack extends LacrymiraModule {
     }
 
     public boolean isWeapon(Item item) {
-        return item instanceof AxeItem || item instanceof SwordItem || item instanceof MaceItem;
+        return item instanceof AxeItem || new net.minecraft.item.ItemStack(item).isIn(net.minecraft.registry.tag.ItemTags.SWORDS) || item instanceof MaceItem;
     }
 
     public Entity getRtxTarget(float yaw, float pitch, float distance, boolean ignoreWalls) {
         Entity targetedEntity = null;
         HitResult result = ignoreWalls ? null : this.rayTrace(distance, yaw, pitch);
-        Vec3d vec3d = this.mc.player.getPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
+        Vec3d vec3d = this.mc.player.getEntityPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
         double distancePow2 = Math.pow(distance, 2.0);
         if (result != null) {
             distancePow2 = result.getPos().squaredDistanceTo(vec3d);
@@ -158,7 +158,7 @@ public final class TPAttack extends LacrymiraModule {
     }
 
     private int getAxeItem() {
-        int slotA = this.mc.player.getInventory().selectedSlot;
+        int slotA = this.mc.player.getInventory().getSelectedSlot();
 
         for (int i = 0; i < 9; i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
@@ -171,7 +171,7 @@ public final class TPAttack extends LacrymiraModule {
     }
 
     public HitResult rayTrace(double dst, float yaw, float pitch) {
-        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickDelta(true));
+        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickProgress(true));
         Vec3d vec3d2 = this.getRotationVector(pitch, yaw);
         Vec3d vec3d3 = vec3d.add(vec3d2.x * dst, vec3d2.y * dst, vec3d2.z * dst);
         return this.mc.world.raycast(new RaycastContext(vec3d, vec3d3, ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player));

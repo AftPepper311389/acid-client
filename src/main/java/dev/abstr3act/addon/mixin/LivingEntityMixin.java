@@ -38,8 +38,8 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
         if (((NoDeathAnimation) Modules.get().get(NoDeathAnimation.class)).isActive()) {
             ci.cancel();
             this.deathTime++;
-            if (this.deathTime >= 22 && !this.getWorld().isClient() && !this.isRemoved()) {
-                this.getWorld().sendEntityStatus(this, (byte) 60);
+            if (this.deathTime >= 22 && !this.getEntityWorld().isClient() && !this.isRemoved()) {
+                this.getEntityWorld().sendEntityStatus(this, (byte) 60);
                 this.remove(RemovalReason.KILLED);
             }
         }

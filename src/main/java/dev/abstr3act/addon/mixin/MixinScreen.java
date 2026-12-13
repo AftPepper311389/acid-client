@@ -1,12 +1,10 @@
 package dev.abstr3act.addon.mixin;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import dev.abstr3act.addon.utils.render.Render2DEngine;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL13;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -29,15 +27,18 @@ public abstract class MixinScreen {
             float maxOffsetX = (scaledWidth - screenWidth) / 2.0F;
             float maxOffsetY = (scaledHeight - screenHeight) / 2.0F;
             Identifier background = Identifier.of("acid", "gui/bg_7.png");
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.enableDepthTest();
-            GL13.glEnable(32925);
-            RenderSystem.setShaderTexture(0, background);
-            Render2DEngine.renderTextureX(context.getMatrices(), -maxOffsetX, -maxOffsetY, scaledWidth, scaledHeight, 0.0F, 0.0F, 1920.0, 1080.0, 1920.0, 1080.0);
-            GL13.glDisable(32925);
-            RenderSystem.disableBlend();
-            RenderSystem.disableDepthTest();
+            context.drawTexture(
+                RenderPipelines.GUI_TEXTURED,
+                background,
+                Math.round(-maxOffsetX),
+                Math.round(-maxOffsetY),
+                0.0F,
+                0.0F,
+                Math.round(scaledWidth),
+                Math.round(scaledHeight),
+                1920,
+                1080
+            );
             ci.cancel();
         }
     }

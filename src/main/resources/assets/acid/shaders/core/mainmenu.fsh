@@ -1,8 +1,8 @@
-#version 150
+#version 330
 
-uniform vec2 uSize;
-uniform float Time;
-uniform vec4 color;
+layout(std140) uniform uSizeBlock { vec2 uSize; };
+layout(std140) uniform TimeBlock { float Time; };
+layout(std140) uniform colorBlock { vec4 color; };
 
 out vec4 fragColor;
 
@@ -87,5 +87,6 @@ void main()
     uv += layeredNoise12(uv);
     float noise = layeredNoise12(uv);
     noise *= vignette;
-    fragColor = vec4(smoothstep(-0.14, 1.1, mix(col, col2 * 0.2, 1.0 - noise * 2.0)).rgb, 1.);
+    vec3 menu = smoothstep(-0.14, 1.1, mix(col, col2 * 0.2, 1.0 - noise * 2.0)).rgb;
+    fragColor = vec4(menu * color.rgb, color.a);
 }

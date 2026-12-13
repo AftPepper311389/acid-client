@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.utils.math;
 
-import dev.abstr3act.addon.mixin.accessor.IExplosion;
 import dev.abstr3act.addon.utils.PredictUtility;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.block.BlockState;
@@ -27,7 +26,6 @@ import java.util.Objects;
 
 public final class ExplosionUtility {
     public static boolean terrainIgnore = false;
-    public static Explosion explosion;
 
     public static float getAutoCrystalDamage(Vec3d crystalPos, PlayerEntity target, int predictTicks, boolean optimized) {
         return predictTicks == 0
@@ -41,18 +39,7 @@ public final class ExplosionUtility {
 
     public static float getExplosionDamage(Vec3d explosionPos, PlayerEntity target, boolean optimized) {
         if (MeteorClient.mc.world.getDifficulty() != Difficulty.PEACEFUL && target != null) {
-            if (explosion == null) {
-                explosion = new Explosion(MeteorClient.mc.world, MeteorClient.mc.player, 1.0, 33.0, 7.0, 6.0F, false, DestructionType.DESTROY);
-            }
-
-            ((IExplosion) explosion).setX(explosionPos.x);
-            ((IExplosion) explosion).setY(explosionPos.y);
-            ((IExplosion) explosion).setZ(explosionPos.z);
-            if (((IExplosion) explosion).getWorld() != MeteorClient.mc.world) {
-                ((IExplosion) explosion).setWorld(MeteorClient.mc.world);
-            }
-
-            if (!new Box(
+if (!new Box(
                 MathHelper.floor(explosionPos.x - 11.0),
                 MathHelper.floor(explosionPos.y - 11.0),
                 MathHelper.floor(explosionPos.z - 11.0),
@@ -63,7 +50,7 @@ public final class ExplosionUtility {
                 .intersects(target.getBoundingBox())) {
                 return 0.0F;
             } else {
-                if (!target.isImmuneToExplosion(explosion) && !target.isInvulnerable()) {
+                if (!target.isImmuneToExplosion(null) && !target.isInvulnerable()) {
                     double distExposure = (float) target.squaredDistanceTo(explosionPos) / 144.0;
                     if (distExposure <= 1.0) {
                         double exposure = getExposure(explosionPos, target.getBoundingBox(), optimized);
@@ -79,9 +66,9 @@ public final class ExplosionUtility {
                         float var12 = DamageUtil.getDamageLeft(
                             target,
                             toDamage,
-                            ((IExplosion) explosion).getDamageSource(),
+                            Explosion.createDamageSource(MeteorClient.mc.world, MeteorClient.mc.player),
                             target.getArmor(),
-                            (float) target.getAttributeInstance(EntityAttributes.GENERIC_ARMOR_TOUGHNESS).getValue()
+                            (float) target.getAttributeInstance(EntityAttributes.ARMOR_TOUGHNESS).getValue()
                         );
                         if (target.hasStatusEffect(StatusEffects.RESISTANCE)) {
                             int resistance = 25 - (target.getStatusEffect(StatusEffects.RESISTANCE).getAmplifier() + 1) * 5;
@@ -108,18 +95,7 @@ public final class ExplosionUtility {
         if (MeteorClient.mc.world.getDifficulty() == Difficulty.PEACEFUL) {
             return 0.0F;
         } else if (target != null && predict != null) {
-            if (explosion == null) {
-                explosion = new Explosion(MeteorClient.mc.world, MeteorClient.mc.player, 1.0, 33.0, 7.0, 6.0F, false, DestructionType.DESTROY);
-            }
-
-            ((IExplosion) explosion).setX(explosionPos.x);
-            ((IExplosion) explosion).setY(explosionPos.y);
-            ((IExplosion) explosion).setZ(explosionPos.z);
-            if (((IExplosion) explosion).getWorld() != MeteorClient.mc.world) {
-                ((IExplosion) explosion).setWorld(MeteorClient.mc.world);
-            }
-
-            if (!new Box(
+if (!new Box(
                 MathHelper.floor(explosionPos.x - 11.0),
                 MathHelper.floor(explosionPos.y - 11.0),
                 MathHelper.floor(explosionPos.z - 11.0),
@@ -130,7 +106,7 @@ public final class ExplosionUtility {
                 .intersects(predict)) {
                 return 0.0F;
             } else {
-                if (!target.isImmuneToExplosion(explosion) && !target.isInvulnerable()) {
+                if (!target.isImmuneToExplosion(null) && !target.isInvulnerable()) {
                     double distExposure = predict.getCenter().add(0.0, -0.9, 0.0).squaredDistanceTo(explosionPos) / 144.0;
                     if (distExposure <= 1.0) {
                         double exposure = getExposure(explosionPos, predict, optimized);
@@ -146,9 +122,9 @@ public final class ExplosionUtility {
                         float var13 = DamageUtil.getDamageLeft(
                             target,
                             toDamage,
-                            ((IExplosion) explosion).getDamageSource(),
+                            Explosion.createDamageSource(MeteorClient.mc.world, MeteorClient.mc.player),
                             target.getArmor(),
-                            (float) target.getAttributeInstance(EntityAttributes.GENERIC_ARMOR_TOUGHNESS).getValue()
+                            (float) target.getAttributeInstance(EntityAttributes.ARMOR_TOUGHNESS).getValue()
                         );
                         if (target.hasStatusEffect(StatusEffects.RESISTANCE)) {
                             int resistance = 25 - (Objects.requireNonNull(target.getStatusEffect(StatusEffects.RESISTANCE)).getAmplifier() + 1) * 5;
@@ -199,18 +175,7 @@ public final class ExplosionUtility {
         if (MeteorClient.mc.world.getDifficulty() == Difficulty.PEACEFUL) {
             return 0.0F;
         } else {
-            if (explosion == null) {
-                explosion = new Explosion(MeteorClient.mc.world, MeteorClient.mc.player, 1.0, 33.0, 7.0, 6.0F, false, DestructionType.DESTROY);
-            }
-
-            ((IExplosion) explosion).setX(explosionPos.x);
-            ((IExplosion) explosion).setY(explosionPos.y);
-            ((IExplosion) explosion).setZ(explosionPos.z);
-            if (((IExplosion) explosion).getWorld() != MeteorClient.mc.world) {
-                ((IExplosion) explosion).setWorld(MeteorClient.mc.world);
-            }
-
-            double maxDist = 12.0;
+double maxDist = 12.0;
             if (!new Box(
                 MathHelper.floor(explosionPos.x - maxDist - 1.0),
                 MathHelper.floor(explosionPos.y - maxDist - 1.0),
@@ -222,7 +187,7 @@ public final class ExplosionUtility {
                 .intersects(target.getBoundingBox())) {
                 return 0.0F;
             } else {
-                if (!target.isImmuneToExplosion(explosion) && !target.isInvulnerable()) {
+                if (!target.isImmuneToExplosion(null) && !target.isInvulnerable()) {
                     double distExposure = target.squaredDistanceTo(explosionPos) / 144.0;
                     if (distExposure <= 1.0) {
                         double exposure = getExposureGhost(explosionPos, target, bp);
@@ -238,9 +203,9 @@ public final class ExplosionUtility {
                         float var14 = DamageUtil.getDamageLeft(
                             target,
                             toDamage,
-                            ((IExplosion) explosion).getDamageSource(),
+                            Explosion.createDamageSource(MeteorClient.mc.world, MeteorClient.mc.player),
                             target.getArmor(),
-                            (float) target.getAttributeInstance(EntityAttributes.GENERIC_ARMOR_TOUGHNESS).getValue()
+                            (float) target.getAttributeInstance(EntityAttributes.ARMOR_TOUGHNESS).getValue()
                         );
                         if (target.hasStatusEffect(StatusEffects.RESISTANCE)) {
                             int resistance = 25 - (target.getStatusEffect(StatusEffects.RESISTANCE).getAmplifier() + 1) * 5;

@@ -135,7 +135,7 @@ public class ChestFiller extends SeraphimModule {
             if (this.debug.get()) {
                 AChatUtils.sendMsgSeraphim(Text.of(String.valueOf(this.mc.player.currentScreenHandler.slots.size())));
                 AChatUtils.sendMsgSeraphim(Text.of("ChestSize = " + chest.getInventory().size()));
-                AChatUtils.sendMsgSeraphim(Text.of("InventoryMainSize = " + this.mc.player.getInventory().main.size()));
+                AChatUtils.sendMsgSeraphim(Text.of("InventoryMainSize = " + this.mc.player.getInventory().getMainStacks().size()));
                 AChatUtils.sendMsgSeraphim(Text.of("InventorySize = " + this.mc.player.getInventory().size()));
                 this.displayGrid();
                 return;
@@ -207,7 +207,7 @@ public class ChestFiller extends SeraphimModule {
     }
 
     private boolean hasEmptySlot() {
-        for (int i = 0; i < this.mc.player.getInventory().main.size(); i++) {
+        for (int i = 0; i < this.mc.player.getInventory().getMainStacks().size(); i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
             if (stack.isEmpty()) {
                 return true;
@@ -228,8 +228,8 @@ public class ChestFiller extends SeraphimModule {
     }
 
     private boolean isInventoryEmpty() {
-        for (int i = 0; i < this.mc.player.getInventory().main.size(); i++) {
-            if (!((ItemStack) this.mc.player.getInventory().main.get(i)).isEmpty()) {
+        for (int i = 0; i < this.mc.player.getInventory().getMainStacks().size(); i++) {
+            if (!((ItemStack) this.mc.player.getInventory().getMainStacks().get(i)).isEmpty()) {
                 return false;
             }
         }

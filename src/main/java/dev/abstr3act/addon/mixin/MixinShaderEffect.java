@@ -1,12 +1,13 @@
 package dev.abstr3act.addon.mixin;
 
-import dev.abstr3act.addon.mixin.accessor.IPostProcessShader;
 import dev.abstr3act.addon.utils.shader.IShaderEffect;
 import net.minecraft.client.gl.Framebuffer;
-import net.minecraft.client.gl.PostEffectPass;
 import net.minecraft.client.gl.PostEffectProcessor;
+import net.minecraft.client.gl.PostEffectPipeline;
+import net.minecraft.util.Identifier;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,51 +15,54 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
-@Mixin({PostEffectProcessor.class})
+@Mixin(PostEffectProcessor.class)
 public class MixinShaderEffect implements IShaderEffect {
     @Unique
-    private final List<String> fakedBufferNames = new ArrayList<>();
-    @Shadow
+    private final List<Identifier> acid$fakedBufferIds = new ArrayList<>();
+
     @Final
-    private Map<String, Framebuffer> targetsByName;
+    @Mutable
     @Shadow
+    private Map<Identifier, Framebuffer> framebuffers;
+
     @Final
-    private List<PostEffectPass> passes;
+    @Mutable
+    @Shadow
+    private Map<Identifier, PostEffectPipeline.Targets> internalTargets;
 
     @Override
     public void testify$addFakeTargetHook(String name, Framebuffer buffer) {
-        Framebuffer previousFramebuffer = this.targetsByName.get(name);
+        Identifier id = Identifier.of(name);
+        Framebuffer previousFramebuffer = this.framebuffers.get(id);
         if (previousFramebuffer != buffer) {
             if (previousFramebuffer != null) {
-                for (PostEffectPass pass : this.passes) {
-                    if (pass.input == previousFramebuffer) {
-                        ((IPostProcessShader) pass).setInput(buffer);
-                    }
-
-                    if (pass.output == previousFramebuffer) {
-                        ((IPostProcessShader) pass).setOutput(buffer);
-                    }
-                }
-
-                this.targetsByName.remove(name);
-                this.fakedBufferNames.remove(name);
+                this.acid$fakedBufferIds.remove(id);
             }
 
-            this.targetsByName.put(name, buffer);
-            this.fakedBufferNames.add(name);
+            this.framebuffers = new HashMap<>(this.framebuffers);
+            this.internalTargets = new HashMap<>(this.internalTargets);
+            this.framebuffers.put(id, buffer);
+            this.internalTargets.put(id, new PostEffectPipeline.Targets(
+                Optional.of(buffer.textureWidth),
+                Optional.of(buffer.textureHeight),
+                true,
+                0
+            ));
+            this.acid$fakedBufferIds.add(id);
         }
     }
 
-    @Inject(
-        method = {"close"},
-        at = {@At("HEAD")}
-    )
-    void deleteFakeBuffersHook(CallbackInfo ci) {
-        for (String fakedBufferName : this.fakedBufferNames) {
-            this.targetsByName.remove(fakedBufferName);
+    @Inject(method = "close", at = @At("HEAD"))
+    private void deleteFakeBuffersHook(CallbackInfo ci) {
+        for (Identifier fakedBufferId : this.acid$fakedBufferIds) {
+            this.framebuffers.remove(fakedBufferId);
+            this.internalTargets.remove(fakedBufferId);
         }
+        this.acid$fakedBufferIds.clear();
     }
 }

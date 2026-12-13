@@ -255,7 +255,7 @@ public class MaceMissLite extends CompassionModule {
         int remainingArmorCount = 0;
 
         for (int i = 0; i < 4; i++) {
-            ItemStack armorItem = (ItemStack) inventory.armor.get(i);
+            ItemStack armorItem = (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(player, i);
             if (!armorItem.isEmpty()) {
                 remainingArmorCount++;
             }
@@ -386,7 +386,7 @@ public class MaceMissLite extends CompassionModule {
                 int c = (int) Math.ceil(targetVec.distanceTo(targetVec) / this.moveDistance.get());
                 int maxPacket = Math.max(b, c);
                 if (maxPacket > 20) {
-                    this.mc.player.sendMessage(Text.of("TP packet limit exceeded"));
+                    this.mc.player.sendMessage(Text.of("TP packet limit exceeded"), false);
                 } else {
                     for (int i = 1; i < maxPacket; i++) {
                         TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);
@@ -398,7 +398,7 @@ public class MaceMissLite extends CompassionModule {
                         Vec3d newMiss = Vec3d.ofBottomCenter(BlockUtil.findVclipHole(this.mc.player.getBlockPos(), attackVclip));
                         FindItemResult mace = InvUtils.find(new Item[]{Items.MACE});
                         if (InvUtils.find(new Item[]{Items.MACE}).found()) {
-                            InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().selectedSlot);
+                            InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().getSelectedSlot());
                         }
 
                         TPUtil.doTp(playerPos, newMiss, this.moveDistance.get(), false);
@@ -408,7 +408,7 @@ public class MaceMissLite extends CompassionModule {
                         }
 
                         this.mc.interactionManager.attackEntity(this.mc.player, target);
-                        InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(mace.slot());
+                        InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(mace.slot());
                     }
 
                     TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);
@@ -430,7 +430,7 @@ public class MaceMissLite extends CompassionModule {
             int c = (int) Math.ceil(targetVec.distanceTo(targetVec) / this.moveDistance.get());
             int maxPacket = Math.max(b, c);
             if (maxPacket > 20) {
-                this.mc.player.sendMessage(Text.of("TP packet limit exceeded"));
+                this.mc.player.sendMessage(Text.of("TP packet limit exceeded"), false);
             } else {
                 for (int i = 1; i < maxPacket; i++) {
                     TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);
@@ -447,7 +447,7 @@ public class MaceMissLite extends CompassionModule {
                     Vec3d newMiss = Vec3d.ofBottomCenter(BlockUtil.findVclipHole(this.mc.player.getBlockPos(), attackVclip));
                     FindItemResult mace = InvUtils.find(new Item[]{Items.MACE});
                     if (InvUtils.find(new Item[]{Items.MACE}).found()) {
-                        InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().selectedSlot);
+                        InvUtils.move().from(mace.slot()).to(this.mc.player.getInventory().getSelectedSlot());
                     }
 
                     TPUtil.doTp(playerPos, newMiss, this.moveDistance.get(), false);
@@ -457,7 +457,7 @@ public class MaceMissLite extends CompassionModule {
                     }
 
                     this.mc.interactionManager.attackEntity(this.mc.player, target);
-                    InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(mace.slot());
+                    InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(mace.slot());
                 }
 
                 TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);

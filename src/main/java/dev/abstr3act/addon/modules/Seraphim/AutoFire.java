@@ -15,8 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.AxeItem;
-import net.minecraft.item.SwordItem;
-import net.minecraft.item.ToolItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
@@ -67,9 +66,9 @@ public final class AutoFire extends CompassionModule {
                     return;
                 }
 
-                if (this.mc.player.getMainHandStack().getItem() instanceof ToolItem
-                    && !(this.mc.player.getMainHandStack().getItem() instanceof AxeItem)
-                    && !(this.mc.player.getMainHandStack().getItem() instanceof SwordItem)
+                if ((this.mc.player.getMainHandStack().isIn(ItemTags.PICKAXES)
+                    || this.mc.player.getMainHandStack().isIn(ItemTags.HOES)
+                    || this.mc.player.getMainHandStack().isIn(ItemTags.SHOVELS))
                     && !this.mc.player.getMainHandStack().isEmpty()) {
                     CaptureESP.target = ent;
                     this.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
@@ -102,7 +101,7 @@ public final class AutoFire extends CompassionModule {
     public Entity getRtxTarget(float yaw, float pitch, float distance, boolean ignoreWalls) {
         Entity targetedEntity = null;
         HitResult result = ignoreWalls ? null : this.rayTrace(distance, yaw, pitch);
-        Vec3d vec3d = this.mc.player.getPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
+        Vec3d vec3d = this.mc.player.getEntityPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
         double distancePow2 = Math.pow(distance, 2.0);
         if (result != null) {
             distancePow2 = result.getPos().squaredDistanceTo(vec3d);
@@ -127,7 +126,7 @@ public final class AutoFire extends CompassionModule {
     }
 
     public HitResult rayTrace(double dst, float yaw, float pitch) {
-        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickDelta(true));
+        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickProgress(true));
         Vec3d vec3d2 = this.getRotationVector(pitch, yaw);
         Vec3d vec3d3 = vec3d.add(vec3d2.x * dst, vec3d2.y * dst, vec3d2.z * dst);
         return this.mc.world.raycast(new RaycastContext(vec3d, vec3d3, ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player));

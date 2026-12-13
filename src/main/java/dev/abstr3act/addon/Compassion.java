@@ -220,6 +220,7 @@ public class Compassion extends MeteorAddon {
         Modules.get().add(new Avoid());
         Modules.get().add(new Freeze());
         Modules.get().add(new HUDSetting());
+        Modules.get().add(new Language());
         Modules.get().add(new Media());
         Modules.get().add(new AntiBot());
         Modules.get().add(new PathFinder());
@@ -306,7 +307,7 @@ public class Compassion extends MeteorAddon {
             }
         });
         LogUtils.getLogger()
-            .info("[Compassion] Successfully loaded " + Modules.get().getList().size() + " modules in " + (System.currentTimeMillis() - this.t) + "ms");
+            .info("[Compassion] Successfully loaded " + Modules.get().getAll().size() + " modules in " + (System.currentTimeMillis() - this.t) + "ms");
         LogUtils.getLogger().warn("[Compassion] If there are any text render translate offsets or render errors, please press R to fix the offsets");
     }
 

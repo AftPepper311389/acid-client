@@ -1,10 +1,10 @@
 package dev.abstr3act.addon.utils;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import meteordevelopment.meteorclient.renderer.Mesh;
-import meteordevelopment.meteorclient.utils.render.ByteTexture;
-import meteordevelopment.meteorclient.utils.render.ByteTexture.Filter;
-import meteordevelopment.meteorclient.utils.render.ByteTexture.Format;
+import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.TextureFormat;
+import meteordevelopment.meteorclient.renderer.MeshBuilder;
+import meteordevelopment.meteorclient.renderer.Texture;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.stb.*;
@@ -28,7 +28,7 @@ public class FontFix {
     private final STBTTPackContext packContext;
     private final Int2ObjectOpenHashMap<STBTTPackedchar> packedChars = new Int2ObjectOpenHashMap();
     private final int loadSpeedLimit = 7;
-    public ByteTexture texture;
+    public Texture texture;
     private long loadTimer = 0L;
     private int loadCount = 0;
 
@@ -40,7 +40,8 @@ public class FontFix {
         this.bitmap = BufferUtils.createByteBuffer(4194304);
         this.packContext = STBTTPackContext.create();
         STBTruetype.stbtt_PackBegin(this.packContext, this.bitmap, 2048, 2048, 0, 1);
-        this.texture = new ByteTexture(2048, 2048, this.bitmap, Format.A, Filter.Linear, Filter.Linear);
+        this.texture = new Texture(2048, 2048, TextureFormat.RED8, FilterMode.LINEAR, FilterMode.LINEAR);
+        this.texture.upload(this.bitmap);
         this.scale = STBTruetype.stbtt_ScaleForPixelHeight(this.fontInfo, height);
         MemoryStack stack = MemoryStack.stackPush();
 
@@ -132,7 +133,9 @@ public class FontFix {
     }
 
     private void createTexture() {
-        this.texture = new ByteTexture(2048, 2048, this.bitmap, Format.A, Filter.Linear, Filter.Linear);
+        if (this.texture != null) this.texture.close();
+        this.texture = new Texture(2048, 2048, TextureFormat.RED8, FilterMode.LINEAR, FilterMode.LINEAR);
+        this.texture.upload(this.bitmap);
     }
 
     public double getWidth(String string, int length) {
@@ -180,12 +183,13 @@ public class FontFix {
         return isLoading;
     }
 
-    public double render(Mesh mesh, String string, double x, double y, Color color, double scale) {
+    public double render(MeshBuilder mesh, String string, double x, double y, Color color, double scale) {
         if (this.tryLoadString(string)) {
             return x;
         } else {
             double var13 = y + this.ascent * this.scale * scale;
 
+            mesh.ensureCapacity(string.length() * 4, string.length() * 6);
             for (int i = 0; i < string.length(); i++) {
                 int cp = string.charAt(i);
                 CharData c = (CharData) this.charMap.get(cp);

@@ -6,6 +6,8 @@ import dev.abstr3act.addon.hud.storage.Chars;
 import dev.abstr3act.addon.module.BaseModule;
 import dev.abstr3act.addon.modules.Seraphim.acidbot.AcidUtils;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
+import org.joml.Matrix3x2fStack;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
 import meteordevelopment.meteorclient.events.game.SendMessageEvent;
@@ -21,7 +23,6 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL13;
 
 import java.awt.*;
 import java.time.LocalTime;
@@ -199,23 +200,21 @@ public class Compassion extends HudElement {
         }
     }
 
-    public void draw(MatrixStack stack, int x, int y, Identifier identifier) {
+    public void draw(Matrix3x2fStack stack, int x, int y, Identifier identifier) {
         Render2DEngine.startAntiAtlas();
         Render2DEngine.doAntiAtlas();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
-        GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, identifier);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         boolean isSleeping = this.status.equals(Status.Sleeping);
-        RenderSystem.setShaderColor(isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, 1.0F);
         Render2DEngine.renderTextureX(
             stack, x, y, 256.0 * this.iconScale.get(), 256.0 * this.iconScale.get(), 0.0F, 0.0F, 1024.0, 1024.0, 1024.0, 1024.0
         );
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         Render2DEngine.stopAntiAtlas();
     }
 
@@ -311,7 +310,7 @@ public class Compassion extends HudElement {
     }
 
     public void drawString(HudRenderer hudRenderer, int x, int y, int space, meteordevelopment.meteorclient.utils.render.color.Color color) {
-        MatrixStack matrixStack = hudRenderer.drawContext.getMatrices();
+        MatrixStack matrixStack = MatrixStackCompat.from(hudRenderer.drawContext.getMatrices());
         if (this.requesting) {
             this.message = "Requesting...";
         }
@@ -342,7 +341,7 @@ public class Compassion extends HudElement {
                 y1 += space;
                 FontRenderers.monsterrat_16.drawString(matrixStack, "CurrentAPI: DeepSeek", x, y1, color.getPacked());
                 y1 += space;
-                FontRenderers.monsterrat_16.drawString(matrixStack, "World: " + MeteorClient.mc.player.getWorld().asString(), x, y1, color.getPacked());
+                FontRenderers.monsterrat_16.drawString(matrixStack, "World: " + MeteorClient.mc.player.getEntityWorld().asString(), x, y1, color.getPacked());
                 matrixStack.pop();
             }
         );

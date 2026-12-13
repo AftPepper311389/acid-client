@@ -87,7 +87,7 @@ public class AutoSkill extends SeraphimModule {
         PlayerInventory inventory = player.getInventory();
 
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = (ItemStack) inventory.main.get(i);
+            ItemStack stack = (ItemStack) inventory.getMainStacks().get(i);
             if (!stack.isEmpty()) {
                 String currentItemName = stack.getName().getString();
                 if (exactMatch && currentItemName.equals(itemName) || !exactMatch && currentItemName.contains(itemName)) {
@@ -102,7 +102,7 @@ public class AutoSkill extends SeraphimModule {
     public Entity getRtxTarget(float yaw, float pitch, float distance, boolean ignoreWalls) {
         Entity targetedEntity = null;
         HitResult result = ignoreWalls ? null : this.rayTrace(distance, yaw, pitch);
-        Vec3d vec3d = this.mc.player.getPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
+        Vec3d vec3d = this.mc.player.getEntityPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
         double distancePow2 = Math.pow(distance, 2.0);
         if (result != null) {
             distancePow2 = result.getPos().squaredDistanceTo(vec3d);
@@ -127,7 +127,7 @@ public class AutoSkill extends SeraphimModule {
     }
 
     public HitResult rayTrace(double dst, float yaw, float pitch) {
-        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickDelta(true));
+        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickProgress(true));
         Vec3d vec3d2 = this.getRotationVector(pitch, yaw);
         Vec3d vec3d3 = vec3d.add(vec3d2.x * dst, vec3d2.y * dst, vec3d2.z * dst);
         return this.mc.world.raycast(new RaycastContext(vec3d, vec3d3, ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player));

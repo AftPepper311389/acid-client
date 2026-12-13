@@ -80,7 +80,8 @@ public class RotationManager {
                     MeteorClient.mc.player.getZ(),
                     Compassion.ROTATION.rotationYaw,
                     Compassion.ROTATION.rotationPitch,
-                    MeteorClient.mc.player.isOnGround()
+                    MeteorClient.mc.player.isOnGround(),
+                    false
                 )
             );
     }
@@ -101,10 +102,10 @@ public class RotationManager {
             MeteorClient.mc
                 .getNetworkHandler()
                 .sendPacket(
-                    new Full(MeteorClient.mc.player.getX(), MeteorClient.mc.player.getY(), MeteorClient.mc.player.getZ(), yaw, pitch, MeteorClient.mc.player.isOnGround())
+                    new Full(MeteorClient.mc.player.getX(), MeteorClient.mc.player.getY(), MeteorClient.mc.player.getZ(), yaw, pitch, MeteorClient.mc.player.isOnGround(), false)
                 );
         } else {
-            MeteorClient.mc.getNetworkHandler().sendPacket(new LookAndOnGround(yaw, pitch, MeteorClient.mc.player.isOnGround()));
+            MeteorClient.mc.getNetworkHandler().sendPacket(new LookAndOnGround(yaw, pitch, MeteorClient.mc.player.isOnGround(), false));
         }
     }
 
@@ -236,7 +237,7 @@ public class RotationManager {
         float pitchDelta = (float) (
             -Math.toDegrees(
                 Math.atan2(
-                    vec.y - (MeteorClient.mc.player.getPos().y + MeteorClient.mc.player.getEyeHeight(MeteorClient.mc.player.getPose())),
+                    vec.y - (MeteorClient.mc.player.getY() + MeteorClient.mc.player.getEyeHeight(MeteorClient.mc.player.getPose())),
                     Math.sqrt(Math.pow(vec.x - MeteorClient.mc.player.getX(), 2.0) + Math.pow(vec.z - MeteorClient.mc.player.getZ(), 2.0))
                 )
             )
@@ -307,16 +308,16 @@ public class RotationManager {
     public void onReceivePacket(Receive event) {
         if (MeteorClient.mc.player != null) {
             if (event.packet instanceof PlayerPositionLookS2CPacket packet) {
-                if (packet.getFlags().contains(PositionFlag.X_ROT)) {
-                    this.lastYaw = this.lastYaw + packet.getYaw();
+                if (packet.relatives().contains(PositionFlag.X_ROT)) {
+                    this.lastYaw = this.lastYaw + packet.change().yaw();
                 } else {
-                    this.lastYaw = packet.getYaw();
+                    this.lastYaw = packet.change().yaw();
                 }
 
-                if (packet.getFlags().contains(PositionFlag.Y_ROT)) {
-                    this.lastPitch = this.lastPitch + packet.getPitch();
+                if (packet.relatives().contains(PositionFlag.Y_ROT)) {
+                    this.lastPitch = this.lastPitch + packet.change().pitch();
                 } else {
-                    this.lastPitch = packet.getPitch();
+                    this.lastPitch = packet.change().pitch();
                 }
 
                 this.setRenderRotation(this.lastYaw, this.lastPitch, true);
@@ -347,8 +348,8 @@ public class RotationManager {
 
     private float getRenderYawOffset(float yaw, float offsetIn) {
         float result = offsetIn;
-        double xDif = MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX;
-        double zDif = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ;
+        double xDif = MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX;
+        double zDif = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ;
         if (xDif * xDif + zDif * zDif > 0.0025000002F) {
             float offset = (float) MathHelper.atan2(zDif, xDif) * (180.0F / (float) Math.PI) - 90.0F;
             float wrap = MathHelper.abs(MathHelper.wrapDegrees(yaw) - offset);

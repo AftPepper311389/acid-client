@@ -13,7 +13,6 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.friends.Friends;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 
@@ -75,8 +74,8 @@ public class DurabilityAlert extends SeraphimModule {
         if (this.friends.get()) {
             for (PlayerEntity player : this.mc.world.getPlayers()) {
                 if (Friends.get().isFriend(player) && player != this.mc.player) {
-                    for (ItemStack stack : player.getInventory().armor) {
-                        if (!stack.isEmpty() && stack.getItem() instanceof ArmorItem && getDurability(stack) < this.percent.get() && this.timer.passedMs(30000L)) {
+                    for (ItemStack stack : dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(player)) {
+                        if (!stack.isEmpty() && getDurability(stack) < this.percent.get() && this.timer.passedMs(30000L)) {
                             this.mc.player.networkHandler.sendChatCommand("msg " + player.getName().getString() + "Low armor durability detected, fix ur armor rn");
                             this.timer.reset();
                         }
@@ -87,8 +86,8 @@ public class DurabilityAlert extends SeraphimModule {
 
         boolean flag = false;
 
-        for (ItemStack stackx : this.mc.player.getInventory().armor) {
-            if (!stackx.isEmpty() && stackx.getItem() instanceof ArmorItem && getDurability(stackx) < this.percent.get()) {
+        for (ItemStack stackx : dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(this.mc.player)) {
+            if (!stackx.isEmpty() && getDurability(stackx) < this.percent.get()) {
                 this.need_alert = true;
                 flag = true;
             }
@@ -111,22 +110,21 @@ public class DurabilityAlert extends SeraphimModule {
                     new Color(16728128).getRGB()
                 );
             Color c1 = new Color(16733268);
-            RenderSystem.setShaderColor(c1.getRed() / 255.0F, c1.getGreen() / 255.0F, c1.getBlue() / 255.0F, 1.0F);
             context.drawContext
-                .drawTexture(
+                .drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED,
                     this.ICON,
                     (int) (this.mc.getWindow().getScaledWidth() / 2.0F - 40.0F) + this.offsetX.get(),
                     (int) (this.mc.getWindow().getScaledHeight() / 3.0F - 120.0F) + this.offsetY.get(),
-                    80,
-                    80,
                     0.0F,
                     0.0F,
                     80,
                     80,
                     80,
-                    80
-                );
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    80,
+                    80,
+                    80,
+                    c1.getRGB());
+            
         }
     }
 }

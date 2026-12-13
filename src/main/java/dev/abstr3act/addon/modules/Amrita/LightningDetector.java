@@ -52,10 +52,9 @@ public class LightningDetector extends AmritaModule {
                         "§7[§eM§7] (§eClick to Teleport§7) §eDetected lightning at " + x + " " + y + " " + z + " (" + (int) distance + " blocks away)"
                     )
                     .styled(
-                        style -> style.withClickEvent(new ClickEvent(Action.SUGGEST_COMMAND, "/tp " + x + " " + y + " " + z))
+                        style -> style.withClickEvent(new ClickEvent.SuggestCommand("/tp " + x + " " + y + " " + z))
                             .withHoverEvent(
-                                new HoverEvent(
-                                    HoverEvent.Action.SHOW_TEXT, Text.literal("§lClick to easily prepare for teleport to " + x + ", " + y + ", " + z)
+                                new HoverEvent.ShowText(Text.literal("§lClick to easily prepare for teleport to " + x + ", " + y + ", " + z)
                                 )
                             )
                     );

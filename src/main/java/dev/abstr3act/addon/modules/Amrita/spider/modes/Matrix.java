@@ -6,7 +6,7 @@ import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Sent;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
-import meteordevelopment.meteorclient.mixin.PlayerMoveC2SPacketAccessor;
+import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.network.packet.Packet;
@@ -34,7 +34,7 @@ public class Matrix extends SpiderMode {
 
         assert this.mc.player != null;
 
-        this.startY = this.mc.player.getPos().y;
+        this.startY = this.mc.player.getEntityPos().y;
     }
 
     private boolean YGround(double height, double min, double max) {
@@ -73,7 +73,7 @@ public class Matrix extends SpiderMode {
 
                 if (this.mc.player.isOnGround() && this.block) {
                     this.block = false;
-                    this.startY = this.mc.player.getPos().y;
+                    this.startY = this.mc.player.getEntityPos().y;
                     this.start = false;
                 }
             }
@@ -82,7 +82,7 @@ public class Matrix extends SpiderMode {
 
             if (this.mc.player.isOnGround() && this.block) {
                 this.block = false;
-                this.startY = this.mc.player.getPos().y;
+                this.startY = this.mc.player.getEntityPos().y;
                 this.start = false;
             }
         }
@@ -92,7 +92,7 @@ public class Matrix extends SpiderMode {
     public void onTickEventPre(Pre event) {
         if (this.modify) {
             ClientPlayerEntity player = this.mc.player;
-            double y = player.getPos().y;
+            double y = player.getEntityPos().y;
             if (this.lastY == y && this.tick > 1) {
                 this.block = true;
             } else {
@@ -108,19 +108,19 @@ public class Matrix extends SpiderMode {
         assert player != null;
 
         Vec3d pl_velocity = player.getVelocity();
-        Vec3d pos = player.getPos();
+        Vec3d pos = player.getEntityPos();
         ClientPlayNetworkHandler h = this.mc.getNetworkHandler();
         this.modify = player.horizontalCollision;
         if (this.mc.player.isOnGround()) {
             this.block = false;
-            this.startY = this.mc.player.getPos().y;
+            this.startY = this.mc.player.getEntityPos().y;
             this.start = false;
         }
 
         if (player.horizontalCollision) {
             if (!this.start) {
                 this.start = true;
-                this.startY = this.mc.player.getPos().y;
+                this.startY = this.mc.player.getEntityPos().y;
                 this.lastY = this.mc.player.getY();
             }
 

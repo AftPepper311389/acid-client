@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.function.Function;
 
-public abstract class ResettableManagedShaderBase<S extends AutoCloseable> implements UniformFinder {
+public abstract class ResettableManagedShaderBase<S> implements UniformFinder {
     private final Identifier location;
     private final Map<String, ManagedUniform> managedUniforms = new HashMap<>();
     private final List<ManagedUniformBase> allUniforms = new ArrayList<>();
@@ -42,11 +42,17 @@ public abstract class ResettableManagedShaderBase<S extends AutoCloseable> imple
     protected abstract S parseShader(ResourceFactory var1, MinecraftClient var2, Identifier var3) throws IOException;
 
     public void release() {
+        for (ManagedUniformBase uniform : this.allUniforms) {
+            uniform.close();
+        }
+
         if (this.isInitialized()) {
             try {
                 assert this.shader != null;
 
-                this.shader.close();
+                if (this.shader instanceof AutoCloseable closeable) {
+                    closeable.close();
+                }
                 this.shader = null;
             } catch (Exception var2) {
                 throw new RuntimeException("Failed to release shader " + this.location, var2);

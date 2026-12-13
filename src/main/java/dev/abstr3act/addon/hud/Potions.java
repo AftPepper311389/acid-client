@@ -347,7 +347,7 @@ public class Potions extends HudElement {
 
                 this.vAnimation = AnimationUtility.ease(this.vAnimation, 28 + y_offset1, (this.factor_2.get()).floatValue());
                 this.hAnimation = AnimationUtility.ease(this.hAnimation, max_width, (this.factor_2.get()).floatValue());
-                renderer.drawContext.getMatrices().push();
+                renderer.drawContext.getMatrices().pushMatrix();
                 double x = this.x;
                 double y = this.y;
                 Set<StatusEffect> activeEffects = MeteorClient.mc
@@ -377,26 +377,17 @@ public class Potions extends HudElement {
                     this.drawPotionEffect(context, newX, newY, effectInstance);
                     y += (this.var_14.get()).intValue();
                 }
+                renderer.drawContext.getMatrices().popMatrix();
             }
         );
-        renderer.drawContext.getMatrices().pop();
     }
 
     public void drawPotionEffect(DrawContext context, float x, float y, StatusEffectInstance potionEffect) {
         float max_width = (this.max_width.get()).intValue();
         StatusEffect potion = (StatusEffect) potionEffect.getEffectType().value();
         float px = x + (this.x_offset_1.get()).intValue();
-        FontRenderers.sf_bold_mini
-            .drawCenteredString(
-                context.getMatrices(),
-                "",
-                px + (x + max_width - px) / 2.0F + (this.var_4.get()).intValue(),
-                y + 38.0F + (this.var_10.get()).intValue(),
-                Color.WHITE
-            );
-        Render2DEngine.drawRect(new MatrixStack(), 0.0F, 0.0F, 0.0F, 0.0F, new Color(-1));
         Render2DEngine.drawRoundedBlur2(
-            new MatrixStack(),
+            context.getMatrices(),
             px + (this.var_7.get()).intValue(),
             y + (this.var_3.get()).intValue() + (this.var_8.get()).intValue(),
             max_width + (this.var_9.get()).intValue(),
@@ -405,7 +396,7 @@ public class Potions extends HudElement {
             new Color(((SettingColor) this.dp4.get()).getPacked(), true)
         );
         Render2DEngine.drawRect(
-            new MatrixStack(),
+            context.getMatrices(),
             px + (this.var_7.get()).intValue(),
             y + (this.var_3.get()).intValue() + (this.var_8.get()).intValue(),
             5.0F,
@@ -424,7 +415,6 @@ public class Potions extends HudElement {
                 y + 38.0F + (this.var_10.get()).intValue(),
                 Color.WHITE
             );
-        Render2DEngine.drawRect(new MatrixStack(), 0.0F, 0.0F, 0.0F, 0.0F, new Color(-1));
     }
 
 

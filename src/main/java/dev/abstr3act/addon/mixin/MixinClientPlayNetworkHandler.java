@@ -40,13 +40,13 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
         cancellable = true
     )
     public void test(EntityVelocityUpdateS2CPacket packet, CallbackInfo ci) {
-        NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client);
+        NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client.getPacketApplyBatcher());
         Entity entity = this.world.getEntityById(packet.getEntityId());
         if (entity != null && entity == MinecraftClient.getInstance().player) {
             EntityVelocityUpdateEvent event = new EntityVelocityUpdateEvent();
             MeteorClient.EVENT_BUS.post(event);
             if (event.isCancelled()) {
-                entity.setVelocityClient(packet.getVelocityX() / 8000.0, packet.getVelocityY() / 8000.0, packet.getVelocityZ() / 8000.0);
+                entity.setVelocityClient(packet.getVelocity());
                 ci.cancel();
             }
         }
@@ -60,95 +60,95 @@ public abstract class MixinClientPlayNetworkHandler extends ClientCommonNetworkH
     public void onPlayerPositionLook(PlayerPositionLookS2CPacket packet, CallbackInfo ci) {
         if (MoveFix.INSTANCE.isActive()) {
             ci.cancel();
-            NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client);
+            NetworkThreadUtils.forceMainThread(packet, (ClientPlayNetworkHandler) (Object) this, this.client.getPacketApplyBatcher());
             PlayerEntity playerEntity = this.client.player;
             Vec3d vec3d = playerEntity.getVelocity();
-            boolean bl = packet.getFlags().contains(PositionFlag.X);
-            boolean bl2 = packet.getFlags().contains(PositionFlag.Y);
-            boolean bl3 = packet.getFlags().contains(PositionFlag.Z);
+            boolean bl = packet.relatives().contains(PositionFlag.X);
+            boolean bl2 = packet.relatives().contains(PositionFlag.Y);
+            boolean bl3 = packet.relatives().contains(PositionFlag.Z);
             double d;
             double e;
             if (bl) {
                 d = vec3d.getX();
-                e = playerEntity.getX() + packet.getX();
-                playerEntity.lastRenderX = playerEntity.lastRenderX + packet.getX();
-                playerEntity.prevX = playerEntity.prevX + packet.getX();
+                e = playerEntity.getX() + packet.change().position().x;
+                playerEntity.lastRenderX = playerEntity.lastRenderX + packet.change().position().x;
+                playerEntity.lastX = playerEntity.lastX + packet.change().position().x;
             } else {
                 d = 0.0;
-                e = packet.getX();
+                e = packet.change().position().x;
                 playerEntity.lastRenderX = e;
-                playerEntity.prevX = e;
+                playerEntity.lastX = e;
             }
 
             double f;
             double g;
             if (bl2) {
                 f = vec3d.getY();
-                g = playerEntity.getY() + packet.getY();
-                playerEntity.lastRenderY = playerEntity.lastRenderY + packet.getY();
-                playerEntity.prevY = playerEntity.prevY + packet.getY();
+                g = playerEntity.getY() + packet.change().position().y;
+                playerEntity.lastRenderY = playerEntity.lastRenderY + packet.change().position().y;
+                playerEntity.lastY = playerEntity.lastY + packet.change().position().y;
             } else {
                 f = 0.0;
-                g = packet.getY();
+                g = packet.change().position().y;
                 playerEntity.lastRenderY = g;
-                playerEntity.prevY = g;
+                playerEntity.lastY = g;
             }
 
             double h;
             double i;
             if (bl3) {
                 h = vec3d.getZ();
-                i = playerEntity.getZ() + packet.getZ();
-                playerEntity.lastRenderZ = playerEntity.lastRenderZ + packet.getZ();
-                playerEntity.prevZ = playerEntity.prevZ + packet.getZ();
+                i = playerEntity.getZ() + packet.change().position().z;
+                playerEntity.lastRenderZ = playerEntity.lastRenderZ + packet.change().position().z;
+                playerEntity.lastZ = playerEntity.lastZ + packet.change().position().z;
             } else {
                 h = 0.0;
-                i = packet.getZ();
+                i = packet.change().position().z;
                 playerEntity.lastRenderZ = i;
-                playerEntity.prevZ = i;
+                playerEntity.lastZ = i;
             }
 
             playerEntity.setPosition(e, g, i);
             playerEntity.setVelocity(d, f, h);
             if (MoveFix.INSTANCE.rotate.get()) {
-                float j = packet.getYaw();
-                float k = packet.getPitch();
-                if (packet.getFlags().contains(PositionFlag.X_ROT)) {
+                float j = packet.change().yaw();
+                float k = packet.change().pitch();
+                if (packet.relatives().contains(PositionFlag.X_ROT)) {
                     playerEntity.setPitch(playerEntity.getPitch() + k);
-                    playerEntity.prevPitch += k;
+                    playerEntity.lastPitch += k;
                 } else {
                     playerEntity.setPitch(k);
-                    playerEntity.prevPitch = k;
+                    playerEntity.lastPitch = k;
                 }
 
-                if (packet.getFlags().contains(PositionFlag.Y_ROT)) {
+                if (packet.relatives().contains(PositionFlag.Y_ROT)) {
                     playerEntity.setYaw(playerEntity.getYaw() + j);
-                    playerEntity.prevYaw += j;
+                    playerEntity.lastYaw += j;
                 } else {
                     playerEntity.setYaw(j);
-                    playerEntity.prevYaw = j;
+                    playerEntity.lastYaw = j;
                 }
 
-                this.connection.send(new TeleportConfirmC2SPacket(packet.getTeleportId()));
-                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), playerEntity.getYaw(), playerEntity.getPitch(), false));
+                this.connection.send(new TeleportConfirmC2SPacket(packet.teleportId()));
+                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), playerEntity.getYaw(), playerEntity.getPitch(), false, false));
             } else if (MoveFix.INSTANCE.applyYaw.get()) {
-                float jx = packet.getYaw();
-                float kx = packet.getPitch();
-                if (packet.getFlags().contains(PositionFlag.X_ROT)) {
+                float jx = packet.change().yaw();
+                float kx = packet.change().pitch();
+                if (packet.relatives().contains(PositionFlag.X_ROT)) {
                     kx += Compassion.ROTATION.lastYaw;
                 }
 
-                if (packet.getFlags().contains(PositionFlag.Y_ROT)) {
+                if (packet.relatives().contains(PositionFlag.Y_ROT)) {
                     jx += Compassion.ROTATION.lastPitch;
                 }
 
-                this.connection.send(new TeleportConfirmC2SPacket(packet.getTeleportId()));
-                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), jx, kx, false));
+                this.connection.send(new TeleportConfirmC2SPacket(packet.teleportId()));
+                this.connection.send(new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), jx, kx, false, false));
             } else {
-                this.connection.send(new TeleportConfirmC2SPacket(packet.getTeleportId()));
+                this.connection.send(new TeleportConfirmC2SPacket(packet.teleportId()));
                 this.connection
                     .send(
-                        new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), Compassion.ROTATION.rotationYaw, Compassion.ROTATION.rotationPitch, false)
+                        new Full(playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(), Compassion.ROTATION.rotationYaw, Compassion.ROTATION.rotationPitch, false, false)
                     );
             }
         }

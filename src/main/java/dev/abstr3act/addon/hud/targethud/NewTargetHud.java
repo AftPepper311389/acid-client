@@ -9,6 +9,7 @@ import dev.abstr3act.addon.utils.HashUtils;
 import dev.abstr3act.addon.utils.TargetUtils;
 import dev.abstr3act.addon.utils.notifications.DrawUtils;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
 import dev.abstr3act.addon.utils.render.shaders.AnimationUtility;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.renderer.Renderer2D;
@@ -29,12 +30,14 @@ import meteordevelopment.meteorclient.utils.player.PlayerUtils;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BedItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Identifier;
 import org.joml.Matrix4fStack;
 import org.lwjgl.opengl.GL30;
@@ -345,16 +348,16 @@ public class NewTargetHud extends HudElement {
     private static void drawPlayerHead(MatrixStack matrixStack, PlayerEntity target, double x0, double y0, double width, double height) {
         if (target != null) {
             float hurtPercent = target.hurtTime / 6.0F;
-            if (target instanceof PlayerEntity) {
-                RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTextures().texture());
-            } else {
-                RenderSystem.setShaderTexture(0, MeteorClient.mc.getEntityRenderDispatcher().getRenderer(target).getTexture(target));
-            }
+            PlayerEntityRenderer playerRenderer = (PlayerEntityRenderer) MeteorClient.mc.getEntityRenderDispatcher().getRenderer(target);
+            PlayerEntityRenderState playerRenderState = (PlayerEntityRenderState) playerRenderer.getAndUpdateRenderState(
+                target, MeteorClient.mc.getRenderTickCounter().getTickProgress(true)
+            );
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, playerRenderState.skinTextures.body().texturePath());
 
-            RenderSystem.setShaderColor(1.0F, 1.0F - hurtPercent, 1.0F - hurtPercent, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F - hurtPercent, 1.0F - hurtPercent, 1.0F);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 8.0F, 8.0F, 8.0, 8.0, 64.0, 64.0);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 40.0F, 8.0F, 8.0, 8.0, 64.0, 64.0);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         }
     }
 
@@ -391,9 +394,7 @@ public class NewTargetHud extends HudElement {
 
     public void render(HudRenderer renderer) {
         super.render(renderer);
-        renderer.drawContext.getMatrices().push();
         this.animation = AnimationUtility.ease(this.animation, 1.0F, (this.animationFactor.get()).floatValue());
-        renderer.drawContext.getMatrices().scale(this.animation, this.animation, this.animation);
         this.t1 = this.t1 + this.rainbowSpeed.get() * renderer.delta;
         if (this.t1 > 1.0) {
             this.t1--;
@@ -410,7 +411,6 @@ public class NewTargetHud extends HudElement {
         }
 
         this.rainbowHue2 = this.rainbowHue1;
-        MatrixStack context = renderer.drawContext.getMatrices();
         this.calculateSize();
         this.rainbowHue1 = this.rainbowHue1 + this.rainbowSpeed.get() * renderer.delta;
         if (this.rainbowHue1 > 1.0) {
@@ -446,6 +446,9 @@ public class NewTargetHud extends HudElement {
         this.color1 = this.rainbow2;
         renderer.post(
             () -> {
+                renderer.drawContext.getMatrices().pushMatrix();
+                renderer.drawContext.getMatrices().scale(this.animation, this.animation);
+                MatrixStack context = MatrixStackCompat.from(renderer.drawContext.getMatrices());
                 double x = this.x;
                 double y = this.y;
                 Color primaryColor = TextHud.getSectionColor(0);
@@ -483,17 +486,16 @@ public class NewTargetHud extends HudElement {
                         0.0F,
                         new java.awt.Color(((SettingColor) this.backgroundColor.get()).getPacked())
                     );
-                    DrawUtils.renderer.render(null);
+                    DrawUtils.renderer.render();
                     context.push();
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                     context.pop();
-                    RenderSystem.setShaderTexture(0, ((background) this.bg.get()).identifier);
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((background) this.bg.get()).identifier);
                     context.push();
-                    RenderSystem.enableBlend();
-                    RenderSystem.defaultBlendFunc();
-                    RenderSystem.disableBlend();
-                    RenderSystem.setShaderColor(0.3F, 0.3F, 0.3F, (this.amAlpha.get()).floatValue());
+                    dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(0.3F, 0.3F, 0.3F, (this.amAlpha.get()).floatValue());
                     GL30.glEnable(32925);
                     this.hAnimation2 = AnimationUtility.ease(this.hAnimation2, this.getWidth(), (this.animationFactor.get()).floatValue());
                     this.vAnimation2 = AnimationUtility.ease(this.vAnimation2, this.getHeight(), (this.animationFactor.get()).floatValue());
@@ -504,19 +506,21 @@ public class NewTargetHud extends HudElement {
                         this.vAnimation3, (float) (64.0 * this.scale.get() * this.scales.get()), (this.animationFactor.get()).floatValue()
                     );
                     Render2DEngine.renderTextureX(context, x, y, this.hAnimation2, this.getHeight(), 0.0F, 0.0F, 100.0, 50.0, 100.0, 50.0);
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    GL30.glDisable(32925);
+                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                     context.push();
                     this.xAnimation = AnimationUtility.ease(this.xAnimation, (float) (x + this.phx.get()), (this.animationFactor.get()).floatValue());
                     this.yAnimation = AnimationUtility.ease(this.yAnimation, (float) (y + this.phy.get()), (this.animationFactor.get()).floatValue());
-                    drawPlayerHead(renderer.drawContext.getMatrices(), this.playerEntity, this.xAnimation, y + this.phy.get(), this.hAnimation3, this.vAnimation3);
+                    drawPlayerHead(context, this.playerEntity, this.xAnimation, y + this.phy.get(), this.hAnimation3, this.vAnimation3);
                     if (this.playerEntity == null) {
                         if (this.isInEditor()) {
                             renderer.line(x, y, x + this.getWidth(), y + this.getHeight(), Color.GRAY);
                             renderer.line(x + this.getWidth(), y, x, y + this.getHeight(), Color.GRAY);
-                            Renderer2D.COLOR.render(null);
+                            Renderer2D.COLOR.render();
                         }
                     } else {
-                        Renderer2D.COLOR.render(null);
+                        Renderer2D.COLOR.render();
                         double var37 = x + 5.0 * this.scale.get();
                         double var40 = y + 5.0 * this.scale.get();
                         String breakText = " ";
@@ -575,7 +579,7 @@ public class NewTargetHud extends HudElement {
 
                                 for (int positionx = 5; positionx >= 0; positionx--) {
                                     ItemStack itemStack = this.getItem(positionx);
-                                    if (itemStack.getItem() instanceof SwordItem
+                                    if (itemStack.isIn(ItemTags.SWORDS)
                                         || itemStack.getItem() == Items.END_CRYSTAL
                                         || itemStack.getItem() == Items.RESPAWN_ANCHOR
                                         || itemStack.getItem() instanceof BedItem) {
@@ -668,7 +672,7 @@ public class NewTargetHud extends HudElement {
                             );
                         TextRenderer.get().end();
                         Renderer2D.COLOR.begin();
-                        Renderer2D.COLOR.render(null);
+                        Renderer2D.COLOR.render();
                         y += 2.0;
                         float health = this.playerEntity.getHealth();
                         float maxHealth = this.playerEntity.getMaxHealth();
@@ -681,13 +685,13 @@ public class NewTargetHud extends HudElement {
                         this.xAnimation4 = AnimationUtility.ease(this.xAnimation4, (float) x, (this.animationFactor.get()).floatValue());
                         this.yAnimation4 = AnimationUtility.ease(this.yAnimation4, (float) y, (this.animationFactor.get()).floatValue());
                         Renderer2D.COLOR.quad(x, y, this.hAnimation4, this.vAnimation4, this.color1, this.color, this.color, this.color1);
-                        Renderer2D.COLOR.render(null);
+                        Renderer2D.COLOR.render();
                         matrices.popMatrix();
                     }
                 }
+                renderer.drawContext.getMatrices().popMatrix();
             }
         );
-        renderer.drawContext.getMatrices().pop();
     }
 
     private float interpolate(float startValue, float endValue, float time) {
@@ -731,7 +735,7 @@ public class NewTargetHud extends HudElement {
             return switch (i) {
                 case 4 -> this.playerEntity.getOffHandStack();
                 case 5 -> this.playerEntity.getMainHandStack();
-                default -> this.playerEntity.getInventory().getArmorStack(i);
+                default -> dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(this.playerEntity, i);
             };
         }
     }

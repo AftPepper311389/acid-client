@@ -5,8 +5,9 @@ import dev.abstr3act.addon.modules.Amrita.nofall.NoFallModes;
 import dev.abstr3act.addon.utils.seraphim.movement.ElytraUtils;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
-import meteordevelopment.meteorclient.mixin.PlayerMoveC2SPacketAccessor;
-import meteordevelopment.meteorclient.mixininterface.IPlayerMoveC2SPacket;
+
+import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
+import dev.abstr3act.addon.utils.PacketCompat;
 import meteordevelopment.meteorclient.utils.player.ChatUtils;
 import meteordevelopment.meteorclient.utils.player.FindItemResult;
 import meteordevelopment.meteorclient.utils.player.InvUtils;
@@ -52,13 +53,13 @@ public class Eclip extends NoFallMode {
                 BlockHitResult result = this.mc
                     .world
                     .raycast(
-                        new RaycastContext(this.mc.player.getPos(), this.mc.player.getPos().subtract(0.0, 10.0, 0.0), ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player)
+                        new RaycastContext(this.mc.player.getEntityPos(), this.mc.player.getEntityPos().subtract(0.0, 10.0, 0.0), ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player)
                     );
                 if (result != null && result.getType() == Type.BLOCK) {
                     this.blocks = result.getBlockPos().add(0, 1, 0).getY();
                     this.cliped = true;
                 } else if (result == null || result.getType() == Type.MISS) {
-                    this.blocks = (int) this.mc.player.getPos().y - 10;
+                    this.blocks = (int) this.mc.player.getEntityPos().y - 10;
                     this.cliped = true;
                 }
             }
@@ -72,8 +73,8 @@ public class Eclip extends NoFallMode {
     @Override
     public void onSendPacket(Send event) {
         if (this.groundcheck) {
-            if (event.packet instanceof PlayerMoveC2SPacket && ((IPlayerMoveC2SPacket) event.packet).getTag() != 1337) {
-                ((PlayerMoveC2SPacketAccessor) event.packet).setOnGround(true);
+            if (event.packet instanceof PlayerMoveC2SPacket packet && PacketCompat.getTag(packet) != 1337) {
+                ((PlayerMoveC2SPacketAccessor) packet).setOnGround(true);
             }
         }
     }
@@ -92,17 +93,17 @@ public class Eclip extends NoFallMode {
                     this.ticks++;
                 case 1:
                     this.groundcheck = true;
-                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                     this.ticks++;
                 case 2:
-                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                    this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                     this.ticks++;
                 case 3:
                     ElytraUtils.startFly();
                     this.ticks++;
                 case 4:
                     player.setPosition(player.getX(), this.blocks, player.getZ());
-                    this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(player.getX(), this.blocks, player.getZ(), true));
+                    this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(player.getX(), this.blocks, player.getZ(), true, false));
                     this.teleports++;
                     this.ticks++;
                 case 5:

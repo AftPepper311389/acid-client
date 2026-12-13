@@ -35,7 +35,7 @@ public final class InventoryUtility {
                     float f1 = (axe.getComponents().get(DataComponentTypes.MAX_DAMAGE)).intValue();
                     float var7 = f1
                         + EnchantmentHelper.getLevel(
-                        (RegistryEntry) MeteorClient.mc.world.getRegistryManager().get(Enchantments.SHARPNESS.getRegistryRef()).getEntry(Enchantments.SHARPNESS).get(),
+                        (RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.SHARPNESS.getRegistryRef()).getEntry(Enchantments.SHARPNESS.getValue()).orElseThrow(),
                         itemStack
                     );
                     if (var7 > f) {
@@ -58,7 +58,7 @@ public final class InventoryUtility {
             return 0.0F;
         } else {
             float baseDamage = 1.0F;
-            if (weapon.getItem() instanceof SwordItem swordItem) {
+            if (weapon.isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                 baseDamage = 7.0F;
             }
 
@@ -85,7 +85,7 @@ public final class InventoryUtility {
                 baseDamage,
                 MeteorClient.mc.world.getDamageSources().generic(),
                 ent.getArmor(),
-                (float) ent.getAttributeInstance(EntityAttributes.GENERIC_ARMOR_TOUGHNESS).getValue()
+                (float) ent.getAttributeInstance(EntityAttributes.ARMOR_TOUGHNESS).getValue()
             );
         }
     }
@@ -95,7 +95,7 @@ public final class InventoryUtility {
     }
 
     public static boolean shouldDealAdditionalDamage(PlayerEntity attacker) {
-        return attacker.fallDistance > 1.5F && !attacker.isFallFlying() && !attacker.isOnGround() && !attacker.isInFluid() && !attacker.isInLava();
+        return attacker.fallDistance > 1.5F && !attacker.isGliding() && !attacker.isOnGround() && !attacker.isInFluid() && !attacker.isInLava();
     }
 
     public static Integer findMace() {
@@ -113,7 +113,7 @@ public final class InventoryUtility {
         return stack.getItem().equals(Items.MACE)
             && stack.hasEnchantments()
             && stack.getEnchantments()
-            .getLevel((RegistryEntry) MeteorClient.mc.world.getRegistryManager().get(Enchantments.BREACH.getRegistryRef()).getEntry(Enchantments.BREACH).get())
+            .getLevel((RegistryEntry) MeteorClient.mc.world.getRegistryManager().getOrThrow(Enchantments.BREACH.getRegistryRef()).getEntry(Enchantments.BREACH.getValue()).orElseThrow())
             != 0;
     }
 
@@ -159,7 +159,7 @@ public final class InventoryUtility {
         int remainingArmorCount = 0;
 
         for (int i = 0; i < 4; i++) {
-            ItemStack armorItem = (ItemStack) inventory.armor.get(i);
+            ItemStack armorItem = (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(player, i);
             if (!armorItem.isEmpty()) {
                 remainingArmorCount++;
             }
@@ -169,7 +169,7 @@ public final class InventoryUtility {
     }
 
     public static int findBedItem(PlayerInventory inventory) {
-        for (int i = 9; i < inventory.main.size(); i++) {
+        for (int i = 9; i < inventory.getMainStacks().size(); i++) {
             ItemStack stack = inventory.getStack(i);
             if (stack.getItem() instanceof BedItem) {
                 return i;
@@ -193,7 +193,7 @@ public final class InventoryUtility {
     public static int findSwordItem(PlayerInventory inventory) {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = inventory.getStack(i);
-            if (stack.getItem() instanceof SwordItem) {
+            if (stack.isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                 return i;
             }
         }

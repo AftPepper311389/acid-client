@@ -65,7 +65,7 @@ public class Matrix6_7_0 extends SpeedMode {
             this.mc.options.jumpKey.setPressed(false);
             this.mc.player.jump();
             IVec3d v = (IVec3d) this.mc.player.getVelocity();
-            v.setY(0.4105000114514192);
+            v.meteor$setY(0.4105000114514192);
             if (Math.abs(this.mc.player.getAbilities().getFlySpeed()) < 0.1) {
                 MovementUtils.strafe(MovementUtils.getSpeed());
             }
@@ -73,7 +73,7 @@ public class Matrix6_7_0 extends SpeedMode {
 
         if (!PlayerUtils.isMoving()) {
             IVec3d v = (IVec3d) this.mc.player.getVelocity();
-            v.setXZ(0.0, 0.0);
+            v.meteor$setXZ(0.0, 0.0);
         }
     }
 }

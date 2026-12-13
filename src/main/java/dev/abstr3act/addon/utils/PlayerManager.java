@@ -4,7 +4,7 @@ import dev.abstr3act.addon.events.EventFixVelocity;
 import dev.abstr3act.addon.events.EventKeyboardInput;
 import dev.abstr3act.addon.events.EventPlayerJump;
 import dev.abstr3act.addon.events.EventSync;
-import dev.abstr3act.addon.mixin.accessor.IClientPlayerEntity;
+import dev.abstr3act.addon.mixin.accessor.IEntity;
 import dev.abstr3act.addon.module.BaseModule;
 import dev.abstr3act.addon.modules.Compassion.MoveFix;
 import dev.abstr3act.addon.utils.math.MathUtility;
@@ -68,7 +68,7 @@ public class PlayerManager {
                     .clickSlot(
                         MeteorClient.mc.player.currentScreenHandler.syncId,
                         axeSlot,
-                        MeteorClient.mc.player.getInventory().selectedSlot,
+                        MeteorClient.mc.player.getInventory().getSelectedSlot(),
                         SlotActionType.SWAP,
                         MeteorClient.mc.player
                     );
@@ -80,7 +80,7 @@ public class PlayerManager {
                     .clickSlot(
                         MeteorClient.mc.player.currentScreenHandler.syncId,
                         axeSlot,
-                        MeteorClient.mc.player.getInventory().selectedSlot,
+                        MeteorClient.mc.player.getInventory().getSelectedSlot(),
                         SlotActionType.SWAP,
                         MeteorClient.mc.player
                     );
@@ -89,7 +89,7 @@ public class PlayerManager {
                 PlayerUtils.sendPacket(new UpdateSelectedSlotC2SPacket(axeSlot));
                 MeteorClient.mc.interactionManager.attackEntity(MeteorClient.mc.player, target);
                 Wrapper.swingHand(false);
-                PlayerUtils.sendPacket(new UpdateSelectedSlotC2SPacket(MeteorClient.mc.player.getInventory().selectedSlot));
+                PlayerUtils.sendPacket(new UpdateSelectedSlotC2SPacket(MeteorClient.mc.player.getInventory().getSelectedSlot()));
             }
 
             return true;
@@ -145,13 +145,13 @@ public class PlayerManager {
         if (!BaseModule.fullNullCheck()) {
             this.yaw = MeteorClient.mc.player.getYaw();
             this.pitch = MeteorClient.mc.player.getPitch();
-            this.lastYaw = ((IClientPlayerEntity) MeteorClient.mc.player).getLastYaw();
-            this.lastPitch = ((IClientPlayerEntity) MeteorClient.mc.player).getLastPitch();
+            this.lastYaw = ((IEntity) MeteorClient.mc.player).getLastYaw();
+            this.lastPitch = ((IEntity) MeteorClient.mc.player).getLastPitch();
             if (MeteorClient.mc.currentScreen == null) {
                 this.inInventory = false;
             }
 
-            if (MeteorClient.mc.player.isFallFlying() && MeteorClient.mc.player.getEquippedStack(EquipmentSlot.CHEST).getItem() == Items.ELYTRA) {
+            if (MeteorClient.mc.player.isGliding() && MeteorClient.mc.player.getEquippedStack(EquipmentSlot.CHEST).getItem() == Items.ELYTRA) {
                 this.ticksElytraFlying++;
             } else {
                 this.ticksElytraFlying = 0;
@@ -162,7 +162,7 @@ public class PlayerManager {
     @EventHandler
     public void onTick(Post e) {
         this.currentPlayerSpeed = (float) Math.hypot(
-            MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ
+            MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ
         );
         if (this.speedResult.size() > 20) {
             this.speedResult.poll();
@@ -232,35 +232,35 @@ public class PlayerManager {
     public void onPacketReceive(@NotNull Receive event) {
         if (event.packet instanceof UpdateSelectedSlotS2CPacket slot) {
             this.switchTimer.reset();
-            this.serverSideSlot = slot.getSlot();
+            this.serverSideSlot = slot.slot();
         }
     }
 
     private float getBodyYaw() {
-        double x = MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX;
-        double z = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ;
+        double x = MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX;
+        double z = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ;
         float offset = this.bodyYaw;
         if (x * x + z * z > 0.0025000002F) {
             offset = (float) (MathHelper.atan2(z, x) * 180.0F / (float) Math.PI - 90.0);
         }
 
         if (MeteorClient.mc.player.handSwingProgress > 0.0F) {
-            offset = ((IClientPlayerEntity) MinecraftClient.getInstance().player).getLastYaw();
+            offset = ((IEntity) MinecraftClient.getInstance().player).getLastYaw();
         }
 
         float deltaBodyYaw = MathHelper.clamp(
             MathHelper.wrapDegrees(
-                ((IClientPlayerEntity) MinecraftClient.getInstance().player).getLastYaw() - (this.bodyYaw + MathHelper.wrapDegrees(offset - this.bodyYaw) * 0.3F)
+                ((IEntity) MinecraftClient.getInstance().player).getLastYaw() - (this.bodyYaw + MathHelper.wrapDegrees(offset - this.bodyYaw) * 0.3F)
             ),
             -45.0F,
             75.0F
         );
-        return (deltaBodyYaw > 50.0F ? deltaBodyYaw * 0.2F : 0.0F) + ((IClientPlayerEntity) MinecraftClient.getInstance().player).getLastYaw() - deltaBodyYaw;
+        return (deltaBodyYaw > 50.0F ? deltaBodyYaw * 0.2F : 0.0F) + ((IEntity) MinecraftClient.getInstance().player).getLastYaw() - deltaBodyYaw;
     }
 
     public boolean isInWeb() {
         Box pBox = MeteorClient.mc.player.getBoundingBox();
-        BlockPos pBlockPos = BlockPos.ofFloored(MeteorClient.mc.player.getPos());
+        BlockPos pBlockPos = BlockPos.ofFloored(MeteorClient.mc.player.getEntityPos());
 
         for (int x = pBlockPos.getX() - 2; x <= pBlockPos.getX() + 2; x++) {
             for (int y = pBlockPos.getY() - 1; y <= pBlockPos.getY() + 4; y++) {

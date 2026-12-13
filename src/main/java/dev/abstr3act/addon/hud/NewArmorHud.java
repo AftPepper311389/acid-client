@@ -11,7 +11,6 @@ import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
@@ -182,13 +181,13 @@ public class NewArmorHud extends HudElement {
         );
 
     public static float getAverage(PlayerEntity player) {
-        Iterable<ItemStack> armorItems = player.getArmorItems();
+        Iterable<ItemStack> armorItems = dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(player);
         int totalDurability = 0;
         int totalMaxDurability = 0;
         int armorCount = 0;
 
         for (ItemStack armor : armorItems) {
-            if (!armor.isEmpty() && armor.getItem() instanceof ArmorItem) {
+            if (!armor.isEmpty()) {
                 int maxDurability = armor.getMaxDamage();
                 int currentDurability = maxDurability - armor.getDamage();
                 totalDurability += currentDurability;
@@ -330,7 +329,7 @@ public class NewArmorHud extends HudElement {
                 default -> Items.NETHERITE_BOOTS.getDefaultStack();
             };
         } else {
-            return MeteorClient.mc.player.getInventory().getArmorStack(i);
+            return dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(MeteorClient.mc.player, i);
         }
     }
     public static enum Durability {

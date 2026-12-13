@@ -7,11 +7,11 @@ import net.minecraft.entity.player.PlayerEntity;
 public class AngleCheck extends Check {
     @Override
     public void onUpdate(PlayerEntity player) {
-        if (Math.abs(player.getYaw() - player.prevYaw) > 50.0F && player.handSwingProgress != 0.0F) {
-            this.flag(player, "Too fast rotate speed[speed = " + Math.abs(player.getYaw() - player.prevYaw) + "]");
+        if (Math.abs(player.getYaw() - player.lastYaw) > 50.0F && player.handSwingProgress != 0.0F) {
+            this.flag(player, "Too fast rotate speed[speed = " + Math.abs(player.getYaw() - player.lastYaw) + "]");
         }
 
-        if (player.getPitch() > 90.0F || player.prevPitch < -90.0F) {
+        if (player.getPitch() > 90.0F || player.lastPitch < -90.0F) {
             this.flag(player, "Invalid rotation pitch[pitch = " + player.getPitch() + "]");
         }
     }

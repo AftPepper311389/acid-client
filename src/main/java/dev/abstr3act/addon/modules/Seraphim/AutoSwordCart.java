@@ -10,7 +10,7 @@ import meteordevelopment.meteorclient.utils.player.InvUtils;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.vehicle.TntMinecartEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 
 public class AutoSwordCart extends SeraphimModule {
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
@@ -42,7 +42,7 @@ public class AutoSwordCart extends SeraphimModule {
     public int getKnockbackSwordSlot() {
         for (int i = 0; i < this.mc.player.getInventory().size(); i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
-            if (!stack.isEmpty() && stack.getItem() instanceof SwordItem) {
+            if (!stack.isEmpty() && stack.isIn(ItemTags.SWORDS)) {
                 int knockbackLevel = 2;
                 if (knockbackLevel > 0) {
                     return i;

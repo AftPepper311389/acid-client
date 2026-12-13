@@ -8,8 +8,6 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
-import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
@@ -73,10 +71,8 @@ public class AutoWallJump extends SeraphimModule {
             if (this.canJump(this.mc.player)) {
                 if (this.mc.player.fallDistance > 0.0F) {
                     this.mc.options.sneakKey.setPressed(true);
-                    this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.PRESS_SHIFT_KEY));
                 } else if (this.mc.player.isSneaking()) {
                     this.mc.options.sneakKey.setPressed(false);
-                    this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.RELEASE_SHIFT_KEY));
                 }
             }
         }
@@ -91,12 +87,12 @@ public class AutoWallJump extends SeraphimModule {
         return this.mc.player != null
             && this.mc.world != null
             && this.mc.player.input != null
-            && (this.mc.player.input.movementForward != 0.0 || this.mc.player.input.movementSideways != 0.0);
+            && (this.mc.player.input.getMovementInput().y != 0.0 || this.mc.player.input.getMovementInput().x != 0.0);
     }
 
     public boolean canJump(ClientPlayerEntity player) {
-        World world = player.getWorld();
-        Vec3d playerPos = player.getPos();
+        World world = player.getEntityWorld();
+        Vec3d playerPos = player.getEntityPos();
         Vec3d playerLook = player.getRotationVec(1.0F);
         Vec3d forwardPos = playerPos.add(playerLook.normalize().multiply(1.0));
         BlockPos baseBlockPos = new BlockPos((int) forwardPos.x, (int) forwardPos.y, (int) forwardPos.z);

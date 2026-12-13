@@ -124,10 +124,10 @@ public class NoSlowV2 extends AmritaModule {
             this.returnSneak = false;
         }
 
-        if (this.mc.player.isUsingItem() && !this.mc.player.isRiding() && !this.mc.player.isFallFlying()) {
+        if (this.mc.player.isUsingItem() && !this.mc.player.isRiding() && !this.mc.player.isGliding()) {
             switch ((Mode) this.mode.get()) {
                 case StrictNCP:
-                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     break;
                 case Matrix:
                     if (this.mc.player.isOnGround() && !this.mc.options.jumpKey.isPressed()) {
@@ -138,8 +138,8 @@ public class NoSlowV2 extends AmritaModule {
                     break;
                 case Grim:
                     if (this.mc.player.getActiveHand() == Hand.OFF_HAND) {
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot % 8 + 1));
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot() % 8 + 1));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     } else if (this.mainHand.get()) {
                         this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id, this.mc.player.getYaw(), this.mc.player.getPitch()));
                     }
@@ -152,8 +152,8 @@ public class NoSlowV2 extends AmritaModule {
                     break;
                 case GrimNew:
                     if (this.mc.player.getActiveHand() == Hand.OFF_HAND) {
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot % 8 + 1));
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot() % 8 + 1));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     } else if (this.mainHand.get() && (this.mc.player.getItemUseTime() <= 3 || this.mc.player.age % 2 == 0)) {
                         this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id, this.mc.player.getYaw(), this.mc.player.getPitch()));
                     }
@@ -177,26 +177,26 @@ public class NoSlowV2 extends AmritaModule {
 
     @EventHandler
     public void onKeyboardInput(EventKeyboardInput e) {
-        if (this.mode.get() == Mode.Matrix3 && this.mc.player.isUsingItem() && !this.mc.player.isFallFlying()) {
-            this.mc.player.input.movementForward *= 5.0F;
-            this.mc.player.input.movementSideways *= 5.0F;
+        if (this.mode.get() == Mode.Matrix3 && this.mc.player.isUsingItem() && !this.mc.player.isGliding()) {
+            dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (5.0F));
+            dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (5.0F));
             float mult = 1.0F;
             if (this.mc.player.isOnGround()) {
-                if (this.mc.player.input.movementForward != 0.0F && this.mc.player.input.movementSideways != 0.0F) {
-                    this.mc.player.input.movementForward *= 0.35F;
-                    this.mc.player.input.movementSideways *= 0.35F;
+                if (this.mc.player.input.getMovementInput().y != 0.0F && this.mc.player.input.getMovementInput().x != 0.0F) {
+                    dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (0.35F));
+                    dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (0.35F));
                 } else {
-                    this.mc.player.input.movementForward *= 0.5F;
-                    this.mc.player.input.movementSideways *= 0.5F;
+                    dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (0.5F));
+                    dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (0.5F));
                 }
-            } else if (this.mc.player.input.movementForward != 0.0F && this.mc.player.input.movementSideways != 0.0F) {
+            } else if (this.mc.player.input.getMovementInput().y != 0.0F && this.mc.player.input.getMovementInput().x != 0.0F) {
                 mult = 0.47F;
             } else {
                 mult = 0.67F;
             }
 
-            this.mc.player.input.movementForward *= mult;
-            this.mc.player.input.movementSideways *= mult;
+            dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, this.mc.player.input.getMovementInput().y * (mult));
+            dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, this.mc.player.input.getMovementInput().x * (mult));
         }
     }
 

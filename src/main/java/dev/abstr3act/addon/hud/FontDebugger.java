@@ -27,7 +27,7 @@ public class FontDebugger extends HudElement {
         renderer.post(() -> {
             int x1 = this.getX();
             int y1 = this.getY();
-            renderer.drawContext.getMatrices().push();
+            renderer.drawContext.getMatrices().pushMatrix();
             y1 += this.space.get();
             FontRenderers.exo_regular_16.drawStringFix(renderer.drawContext.getMatrices(), "exo_regular_16", x1, y1, Color.WHITE);
             y1 += this.space.get();
@@ -56,7 +56,7 @@ public class FontDebugger extends HudElement {
             FontRenderers.geosans_light_16.drawStringFix(renderer.drawContext.getMatrices(), "geosans_light_16", x1, y1, Color.WHITE);
             y1 += this.space.get();
             FontRenderers.geosans_light_32.drawStringFix(renderer.drawContext.getMatrices(), "geosans_light_32", x1, y1, Color.WHITE);
-            renderer.drawContext.getMatrices().pop();
+            renderer.drawContext.getMatrices().popMatrix();
         });
     }
 

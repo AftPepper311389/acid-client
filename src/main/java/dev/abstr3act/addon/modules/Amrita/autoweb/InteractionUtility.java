@@ -72,7 +72,7 @@ public final class InteractionUtility {
 
     public static boolean canSee(Entity entity) {
         Vec3d entityEyes = getEyesPos(entity);
-        Vec3d entityPos = entity.getPos();
+        Vec3d entityPos = entity.getEntityPos();
         return canSee(entityEyes, entityPos);
     }
 
@@ -90,7 +90,7 @@ public final class InteractionUtility {
     }
 
     public static Vec3d getEyesPos(@NotNull Entity entity) {
-        return entity.getPos().add(0.0, entity.getEyeHeight(entity.getPose()), 0.0);
+        return entity.getEntityPos().add(0.0, entity.getEyeHeight(entity.getPose()), 0.0);
     }
 
     @NotNull
@@ -118,7 +118,7 @@ public final class InteractionUtility {
         boolean returnSlot,
         boolean ignoreEntities
     ) {
-        int prevItem = MeteorClient.mc.player.getInventory().selectedSlot;
+        int prevItem = MeteorClient.mc.player.getInventory().getSelectedSlot();
         if (slot != -1) {
             InventoryUtility.switchTo(slot);
             boolean result = placeBlock(bp, rotate, interact, mode, ignoreEntities);
@@ -142,7 +142,7 @@ public final class InteractionUtility {
         boolean returnSlot,
         boolean ignoreEntities
     ) {
-        int prevItem = MeteorClient.mc.player.getInventory().selectedSlot;
+        int prevItem = MeteorClient.mc.player.getInventory().getSelectedSlot();
         invResult.switchTo();
         boolean result = placeBlock(bp, rotate, interact, mode, ignoreEntities);
         if (returnSlot) {
@@ -164,7 +164,7 @@ public final class InteractionUtility {
             }
 
             if (sneak) {
-                MeteorClient.mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(MeteorClient.mc.player, Mode.PRESS_SHIFT_KEY));
+                MeteorClient.mc.options.sneakKey.setPressed(true);
             }
 
             float[] angle = calculateAngle(result.getPos());
@@ -173,7 +173,7 @@ public final class InteractionUtility {
                 default:
                     break;
                 case Default:
-                    MeteorClient.mc.player.networkHandler.sendPacket(new LookAndOnGround(angle[0], angle[1], MeteorClient.mc.player.isOnGround()));
+                    MeteorClient.mc.player.networkHandler.sendPacket(new LookAndOnGround(angle[0], angle[1], MeteorClient.mc.player.isOnGround(), false));
                     break;
                 case Grim:
                     MeteorClient.mc
@@ -187,7 +187,7 @@ public final class InteractionUtility {
                                 angle[0],
                                 angle[1],
                                 MeteorClient.mc.player.isOnGround()
-                            )
+                            , false)
                         );
             }
 
@@ -212,12 +212,12 @@ public final class InteractionUtility {
                             MeteorClient.mc.player.getYaw(),
                             MeteorClient.mc.player.getPitch(),
                             MeteorClient.mc.player.isOnGround()
-                        )
+                        , false)
                     );
             }
 
             if (sneak) {
-                MeteorClient.mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(MeteorClient.mc.player, Mode.RELEASE_SHIFT_KEY));
+                MeteorClient.mc.options.sneakKey.setPressed(false);
             }
 
             if (sprint) {

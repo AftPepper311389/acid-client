@@ -7,9 +7,27 @@ import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin({Entity.class})
 public interface IEntity {
+    @Invoker("setFlag")
+    void invokeSetFlag(int index, boolean value);
+
+    @Accessor("lastYaw")
+    float getLastYaw();
+
+    @Mutable
+    @Accessor("lastYaw")
+    void setLastYaw(float yaw);
+
+    @Accessor("lastPitch")
+    float getLastPitch();
+
+    @Mutable
+    @Accessor("lastPitch")
+    void setLastPitch(float pitch);
+
     @Mutable
     @Accessor("pos")
     void setPos(Vec3d var1);

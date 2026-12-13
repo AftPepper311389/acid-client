@@ -23,14 +23,14 @@ public class ElytraFly extends NoFallMode {
             FindItemResult elytra = InvUtils.find(new Item[]{Items.ELYTRA});
             if (elytra.found()) {
                 int slot = elytra.slot();
-                if (this.mc.player.getInventory().getArmorStack(2).getItem() != Items.ELYTRA) {
+                if (dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(this.mc.player, 2).getItem() != Items.ELYTRA) {
                     InvUtils.move().from(slot).toArmor(2);
                 }
             }
 
             if (this.mc.player.fallDistance > 2.7) {
                 this.mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.START_FALL_FLYING));
-                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(true));
+                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(true, false));
                 Vec3d vel = this.mc.player.getVelocity();
                 this.mc.player.setVelocity(vel.x, 0.0, vel.z);
                 this.mc.player.fallDistance = 0.0F;

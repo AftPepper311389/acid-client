@@ -5,6 +5,7 @@ import dev.abstr3act.addon.events.TransferOrigin;
 import dev.abstr3act.addon.modules.Amrita.AntiExceptions;
 import dev.abstr3act.addon.utils.abnormally.AChatUtils;
 import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelFutureListener;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.network.ClientConnection;
@@ -63,11 +64,11 @@ public class MixinClientConnection {
     }
 
     @Inject(
-        method = {"send(Lnet/minecraft/network/packet/Packet;)V"},
+        method = {"send(Lnet/minecraft/network/packet/Packet;Lio/netty/channel/ChannelFutureListener;)V"},
         at = {@At("HEAD")},
         cancellable = true
     )
-    private void hookSendingPacket(Packet<?> packet, CallbackInfo callbackInfo) {
+    private void hookSendingPacket(Packet<?> packet, ChannelFutureListener callbacks, CallbackInfo callbackInfo) {
         EventPacket event = new EventPacket(TransferOrigin.SEND, packet, true);
         MeteorClient.EVENT_BUS.post(event);
         if (event.isCancelled()) {

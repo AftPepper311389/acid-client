@@ -235,7 +235,7 @@ public final class RageBot extends CompassionModule {
                 float delta_pitch = (float) (
                     -Math.toDegrees(
                         Math.atan2(
-                            this.targetVec.y - (this.mc.player.getPos().y + this.mc.player.getEyeHeight(this.mc.player.getPose())),
+                            this.targetVec.y - (this.mc.player.getEntityPos().y + this.mc.player.getEyeHeight(this.mc.player.getPose())),
                             Math.sqrt(Math.pow(this.targetVec.x - this.mc.player.getX(), 2.0) + Math.pow(this.targetVec.z - this.mc.player.getZ(), 2.0))
                         )
                     )
@@ -267,7 +267,7 @@ public final class RageBot extends CompassionModule {
                     this.mc.player.setPitch(this.rotationPitch);
                 } else {
                     this.sendPacket(
-                        new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround())
+                        new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround(), false)
                     );
                 }
 
@@ -356,7 +356,7 @@ public final class RageBot extends CompassionModule {
 
     private Vec3d getResolvedPos(@NotNull Entity pl) {
         return new Vec3d(
-            pl.getX() + (pl.getX() - pl.prevX) * this.predict.get(), pl.getY(), pl.getZ() + (pl.getZ() - pl.prevZ) * this.predict.get()
+            pl.getX() + (pl.getX() - pl.lastX) * this.predict.get(), pl.getY(), pl.getZ() + (pl.getZ() - pl.lastZ) * this.predict.get()
         );
     }
 

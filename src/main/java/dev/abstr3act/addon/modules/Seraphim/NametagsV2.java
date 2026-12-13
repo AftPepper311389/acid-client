@@ -15,7 +15,7 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.config.Config;
 import meteordevelopment.meteorclient.systems.friends.Friends;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import meteordevelopment.meteorclient.systems.modules.misc.NameProtect;
+import meteordevelopment.meteorclient.systems.modules.player.NameProtect;
 import meteordevelopment.meteorclient.systems.modules.render.Freecam;
 import meteordevelopment.meteorclient.utils.Utils;
 import meteordevelopment.meteorclient.utils.entity.EntityUtils;
@@ -401,7 +401,7 @@ public class NametagsV2 extends SeraphimModule {
         this.entityList.clear();
         boolean freecamNotActive = !Modules.get().isActive(Freecam.class);
         boolean notThirdPerson = this.mc.options.getPerspective().isFirstPerson();
-        Vec3d cameraPos = this.mc.gameRenderer.getCamera().getPos();
+        Vec3d cameraPos = this.mc.gameRenderer.getCamera().getCameraPos();
 
         for (Entity entity : this.mc.world.getEntities()) {
             EntityType<?> type = entity.getType();
@@ -514,7 +514,7 @@ public class NametagsV2 extends SeraphimModule {
         double pingWidth = text.getWidth(pingText, shadow);
         double distWidth = text.getWidth(distText, shadow);
         double width = nameWidth;
-        boolean renderPlayerDistance = player != this.mc.cameraEntity || Modules.get().isActive(Freecam.class);
+        boolean renderPlayerDistance = player != this.mc.getCameraEntity() || Modules.get().isActive(Freecam.class);
         if (this.displayHealth.get()) {
             width = nameWidth + healthWidth;
         }
@@ -741,10 +741,10 @@ public class NametagsV2 extends SeraphimModule {
     private ItemStack getItem(PlayerEntity entity, int index) {
         return switch (index) {
             case 0 -> entity.getMainHandStack();
-            case 1 -> (ItemStack) entity.getInventory().armor.get(3);
-            case 2 -> (ItemStack) entity.getInventory().armor.get(2);
-            case 3 -> (ItemStack) entity.getInventory().armor.get(1);
-            case 4 -> (ItemStack) entity.getInventory().armor.get(0);
+            case 1 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 3);
+            case 2 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 2);
+            case 3 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 1);
+            case 4 -> (ItemStack) dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, 0);
             case 5 -> entity.getOffHandStack();
             default -> ItemStack.EMPTY;
         };
@@ -757,13 +757,13 @@ public class NametagsV2 extends SeraphimModule {
         double height1 = height + this.sizeY.get();
         Renderer2D.COLOR.begin();
         Renderer2D.COLOR.quad(x1 - 1.0, y1 - 1.0, width1 + 2.0, height1 + 2.0, (Color) this.background.get());
-        Renderer2D.COLOR.render(null);
+        Renderer2D.COLOR.render();
         if (entity != null) {
             if (entity instanceof LivingEntity) {
                 double healthWidth = Math.min(width1 * (((LivingEntity) entity).getHealth() / ((LivingEntity) entity).getMaxHealth()), width1);
                 Renderer2D.COLOR.begin();
                 Renderer2D.COLOR.quad(x1, y1 + height1, healthWidth, 2.0, new Color(255, 255, 255, 255));
-                Renderer2D.COLOR.render(null);
+                Renderer2D.COLOR.render();
             }
         }
     }

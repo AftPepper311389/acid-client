@@ -29,8 +29,8 @@ public class Grim extends NoSlowMode {
 
             assert network != null;
 
-            network.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot % 8 + 1));
-            network.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+            network.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot() % 8 + 1));
+            network.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
         }
     }
 }

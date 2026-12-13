@@ -9,12 +9,14 @@ import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedShaderE
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.SamplerUniformV2;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.PostEffectProcessor;
+import net.minecraft.client.util.ObjectAllocator;
 import net.minecraft.resource.ResourceFactory;
 import net.minecraft.util.Identifier;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 public final class ResettableManagedShaderEffect extends ResettableManagedShaderBase<PostEffectProcessor> implements ManagedShaderEffect {
@@ -34,13 +36,16 @@ public final class ResettableManagedShaderEffect extends ResettableManagedShader
     }
 
     protected PostEffectProcessor parseShader(ResourceFactory resourceFactory, MinecraftClient mc, Identifier location) throws IOException {
-        return new PostEffectProcessor(mc.getTextureManager(), mc.getResourceManager(), mc.getFramebuffer(), location);
+        PostEffectProcessor processor = mc.getShaderLoader().loadPostEffect(location, Set.of(PostEffectProcessor.MAIN));
+        if (processor == null) {
+            throw new IOException("Unable to load post-effect pipeline " + location);
+        }
+        return processor;
     }
 
     @Override
     public void setup(int windowWidth, int windowHeight) {
         Preconditions.checkNotNull(this.shader);
-        this.shader.setupDimensions(windowWidth, windowHeight);
 
         for (ManagedUniformBase uniform : this.getManagedUniforms()) {
             this.setupUniform(uniform, this.shader);
@@ -56,15 +61,16 @@ public final class ResettableManagedShaderEffect extends ResettableManagedShader
     @Override
     public void render(float tickDelta) {
         PostEffectProcessor sg = this.getShaderEffect();
-        if (sg != null) {
-            RenderSystem.disableBlend();
-            RenderSystem.disableDepthTest();
-            RenderSystem.resetTextureMatrix();
-            sg.render(tickDelta);
-            MinecraftClient.getInstance().getFramebuffer().beginWrite(true);
-            RenderSystem.disableBlend();
-            RenderSystem.blendFunc(770, 771);
-            RenderSystem.enableDepthTest();
+        if (sg == null) return;
+
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        try {
+            sg.render(MinecraftClient.getInstance().getFramebuffer(), ObjectAllocator.TRIVIAL);
+        } finally {
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         }
     }
 

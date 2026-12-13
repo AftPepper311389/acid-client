@@ -21,7 +21,7 @@ public class MaceAssist extends SeraphimModule {
             InvUtils.swap(InvUtils.find(new Item[]{Items.MACE}).slot(), false);
         }
 
-        if (event.entity instanceof PlayerEntity && this.mc.player.fallDistance >= 3.0F && !this.mc.player.isFallFlying()) {
+        if (event.entity instanceof PlayerEntity && this.mc.player.fallDistance >= 3.0F && !this.mc.player.isGliding()) {
             if (((PlayerEntity) event.entity).isBlocking()) {
                 InvUtils.swap(InventoryUtility.findAxeItem(this.mc.player.getInventory()), false);
             } else {

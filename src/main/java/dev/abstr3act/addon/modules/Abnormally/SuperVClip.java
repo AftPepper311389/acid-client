@@ -71,7 +71,7 @@ public class SuperVClip extends AbnormallyModule {
 
     public void onActivate() {
         double clipY = (this.clipValue.get()).intValue();
-        Vec3d finalVec = this.mc.player.getPos();
+        Vec3d finalVec = this.mc.player.getEntityPos();
         int offsetY = 0;
         int n = (int) clipY;
         if (offsetY <= n) {
@@ -96,7 +96,7 @@ public class SuperVClip extends AbnormallyModule {
             finalVec = new Vec3d(finalVec.x, -128.0, finalVec.z);
         }
 
-        Vec3d vec3d = this.mc.player.getPos();
+        Vec3d vec3d = this.mc.player.getEntityPos();
         TPUtil.doTp(vec3d, finalVec, this.moveDistance.get(), true);
         this.mc.player.setPosition(finalVec);
         if (this.feedBack.get()) {

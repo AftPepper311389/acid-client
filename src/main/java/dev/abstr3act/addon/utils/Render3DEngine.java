@@ -6,7 +6,7 @@ import dev.abstr3act.addon.utils.render.Render2DEngine;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.util.math.MatrixStack.Entry;
 import net.minecraft.entity.Entity;
@@ -32,142 +32,100 @@ public class Render3DEngine {
     public static List<OutlineSideAction> OUTLINE_SIDE_QUEUE = new ArrayList<>();
     public static List<DebugLineAction> DEBUG_LINE_QUEUE = new ArrayList<>();
     public static List<LineAction> LINE_QUEUE = new ArrayList<>();
+    private static final Renderer3D renderer = new Renderer3D();
     private static float prevCircleStep;
     private static float circleStep;
 
     public static void drawCircle3D(MatrixStack stack, Entity ent, float radius, int color, int points, boolean hudColor, int colorOffset) {
-        setupRender();
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        double x = ent.prevX
-            + (ent.getX() - ent.prevX) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double y = ent.prevY
-            + (ent.getY() - ent.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY();
-        double z = ent.prevZ
-            + (ent.getZ() - ent.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ();
-        stack.push();
-        stack.translate(x, y, z);
-        Matrix4f matrix = stack.peek().getPositionMatrix();
-
-        for (int i = 0; i <= points; i++) {
-            if (hudColor) {
-                color = CaptureMark.getColor(i * colorOffset).getRGB();
-            }
-
-            bufferBuilder.vertex(matrix, (float) (radius * Math.cos(i * 6.28 / points)), 0.0F, (float) (radius * Math.sin(i * 6.28 / points))).color(color);
+        Renderer3D circleRenderer = new Renderer3D();
+        circleRenderer.begin();
+        double tickDelta = MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
+        Vec3d camera = MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos();
+        double x = ent.lastX + (ent.getX() - ent.lastX) * tickDelta - camera.x;
+        double y = ent.lastY + (ent.getY() - ent.lastY) * tickDelta - camera.y;
+        double z = ent.lastZ + (ent.getZ() - ent.lastZ) * tickDelta - camera.z;
+        for (int i = 0; i < points; i++) {
+            double a = i * Math.PI * 2.0 / points;
+            double b = (i + 1) * Math.PI * 2.0 / points;
+            Color lineColor = hudColor ? CaptureMark.getColor(i * colorOffset) : new Color(color, true);
+            circleRenderer.line(x + radius * Math.cos(a), y, z + radius * Math.sin(a),
+                x + radius * Math.cos(b), y, z + radius * Math.sin(b),
+                new meteordevelopment.meteorclient.utils.render.color.Color(lineColor.getRed(), lineColor.getGreen(), lineColor.getBlue(), lineColor.getAlpha()));
         }
-
-        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        endRender();
-        stack.translate(-x, -y, -z);
-        stack.pop();
+        circleRenderer.end();
+        circleRenderer.render(stack, 1.0F);
     }
 
     public static void onRender3D(MatrixStack stack) {
-        if (!FILLED_QUEUE.isEmpty() || !FADE_QUEUE.isEmpty() || !FILLED_SIDE_QUEUE.isEmpty()) {
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder bufferBuilder = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-            RenderSystem.disableDepthTest();
-            setupRender();
-            RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-            FILLED_QUEUE.forEach(action -> setFilledBoxVertexes(bufferBuilder, stack.peek().getPositionMatrix(), action.box(), action.color()));
-            FADE_QUEUE.forEach(action -> setFilledFadePoints(action.box(), bufferBuilder, stack.peek().getPositionMatrix(), action.color(), action.color2()));
-            FILLED_SIDE_QUEUE.forEach(action -> setFilledSidePoints(bufferBuilder, stack.peek().getPositionMatrix(), action.box, action.color(), action.side()));
-            BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-            endRender();
-            RenderSystem.enableDepthTest();
-            FADE_QUEUE.clear();
-            FILLED_SIDE_QUEUE.clear();
-            FILLED_QUEUE.clear();
+        boolean hasWork = !FILLED_QUEUE.isEmpty() || !FADE_QUEUE.isEmpty() || !FILLED_SIDE_QUEUE.isEmpty()
+            || !OUTLINE_QUEUE.isEmpty() || !OUTLINE_SIDE_QUEUE.isEmpty() || !DEBUG_LINE_QUEUE.isEmpty() || !LINE_QUEUE.isEmpty();
+        if (!hasWork) return;
+
+        Vec3d camera = MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos();
+        renderer.begin();
+
+        for (FillAction action : FILLED_QUEUE) {
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Sides, 0);
+        }
+        for (FadeAction action : FADE_QUEUE) {
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color2()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Sides, 0);
+        }
+        for (FillSideAction action : FILLED_SIDE_QUEUE) {
+            int bit = directionBit(action.side());
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Sides, 126 ^ bit);
+        }
+        for (OutlineAction action : OUTLINE_QUEUE) {
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Lines, 0);
+        }
+        for (OutlineSideAction action : OUTLINE_SIDE_QUEUE) {
+            int bit = directionBit(action.side());
+            renderer.box(relativeBox(action.box(), camera), toRenderColor(action.color()), toRenderColor(action.color()),
+                meteordevelopment.meteorclient.renderer.ShapeMode.Lines, 126 ^ bit);
+        }
+        for (DebugLineAction action : DEBUG_LINE_QUEUE) {
+            renderer.line(relativeVec(action.start(), camera), relativeVec(action.end(), camera), toRenderColor(action.color()));
+        }
+        for (LineAction action : LINE_QUEUE) {
+            renderer.line(relativeVec(action.start(), camera), relativeVec(action.end(), camera), toRenderColor(action.color()));
         }
 
-        if (!OUTLINE_QUEUE.isEmpty() || !OUTLINE_SIDE_QUEUE.isEmpty()) {
-            setupRender();
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(DrawMode.LINES, VertexFormats.LINES);
-            RenderSystem.disableCull();
-            RenderSystem.disableDepthTest();
-            RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            RenderSystem.lineWidth(2.0F);
-            OUTLINE_QUEUE.forEach(
-                action -> setOutlinePoints(action.box(), matrixFrom(action.box().minX, action.box().minY, action.box().minZ), buffer, action.color())
-            );
-            OUTLINE_SIDE_QUEUE.forEach(
-                action -> setSideOutlinePoints(action.box, matrixFrom(action.box().minX, action.box().minY, action.box().minZ), buffer, action.color(), action.side())
-            );
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
-            RenderSystem.enableCull();
-            RenderSystem.enableDepthTest();
-            endRender();
-            OUTLINE_QUEUE.clear();
-            OUTLINE_SIDE_QUEUE.clear();
-        }
+        renderer.end();
+        renderer.render(stack, 2.0F);
+        FILLED_QUEUE.clear();
+        FADE_QUEUE.clear();
+        FILLED_SIDE_QUEUE.clear();
+        OUTLINE_QUEUE.clear();
+        OUTLINE_SIDE_QUEUE.clear();
+        DEBUG_LINE_QUEUE.clear();
+        LINE_QUEUE.clear();
+    }
 
-        if (!DEBUG_LINE_QUEUE.isEmpty()) {
-            setupRender();
-            RenderSystem.disableDepthTest();
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.LINES);
-            RenderSystem.disableCull();
-            RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            DEBUG_LINE_QUEUE.forEach(
-                action -> {
-                    MatrixStack matrices = matrixFrom(action.start.getX(), action.start.getY(), action.start.getZ());
-                    vertexLine(
-                        matrices,
-                        buffer,
-                        0.0F,
-                        0.0F,
-                        0.0F,
-                        (float) (action.end.getX() - action.start.getX()),
-                        (float) (action.end.getY() - action.start.getY()),
-                        (float) (action.end.getZ() - action.start.getZ()),
-                        action.color
-                    );
-                }
-            );
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
-            RenderSystem.enableCull();
-            RenderSystem.enableDepthTest();
-            endRender();
-            DEBUG_LINE_QUEUE.clear();
-        }
+    private static Box relativeBox(Box box, Vec3d camera) {
+        return new Box(box.minX - camera.x, box.minY - camera.y, box.minZ - camera.z,
+            box.maxX - camera.x, box.maxY - camera.y, box.maxZ - camera.z);
+    }
 
-        if (!LINE_QUEUE.isEmpty()) {
-            setupRender();
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder buffer = tessellator.begin(DrawMode.LINES, VertexFormats.LINES);
-            RenderSystem.disableCull();
-            RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
-            RenderSystem.lineWidth(2.0F);
-            RenderSystem.disableDepthTest();
-            LINE_QUEUE.forEach(
-                action -> {
-                    MatrixStack matrices = matrixFrom(action.start.getX(), action.start.getY(), action.start.getZ());
-                    vertexLine(
-                        matrices,
-                        buffer,
-                        0.0F,
-                        0.0F,
-                        0.0F,
-                        (float) (action.end.getX() - action.start.getX()),
-                        (float) (action.end.getY() - action.start.getY()),
-                        (float) (action.end.getZ() - action.start.getZ()),
-                        action.color
-                    );
-                }
-            );
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
-            RenderSystem.enableCull();
-            RenderSystem.lineWidth(1.0F);
-            RenderSystem.enableDepthTest();
-            endRender();
-            LINE_QUEUE.clear();
-        }
+    private static Vec3d relativeVec(Vec3d vec, Vec3d camera) {
+        return new Vec3d(vec.x - camera.x, vec.y - camera.y, vec.z - camera.z);
+    }
+
+    private static int directionBit(Direction direction) {
+        return switch (direction) {
+            case UP -> 2;
+            case DOWN -> 4;
+            case WEST -> 8;
+            case EAST -> 16;
+            case NORTH -> 32;
+            case SOUTH -> 64;
+        };
+    }
+
+    private static meteordevelopment.meteorclient.utils.render.color.Color toRenderColor(Color color) {
+        return new meteordevelopment.meteorclient.utils.render.color.Color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
     }
 
     @Deprecated
@@ -176,12 +134,12 @@ public class Render3DEngine {
     }
 
     public static void setFilledBoxVertexes(@NotNull BufferBuilder bufferBuilder, Matrix4f m, @NotNull Box box, @NotNull Color c) {
-        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
+        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
+        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
         bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB());
         bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB());
         bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB());
@@ -225,12 +183,12 @@ public class Render3DEngine {
     }
 
     public static void setFilledSidePoints(BufferBuilder buffer, Matrix4f matrix, Box box, Color c, Direction dir) {
-        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
+        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
+        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
         if (dir == Direction.DOWN) {
             buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB());
             buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB());
@@ -281,9 +239,9 @@ public class Render3DEngine {
         int[] viewport = new int[4];
         GL11.glGetIntegerv(2978, viewport);
         Vector3f target = new Vector3f();
-        double deltaX = pos.x - camera.getPos().x;
-        double deltaY = pos.y - camera.getPos().y;
-        double deltaZ = pos.z - camera.getPos().z;
+        double deltaX = pos.x - camera.getCameraPos().x;
+        double deltaY = pos.y - camera.getCameraPos().y;
+        double deltaZ = pos.z - camera.getCameraPos().z;
         Vector4f transformedCoordinates = new Vector4f((float) deltaX, (float) deltaY, (float) deltaZ, 1.0F).mul(lastWorldSpaceMatrix);
         Matrix4f matrixProj = new Matrix4f(lastProjMat);
         Matrix4f matrixModel = new Matrix4f(lastModMat);
@@ -301,12 +259,12 @@ public class Render3DEngine {
     }
 
     public static void setFilledFadePoints(Box box, BufferBuilder buffer, Matrix4f posMatrix, Color c, Color c1) {
-        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX());
-        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY());
-        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ());
+        float minX = (float) (box.minX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float minY = (float) (box.minY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float minZ = (float) (box.minZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
+        float maxX = (float) (box.maxX - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getX());
+        float maxY = (float) (box.maxY - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getY());
+        float maxZ = (float) (box.maxZ - MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ());
         buffer.vertex(posMatrix, minX, minY, minZ).color(c.getRGB());
         buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB());
         buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB());
@@ -441,17 +399,17 @@ public class Render3DEngine {
         Camera camera = MinecraftClient.getInstance().gameRenderer.getCamera();
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(camera.getYaw() + 180.0F));
-        matrices.translate(x - camera.getPos().x, y - camera.getPos().y, z - camera.getPos().z);
+        matrices.translate(x - camera.getCameraPos().x, y - camera.getCameraPos().y, z - camera.getCameraPos().z);
         return matrices;
     }
 
     public static void setupRender() {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
     }
 
     public static void endRender() {
-        RenderSystem.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
     }
 
     public static void drawLineDebug(Vec3d start, Vec3d end, Color color) {

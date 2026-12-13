@@ -1,6 +1,7 @@
 package dev.abstr3act.addon.utils.notifications;
 
 import meteordevelopment.meteorclient.renderer.text.TextRenderer;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 
 import java.awt.*;
 import java.util.regex.Pattern;
@@ -68,17 +69,20 @@ public class DrawUtils {
     public static void drawRoundedQuad(
         double x, double y, double width, double height, double radius, meteordevelopment.meteorclient.utils.render.color.Color color
     ) {
-        renderer.quadRounded(x, y, width, height, color, radius, true);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rounded(x, y, width, height, radius, color.getPacked());
+        else renderer.quadRounded(x, y, width, height, color, radius, true);
     }
 
     public static void drawRoundedQuad(
         double x, double y, double width, double height, double radius, meteordevelopment.meteorclient.utils.render.color.Color color, boolean roundTop
     ) {
-        renderer.quadRounded(x, y, width, height, color, radius, roundTop);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rounded(x, y, width, height, radius, color.getPacked());
+        else renderer.quadRounded(x, y, width, height, color, radius, roundTop);
     }
 
     public static void drawQuad(double x, double y, double width, double height, meteordevelopment.meteorclient.utils.render.color.Color color) {
-        renderer.quad(x, y, width, height, color);
+        if (MobileHudRenderer.isActive()) MobileHudRenderer.rect(x, y, width, height, color.getPacked());
+        else renderer.quad(x, y, width, height, color);
     }
 
     public static double render(String text, double x, double y, Color color) {

@@ -4,11 +4,12 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.Global;
 import dev.abstr3act.addon.utils.TextColorParser;
 import dev.abstr3act.addon.utils.render.CaptureMark;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 import it.unimi.dsi.fastutil.chars.Char2IntArrayMap;
 import it.unimi.dsi.fastutil.chars.Char2ObjectArrayMap;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
@@ -19,6 +20,8 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
+import org.joml.Matrix3x2fStack;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
@@ -229,12 +232,12 @@ public class FontRenderer implements Closeable, Global {
         y -= 3.0F;
         stack.translate(roundToDecimal(x, 1), roundToDecimal(y, 1), 0.0);
         stack.scale(1.0F / this.scaleMul, 1.0F / this.scaleMul, 1.0F);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         GL11.glTexParameteri(3553, 10241, 9729);
         GL11.glTexParameteri(3553, 10240, 9729);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         Matrix4f mat = stack.peek().getPositionMatrix();
         char[] chars = s.toCharArray();
         float xOffset = 0.0F;
@@ -292,9 +295,9 @@ public class FontRenderer implements Closeable, Global {
 
             while (var44.hasNext()) {
                 Identifier identifier = (Identifier) var44.next();
-                RenderSystem.setShaderTexture(0, identifier);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (DrawEntry object : objects) {
                     float xo = object.atX;
@@ -316,7 +319,23 @@ public class FontRenderer implements Closeable, Global {
                     bb.vertex(mat, xo + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, a);
                 }
 
-                BufferRenderer.drawWithGlobalProgram(bb.end());
+                if (MobileHudRenderer.isActive()) {
+                    double baseX = roundToDecimal(x, 1);
+                    double baseY = roundToDecimal(y, 1) - 3.0;
+                    for (DrawEntry object : objects) {
+                        Glyph glyph = object.toDraw;
+                        GlyphMap owner = glyph.owner();
+                        int glyphColor = new Color(object.r, object.g, object.b, a).getRGB();
+                        MobileHudRenderer.texture(identifier,
+                            baseX + object.atX / this.scaleMul,
+                            baseY + object.atY / this.scaleMul,
+                            glyph.width() / (double) this.scaleMul,
+                            glyph.height() / (double) this.scaleMul,
+                            glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glyphColor);
+                    }
+                } else {
+                    BufferRenderer.drawWithGlobalProgram(bb.end());
+                }
             }
 
             this.GLYPH_PAGE_CACHE.clear();
@@ -349,12 +368,12 @@ public class FontRenderer implements Closeable, Global {
         y -= 3.0F;
         stack.translate(roundToDecimal(x, 1), roundToDecimal(y, 1), 0.0);
         stack.scale(1.0F / this.scaleMul, 1.0F / this.scaleMul, 1.0F);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         GL11.glTexParameteri(3553, 10241, 9729);
         GL11.glTexParameteri(3553, 10240, 9729);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         Matrix4f mat = stack.peek().getPositionMatrix();
         char[] chars = s.toCharArray();
         float xOffset = 0.0F;
@@ -412,9 +431,9 @@ public class FontRenderer implements Closeable, Global {
 
             while (var51.hasNext()) {
                 Identifier identifier = (Identifier) var51.next();
-                RenderSystem.setShaderTexture(0, identifier);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = (List<DrawEntry>) this.GLYPH_PAGE_CACHE.get(identifier);
-                BufferBuilder bb = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (DrawEntry object : objects) {
                     float xo = object.atX;
@@ -450,7 +469,36 @@ public class FontRenderer implements Closeable, Global {
                     bb.vertex(mat, xo + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, a);
                 }
 
-                BufferRenderer.drawWithGlobalProgram(bb.end());
+                if (MobileHudRenderer.isActive()) {
+                    double baseX = roundToDecimal(x, 1);
+                    double baseY = roundToDecimal(y, 1) - 3.0;
+                    for (DrawEntry object : objects) {
+                        Glyph glyph = object.toDraw;
+                        GlyphMap owner = glyph.owner();
+                        float glowRadius = 10.0F;
+                        int glowColor = new Color(object.r, object.g, object.b, 0.7f).getRGB();
+                        for (int ix = 0; ix < 8; ix++) {
+                            float angle = (float) (ix * ((Math.PI * 2) / 8));
+                            double glowX = Math.cos(angle) * glowRadius;
+                            double glowY = Math.sin(angle) * glowRadius;
+                            MobileHudRenderer.texture(identifier,
+                                baseX + (object.atX + glowX) / this.scaleMul,
+                                baseY + (object.atY + glowY) / this.scaleMul,
+                                glyph.width() / (double) this.scaleMul,
+                                glyph.height() / (double) this.scaleMul,
+                                glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glowColor);
+                        }
+                        int glyphColor = new Color(object.r, object.g, object.b, a).getRGB();
+                        MobileHudRenderer.texture(identifier,
+                            baseX + object.atX / this.scaleMul,
+                            baseY + object.atY / this.scaleMul,
+                            glyph.width() / (double) this.scaleMul,
+                            glyph.height() / (double) this.scaleMul,
+                            glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glyphColor);
+                    }
+                } else {
+                    BufferRenderer.drawWithGlobalProgram(bb.end());
+                }
             }
 
             this.GLYPH_PAGE_CACHE.clear();
@@ -672,4 +720,81 @@ public class FontRenderer implements Closeable, Global {
 
     record DrawEntry(float atX, float atY, float r, float g, float b, Glyph toDraw) {
     }
+
+    public void drawString(Matrix3x2fStack stack, String s, double x, double y, int color) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawString(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawString(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, r, g, b, a);
+    }
+
+    public void drawString(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a, boolean gradient, int offset) {
+        drawString(MatrixStackCompat.from(stack), s, x, y, r, g, b, a, gradient, offset);
+    }
+
+    public void drawStringBlur(Matrix3x2fStack stack, String s, float x, float y, int color) {
+        drawStringBlur(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringBlur(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a, boolean gradient, int offset) {
+        drawStringBlur(MatrixStackCompat.from(stack), s, x, y, r, g, b, a, gradient, offset);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, String s, double x, double y, int color) {
+        drawCenteredString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawCenteredString(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringFix(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringFix(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawString(Matrix3x2fStack stack, Text text, double x, double y) {
+        drawString(MatrixStackCompat.from(stack), text, x, y);
+    }
+
+    public void drawString(Matrix3x2fStack stack, Text text, int x, int y) {
+        drawString(MatrixStackCompat.from(stack), text, x, y);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, Text text, float x, float y) {
+        drawCenteredString(MatrixStackCompat.from(stack), text, x, y);
+    }
+
+    public void drawStringLeft(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringLeft(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringRight(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringRight(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringLeftHalf(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringLeftHalf(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawStringRightHalf(Matrix3x2fStack stack, String s, double x, double y, Color color) {
+        drawStringRightHalf(MatrixStackCompat.from(stack), s, x, y, color);
+    }
+
+    public void drawCenteredString(Matrix3x2fStack stack, String s, float x, float y, float r, float g, float b, float a) {
+        drawCenteredString(MatrixStackCompat.from(stack), s, x, y, r, g, b, a);
+    }
+
+    public void drawGradientString(Matrix3x2fStack stack, String s, float x, float y, int offset) {
+        drawGradientString(MatrixStackCompat.from(stack), s, x, y, offset);
+    }
+
+    public void drawGradientCenteredString(Matrix3x2fStack matrices, String s, float x, float y, int i) {
+        drawGradientCenteredString(MatrixStackCompat.from(matrices), s, x, y, i);
+    }
+
 }

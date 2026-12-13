@@ -207,15 +207,15 @@ public class MinecartAura extends AbnormallyModule {
 
     public void rotateToEntityType(EntityType en) {
         double closest = Double.MAX_VALUE;
-        Vec3d pos = this.mc.player.getPos();
+        Vec3d pos = this.mc.player.getEntityPos();
         Vec3d nearest = null;
 
         for (Entity entity : this.mc.world.getEntities()) {
             if (entity.getType() == en) {
-                double distance = entity.getPos().squaredDistanceTo(pos);
+                double distance = entity.getEntityPos().squaredDistanceTo(pos);
                 if (distance < closest) {
                     closest = distance;
-                    nearest = entity.getPos();
+                    nearest = entity.getEntityPos();
                 }
             }
         }
@@ -267,7 +267,7 @@ public class MinecartAura extends AbnormallyModule {
                         if (this.tntTick >= this.tntDelay.get()) {
                             FindItemResult tnt = InvUtils.findInHotbar(new Item[]{Items.TNT_MINECART});
                             if (!tnt.isHotbar() && tnt.count() != 0) {
-                                InvUtils.move().from(tnt.slot()).toHotbar(this.mc.player.getInventory().selectedSlot);
+                                InvUtils.move().from(tnt.slot()).toHotbar(this.mc.player.getInventory().getSelectedSlot());
                             }
 
                             InvUtils.swap(tnt.slot(), true);
@@ -381,7 +381,7 @@ public class MinecartAura extends AbnormallyModule {
                         if (this.tntTick >= this.tntDelay.get()) {
                             FindItemResult tntx = InvUtils.findInHotbar(new Item[]{Items.TNT_MINECART});
                             if (!tntx.isHotbar() && tntx.count() != 0) {
-                                InvUtils.move().from(tntx.slot()).toHotbar(this.mc.player.getInventory().selectedSlot);
+                                InvUtils.move().from(tntx.slot()).toHotbar(this.mc.player.getInventory().getSelectedSlot());
                             }
 
                             InvUtils.swap(tntx.slot(), true);
@@ -407,7 +407,7 @@ public class MinecartAura extends AbnormallyModule {
                             if (this.webTick >= this.webDelay.get()) {
                                 FindItemResult web = InvUtils.findInHotbar(new Item[]{Items.COBWEB});
                                 if (!web.isHotbar() && web.count() != 0) {
-                                    InvUtils.move().from(web.slot()).toHotbar(this.mc.player.getInventory().selectedSlot);
+                                    InvUtils.move().from(web.slot()).toHotbar(this.mc.player.getInventory().getSelectedSlot());
                                 }
 
                                 if (BlockUtils.place(this.targetPos.up(1), web, this.rotate.get(), 50, this.swing.get(), true)) {

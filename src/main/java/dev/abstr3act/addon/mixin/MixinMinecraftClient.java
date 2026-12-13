@@ -192,7 +192,10 @@ public abstract class MixinMinecraftClient {
                 for (int i = 0; i < imgList.size(); i++) {
                     NativeImage nativeImage = NativeImage.read(imgList.get(i));
                     ByteBuffer bytebuffer = MemoryUtil.memAlloc(nativeImage.getWidth() * nativeImage.getHeight() * 4);
-                    bytebuffer.asIntBuffer().put(nativeImage.copyPixelsRgba());
+                    java.nio.IntBuffer pixels = bytebuffer.asIntBuffer();
+                    for (int y = 0; y < nativeImage.getHeight(); y++) {
+                        for (int x = 0; x < nativeImage.getWidth(); x++) pixels.put(nativeImage.getColorArgb(x, y));
+                    }
                     buffer.position(i);
                     buffer.width(nativeImage.getWidth());
                     buffer.height(nativeImage.getHeight());

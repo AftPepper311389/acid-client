@@ -22,6 +22,6 @@ public class MainMenuText {
         float halfOfHeight = MeteorClient.mc.getWindow().getScaledHeight() / 2.0F;
         TextRenderer.get().begin(0.7, false, false);
         TextRenderer.get().render(this.name, halfOfWidth + this.posX, halfOfHeight + this.posY, new Color(-1));
-        TextRenderer.get().end(context.getMatrices());
+        TextRenderer.get().end();
     }
 }

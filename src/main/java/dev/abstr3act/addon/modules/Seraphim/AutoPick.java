@@ -22,7 +22,7 @@ public class AutoPick extends SeraphimModule {
         Block block = this.mc.world.getBlockState(event.getHitResult().getBlockPos()).getBlock();
         if (block instanceof BedBlock) {
             int slot = InventoryUtility.findBedItem(this.mc.player.getInventory());
-            InvUtils.move().from(slot).to(this.mc.player.getInventory().selectedSlot);
+            InvUtils.move().from(slot).to(this.mc.player.getInventory().getSelectedSlot());
         }
     }
 }

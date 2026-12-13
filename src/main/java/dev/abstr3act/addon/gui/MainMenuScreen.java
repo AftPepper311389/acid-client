@@ -1,9 +1,6 @@
 package dev.abstr3act.addon.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import dev.abstr3act.addon.font.FontRenderers;
 import dev.abstr3act.addon.modules.Lacrymira.HUDSetting;
-import dev.abstr3act.addon.utils.render.Render2DEngine;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.gui.GuiThemes;
 import meteordevelopment.meteorclient.gui.tabs.Tab;
@@ -11,6 +8,7 @@ import meteordevelopment.meteorclient.gui.tabs.Tabs;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.utils.Utils;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.TitleScreen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
@@ -20,9 +18,7 @@ import net.minecraft.client.resource.language.I18n;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.opengl.GL13;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -98,7 +94,6 @@ public class MainMenuScreen extends Screen {
 
     public void render(@NotNull DrawContext context, int mouseX, int mouseY, float delta) {
         HUDSetting hudSetting = (HUDSetting) Modules.get().get(HUDSetting.class);
-        context.getMatrices().scale(1.0F, 1.0F, 1.0F);
         float screenWidth = MeteorClient.mc.getWindow().getScaledWidth();
         float screenHeight = MeteorClient.mc.getWindow().getScaledHeight();
         float halfOfWidth = screenWidth / 2.0F;
@@ -117,58 +112,62 @@ public class MainMenuScreen extends Screen {
         offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, offsetX));
         offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, offsetY));
         Identifier background = Identifier.of("acid", "gui/" + ((HUDSetting.bg) hudSetting.background.get()).getName());
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
-        GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, background);
-        Render2DEngine.renderTextureX(
-            context.getMatrices(),
-            -maxOffsetX + offsetX,
-            -maxOffsetY + offsetY,
-            scaledWidth,
-            scaledHeight,
+        int backgroundWidth = ((HUDSetting.bg) hudSetting.background.get()).getWidth();
+        int backgroundHeight = ((HUDSetting.bg) hudSetting.background.get()).getHeight();
+        context.drawTexture(
+            RenderPipelines.GUI_TEXTURED,
+            background,
+            Math.round(-maxOffsetX + offsetX),
+            Math.round(-maxOffsetY + offsetY),
             0.0F,
             0.0F,
-            ((HUDSetting.bg) hudSetting.background.get()).getWidth(),
-            ((HUDSetting.bg) hudSetting.background.get()).getHeight(),
-            ((HUDSetting.bg) hudSetting.background.get()).getWidth(),
-            ((HUDSetting.bg) hudSetting.background.get()).getHeight()
+            Math.round(scaledWidth),
+            Math.round(scaledHeight),
+            backgroundWidth,
+            backgroundHeight
         );
         Identifier foreground = Identifier.of("acid", "gui/lg_3.png");
-        RenderSystem.setShaderTexture(0, foreground);
-        Render2DEngine.renderTextureA(
-            context.getMatrices(), halfOfWidth - 115.0F - 37.5F, halfOfHeight - 170.0F + 30.0F, 300.0, 70.0, 0.0F, 0.0F, 600.0, 140.0, 600.0, 140.0
-        );
-        GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
-        Color black = new Color(0, true);
-        Render2DEngine.draw2DGradientRect(
-            context.getMatrices(),
+        context.drawTexture(
+            RenderPipelines.GUI_TEXTURED,
+            foreground,
+            Math.round(halfOfWidth - 152.5F),
+            Math.round(halfOfHeight - 140.0F),
             0.0F,
             0.0F,
-            MeteorClient.mc.getWindow().getScaledWidth(),
-            MeteorClient.mc.getWindow().getScaledHeight(),
-            Render2DEngine.injectAlpha(black, 170),
-            black,
-            Render2DEngine.injectAlpha(black, 170),
-            black
+            300,
+            70,
+            600,
+            140
         );
-        FontRenderers.categories.drawStringFix(context.getMatrices(), "Compassion V8 Full Version\nDeveloping by Team Compassion\n", 4.0, 5.0, new Color(16777215));
+        drawTopFade(context, Math.round(screenWidth), Math.round(screenHeight));
+        context.drawText(MeteorClient.mc.textRenderer, Text.literal("Compassion V8 Full Version"), 4, 5, 0xFFFFFFFF, false);
+        context.drawText(MeteorClient.mc.textRenderer, Text.literal("Developing by Team Compassion"), 4, 17, 0xFFFFFFFF, false);
         this.buttons.forEach(b -> b.onRender(context, mouseX, mouseY));
     }
 
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    private static void drawTopFade(DrawContext context, int width, int height) {
+        int steps = 32;
+        for (int step = 0; step < steps; step++) {
+            int top = height * step / steps;
+            int bottom = height * (step + 1) / steps;
+            int alpha = Math.round(170.0F * (1.0F - step / (float) steps));
+            context.fill(0, top, width, bottom, alpha << 24);
+        }
+    }
+
+    public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
         float halfOfWidth = MeteorClient.mc.getWindow().getScaledWidth() / 2.0F;
         float halfOfHeight = MeteorClient.mc.getWindow().getScaledHeight() / 2.0F;
         this.buttons.forEach(b -> b.onClick((int) mouseX, (int) mouseY));
-        if (Render2DEngine.isHovered(mouseX, mouseY, halfOfWidth - 50.0F, halfOfHeight + 70.0F, 100.0, 10.0)) {
+        if (mouseX >= halfOfWidth - 50.0F && mouseX <= halfOfWidth + 50.0F
+            && mouseY >= halfOfHeight + 70.0F && mouseY <= halfOfHeight + 80.0F) {
             this.confirm = true;
             MeteorClient.mc.setScreen(new TitleScreen());
             this.confirm = false;
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 }

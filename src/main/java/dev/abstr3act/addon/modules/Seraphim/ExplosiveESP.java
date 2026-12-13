@@ -169,11 +169,11 @@ public class ExplosiveESP extends SeraphimModule {
     public List<BlockPos> crystals(double maxDistance) {
         List<BlockPos> crystalPositions = new ArrayList<>();
         if (this.mc != null && this.mc.world != null && this.mc.player != null) {
-            Vec3d playerPos = this.mc.player.getPos();
+            Vec3d playerPos = this.mc.player.getEntityPos();
 
             for (Entity entity : this.mc.world.getEntities()) {
                 if (entity instanceof EndCrystalEntity) {
-                    Vec3d crystalPos = entity.getPos();
+                    Vec3d crystalPos = entity.getEntityPos();
                     if (crystalPos.squaredDistanceTo(playerPos) <= maxDistance * maxDistance) {
                         crystalPositions.add(BlockPos.ofFloored(crystalPos));
                     }

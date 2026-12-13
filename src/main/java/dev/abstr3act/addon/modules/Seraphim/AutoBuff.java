@@ -194,7 +194,7 @@ public final class AutoBuff extends SeraphimModule {
 
                 if (this.blatantRotation.get()) {
                     this.sendSequencedPacket(
-                        id -> new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), 90.0F, this.mc.player.isOnGround())
+                        id -> new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.getYaw(), 90.0F, this.mc.player.isOnGround(), false)
                     );
                 }
 
@@ -239,7 +239,7 @@ public final class AutoBuff extends SeraphimModule {
                             this.mc.player.getYaw(),
                             this.mc.player.getPitch(),
                             this.mc.player.isOnGround()
-                        )
+                        , false)
                     );
                 }
 
@@ -260,14 +260,14 @@ public final class AutoBuff extends SeraphimModule {
                 break;
             case InvPick:
                 slot = this.getPotionSlotInventory(potion);
-                InvUtils.move().from(this.getPotionSlotInventory(potion)).to(this.mc.player.getInventory().selectedSlot);
+                InvUtils.move().from(this.getPotionSlotInventory(potion)).to(this.mc.player.getInventory().getSelectedSlot());
         }
 
         this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, this.mc.player.getYaw(), 90.0F));
         if (((SwitchMode) this.switchMode.get()).equals(SwitchMode.InvPick) && slot != -1) {
-            InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(slot);
+            InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(slot);
         } else if (!((SwitchMode) this.switchMode.get()).equals(SwitchMode.Normal)) {
-            this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+            this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
         }
     }
 

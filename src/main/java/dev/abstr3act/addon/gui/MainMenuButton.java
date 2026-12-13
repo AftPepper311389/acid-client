@@ -1,12 +1,9 @@
 package dev.abstr3act.addon.gui;
 
-import dev.abstr3act.addon.font.FontRenderers;
-import dev.abstr3act.addon.utils.render.Render2DEngine;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.text.Text;
 import org.jetbrains.annotations.NotNull;
-
-import java.awt.*;
 
 public class MainMenuButton {
     public static boolean locked = false;
@@ -47,40 +44,39 @@ public class MainMenuButton {
     public void onRender(DrawContext context, float mouseX, float mouseY) {
         float halfOfWidth = MeteorClient.mc.getWindow().getScaledWidth() / 2.0F;
         float halfOfHeight = MeteorClient.mc.getWindow().getScaledHeight() / 2.0F;
-        boolean hovered = Render2DEngine.isHovered(mouseX, mouseY, halfOfWidth + this.posX, halfOfHeight + this.posY, this.width, this.height);
+        float x = halfOfWidth + this.posX;
+        float y = halfOfHeight + this.posY;
+        boolean hovered = mouseX >= x && mouseX <= x + this.width && mouseY >= y && mouseY <= y + this.height;
         this.animationProgress = hovered ? Math.min(1.0F, this.animationProgress + 0.05F) : Math.max(0.0F, this.animationProgress - 0.05F);
-        Color startColor = new Color(0);
-        Color endColor = this.isExit ? new Color(15025477) : new Color(12237498);
-        int r = (int) (startColor.getRed() + (endColor.getRed() - startColor.getRed()) * this.animationProgress);
-        int g = (int) (startColor.getGreen() + (endColor.getGreen() - startColor.getGreen()) * this.animationProgress);
-        int b = (int) (startColor.getBlue() + (endColor.getBlue() - startColor.getBlue()) * this.animationProgress);
-        Color currentColor = new Color(r, g, b);
-        FontRenderers.modules
-            .drawCenteredString(
-                context.getMatrices(),
-                "",
-                halfOfWidth + this.posX + this.width / 2.0F,
-                halfOfHeight + this.posY + this.height / 2.0F - 3.0F - this.animationProgress * 3.0F,
-                new Color(hovered ? -1 : Render2DEngine.applyOpacity(-1, 0.7F))
-            );
-        Render2DEngine.drawOutlineShader(context.getMatrices(), halfOfWidth + this.posX, halfOfHeight + this.posY, this.width, this.height);
-        Render2DEngine.drawRoundedBlur(
-            context.getMatrices(), halfOfWidth + this.posX, halfOfHeight + this.posY, this.width, this.height, 0.0F, currentColor, 20.0F, 0.55F
-        );
-        FontRenderers.modules
-            .drawCenteredString(
-                context.getMatrices(),
-                this.name,
-                halfOfWidth + this.posX + this.width / 2.0F,
-                halfOfHeight + this.posY + this.height / 2.0F - 3.0F - this.animationProgress * 3.0F,
-                new Color(hovered ? -1 : Render2DEngine.applyOpacity(-1, 0.7F))
-            );
+        int left = Math.round(x);
+        int top = Math.round(y);
+        int right = Math.round(x + this.width);
+        int bottom = Math.round(y + this.height);
+        int accent = this.isExit ? 0xFFE56B65 : 0xFFBABABA;
+        int outlineAlpha = Math.round(80.0F + 175.0F * this.animationProgress);
+        int backgroundAlpha = Math.round(24.0F + 72.0F * this.animationProgress);
+        int outline = (outlineAlpha << 24) | (accent & 0x00FFFFFF);
+        int background = (backgroundAlpha << 24) | (accent & 0x00FFFFFF);
+
+        context.fill(left, top, right, bottom, background);
+        context.fill(left, top, right, top + 1, outline);
+        context.fill(left, bottom - 1, right, bottom, outline);
+        context.fill(left, top + 1, left + 1, bottom - 1, outline);
+        context.fill(right - 1, top + 1, right, bottom - 1, outline);
+
+        int textColor = hovered ? 0xFFFFFFFF : 0xB3FFFFFF;
+        int textX = Math.round(halfOfWidth + this.posX + this.width / 2.0F)
+            - MeteorClient.mc.textRenderer.getWidth(this.name) / 2;
+        int textY = Math.round(halfOfHeight + this.posY + this.height / 2.0F - 4.0F - this.animationProgress * 3.0F);
+        context.drawText(MeteorClient.mc.textRenderer, Text.literal(this.name), textX, textY, textColor, false);
     }
 
     public void onClick(int mouseX, int mouseY) {
         float halfOfWidth = MeteorClient.mc.getWindow().getScaledWidth() / 2.0F;
         float halfOfHeight = MeteorClient.mc.getWindow().getScaledHeight() / 2.0F;
-        boolean hovered = Render2DEngine.isHovered(mouseX, mouseY, halfOfWidth + this.posX, halfOfHeight + this.posY, this.width, this.height);
+        float x = halfOfWidth + this.posX;
+        float y = halfOfHeight + this.posY;
+        boolean hovered = mouseX >= x && mouseX <= x + this.width && mouseY >= y && mouseY <= y + this.height;
         if (hovered) {
             this.action.run();
         }

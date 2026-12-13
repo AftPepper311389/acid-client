@@ -33,7 +33,7 @@ public class MotionCheck extends Check {
     public void onUpdate(PlayerEntity player) {
         double base = getBaseMoveSpeed(player);
         double speed = Math.hypot(player.getVelocity().x, player.getVelocity().z);
-        if (speed > base * 1.25 && player.hurtTime == 0 && !player.isFallFlying()) {
+        if (speed > base * 1.25 && player.hurtTime == 0 && !player.isGliding()) {
             this.flag(player, "Move too fast [velocity = " + speed + "]");
         }
 

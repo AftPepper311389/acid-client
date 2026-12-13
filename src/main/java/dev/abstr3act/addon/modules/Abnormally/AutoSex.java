@@ -5,7 +5,7 @@ import dev.abstr3act.addon.Compassion;
 import dev.abstr3act.addon.module.AbnormallyModule;
 import dev.abstr3act.addon.utils.SetItem;
 import dev.abstr3act.addon.utils.TargetUtils;
-import meteordevelopment.meteorclient.events.meteor.MouseButtonEvent;
+import meteordevelopment.meteorclient.events.meteor.MouseClickEvent;
 import meteordevelopment.meteorclient.events.render.Render3DEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
@@ -201,7 +201,7 @@ public class AutoSex extends AbnormallyModule {
     }
 
     private boolean entityCheck(Entity entity) {
-        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.cameraEntity)) {
+        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.getCameraEntity())) {
             if ((!(entity instanceof LivingEntity) || !((LivingEntity) entity).isDead()) && entity.isAlive()) {
                 if (!PlayerUtils.isWithin(entity, this.range.get())) {
                     return false;
@@ -219,8 +219,8 @@ public class AutoSex extends AbnormallyModule {
     }
 
     @EventHandler
-    private void onMouseButton(MouseButtonEvent event) {
-        if (this.targetMode.get() == Mode.MiddleClick && event.action == KeyAction.Press && event.button == 2 && this.mc.currentScreen == null) {
+    private void onMouseButton(MouseClickEvent event) {
+        if (this.targetMode.get() == Mode.MiddleClick && event.action == KeyAction.Press && event.button() == 2 && this.mc.currentScreen == null) {
             if (this.mc.targetedEntity instanceof PlayerEntity) {
                 this.target = this.mc.targetedEntity;
                 if (this.message.get()) {
@@ -322,7 +322,7 @@ public class AutoSex extends AbnormallyModule {
 
             for (int i = 0; i < 360; i++) {
                 Color c1 = new Color(255, 0, 255, 255);
-                Vec3d tp = this.target.getPos();
+                Vec3d tp = this.target.getEntityPos();
                 double rad = Math.toRadians(i);
                 double sin = Math.sin(rad);
                 double cos = Math.cos(rad);
@@ -348,7 +348,7 @@ public class AutoSex extends AbnormallyModule {
             .getPlayerList()
             .stream()
             .map(PlayerListEntry::getProfile)
-            .<String>map(GameProfile::getName)
+            .<String>map(GameProfile::name)
             .toList();
         if (!playerNamesList.contains(EntityUtils.getName(this.target)) && this.targetMode.get() == Mode.Automatic) {
             this.target = null;

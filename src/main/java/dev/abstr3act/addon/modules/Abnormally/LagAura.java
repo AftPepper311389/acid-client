@@ -252,7 +252,7 @@ public class LagAura extends AbnormallyModule {
     private boolean entityCheck(Entity entity) {
         if (!(entity instanceof PlayerEntity)) {
             return false;
-        } else if (!entity.equals(this.mc.player) && !entity.equals(this.mc.cameraEntity)) {
+        } else if (!entity.equals(this.mc.player) && !entity.equals(this.mc.getCameraEntity())) {
             if ((!(entity instanceof PlayerEntity) || !((PlayerEntity) entity).isDead()) && entity.isAlive()) {
                 if (!PlayerUtils.isWithin(entity, this.range.get())) {
                     return false;
@@ -287,9 +287,7 @@ public class LagAura extends AbnormallyModule {
                         Style.EMPTY
                             .withColor(TextColor.fromRgb(((SettingColor) this.feedbackColor.get()).getPacked()))
                             .withHoverEvent(
-                                new HoverEvent(
-                                    Action.SHOW_TEXT,
-                                    Text.literal(wrap.toString()).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(((SettingColor) this.feedbackColor.get()).getPacked())))
+                                new HoverEvent.ShowText(Text.literal(wrap.toString()).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(((SettingColor) this.feedbackColor.get()).getPacked())))
                                 )
                             )
                     )

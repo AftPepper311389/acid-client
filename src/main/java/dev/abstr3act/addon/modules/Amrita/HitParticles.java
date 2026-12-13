@@ -174,14 +174,14 @@ public class HitParticles extends AmritaModule {
 
     @EventHandler
     public void onRender3D(Render3DEvent stack) {
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         if (this.mc.player != null && this.mc.world != null) {
             for (Particle particle : this.particles) {
                 particle.render(stack);
             }
         }
 
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
     }
 
     public static enum ColorMode {
@@ -283,13 +283,13 @@ public class HitParticles extends AmritaModule {
         public void render(Render3DEvent matrixStack) {
             float size = (HitParticles.this.starsScale.get()).floatValue();
             float scale = ((Mode) HitParticles.this.mode.get()).equals(Mode.Text) ? 0.025F * size : 0.07F;
-            double posX = Render2DEngine.interpolate(this.px, this.x, HitParticles.this.mc.getRenderTickCounter().getTickDelta(true))
-                - HitParticles.this.mc.getEntityRenderDispatcher().camera.getPos().getX();
-            double posY = Render2DEngine.interpolate(this.py, this.y, HitParticles.this.mc.getRenderTickCounter().getTickDelta(true))
+            double posX = Render2DEngine.interpolate(this.px, this.x, HitParticles.this.mc.getRenderTickCounter().getTickProgress(true))
+                - HitParticles.this.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
+            double posY = Render2DEngine.interpolate(this.py, this.y, HitParticles.this.mc.getRenderTickCounter().getTickProgress(true))
                 + 0.1
-                - HitParticles.this.mc.getEntityRenderDispatcher().camera.getPos().getY();
-            double posZ = Render2DEngine.interpolate(this.pz, this.z, HitParticles.this.mc.getRenderTickCounter().getTickDelta(true))
-                - HitParticles.this.mc.getEntityRenderDispatcher().camera.getPos().getZ();
+                - HitParticles.this.mc.getEntityRenderDispatcher().camera.getCameraPos().getY();
+            double posZ = Render2DEngine.interpolate(this.pz, this.z, HitParticles.this.mc.getRenderTickCounter().getTickProgress(true))
+                - HitParticles.this.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
             matrixStack.matrices.push();
             matrixStack.matrices.translate(posX, posY, posZ);
             matrixStack.matrices.scale(scale, scale, scale);

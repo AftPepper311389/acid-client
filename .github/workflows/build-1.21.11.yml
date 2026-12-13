@@ -1,0 +1,66 @@
+# Build against the current 1.21.11 Yarn API.
+name: Build Android-compatible Fabric JAR
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - upgrade/mc-1.21.11-mobile
+
+concurrency:
+  group: acid-client-mc1.21.11-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build remapped Fabric mod
+        run: bash ./gradlew --no-daemon clean build --stacktrace --warning-mode all
+
+      - name: Verify output contains no native Windows/Linux/macOS binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jars=(build/libs/*.jar)
+          if [ "${#jars[@]}" -eq 0 ]; then
+            echo "No JAR was produced."
+            exit 1
+          fi
+          for jar in "${jars[@]}"; do
+            if jar tf "$jar" | grep -Eiq '\\.(exe|dll|so|dylib)$'; then
+              echo "Native executable/library detected in $jar"
+              exit 1
+            fi
+          done
+          printf '%s\\n' "${jars[@]}"
+
+      - name: Upload runnable mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: acid-client-mc1.21.11-fabric-java21
+          path: build/libs/acid-client-1.21.11-port.1.jar
+          if-no-files-found: error
+          retention-days: 30
+
+# Trigger full compile after the latest 1.21.11 API migration fixes.
+
+# Re-run compilation after fixes based on the complete latest failure log.
+
+# Trigger CI after latest-log-driven held-item API migration.

@@ -140,7 +140,7 @@ public class AutoShop extends SeraphimModule {
     }
 
     public static int getEmptySlots(PlayerEntity player) {
-        DefaultedList<ItemStack> mainInventory = player.getInventory().main;
+        DefaultedList<ItemStack> mainInventory = player.getInventory().getMainStacks();
         int emptySlots = 0;
 
         for (ItemStack stack : mainInventory) {
@@ -193,7 +193,7 @@ public class AutoShop extends SeraphimModule {
 
         switch (this.progress) {
             case Open:
-                this.mc.player.networkHandler.sendCommand((String) this.shop_command.get());
+                this.mc.player.networkHandler.sendChatCommand(((String) this.shop_command.get()).startsWith("/") ? ((String) this.shop_command.get()).substring(1) : (String) this.shop_command.get());
                 this.progress = Progress.Select;
                 break;
             case Select:

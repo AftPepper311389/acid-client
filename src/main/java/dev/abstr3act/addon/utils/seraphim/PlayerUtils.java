@@ -43,7 +43,7 @@ public final class PlayerUtils {
         if (!invalid() && player != null) {
             ClientPlayerEntity p = MeteorClient.mc.player;
             GameProfile profile = player.getGameProfile();
-            PlayerListEntry entry = p.networkHandler.getPlayerListEntry(profile.getId());
+            PlayerListEntry entry = p.networkHandler.getPlayerListEntry(profile.id());
             return entry != null;
         } else {
             return false;
@@ -59,11 +59,11 @@ public final class PlayerUtils {
     }
 
     public static World getWorld() {
-        return player().getWorld();
+        return player().getEntityWorld();
     }
 
     public static Vec3d getPos() {
-        return player().getPos();
+        return player().getEntityPos();
     }
 
     public static Vec3d getEyes() {
@@ -85,7 +85,7 @@ public final class PlayerUtils {
             return -1L;
         } else {
             GameProfile p = player().getGameProfile();
-            PlayerListEntry entry = player().networkHandler.getPlayerListEntry(p.getId());
+            PlayerListEntry entry = player().networkHandler.getPlayerListEntry(p.id());
             return entry == null ? -1L : entry.getLatency();
         }
     }
@@ -131,7 +131,7 @@ public final class PlayerUtils {
     }
 
     public static int getChestPlate() {
-        int slot = MeteorClient.mc.player.getInventory().selectedSlot;
+        int slot = MeteorClient.mc.player.getInventory().getSelectedSlot();
 
         for (int i = 0; i < 9; i++) {
             ItemStack stack = MeteorClient.mc.player.getInventory().getStack(i);
@@ -160,7 +160,7 @@ public final class PlayerUtils {
     public static Entity getNearestEntity(World world, Entity exclude, Vec3d at, double range, Predicate<Entity> filter) {
         List<Entity> candidates = world.getOtherEntities(exclude, Box.from(at).expand(range), filter)
             .stream()
-            .sorted(Comparator.comparing(entity -> entity.getPos().distanceTo(at)))
+            .sorted(Comparator.comparing(entity -> entity.getEntityPos().distanceTo(at)))
             .toList();
         return candidates.isEmpty() ? null : candidates.get(0);
     }
@@ -170,13 +170,13 @@ public final class PlayerUtils {
     }
 
     public static Entity getNearestEntity(double range, Predicate<Entity> filter) {
-        return invalid() ? null : getNearestEntity(getWorld(), player(), player().getPos(), range, filter);
+        return invalid() ? null : getNearestEntity(getWorld(), player(), player().getEntityPos(), range, filter);
     }
 
     public static PlayerEntity getNearestPlayer(double range, Predicate<Entity> filter) {
         return invalid()
             ? null
-            : (PlayerEntity) getNearestEntity(getWorld(), player(), player().getPos(), range, entity -> entity instanceof PlayerEntity && filter.test(entity));
+            : (PlayerEntity) getNearestEntity(getWorld(), player(), player().getEntityPos(), range, entity -> entity instanceof PlayerEntity && filter.test(entity));
     }
 
     public static boolean runOnNearestBlock(double range, BiPredicate<BlockPos, BlockState> filter, BiConsumer<BlockPos, BlockState> function) {
@@ -187,7 +187,7 @@ public final class PlayerUtils {
             AtomicReference<BlockPos> nearestPos = new AtomicReference<>();
             AtomicReference<BlockState> nearestState = new AtomicReference<>();
             Box box = player().getBoundingBox().expand(range);
-            Vec3d player = player().getPos();
+            Vec3d player = player().getEntityPos();
             World world = getWorld();
             boxIterator(world, box, (pos, state) -> {
                 if (filter.test(pos, state) && pos.isWithinDistance(player, nearestDist.get())) {
@@ -238,9 +238,9 @@ public final class PlayerUtils {
     }
 
     public static boolean isValidWeaknessItem(ItemStack itemStack) {
-        if (itemStack.getItem() instanceof ToolItem && !(itemStack.getItem() instanceof HoeItem)) {
-            ToolMaterial material = ((ToolItem) itemStack.getItem()).getMaterial();
-            return material == ToolMaterials.DIAMOND || material == ToolMaterials.NETHERITE;
+        String itemId = net.minecraft.registry.Registries.ITEM.getId(itemStack.getItem()).getPath();
+        if (itemStack.contains(net.minecraft.component.DataComponentTypes.TOOL) && !itemStack.isIn(net.minecraft.registry.tag.ItemTags.HOES)) {
+            return itemId.startsWith("diamond_") || itemId.startsWith("netherite_");
         } else {
             return false;
         }
@@ -264,7 +264,7 @@ public final class PlayerUtils {
             return false;
         } else {
             ItemStack item = player().getStackInHand(hand);
-            return item != null && item.getTranslationKey().toLowerCase().contains(contains.toLowerCase());
+            return item != null && net.minecraft.registry.Registries.ITEM.getId(item.getItem()).getPath().toLowerCase().contains(contains.toLowerCase());
         }
     }
 
@@ -273,12 +273,12 @@ public final class PlayerUtils {
             return false;
         } else {
             ItemStack item = player().getInventory().getStack(slot);
-            return item != null && item.getTranslationKey().toLowerCase().contains(contains.toLowerCase());
+            return item != null && net.minecraft.registry.Registries.ITEM.getId(item.getItem()).getPath().toLowerCase().contains(contains.toLowerCase());
         }
     }
 
     public static boolean nameContains(String contains, ItemStack itemStack) {
-        return invalid() ? false : itemStack != null && itemStack.getTranslationKey().toLowerCase().contains(contains.toLowerCase());
+        return invalid() ? false : itemStack != null && net.minecraft.registry.Registries.ITEM.getId(itemStack.getItem()).getPath().toLowerCase().contains(contains.toLowerCase());
     }
 
     public static boolean runOnNearestBlock(double range, Predicate<BlockState> filter, BiConsumer<BlockPos, BlockState> function) {
@@ -306,7 +306,7 @@ public final class PlayerUtils {
             AtomicReference<Double> nearestDist = new AtomicReference<>(range);
             AtomicReference<BlockPos> nearestPos = new AtomicReference<>();
             Box box = player().getBoundingBox().expand(range);
-            Vec3d playerPos = player().getPos();
+            Vec3d playerPos = player().getEntityPos();
             World world = getWorld();
             boxIterator(world, box, (pos, state) -> {
                 if (filter.test(state) && pos.isWithinDistance(playerPos, nearestDist.get())) {

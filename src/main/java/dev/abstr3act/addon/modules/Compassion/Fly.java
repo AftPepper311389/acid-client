@@ -1,6 +1,7 @@
 package dev.abstr3act.addon.modules.Compassion;
 
 import dev.abstr3act.addon.Compassion;
+import dev.abstr3act.addon.mixin.accessor.IEntity;
 import dev.abstr3act.addon.module.CompassionModule;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
@@ -128,7 +129,7 @@ public class Fly extends CompassionModule {
 
     public void forceHurtCam(PlayerEntity player) {
         if (player.getDamageSources() != null) {
-            player.damage(player.getDamageSources().outOfWorld(), 0.1F);
+            player.setHealth(Math.max(0.0F, player.getHealth() - 0.1F));
             player.hurtTime = 10;
             player.lastDamageTaken = 0.1F;
             player.playSound(SoundEvents.ENTITY_PLAYER_HURT, 1.0F, 1.0F);
@@ -149,12 +150,12 @@ public class Fly extends CompassionModule {
         return this.mc.player != null
             && this.mc.world != null
             && this.mc.player.input != null
-            && (this.mc.player.input.movementForward != 0.0 || this.mc.player.input.movementSideways != 0.0);
+            && (this.mc.player.input.getMovementInput().y != 0.0 || this.mc.player.input.getMovementInput().x != 0.0);
     }
 
     public double[] forward(double d) {
-        float f = this.mc.player.input.movementForward;
-        float f2 = this.mc.player.input.movementSideways;
+        float f = this.mc.player.input.getMovementInput().y;
+        float f2 = this.mc.player.input.getMovementInput().x;
         float f3 = this.mc.player.getYaw();
         if (f != 0.0F) {
             if (f2 > 0.0F) {
@@ -181,7 +182,7 @@ public class Fly extends CompassionModule {
     @EventHandler
     private void onPostTick(Post event) {
         if (((Mode) this.mode.get()).equals(Mode.GrimFlag) && this.isMoving()) {
-            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 1.0, this.mc.player.getZ(), true));
+            this.mc.player.networkHandler.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 1.0, this.mc.player.getZ(), true, false));
             this.mc.player.setPosition(this.mc.player.getX(), this.mc.player.getY() + 1.0, this.mc.player.getZ());
         }
 
@@ -193,7 +194,7 @@ public class Fly extends CompassionModule {
         }
 
         if (((Mode) this.mode.get()).equals(Mode.VulcanElytra)) {
-            this.mc.player.stopFallFlying();
+            ((IEntity) this.mc.player).invokeSetFlag(7, false);
             FindItemResult r = InvUtils.find(new Item[]{Items.ELYTRA});
             if (r.found()) {
                 if (this.t1 < this.swapDelay.get()) {

@@ -10,7 +10,6 @@ import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.modules.combat.KillAura.ShieldMode;
-import meteordevelopment.meteorclient.systems.modules.combat.KillAura.Weapon;
 import meteordevelopment.meteorclient.utils.entity.SortPriority;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.EntityType;
@@ -19,6 +18,8 @@ import org.spongepowered.asm.mixin.Unique;
 import java.util.Set;
 
 public class KillAuraPlus extends AmritaModule {
+    public enum Weapon { Any, Axe }
+
     public final SettingGroup sgGeneral = this.settings.getDefaultGroup();
     public final Setting<Weapon> weapon = this.sgGeneral
         .add(

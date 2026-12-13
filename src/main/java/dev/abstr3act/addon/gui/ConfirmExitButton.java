@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.gui.DrawContext;
@@ -64,19 +63,19 @@ public class ConfirmExitButton extends Screen {
         offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, offsetX));
         offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, offsetY));
         Identifier background = Identifier.of("acid", "gui/bg_7.png");
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, background);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, background);
         Render2DEngine.renderTextureX(
             context.getMatrices(), -maxOffsetX + offsetX, -maxOffsetY + offsetY, scaledWidth, scaledHeight, 0.0F, 0.0F, 1920.0, 1080.0, 1920.0, 1080.0
         );
-        RenderSystem.resetTextureMatrix();
+        
         GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
-        RenderSystem.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         Color black = new Color(0, true);
         Render2DEngine.draw2DGradientRect(
             context.getMatrices(),
@@ -93,7 +92,9 @@ public class ConfirmExitButton extends Screen {
         this.buttons.forEach(b -> b.onRender(context, mouseX, mouseY));
     }
 
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
         float halfOfWidth = MeteorClient.mc.getWindow().getScaledWidth() / 2.0F;
         float halfOfHeight = MeteorClient.mc.getWindow().getScaledHeight() / 2.0F;
         this.buttons.forEach(b -> b.onClick((int) mouseX, (int) mouseY));
@@ -103,6 +104,6 @@ public class ConfirmExitButton extends Screen {
             this.confirm = false;
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 }

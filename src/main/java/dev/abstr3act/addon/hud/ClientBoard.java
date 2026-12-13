@@ -12,14 +12,13 @@ import meteordevelopment.meteorclient.systems.hud.HudElement;
 import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import meteordevelopment.meteorclient.systems.modules.misc.NameProtect;
+import meteordevelopment.meteorclient.systems.modules.player.NameProtect;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.network.ServerInfo;
-import net.minecraft.client.util.math.MatrixStack;
-import org.lwjgl.opengl.GL13;
+import org.joml.Matrix3x2fStack;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -169,34 +168,32 @@ public class ClientBoard extends HudElement {
         }
     }
 
-    public void drawIcon(MatrixStack stack, int x, int y) {
+    public void drawIcon(Matrix3x2fStack stack, int x, int y) {
         int y1 = (int) (y + this.tiY.get());
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
-        GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, TextureStorage.time);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.time);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
         y1 = (int) (y1 + this.iY.get());
-        RenderSystem.setShaderTexture(0, TextureStorage.fps);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.fps);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
         y1 = (int) (y1 + this.iY.get());
-        RenderSystem.setShaderTexture(0, TextureStorage.serverInfo);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.serverInfo);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
         y1 = (int) (y1 + this.iY.get());
-        RenderSystem.setShaderTexture(0, TextureStorage.ping);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.ping);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
-        GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
     }
 
     public void render(HudRenderer renderer) {
@@ -265,7 +262,7 @@ public class ClientBoard extends HudElement {
                         Color.WHITE,
                         true
                     );
-                TextRenderer.get().end(null);
+                TextRenderer.get().end();
                 TextRenderer.get().begin(this.scale.get(), false, true);
                 y1 = (int) (y1 + this.space.get());
                 TextRenderer.get().render(formattedTime, x1 + this.spaceX.get(), y1, new Color(255, 255, 255), true);
@@ -276,7 +273,7 @@ public class ClientBoard extends HudElement {
                 y1 = (int) (y1 + this.space.get());
                 TextRenderer.get().render("Ping: " + getPing() + "ms", x1 + this.spaceX.get(), y1, new Color(255, 255, 255), true);
                 this.setSize(TextRenderer.get().getWidth(total), 10.0 * this.scale.get());
-                TextRenderer.get().end(null);
+                TextRenderer.get().end();
             }
         );
     }

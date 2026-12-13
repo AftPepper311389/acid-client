@@ -16,7 +16,7 @@ public class MovementUtil {
     }
 
     public static boolean isMoving() {
-        return MeteorClient.mc.player != null && (MeteorClient.mc.player.input.movementForward != 0.0 || MeteorClient.mc.player.input.movementSideways != 0.0);
+        return MeteorClient.mc.player != null && (MeteorClient.mc.player.input.getMovementInput().y != 0.0 || MeteorClient.mc.player.input.getMovementInput().x != 0.0);
     }
 
     public static double getBaseMoveSpeed(double customSpeed) {
@@ -46,8 +46,8 @@ public class MovementUtil {
     public static void stopMoving() {
         if (MeteorClient.mc.player != null) {
             MeteorClient.mc.player.setVelocity(0.0, MeteorClient.mc.player.getVelocity().y, 0.0);
-            MeteorClient.mc.player.input.movementForward = 0.0F;
-            MeteorClient.mc.player.input.movementSideways = 0.0F;
+            dev.abstr3act.addon.utils.InputCompat.setForward(MeteorClient.mc.player.input, 0.0F);
+            dev.abstr3act.addon.utils.InputCompat.setSideways(MeteorClient.mc.player.input, 0.0F);
         }
     }
 
@@ -68,19 +68,19 @@ public class MovementUtil {
             float yaw = MeteorClient.mc.player.getYaw();
             float strafe = 45.0F;
             Input input = MeteorClient.mc.player.input;
-            if (input.movementForward < 0.0F) {
+            if (input.getMovementInput().y < 0.0F) {
                 strafe = -45.0F;
                 yaw += 180.0F;
             }
 
-            if (input.pressingLeft) {
+            if (input.playerInput.left()) {
                 yaw -= strafe;
-                if (input.movementForward == 0.0F) {
+                if (input.getMovementInput().y == 0.0F) {
                     yaw -= 45.0F;
                 }
-            } else if (input.pressingRight) {
+            } else if (input.playerInput.right()) {
                 yaw += strafe;
-                if (input.movementForward == 0.0F) {
+                if (input.getMovementInput().y == 0.0F) {
                     yaw += 45.0F;
                 }
             }

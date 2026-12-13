@@ -14,7 +14,6 @@ import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.InvalidIdentifierException;
-import org.lwjgl.opengl.GL13;
 
 public class CatGirl extends HudElement {
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
@@ -146,12 +145,11 @@ public class CatGirl extends HudElement {
     }
 
     private void renderIconAt(HudRenderer renderer, float renderX) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
-        GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, ((chars) this.image.get()).icons);
-        RenderSystem.setShaderColor(
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((chars) this.image.get()).icons);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(
             ((SettingColor) this.shadowColor.get()).r,
             ((SettingColor) this.shadowColor.get()).g,
             ((SettingColor) this.shadowColor.get()).b,
@@ -170,7 +168,7 @@ public class CatGirl extends HudElement {
             360.0,
             360.0
         );
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         Render2DEngine.renderTextureX(
             renderer.drawContext.getMatrices(),
             renderX,
@@ -184,9 +182,8 @@ public class CatGirl extends HudElement {
             360.0,
             360.0
         );
-        GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
     }
 
     public static enum SideMode {

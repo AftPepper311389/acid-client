@@ -92,7 +92,7 @@ public class BedBase extends Module {
                         (InteractionUtility.PlaceMode) this.placeMode.get(),
                         true
                     );
-                    InventoryUtility.switchTo(this.mc.player.getInventory().selectedSlot);
+                    InventoryUtility.switchTo(this.mc.player.getInventory().getSelectedSlot());
                     this.i = 0;
                 }
             }

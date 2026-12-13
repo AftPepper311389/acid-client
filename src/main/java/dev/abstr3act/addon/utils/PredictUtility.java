@@ -30,9 +30,9 @@ public class PredictUtility {
             if (MovementUtils.isMoving(entity)) {
                 return posVec;
             } else {
-                double motionX = entity.getVelocity().getX();
-                double motionY = entity.getVelocity().getY();
-                double motionZ = entity.getVelocity().getZ();
+                double motionX = entity.getVelocity().x;
+                double motionY = entity.getVelocity().y;
+                double motionZ = entity.getVelocity().z;
 
                 for (int i = 0; i < ticks; i++) {
                     float hbDeltaX = motionX > 0.0 ? factor : -factor;
@@ -60,8 +60,8 @@ public class PredictUtility {
             if (MovementUtils.isMoving(entity)) {
                 return posVec;
             } else {
-                double motionX = entity.getVelocity().getX();
-                double motionZ = entity.getVelocity().getZ();
+                double motionX = entity.getVelocity().x;
+                double motionZ = entity.getVelocity().z;
 
                 for (int i = 0; i < ticks; i++) {
                     float hbDeltaX = motionX > 0.0 ? 0.3F : -0.3F;
@@ -91,12 +91,10 @@ public class PredictUtility {
     }
 
     public static PlayerEntity equipAndReturn(PlayerEntity original, Vec3d posVec) {
-        PlayerEntity copyEntity = new PlayerEntity(
-            MeteorClient.mc.world,
-            original.getBlockPos(),
-            original.getYaw(),
-            new GameProfile(UUID.fromString("66123666-1234-5432-6666-667563866600"), "PredictEntity339")
-        ) {
+        PlayerEntity copyEntity = new PlayerEntity(MeteorClient.mc.world, new GameProfile(UUID.fromString("66123666-1234-5432-6666-667563866600"), "PredictEntity339")) {
+            @Override
+            public net.minecraft.world.GameMode getGameMode() { return net.minecraft.world.GameMode.SURVIVAL; }
+
             public boolean isSpectator() {
                 return false;
             }
@@ -107,9 +105,9 @@ public class PredictUtility {
         };
         copyEntity.setPosition(posVec);
         copyEntity.setHealth(original.getHealth());
-        copyEntity.prevX = original.prevX;
-        copyEntity.prevZ = original.prevZ;
-        copyEntity.prevY = original.prevY;
+        copyEntity.lastX = original.lastX;
+        copyEntity.lastZ = original.lastZ;
+        copyEntity.lastY = original.lastY;
         copyEntity.getInventory().clone(original.getInventory());
 
         for (StatusEffectInstance se : original.getStatusEffects()) {
@@ -120,6 +118,6 @@ public class PredictUtility {
     }
 
     public static Box createBox(Vec3d vec, Entity entity) {
-        return entity.getBoundingBox().offset(entity.getPos().relativize(vec));
+        return entity.getBoundingBox().offset(entity.getEntityPos().relativize(vec));
     }
 }

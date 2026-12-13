@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.modules.Seraphim.fly;
 
-import meteordevelopment.meteorclient.events.entity.DamageEvent;
 import meteordevelopment.meteorclient.events.entity.player.CanWalkOnFluidEvent;
 import meteordevelopment.meteorclient.events.entity.player.PlayerMoveEvent;
 import meteordevelopment.meteorclient.events.entity.player.SendMovementPacketsEvent.Pre;
@@ -41,9 +40,6 @@ public class FlyMode {
     }
 
     public void onCollisionShape(CollisionShapeEvent event) {
-    }
-
-    public void onDamage(DamageEvent event) {
     }
 
     public void onTickEventPre(meteordevelopment.meteorclient.events.world.TickEvent.Pre event) {

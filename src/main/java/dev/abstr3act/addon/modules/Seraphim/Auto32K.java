@@ -218,6 +218,6 @@ public class Auto32K extends SeraphimModule {
             this.mc.interactionManager.attackEntity(this.mc.player, entity);
         }
 
-        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
     }
 }

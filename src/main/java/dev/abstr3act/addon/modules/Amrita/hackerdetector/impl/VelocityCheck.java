@@ -22,8 +22,8 @@ public class VelocityCheck extends Check {
     public void onUpdate(PlayerEntity player) {
         if (player.hurtTime > 6
             && player.hurtTime < 12
-            && player.prevX == player.getX()
-            && player.getZ() == player.prevZ
+            && player.lastX == player.getX()
+            && player.getZ() == player.lastZ
             && !MeteorClient.mc.world.canCollide(player, player.getBoundingBox().expand(0.05, 0.0, 0.05))) {
             this.vl++;
             if (this.vl >= 50) {

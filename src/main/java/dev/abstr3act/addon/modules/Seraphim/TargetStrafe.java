@@ -25,6 +25,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.math.BlockPos;
@@ -384,7 +385,7 @@ public class TargetStrafe extends SeraphimModule {
 
     @EventHandler
     public void updateValues(EventSync e) {
-        oldSpeed = Math.hypot(this.mc.player.getX() - this.mc.player.prevX, this.mc.player.getZ() - this.mc.player.prevZ) * contextFriction;
+        oldSpeed = Math.hypot(this.mc.player.getX() - this.mc.player.lastX, this.mc.player.getZ() - this.mc.player.lastZ) * contextFriction;
         if (this.mc.player.isOnGround() && this.jump.get() && KillAura.closestEntity != null && this.ticks <= 0) {
             if (this.lowHop.get()) {
                 this.mc.player.setVelocity(this.mc.player.getVelocity().x, this.motion.get(), this.mc.player.getVelocity().z);
@@ -431,8 +432,8 @@ public class TargetStrafe extends SeraphimModule {
                 return;
             }
 
-            int vX = (int) velocity.getVelocityX();
-            int vZ = (int) velocity.getVelocityZ();
+            int vX = (int) velocity.getVelocity().x;
+            int vZ = (int) velocity.getVelocity().z;
             if (vX < 0) {
                 vX *= -1;
             }
@@ -443,9 +444,7 @@ public class TargetStrafe extends SeraphimModule {
 
             oldSpeed = (vX + vZ) / (this.velReduction.get() * 1000.0);
             oldSpeed = Math.min(oldSpeed, this.maxVelocitySpeed.get());
-            ((ISPacketEntityVelocity) velocity).setMotionX(0);
-            ((ISPacketEntityVelocity) velocity).setMotionY(0);
-            ((ISPacketEntityVelocity) velocity).setMotionZ(0);
+            ((ISPacketEntityVelocity) velocity).setVelocity(Vec3d.ZERO);
         }
     }
 

@@ -6,6 +6,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.LivingEntityRenderer;
 import net.minecraft.client.render.entity.model.EntityModel;
+import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({LivingEntityRenderer.class})
-public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extends EntityModel<T>> {
+public abstract class MixinLivingEntityRenderer<T extends LivingEntity, S extends LivingEntityRenderState,
+    M extends EntityModel<? super S>> {
     @Unique
     private LivingEntity lastEntity;
     @Unique
@@ -32,29 +34,33 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
     private float originalPrevHeadYaw;
     @Unique
     private float originalPrevBodyYaw;
+    @Unique
+    private float originalPrevPitch;
 
     @Inject(
-        method = {"render"},
+        method = {"updateRenderState"},
         at = {@At("HEAD")}
     )
-    public void onRenderPre(T livingEntity, float f, float g, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int i, CallbackInfo ci) {
+    public void onRenderPre(T livingEntity, S renderState, float tickProgress, CallbackInfo ci) {
         if (MoveFix.INSTANCE.isActive()) {
             if (MinecraftClient.getInstance().player != null && livingEntity == MinecraftClient.getInstance().player && MoveFix.INSTANCE.rotation.get()) {
                 this.originalYaw = livingEntity.getYaw();
                 this.originalHeadYaw = livingEntity.headYaw;
                 this.originalBodyYaw = livingEntity.bodyYaw;
                 this.originalPitch = livingEntity.getPitch();
-                this.originalPrevYaw = livingEntity.prevYaw;
-                this.originalPrevHeadYaw = livingEntity.prevHeadYaw;
-                this.originalPrevBodyYaw = livingEntity.prevBodyYaw;
+                this.originalPrevYaw = livingEntity.lastYaw;
+                this.originalPrevHeadYaw = livingEntity.lastHeadYaw;
+                this.originalPrevBodyYaw = livingEntity.lastBodyYaw;
+                this.originalPrevPitch = livingEntity.lastPitch;
                 livingEntity.setYaw(RotationManager.getRenderYawOffset());
                 livingEntity.headYaw = RotationManager.getRotationYawHead();
                 livingEntity.bodyYaw = RotationManager.getRenderYawOffset();
                 livingEntity.setPitch(RotationManager.getRenderPitch());
-                livingEntity.prevYaw = RotationManager.getPrevRenderYawOffset();
-                livingEntity.prevHeadYaw = RotationManager.getPrevRotationYawHead();
-                livingEntity.prevBodyYaw = RotationManager.getPrevRenderYawOffset();
-                livingEntity.prevPitch = RotationManager.getPrevPitch();
+                livingEntity.lastPitch = RotationManager.getPrevPitch();
+                livingEntity.lastYaw = RotationManager.getPrevRenderYawOffset();
+                livingEntity.lastHeadYaw = RotationManager.getPrevRotationYawHead();
+                livingEntity.lastBodyYaw = RotationManager.getPrevRenderYawOffset();
+                livingEntity.lastPitch = RotationManager.getPrevPitch();
             }
 
             this.lastEntity = livingEntity;
@@ -62,10 +68,10 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
     }
 
     @Inject(
-        method = {"render"},
+        method = {"updateRenderState"},
         at = {@At("TAIL")}
     )
-    public void onRenderPost(T livingEntity, float f, float g, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int i, CallbackInfo ci) {
+    public void onRenderPost(T livingEntity, S renderState, float tickProgress, CallbackInfo ci) {
         if (MoveFix.INSTANCE.isActive()
             && MinecraftClient.getInstance().player != null
             && livingEntity == MinecraftClient.getInstance().player
@@ -74,10 +80,10 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
             livingEntity.headYaw = this.originalHeadYaw;
             livingEntity.bodyYaw = this.originalBodyYaw;
             livingEntity.setPitch(this.originalPitch);
-            livingEntity.prevYaw = this.originalPrevYaw;
-            livingEntity.prevHeadYaw = this.originalPrevHeadYaw;
-            livingEntity.prevBodyYaw = this.originalPrevBodyYaw;
-            livingEntity.prevPitch = this.originalPitch;
+            livingEntity.lastYaw = this.originalPrevYaw;
+            livingEntity.lastHeadYaw = this.originalPrevHeadYaw;
+            livingEntity.lastBodyYaw = this.originalPrevBodyYaw;
+            livingEntity.lastPitch = this.originalPrevPitch;
         }
     }
 }

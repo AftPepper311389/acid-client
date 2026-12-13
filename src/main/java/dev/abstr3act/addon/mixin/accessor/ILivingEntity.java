@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin({LivingEntity.class})
 public interface ILivingEntity {
-    @Accessor("lastAttackedTicks")
+    @Accessor("lastAttackedTime")
     int getLastAttackedTicks();
 
     @Accessor("jumpingCooldown")

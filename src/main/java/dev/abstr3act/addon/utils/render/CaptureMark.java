@@ -1,14 +1,12 @@
 package dev.abstr3act.addon.utils.render;
 
-import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.modules.Lacrymira.ColorSetting;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
@@ -45,12 +43,12 @@ public class CaptureMark {
 
     public static void render(Entity target, Captures c) {
         Camera camera = MeteorClient.mc.gameRenderer.getCamera();
-        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().x;
-        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().y;
-        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().z;
+        double tPosX = Render2DEngine.interpolate(target.lastX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
+        double tPosY = Render2DEngine.interpolate(target.lastY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
+        double tPosZ = Render2DEngine.interpolate(target.lastZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
-        RenderSystem.disableDepthTest();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(camera.getYaw() + 180.0F));
         matrices.translate(tPosX, tPosY + target.getEyeHeight(target.getPose()) / 2.0F, tPosZ);
@@ -58,25 +56,25 @@ public class CaptureMark {
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         matrices.multiply(
             RotationAxis.POSITIVE_Z
-                .rotationDegrees(Render2DEngine.interpolateFloat(prevEspValue, espValue, MeteorClient.mc.getRenderTickCounter().getTickDelta(true)))
+                .rotationDegrees(Render2DEngine.interpolateFloat(prevEspValue, espValue, MeteorClient.mc.getRenderTickCounter().getTickProgress(true)))
         );
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
-        RenderSystem.setShaderTexture(0, getCaptures(c));
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, getCaptures(c));
         matrices.translate(-0.75, -0.75, -0.01);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         bufferBuilder.vertex(matrix, 0.0F, 1.5F, 0.0F).texture(0.0F, 1.0F).color(getColor(90).getRGB());
         bufferBuilder.vertex(matrix, 1.5F, 1.5F, 0.0F).texture(1.0F, 1.0F).color(getColor(0).getRGB());
         bufferBuilder.vertex(matrix, 1.5F, 0.0F, 0.0F).texture(1.0F, 0.0F).color(getColor(180).getRGB());
         bufferBuilder.vertex(matrix, 0.0F, 0.0F, 0.0F).texture(0.0F, 0.0F).color(getColor(270).getRGB());
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.enableDepthTest();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA);
-        RenderSystem.disableBlend();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     public static Color getColor(int count) {
@@ -104,35 +102,35 @@ public class CaptureMark {
 
     public static void renderUwU(Entity target, double x, double y, double z, Identifier identifier, float scale1, float scale2) {
         Camera camera = MeteorClient.mc.gameRenderer.getCamera();
-        double tPosX = Render2DEngine.interpolate(target.prevX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().x;
-        double tPosY = Render2DEngine.interpolate(target.prevY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().y;
-        double tPosZ = Render2DEngine.interpolate(target.prevZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickDelta(true)) - camera.getPos().z;
+        double tPosX = Render2DEngine.interpolate(target.lastX, target.getX(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().x;
+        double tPosY = Render2DEngine.interpolate(target.lastY, target.getY(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().y;
+        double tPosZ = Render2DEngine.interpolate(target.lastZ, target.getZ(), MeteorClient.mc.getRenderTickCounter().getTickProgress(true)) - camera.getCameraPos().z;
         MatrixStack matrices = new MatrixStack();
-        RenderSystem.disableDepthTest();
-        RenderSystem.disableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableCull();
         matrices.translate(tPosX, tPosY + target.getEyeHeight(target.getPose()) / 2.0F, tPosZ);
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
-        RenderSystem.setShaderTexture(0, identifier);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         matrices.translate(x, y, z);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        dev.abstr3act.addon.utils.RenderStateCompat.setPipeline(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED);
         bufferBuilder.vertex(matrix, 0.0F, scale1, 0.0F).texture(0.0F, 0.0F).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, scale1, scale1, 0.0F).texture(scale2, 0.0F).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, scale1, 0.0F, 0.0F).texture(scale2, scale2).color(255, 255, 255, 255);
         bufferBuilder.vertex(matrix, 0.0F, 0.0F, 0.0F).texture(0.0F, scale2).color(255, 255, 255, 255);
-        RenderSystem.disableBlend();
-        RenderSystem.enableDepthTest();
-        RenderSystem.blendFunc(SrcFactor.ONE, DstFactor.ZERO);
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(1, 0);
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.enableDepthTest();
-        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA);
-        RenderSystem.disableBlend();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableCull();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     public static void tick() {

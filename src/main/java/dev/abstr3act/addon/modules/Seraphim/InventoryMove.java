@@ -117,19 +117,19 @@ public class InventoryMove extends SeraphimModule {
                                 this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.STOP_SPRINTING));
                             }
 
-                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 0.0656, this.mc.player.getZ(), false));
+                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 0.0656, this.mc.player.getZ(), false, false));
                         }
                         break;
                     case GrimSwap:
-                        if (click.getActionType() != SlotActionType.PICKUP && click.getActionType() != SlotActionType.PICKUP_ALL) {
+                        if (click.actionType() != SlotActionType.PICKUP && click.actionType() != SlotActionType.PICKUP_ALL) {
                             this.sendPacket(new CloseHandledScreenC2SPacket(0));
                         }
                         break;
                     case MatrixNcp:
                         this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.STOP_SPRINTING));
                         this.mc.options.forwardKey.setPressed(false);
-                        this.mc.player.input.movementForward = 0.0F;
-                        this.mc.player.input.pressingForward = false;
+                        dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, 0.0F);
+                        dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, false);
                         break;
                     case Delay:
                         this.storedClicks.add(click);
@@ -142,7 +142,7 @@ public class InventoryMove extends SeraphimModule {
                                 this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.STOP_SPRINTING));
                             }
 
-                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 2.71875E-7, this.mc.player.getZ(), false));
+                            this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + 2.71875E-7, this.mc.player.getZ(), false, false));
                         }
                 }
             }

@@ -159,6 +159,8 @@ public class DripStoneESP extends AmritaModule {
         }
     }
 
+    public static float calculateDamage(double fallDistance, boolean hasHelmet) { return calculateDamage((float) fallDistance, hasHelmet); }
+
     public static float calculateDamage(float fallDistance, boolean hasHelmet) {
         if (fallDistance <= 2.0F) {
             return 0.0F;
@@ -253,9 +255,9 @@ public class DripStoneESP extends AmritaModule {
 
         for (Entity entity : this.mc.world.getEntities()) {
             if (entity instanceof FallingBlockEntity && ((FallingBlockEntity) entity).getBlockState().getBlock() instanceof PointedDripstoneBlock) {
-                double tPosX = Render2DEngine.interpolate(entity.prevX, entity.getX(), this.mc.getRenderTickCounter().getTickDelta(true));
-                double tPosY = Render2DEngine.interpolate(entity.prevY, entity.getY(), this.mc.getRenderTickCounter().getTickDelta(true));
-                double tPosZ = Render2DEngine.interpolate(entity.prevZ, entity.getZ(), this.mc.getRenderTickCounter().getTickDelta(true));
+                double tPosX = Render2DEngine.interpolate(entity.lastX, entity.getX(), this.mc.getRenderTickCounter().getTickProgress(true));
+                double tPosY = Render2DEngine.interpolate(entity.lastY, entity.getY(), this.mc.getRenderTickCounter().getTickProgress(true));
+                double tPosZ = Render2DEngine.interpolate(entity.lastZ, entity.getZ(), this.mc.getRenderTickCounter().getTickProgress(true));
                 this.vec3.set(tPosX, tPosY + this.y2.get(), tPosZ);
                 if (NametagUtils.to2D(this.vec3, this.damageTextScale.get())) {
                     NametagUtils.begin(this.vec3);
@@ -278,7 +280,7 @@ public class DripStoneESP extends AmritaModule {
     private void drawBg(double x, double y, double width, double height) {
         Renderer2D.COLOR.begin();
         Renderer2D.COLOR.quad(x - 1.0, y - 1.0, width + 2.0, height + 2.0, (Color) this.bgColor.get());
-        Renderer2D.COLOR.render(null);
+        Renderer2D.COLOR.render();
     }
 
     private void render(Render3DEvent event, BlockPos bp, Box box) {

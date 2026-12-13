@@ -245,13 +245,13 @@ public class MoveFix extends CompassionModule {
     public void onKeyInput(EventKeyboardInput e) {
         if (this.grim.get()) {
             if (!this.mc.player.isRiding() && !((Freecam) Modules.get().get(Freecam.class)).isActive()) {
-                float mF = this.mc.player.input.movementForward;
-                float mS = this.mc.player.input.movementSideways;
+                float mF = this.mc.player.input.getMovementInput().y;
+                float mS = this.mc.player.input.getMovementInput().x;
                 float delta = (this.mc.player.getYaw() - this.fixRotation) * (float) (Math.PI / 180.0);
                 float cos = MathHelper.cos(delta);
                 float sin = MathHelper.sin(delta);
-                this.mc.player.input.movementSideways = Math.round(mS * cos - mF * sin);
-                this.mc.player.input.movementForward = Math.round(mF * cos + mS * sin);
+                dev.abstr3act.addon.utils.InputCompat.setSideways(this.mc.player.input, Math.round(mS * cos - mF * sin));
+                dev.abstr3act.addon.utils.InputCompat.setForward(this.mc.player.input, Math.round(mF * cos + mS * sin));
             }
         }
     }

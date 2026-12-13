@@ -21,7 +21,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -33,15 +32,7 @@ import java.util.List;
 )
 public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity {
     @Shadow
-    public double lastX;
-    @Shadow
-    public double lastBaseY;
-    @Shadow
-    public double lastZ;
-    @Shadow
-    public float lastYaw;
-    @Shadow
-    public float lastPitch;
+    private double lastYClient;
     @Shadow
     public boolean lastOnGround;
     @Final
@@ -54,8 +45,6 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
     @Shadow
     @Final
     protected MinecraftClient client;
-    @Unique
-    boolean pre_sprint_state = false;
     private boolean hideNextItemUse;
     @Unique
     private int fakeHurtTime = 0;
@@ -66,9 +55,6 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
     private List<ClientPlayerTickable> tickables;
     @Unique
     private boolean updateLock = false;
-    @Unique
-    private Runnable postAction;
-
     public MixinClientPlayerEntity(ClientWorld world, GameProfile profile) {
         super(world, profile);
     }
@@ -95,7 +81,7 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
     @Inject(
         at = {@At(
             value = "FIELD",
-            target = "Lnet/minecraft/client/network/ClientPlayerEntity;ticksToNextAutojump:I",
+            target = "Lnet/minecraft/client/network/ClientPlayerEntity;ticksToNextAutoJump:I",
             opcode = 180,
             ordinal = 0
         )},
@@ -103,18 +89,6 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
     )
     private void afterIsUsingItem(CallbackInfo ci) {
         this.hideNextItemUse = false;
-    }
-
-    @Redirect(
-        method = {"tickMovement"},
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/network/ClientPlayerEntity;isUsingItem()Z"
-        ),
-        require = 0
-    )
-    private boolean tickMovementHook(ClientPlayerEntity player) {
-        return ((NoSlowV2) Modules.get().get(NoSlowV2.class)).isActive() && ((NoSlowV2) Modules.get().get(NoSlowV2.class)).canNoSlow() ? false : player.isUsingItem();
     }
 
     @Inject(
@@ -153,19 +127,4 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
         }
     }
 
-    @Inject(
-        method = {"sendMovementPackets"},
-        at = {@At("HEAD")},
-        cancellable = true
-    )
-    private void sendMovementPacketsHook(CallbackInfo info) {
-        if (!BaseModule.fullNullCheck()) {
-            EventSync event = new EventSync(this.getYaw(), this.getPitch());
-            MeteorClient.EVENT_BUS.post(event);
-            this.postAction = event.getPostAction();
-            EventSprint e = new EventSprint(this.isSprinting());
-            MeteorClient.EVENT_BUS.post(e);
-            MeteorClient.EVENT_BUS.post(new EventAfterRotate());
-        }
-    }
 }

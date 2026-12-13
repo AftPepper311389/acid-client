@@ -1,35 +1,38 @@
 package dev.abstr3act.addon.utils.render;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import dev.abstr3act.addon.utils.RenderStateCompat;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.texture.NativeImage;
+import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.client.util.math.MatrixStack;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.util.Identifier;
 
 import java.awt.image.BufferedImage;
-import java.awt.image.DataBufferInt;
-import java.nio.ByteBuffer;
-import java.nio.IntBuffer;
 
 public class ImageRenderer {
-    private static int textureId = -1;
+    private static final Identifier TEXTURE_ID = Identifier.of("acid", "dynamic/image");
+    private static NativeImageBackedTexture texture;
 
     public static void uploadImageToTexture(BufferedImage image) {
-        if (textureId == -1) {
-            textureId = GL11.glGenTextures();
+        NativeImage nativeImage = new NativeImage(image.getWidth(), image.getHeight(), true);
+        for (int y = 0; y < image.getHeight(); y++) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                nativeImage.setColorArgb(x, y, image.getRGB(x, y));
+            }
         }
 
-        RenderSystem.bindTexture(textureId);
-        int width = image.getWidth();
-        int height = image.getHeight();
-        int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-        IntBuffer buffer = ByteBuffer.allocateDirect(pixels.length * 4).asIntBuffer();
-        buffer.put(pixels).flip();
-        GL11.glTexParameteri(3553, 10241, 9728);
-        GL11.glTexParameteri(3553, 10240, 9728);
-        GL11.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, buffer);
+        if (texture == null) {
+            texture = new NativeImageBackedTexture(() -> "acid dynamic image", nativeImage);
+            MinecraftClient.getInstance().getTextureManager().registerTexture(TEXTURE_ID, texture);
+        } else {
+            texture.setImage(nativeImage);
+            texture.upload();
+        }
     }
 
     public static void drawImage(MatrixStack matrices, int x, int y, int width, int height) {
-        RenderSystem.setShaderTexture(0, textureId);
+        if (texture == null) return;
+        RenderStateCompat.setShaderTexture(0, TEXTURE_ID);
         Render2DEngine.renderTexture(matrices, x, y, width, height, 0.0F, 0.0F, width, height, width, height);
     }
 }

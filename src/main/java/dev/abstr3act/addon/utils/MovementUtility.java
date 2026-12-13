@@ -11,7 +11,7 @@ public final class MovementUtility {
         return MeteorClient.mc.player != null
             && MeteorClient.mc.world != null
             && MeteorClient.mc.player.input != null
-            && (MeteorClient.mc.player.input.movementForward != 0.0 || MeteorClient.mc.player.input.movementSideways != 0.0);
+            && (MeteorClient.mc.player.input.getMovementInput().y != 0.0 || MeteorClient.mc.player.input.getMovementInput().x != 0.0);
     }
 
     public static double getSpeed() {
@@ -19,8 +19,8 @@ public final class MovementUtility {
     }
 
     public static double[] forward(double d) {
-        float f = MeteorClient.mc.player.input.movementForward;
-        float f2 = MeteorClient.mc.player.input.movementSideways;
+        float f = MeteorClient.mc.player.input.getMovementInput().y;
+        float f2 = MeteorClient.mc.player.input.getMovementInput().x;
         float f3 = MeteorClient.mc.player.getYaw();
         if (f != 0.0F) {
             if (f2 > 0.0F) {
@@ -45,8 +45,8 @@ public final class MovementUtility {
     }
 
     public static void setMotion(double speed) {
-        double forward = MeteorClient.mc.player.input.movementForward;
-        double strafe = MeteorClient.mc.player.input.movementSideways;
+        double forward = MeteorClient.mc.player.input.getMovementInput().y;
+        double strafe = MeteorClient.mc.player.input.getMovementInput().x;
         float yaw = MeteorClient.mc.player.getYaw();
         if (forward == 0.0 && strafe == 0.0) {
             MeteorClient.mc.player.setVelocity(0.0, MeteorClient.mc.player.getVelocity().y, 0.0);
@@ -75,8 +75,8 @@ public final class MovementUtility {
     }
 
     public static float getMoveDirection() {
-        double forward = MeteorClient.mc.player.input.movementForward;
-        double strafe = MeteorClient.mc.player.input.movementSideways;
+        double forward = MeteorClient.mc.player.input.getMovementInput().y;
+        double strafe = MeteorClient.mc.player.input.getMovementInput().x;
         if (strafe > 0.0) {
             strafe = 1.0;
         } else if (strafe < 0.0) {
@@ -127,8 +127,8 @@ public final class MovementUtility {
     }
 
     public static void modifyEventSpeed(EventMove event, double d) {
-        double d2 = MeteorClient.mc.player.input.movementForward;
-        double d3 = MeteorClient.mc.player.input.movementSideways;
+        double d2 = MeteorClient.mc.player.input.getMovementInput().y;
+        double d3 = MeteorClient.mc.player.input.getMovementInput().x;
         float f = MeteorClient.mc.player.getYaw();
         if (d2 == 0.0 && d3 == 0.0) {
             event.setX(0.0);

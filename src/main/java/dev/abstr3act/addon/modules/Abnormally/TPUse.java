@@ -227,7 +227,7 @@ public class TPUse extends AbnormallyModule {
         PlayerInventory inventory = player.getInventory();
 
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = (ItemStack) inventory.main.get(i);
+            ItemStack stack = (ItemStack) inventory.getMainStacks().get(i);
             if (!stack.isEmpty()) {
                 String currentItemName = stack.getName().getString();
                 if (exactMatch && currentItemName.equals(itemName) || !exactMatch && currentItemName.contains(itemName)) {
@@ -328,7 +328,7 @@ public class TPUse extends AbnormallyModule {
             if (!(this.mc.player.distanceTo(this.target) > this.range.get())) {
                 Vec3d targetVec = EntityMovementUtil.getPrevPos(this.target, this.prev.get());
                 this.attackTimer.reset();
-                Vec3d playerPos = new Vec3d(this.mc.player.prevX, this.mc.player.prevY, this.mc.player.prevZ);
+                Vec3d playerPos = new Vec3d(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ);
                 Vec3d vec3d = TPUtil.findVClipVecToMove(playerPos, targetVec, 1.8, false);
                 if (vec3d != null) {
                     Vec3d vec3d2 = TPUtil.findVClipVecToMove(targetVec, playerPos, 1.8, false);
@@ -346,7 +346,7 @@ public class TPUse extends AbnormallyModule {
                                 this.mc.player.swingHand(Hand.MAIN_HAND);
                             }
 
-                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false));
+                            this.sendPacket(new LookAndOnGround(MathUtils.getTargetToPlayerYaw(this.mc.player, this.target), 90.0F, false, false));
                             this.switchItem();
                             switch ((ClickMode) this.mode.get()) {
                                 case LeftClick:

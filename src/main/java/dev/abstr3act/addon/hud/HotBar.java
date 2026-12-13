@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.modules.Lacrymira.SilentTotemTest;
 import dev.abstr3act.addon.utils.math.InventoryUtility;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MatrixStackCompat;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -15,7 +16,7 @@ import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.util.math.MatrixStack;
+import org.joml.Matrix3x2fStack;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -574,7 +575,7 @@ public class HotBar extends HudElement {
     public void render(HudRenderer renderer) {
         this.setSize(201.0, 20.0);
         if (MeteorClient.mc.player != null) {
-            MatrixStack matrices = renderer.drawContext.getMatrices();
+            Matrix3x2fStack matrices = renderer.drawContext.getMatrices();
             int i = this.getX();
             int j = this.getY();
             if (MeteorClient.mc.player.getOffHandStack().isEmpty()) {
@@ -630,7 +631,7 @@ public class HotBar extends HudElement {
             Render2DEngine.drawRect(
                 matrices,
                 i - 176
-                    + MeteorClient.mc.player.getInventory().selectedSlot * (this.factor1.get()).floatValue() * 2.0F
+                    + MeteorClient.mc.player.getInventory().getSelectedSlot() * (this.factor1.get()).floatValue() * 2.0F
                     + (this.offsetX6.get()).intValue(),
                 (float) (j - 48 + this.offsetY6.get()),
                 (float) (34 + this.width6.get()),
@@ -640,7 +641,7 @@ public class HotBar extends HudElement {
             Render2DEngine.drawRect(
                 renderer.drawContext.getMatrices(),
                 i - 176
-                    + MeteorClient.mc.player.getInventory().selectedSlot * (this.factor1.get()).floatValue() * 2.0F
+                    + MeteorClient.mc.player.getInventory().getSelectedSlot() * (this.factor1.get()).floatValue() * 2.0F
                     + (this.offsetX6.get()).intValue()
                     + (this.offsetX10.get()).intValue(),
                 (float) (j - 48 + this.offsetY6.get() + this.offsetY10.get()),
@@ -656,7 +657,7 @@ public class HotBar extends HudElement {
         }
     }
 
-    private void drawSlot(MatrixStack matrices, int i, int j, Color c, int slot) {
+    private void drawSlot(Matrix3x2fStack matrices, int i, int j, Color c, int slot) {
         Render2DEngine.drawRect(
             matrices,
             (i - 176 + slot * (this.factor1.get()).floatValue() * 2.0F + (this.offsetX6.get()).intValue()),
@@ -693,10 +694,10 @@ public class HotBar extends HudElement {
 
             for (int m = 0; m < 9; m++) {
                 int n = i - (180 + this.var2.get()) + m * (40 + this.var3.get()) + 4 + this.var4.get();
-                if (m == MeteorClient.mc.player.getInventory().selectedSlot) {
-                    this.renderHotbarItem(context, n, o - 14 + this.var5.get(), (ItemStack) playerEntity.getInventory().main.get(m));
+                if (m == MeteorClient.mc.player.getInventory().getSelectedSlot()) {
+                    this.renderHotbarItem(context, n, o - 14 + this.var5.get(), (ItemStack) playerEntity.getInventory().getStack(m));
                 } else {
-                    this.renderHotbarItem(context, n, o - 10 + this.var6.get(), (ItemStack) playerEntity.getInventory().main.get(m));
+                    this.renderHotbarItem(context, n, o - 10 + this.var6.get(), (ItemStack) playerEntity.getInventory().getStack(m));
                 }
             }
         }
@@ -704,38 +705,33 @@ public class HotBar extends HudElement {
 
     private void renderHotbarItem(DrawContext context, int i, int j, ItemStack itemStack) {
         if (!itemStack.isEmpty()) {
-            context.getMatrices().push();
-            context.getMatrices().translate(i + 16 + this.translateX1.get(), j + 24 + this.translateY1.get(), 0.0 + this.translateZ1.get());
+            context.getMatrices().pushMatrix();
+            context.getMatrices().translate((float) (i + 16 + this.translateX1.get()), (float) (j + 24 + this.translateY1.get()));
             context.getMatrices()
-                .scale(
-                    1.8F + (this.matrixX.get()).floatValue(), 1.8F + (this.matrixY.get()).floatValue(), 2.0F + (this.matrixZ.get()).floatValue()
-                );
-            context.getMatrices()
-                .translate(
-                    (float) (-(i + 16) + this.translateX2.get()), (float) (-(j + 24) + this.translateY2.get()), 0.0 + this.translateZ2.get()
-                );
+                .scale(1.8F + this.matrixX.get().floatValue(), 1.8F + this.matrixY.get().floatValue());
+            context.getMatrices().translate((float) (-(i + 16) + this.translateX2.get()), (float) (-(j + 24) + this.translateY2.get()));
             context.drawItem(itemStack, i + this.itemX.get(), j + this.itemY.get());
-            context.drawItemInSlot(MeteorClient.mc.textRenderer, itemStack, i + this.itemX.get(), j + this.itemY.get());
-            context.getMatrices().pop();
+            context.drawStackOverlay(MeteorClient.mc.textRenderer, itemStack, i + this.itemX.get(), j + this.itemY.get());
+            context.getMatrices().popMatrix();
         }
     }
 
     private void renderExperienceBar(DrawContext context, int x) {
-        MeteorClient.mc.getProfiler().push("expBar");
+        net.minecraft.util.profiler.Profilers.get().push("expBar");
         int i = MeteorClient.mc.player.getNextLevelExperience();
         if (i > 0) {
             int k = (int) (MeteorClient.mc.player.experienceProgress * 183.0F);
             int l = context.getScaledWindowHeight() - 32 + 3;
-            RenderSystem.enableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
             Render2DEngine.drawRect(context.getMatrices(), (float) x, (float) l, 182.0F, 5.0F, new java.awt.Color(0, 0, 0, 150));
             if (k > 0) {
                 Render2DEngine.drawRect(context.getMatrices(), (float) x, (float) l, (float) k, 5.0F, new java.awt.Color(72, 255, 60, 150));
             }
 
-            RenderSystem.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         }
 
-        MeteorClient.mc.getProfiler().pop();
+        net.minecraft.util.profiler.Profilers.get().pop();
     }
 
     public static enum Mode {

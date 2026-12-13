@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.utils.render.shaders;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.CaptureMark;
 import dev.abstr3act.addon.utils.render.WindowResizeCallback;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreShader;
@@ -14,7 +13,6 @@ import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.SimpleFramebuffer;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL30;
 
 import java.awt.*;
 
@@ -41,9 +39,7 @@ public class HudShader {
     public void setParameters(float x, float y, float width, float height, float r, float externalAlpha, float internalAlpha) {
         float i = (float) MeteorClient.mc.getWindow().getScaleFactor();
         if (this.input == null) {
-            this.input = new SimpleFramebuffer(
-                MeteorClient.mc.getWindow().getScaledWidth(), MeteorClient.mc.getWindow().getScaledHeight(), false, MinecraftClient.IS_SYSTEM_MAC
-            );
+            this.input = new SimpleFramebuffer("HudShader", MeteorClient.mc.getWindow().getScaledWidth(), MeteorClient.mc.getWindow().getScaledHeight(), false);
         }
 
         this.radius.set(r * i);
@@ -65,19 +61,16 @@ public class HudShader {
 
     public void use() {
         Framebuffer buffer = MinecraftClient.getInstance().getFramebuffer();
-        this.input.beginWrite(false);
-        GL30.glBindFramebuffer(36008, buffer.fbo);
-        GL30.glBlitFramebuffer(0, 0, buffer.textureWidth, buffer.textureHeight, 0, 0, buffer.textureWidth, buffer.textureHeight, 16384, 9729);
-        buffer.beginWrite(false);
         if (this.input != null
             && (
             this.input.textureWidth != MeteorClient.mc.getWindow().getFramebufferWidth()
                 || this.input.textureHeight != MeteorClient.mc.getWindow().getFramebufferHeight()
         )) {
-            this.input.resize(MeteorClient.mc.getWindow().getFramebufferWidth(), MeteorClient.mc.getWindow().getFramebufferHeight(), MinecraftClient.IS_SYSTEM_MAC);
+            this.input.resize(MeteorClient.mc.getWindow().getFramebufferWidth(), MeteorClient.mc.getWindow().getFramebufferHeight());
         }
 
-        RenderSystem.setShader(hudShader::getProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.copyColorAttachment(buffer, this.input);
+        dev.abstr3act.addon.utils.RenderStateCompat.setCoreShader(hudShader);
     }
 
     protected void setup() {
@@ -94,7 +87,7 @@ public class HudShader {
         this.glow = hudShader.findUniform1f("glow");
         WindowResizeCallback.EVENT.register((WindowResizeCallback) (client, window) -> {
             if (this.input != null) {
-                this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight(), MinecraftClient.IS_SYSTEM_MAC);
+                this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight());
             }
         });
     }

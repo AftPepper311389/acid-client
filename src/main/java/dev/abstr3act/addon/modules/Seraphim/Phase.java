@@ -108,7 +108,7 @@ public class Phase extends SeraphimModule {
     @EventHandler
     public void onCollide(EventCollision e) {
         if (!fullNullCheck()) {
-            BlockPos playerPos = BlockPos.ofFloored(this.mc.player.getPos());
+            BlockPos playerPos = BlockPos.ofFloored(this.mc.player.getEntityPos());
             if ((
                 !((Mode) this.mode.get()).equals(Mode.Pearl) && !((Mode) this.mode.get()).equals(Mode.ForceMine) && this.canNoClip()
                     || this.afterPearlTime > 0
@@ -166,7 +166,7 @@ public class Phase extends SeraphimModule {
                     return;
                 }
 
-                int prevItem = this.mc.player.getInventory().selectedSlot;
+                int prevItem = this.mc.player.getInventory().getSelectedSlot();
                 this.mc.interactionManager.updateBlockBreakingProgress(blockToBreak, this.mc.player.getHorizontalFacing());
                 this.mc.player.swingHand(Hand.MAIN_HAND);
                 if (this.silent.get()) {
@@ -182,7 +182,7 @@ public class Phase extends SeraphimModule {
                     for (int y = -1; y < 3; y++) {
                         for (int z = -2; z < 2; z++) {
                             if ((x != 0 || y != 0 || z != 0) && (x != 0 || y != 1 || z != 0) || this.mc.options.sneakKey.isPressed()) {
-                                BlockPos bp = BlockPos.ofFloored(this.mc.player.getPos()).add(x, y, z);
+                                BlockPos bp = BlockPos.ofFloored(this.mc.player.getEntityPos()).add(x, y, z);
                                 if (this.mc.player.getBoundingBox().intersects(new Box(bp)) && !this.mc.world.isAir(bp)) {
                                     this.sendPacket(new PlayerActionC2SPacket(Action.STOP_DESTROY_BLOCK, bp, Direction.UP));
                                 }
@@ -207,7 +207,7 @@ public class Phase extends SeraphimModule {
                 float[] angle = PlayerUtils.calculateAngle(block.toCenterPos());
                 int epSlot = this.findEPSlot();
                 if (epSlot != -1) {
-                    this.sendPacket(new LookAndOnGround(angle[0], (this.pitch.get()).floatValue(), this.mc.player.isOnGround()));
+                    this.sendPacket(new LookAndOnGround(angle[0], (this.pitch.get()).floatValue(), this.mc.player.isOnGround(), false));
                 }
             }
         }
@@ -226,7 +226,7 @@ public class Phase extends SeraphimModule {
             }
 
             int epSlot = this.findEPSlot();
-            int prevItem = this.mc.player.getInventory().selectedSlot;
+            int prevItem = this.mc.player.getInventory().getSelectedSlot();
             if (epSlot != -1) {
                 InventoryUtility.switchTo(epSlot);
                 this.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, this.mc.player.getYaw(), this.mc.player.getPitch()));
@@ -245,7 +245,7 @@ public class Phase extends SeraphimModule {
     private int findEPSlot() {
         int epSlot = -1;
         if (this.mc.player.getMainHandStack().getItem() == Items.ENDER_PEARL) {
-            epSlot = this.mc.player.getInventory().selectedSlot;
+            epSlot = this.mc.player.getInventory().getSelectedSlot();
         }
 
         if (epSlot == -1) {
@@ -269,7 +269,7 @@ public class Phase extends SeraphimModule {
     }
 
     public boolean playerInsideBlock() {
-        return !this.mc.world.isAir(BlockPos.ofFloored(this.mc.player.getPos()));
+        return !this.mc.world.isAir(BlockPos.ofFloored(this.mc.player.getEntityPos()));
     }
 
     @EventHandler

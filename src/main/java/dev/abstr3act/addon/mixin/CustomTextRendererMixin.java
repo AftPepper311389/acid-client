@@ -1,19 +1,21 @@
 package dev.abstr3act.addon.mixin;
 
 import dev.abstr3act.addon.utils.FontFix;
-import meteordevelopment.meteorclient.renderer.GL;
-import meteordevelopment.meteorclient.renderer.Mesh;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
+import meteordevelopment.meteorclient.renderer.MeshBuilder;
+import meteordevelopment.meteorclient.renderer.MeshRenderer;
+import meteordevelopment.meteorclient.renderer.MeteorRenderPipelines;
+import net.minecraft.client.MinecraftClient;
 import meteordevelopment.meteorclient.renderer.text.CustomTextRenderer;
 import meteordevelopment.meteorclient.renderer.text.FontFace;
 import meteordevelopment.meteorclient.renderer.text.TextRenderer;
 import meteordevelopment.meteorclient.utils.render.color.Color;
-import net.minecraft.client.util.math.MatrixStack;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
+import java.io.IOException;
 import java.nio.ByteBuffer;
 
 @Mixin(
@@ -25,7 +27,10 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
     FontFix[] fixedFonts = new FontFix[5];
     @Shadow
     @Final
-    private Mesh mesh;
+    private MeshBuilder mesh;
+    @Shadow
+    @Final
+    public FontFace fontFace;
     @Shadow
     private boolean building;
     @Shadow
@@ -39,10 +44,10 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
 
     @Inject(
         method = {"<init>"},
-        at = {@At("RETURN")},
-        locals = LocalCapture.CAPTURE_FAILHARD
+        at = {@At("RETURN")}
     )
-    public void onInit(FontFace fontFace, CallbackInfo ci, byte[] bytes, ByteBuffer buffer) {
+    public void onInit(FontFace fontFace, CallbackInfo ci) throws IOException {
+        ByteBuffer buffer = this.fontFace.readToDirectByteBuffer();
         for (int i = 0; i < this.fixedFonts.length; i++) {
             this.fixedFonts[i] = new FontFix(buffer, (int) Math.round(27.0 * (i * 0.5 + 1.0)));
         }
@@ -101,14 +106,18 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
     }
 
     @Overwrite
-    public void end(MatrixStack matrices) {
+    public void end() {
         if (!this.building) {
             throw new RuntimeException("CustomTextRenderer.end() called without calling begin()");
         } else {
             if (!this.scaleOnly) {
                 this.mesh.end();
-                GL.bindTexture(this.fixedFont.texture.getGlId());
-                this.mesh.render(matrices);
+                MeshRenderer.begin()
+                    .attachments(MinecraftClient.getInstance().getFramebuffer())
+                    .pipeline(MeteorRenderPipelines.UI_TEXT)
+                    .mesh(this.mesh)
+                    .sampler("u_Texture", this.fixedFont.texture.getGlTextureView(), this.fixedFont.texture.getSampler())
+                    .end();
             }
 
             this.building = false;
@@ -122,6 +131,10 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
      */
     @Overwrite
     public double render(String text, double x, double y, Color color, boolean shadow) {
+        if (MobileHudRenderer.isActive()) {
+            return MobileHudRenderer.text(text, x, y,
+                new java.awt.Color(color.r, color.g, color.b, color.a).getRGB(), shadow);
+        }
         boolean wasBuilding = this.building;
         if (!wasBuilding) {
             this.begin();

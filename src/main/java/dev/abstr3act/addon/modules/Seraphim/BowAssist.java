@@ -7,7 +7,7 @@ import meteordevelopment.meteorclient.settings.BoolSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.utils.Utils;
-import meteordevelopment.meteorclient.utils.entity.ProjectileEntitySimulator;
+import meteordevelopment.meteorclient.utils.entity.simulator.ProjectileEntitySimulator;
 import meteordevelopment.meteorclient.utils.misc.Pool;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.Entity;
@@ -72,7 +72,7 @@ public class BowAssist extends SeraphimModule {
             path.clear();
         }
 
-        if (this.simulator.set(entity, this.accurate.get())) {
+        if (this.simulator.set(entity)) {
             this.getEmptyPath().setStart(entity, tickDelta).sample();
         }
     }
@@ -143,12 +143,14 @@ public class BowAssist extends SeraphimModule {
             this.addPoint();
 
             for (int i = 0; i < (BowAssist.this.simulationSteps.get() > 0 ? BowAssist.this.simulationSteps.get() : Integer.MAX_VALUE); i++) {
-                HitResult result = BowAssist.this.simulator.tick();
-                if (result != null) {
-                    this.processHitResult(result);
-                    break;
+                meteordevelopment.meteorclient.utils.entity.simulator.SimulationStep step = BowAssist.this.simulator.tick();
+                for (HitResult result : step.hitResults) {
+                    if (result != null && result.getType() != HitResult.Type.MISS) {
+                        this.processHitResult(result);
+                        break;
+                    }
                 }
-
+                if (step.shouldStop) break;
                 this.addPoint();
             }
         }

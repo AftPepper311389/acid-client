@@ -3,7 +3,7 @@ package dev.abstr3act.addon.modules.Amrita.nofall.modes;
 import dev.abstr3act.addon.modules.Amrita.nofall.NoFallMode;
 import dev.abstr3act.addon.modules.Amrita.nofall.NoFallModes;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
-import meteordevelopment.meteorclient.mixin.PlayerMoveC2SPacketAccessor;
+import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 import net.minecraft.util.math.Vec3d;
 

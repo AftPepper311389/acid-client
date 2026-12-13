@@ -20,7 +20,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -134,10 +134,10 @@ public final class AutoCrystal extends CompassionModule {
             } else if (this.mc.options.useKey.isPressed() || !this.onRightClick.get()) {
                 if ((this.mc.player.getMainHandStack().getItem().equals(Items.END_CRYSTAL) || !this.onCrystal.get())
                     && (this.mc.player.getMainHandStack().getItem().equals(Items.TOTEM_OF_UNDYING) || !this.onTotem.get())
-                    && (this.mc.player.getMainHandStack().getItem() instanceof SwordItem || !this.onSword.get())) {
+                    && (this.mc.player.getMainHandStack().isIn(ItemTags.SWORDS) || !this.onSword.get())) {
                     if (this.antiWeakness.get() && ((Mode) this.mode.get()).equals(Mode.Blatant) && this.swapped) {
                         this.swapped = false;
-                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                        this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                     }
 
                     if (ent instanceof EndCrystalEntity) {
@@ -165,7 +165,7 @@ public final class AutoCrystal extends CompassionModule {
             if (this.mc.player.getMainHandStack().getItem().equals(Items.END_CRYSTAL)) {
                 if (this.antiWeakness.get() && ((Mode) this.mode.get()).equals(Mode.Blatant) && this.swapped) {
                     this.swapped = false;
-                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+                    this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
                 }
 
                 if (this.mc.crosshairTarget instanceof BlockHitResult && this.isAble2Crystal(((BlockHitResult) this.mc.crosshairTarget).getBlockPos())) {
@@ -186,7 +186,7 @@ public final class AutoCrystal extends CompassionModule {
     public Entity getRtxTarget(float yaw, float pitch, float distance, boolean ignoreWalls) {
         Entity targetedEntity = null;
         HitResult result = ignoreWalls ? null : this.rayTrace(distance, yaw, pitch);
-        Vec3d vec3d = this.mc.player.getPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
+        Vec3d vec3d = this.mc.player.getEntityPos().add(0.0, this.mc.player.getEyeHeight(this.mc.player.getPose()), 0.0);
         double distancePow2 = Math.pow(distance, 2.0);
         if (result != null) {
             distancePow2 = result.getPos().squaredDistanceTo(vec3d);
@@ -211,7 +211,7 @@ public final class AutoCrystal extends CompassionModule {
     }
 
     public HitResult rayTrace(double dst, float yaw, float pitch) {
-        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickDelta(true));
+        Vec3d vec3d = this.mc.player.getCameraPosVec(this.mc.getRenderTickCounter().getTickProgress(true));
         Vec3d vec3d2 = this.getRotationVector(pitch, yaw);
         Vec3d vec3d3 = vec3d.add(vec3d2.x * dst, vec3d2.y * dst, vec3d2.z * dst);
         return this.mc.world.raycast(new RaycastContext(vec3d, vec3d3, ShapeType.OUTLINE, FluidHandling.NONE, this.mc.player));
@@ -255,7 +255,7 @@ public final class AutoCrystal extends CompassionModule {
     public int getSword() {
         for (int i = 0; i < this.mc.player.getInventory().size(); i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
-            if (!stack.isEmpty() && stack.getItem() instanceof SwordItem) {
+            if (!stack.isEmpty() && stack.isIn(ItemTags.SWORDS)) {
                 return i;
             }
         }

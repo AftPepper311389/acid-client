@@ -58,7 +58,7 @@ public class FloatSetting extends Setting<Float> {
     }
 
     public Float load(NbtCompound tag) {
-        this.set(tag.getFloat("value"));
+        this.set(tag.getFloat("value").orElse(this.get()));
         return (Float) this.get();
     }
 

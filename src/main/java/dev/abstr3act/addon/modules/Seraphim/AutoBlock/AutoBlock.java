@@ -11,7 +11,7 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ShieldItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.util.Hand;
@@ -44,7 +44,7 @@ public class AutoBlock extends SeraphimModule {
 
     private void resetPacketUnblocking() {
         if (this.wasPacketBlocking) {
-            int oldSlot = this.mc.player.getInventory().selectedSlot;
+            int oldSlot = this.mc.player.getInventory().getSelectedSlot();
             if (oldSlot == 0) {
                 PacketUtil.sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot + 1));
                 PacketUtil.sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot));
@@ -101,18 +101,18 @@ public class AutoBlock extends SeraphimModule {
     @EventHandler
     private void onAttackEntity(AttackEntityEvent event) {
         this.target = event.entity;
-        if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem) {
+        if (this.mc.player.getMainHandStack().isIn(ItemTags.SWORDS)) {
             this.abTick++;
             switch ((Mode) this.mode.get()) {
                 case Vanilla:
                     if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                         PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
-                    } else if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && !this.wasPacketBlocking) {
+                    } else if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && !this.wasPacketBlocking) {
                         PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                     }
                     break;
                 case HypixelFull:
-                    if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.abTick >= 1) {
+                    if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.abTick >= 1) {
                         BlinkUtil.doBlink();
                         PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                         this.wasBlinking = true;

@@ -5,7 +5,7 @@ import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreSha
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedShaderEffect;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ShaderEffectManager;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
-import net.minecraft.client.render.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.resource.ResourceFactory;
 import net.minecraft.util.Identifier;

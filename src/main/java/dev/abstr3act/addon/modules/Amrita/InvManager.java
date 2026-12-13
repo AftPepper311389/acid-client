@@ -140,7 +140,7 @@ public class InvManager extends AmritaModule {
                     PlayerInventory inventory = player.getInventory();
                     ItemStack[] hotbarTargets = new ItemStack[9];
 
-                    for (int i = 0; i < inventory.main.size(); i++) {
+                    for (int i = 0; i < inventory.getMainStacks().size(); i++) {
                         ItemStack stack = inventory.getStack(i);
                         Integer slot = this.itemSlots.get(stack.getItem());
                         if (slot != null) {
@@ -158,7 +158,7 @@ public class InvManager extends AmritaModule {
                             if (hotbarIndex != slot) {
                                 int inventoryIndex = -1;
 
-                                for (int ix = 0; ix < inventory.main.size(); ix++) {
+                                for (int ix = 0; ix < inventory.getMainStacks().size(); ix++) {
                                     ItemStack stack = inventory.getStack(ix);
                                     if (stack.getItem() == targetStack.getItem() && this.compareItems(stack, targetStack) == 0) {
                                         inventoryIndex = ix;
@@ -180,7 +180,7 @@ public class InvManager extends AmritaModule {
 
                     for (int ixx = 0; ixx <= 35; ixx++) {
                         ItemStack stack = inventory.getStack(ixx);
-                        if (stack.getItem() instanceof ArmorItem) {
+                        if (stack.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE)) {
                             EquipmentSlot armorEquipSlot = ToolUtil.getArmorEquipmentSlot(stack);
                             Pair<ItemStack, Integer> currentBest = armorCandidates.get(armorEquipSlot);
                             if (currentBest == null || ToolUtil.isBetterArmor(stack, (ItemStack) currentBest.getFirst())) {
@@ -327,13 +327,13 @@ public class InvManager extends AmritaModule {
         Item item2 = stack2.getItem();
         int rank1 = 0;
         int rank2 = 0;
-        if (item1 instanceof SwordItem) {
+        if (new net.minecraft.item.ItemStack(item1).isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
             rank1 = this.swordMaterialRank.get(item1);
             rank2 = this.swordMaterialRank.get(item2);
         }
 
-        if (item1 instanceof MiningToolItem && item2 instanceof MiningToolItem) {
-            if (item1 instanceof PickaxeItem && item2 instanceof PickaxeItem) {
+        if (new net.minecraft.item.ItemStack(item1).contains(net.minecraft.component.DataComponentTypes.TOOL) && new net.minecraft.item.ItemStack(item2).contains(net.minecraft.component.DataComponentTypes.TOOL)) {
+            if (new net.minecraft.item.ItemStack(item1).isIn(net.minecraft.registry.tag.ItemTags.PICKAXES) && new net.minecraft.item.ItemStack(item2).isIn(net.minecraft.registry.tag.ItemTags.PICKAXES)) {
                 rank1 = this.pickaxeMaterialRank.get(item1);
                 rank2 = this.pickaxeMaterialRank.get(item2);
             } else if (item1 instanceof AxeItem && item2 instanceof AxeItem) {

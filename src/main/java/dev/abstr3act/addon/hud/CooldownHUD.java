@@ -147,8 +147,8 @@ public class CooldownHUD extends HudElement {
         if (MeteorClient.mc.player != null && MeteorClient.mc.player.isUsingItem() && MeteorClient.mc.player.getActiveItem().getItem() instanceof BowItem) {
             this.cooldown = 1.0F - getBowChargeProgress(MeteorClient.mc.player);
         } else if (MeteorClient.mc.player != null
-            && MeteorClient.mc.player.getItemCooldownManager().isCoolingDown(MeteorClient.mc.player.getMainHandStack().getItem())) {
-            this.cooldown = 1.0F - MeteorClient.mc.player.getItemCooldownManager().getCooldownProgress(MeteorClient.mc.player.getMainHandStack().getItem(), 0.0F);
+            && MeteorClient.mc.player.getItemCooldownManager().isCoolingDown(MeteorClient.mc.player.getMainHandStack())) {
+            this.cooldown = 1.0F - MeteorClient.mc.player.getItemCooldownManager().getCooldownProgress(MeteorClient.mc.player.getMainHandStack(), 0.0F);
         } else {
             if (MeteorClient.mc.player == null) {
                 this.cooldown = 0.5F;

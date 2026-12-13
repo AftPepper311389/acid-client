@@ -13,7 +13,7 @@ import net.minecraft.entity.decoration.EndCrystalEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 
 public class AntiWeakness extends SeraphimModule {
@@ -53,7 +53,7 @@ public class AntiWeakness extends SeraphimModule {
     public int getSword() {
         for (int i = 0; i < this.mc.player.getInventory().size(); i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
-            if (!stack.isEmpty() && stack.getItem() instanceof SwordItem) {
+            if (!stack.isEmpty() && stack.isIn(ItemTags.SWORDS)) {
                 return i;
             }
         }

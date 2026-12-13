@@ -77,8 +77,8 @@ public class RotateManager {
 
     private float getRenderYawOffset(float yaw, float offsetIn) {
         float result = offsetIn;
-        double xDif = MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX;
-        double zDif = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ;
+        double xDif = MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX;
+        double zDif = MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ;
         if (xDif * xDif + zDif * zDif > 0.0025000002F) {
             float offset = (float) MathHelper.atan2(zDif, xDif) * (180.0F / (float) Math.PI) - 90.0F;
             float wrap = MathHelper.abs(MathHelper.wrapDegrees(yaw) - offset);

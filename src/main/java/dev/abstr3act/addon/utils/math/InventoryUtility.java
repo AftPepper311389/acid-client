@@ -7,6 +7,8 @@ import net.minecraft.block.Block;
 import net.minecraft.item.*;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.registry.Registries;
+import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.registry.tag.ItemTags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
@@ -41,7 +43,7 @@ public final class InventoryUtility {
 
             for (int b1 = 0; b1 < 9; b1++) {
                 ItemStack itemStack = MeteorClient.mc.player.getInventory().getStack(b1);
-                if (itemStack != null && itemStack.getItem() instanceof PickaxeItem) {
+                if (itemStack != null && itemStack.isIn(ItemTags.PICKAXES)) {
                     slot = b1;
                 }
             }
@@ -76,7 +78,7 @@ public final class InventoryUtility {
     }
 
     public static int getElytra() {
-        for (ItemStack stack : MeteorClient.mc.player.getInventory().armor) {
+        for (ItemStack stack : dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(MeteorClient.mc.player)) {
             if (stack.getItem() == Items.ELYTRA && stack.getDamage() < 430) {
                 return -2;
             }
@@ -162,7 +164,7 @@ public final class InventoryUtility {
     }
 
     public static void saveSlot() {
-        cachedSlot = MeteorClient.mc.player.getInventory().selectedSlot;
+        cachedSlot = MeteorClient.mc.player.getInventory().getSelectedSlot();
     }
 
     public static void returnSlot() {
@@ -176,8 +178,8 @@ public final class InventoryUtility {
     public static void saveAndSwitchTo(int slot) {
         saveSlot();
         if (MeteorClient.mc.player != null && MeteorClient.mc.getNetworkHandler() != null) {
-            if (MeteorClient.mc.player.getInventory().selectedSlot != slot) {
-                MeteorClient.mc.player.getInventory().selectedSlot = slot;
+            if (MeteorClient.mc.player.getInventory().getSelectedSlot() != slot) {
+                MeteorClient.mc.player.getInventory().setSelectedSlot(slot);
                 ((IInteractionManager) MeteorClient.mc.interactionManager).syncSlot();
             }
         }
@@ -185,8 +187,8 @@ public final class InventoryUtility {
 
     public static void switchTo(int slot) {
         if (MeteorClient.mc.player != null && MeteorClient.mc.getNetworkHandler() != null) {
-            if (MeteorClient.mc.player.getInventory().selectedSlot != slot) {
-                MeteorClient.mc.player.getInventory().selectedSlot = slot;
+            if (MeteorClient.mc.player.getInventory().getSelectedSlot() != slot) {
+                MeteorClient.mc.player.getInventory().setSelectedSlot(slot);
                 ((IInteractionManager) MeteorClient.mc.interactionManager).syncSlot();
             }
         }
@@ -202,15 +204,15 @@ public final class InventoryUtility {
         if (MeteorClient.mc.player == null) {
             return SearchInvResult.notFound();
         } else {
-            Item mainHand = MeteorClient.mc.player.getMainHandStack().getItem();
-            return !(mainHand instanceof SwordItem) && !(mainHand instanceof PickaxeItem) && !(mainHand instanceof AxeItem) && !(mainHand instanceof ShovelItem)
+            ItemStack mainHand = MeteorClient.mc.player.getMainHandStack();
+            return !(mainHand.isIn(ItemTags.SWORDS)) && !(mainHand.isIn(ItemTags.PICKAXES)) && !(mainHand.getItem() instanceof AxeItem) && !(mainHand.getItem() instanceof ShovelItem)
                 ? findInHotBar(
-                itemStack -> itemStack.getItem() instanceof SwordItem
-                    || itemStack.getItem() instanceof PickaxeItem
+                itemStack -> itemStack.isIn(ItemTags.SWORDS)
+                    || itemStack.isIn(ItemTags.PICKAXES)
                     || itemStack.getItem() instanceof AxeItem
                     || itemStack.getItem() instanceof ShovelItem
             )
-                : new SearchInvResult(MeteorClient.mc.player.getInventory().selectedSlot, true, MeteorClient.mc.player.getMainHandStack());
+                : new SearchInvResult(MeteorClient.mc.player.getInventory().getSelectedSlot(), true, MeteorClient.mc.player.getMainHandStack());
         }
     }
 

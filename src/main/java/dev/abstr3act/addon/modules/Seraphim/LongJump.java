@@ -214,11 +214,11 @@ public class LongJump extends SeraphimModule {
                     double zDir = Math.sin(Math.toRadians(dir + 90.0));
                     if (!this.mc.world.isSpaceEmpty(this.mc.player.getBoundingBox().offset(0.0, this.mc.player.getVelocity().y, 0.0)) || this.mc.player.verticalCollision
                     ) {
-                        ((IVec3d) event.movement).setXZ(xDir * 0.29F, zDir * 0.29F);
+                        ((IVec3d) event.movement).meteor$setXZ(xDir * 0.29F, zDir * 0.29F);
                     }
 
                     if (event.movement.getY() == 0.33319999363422365) {
-                        ((IVec3d) event.movement).setXZ(xDir * this.vanillaBoostFactor.get(), zDir * this.vanillaBoostFactor.get());
+                        ((IVec3d) event.movement).meteor$setXZ(xDir * this.vanillaBoostFactor.get(), zDir * this.vanillaBoostFactor.get());
                     }
                 }
                 break;
@@ -237,8 +237,8 @@ public class LongJump extends SeraphimModule {
                     return;
                 }
 
-                double xDist = this.mc.player.getX() - this.mc.player.prevX;
-                double zDist = this.mc.player.getZ() - this.mc.player.prevZ;
+                double xDist = this.mc.player.getX() - this.mc.player.lastX;
+                double zDist = this.mc.player.getZ() - this.mc.player.lastZ;
                 double lastDist = Math.sqrt(xDist * xDist + zDist * zDist);
                 if (PlayerUtils.isMoving()
                     && (!this.onJump.get() || this.mc.options.jumpKey.isPressed())
@@ -247,7 +247,7 @@ public class LongJump extends SeraphimModule {
                     if (this.stage == 0) {
                         this.moveSpeed = this.getMoveSpeed() * this.burstInitialSpeed.get();
                     } else if (this.stage == 1) {
-                        ((IVec3d) event.movement).setY(0.42);
+                        ((IVec3d) event.movement).meteor$setY(0.42);
                         this.moveSpeed = this.moveSpeed * this.burstBoostFactor.get();
                     } else if (this.stage == 2) {
                         double difference = lastDist - this.getMoveSpeed();
@@ -260,7 +260,7 @@ public class LongJump extends SeraphimModule {
                     if (!this.mc.player.verticalCollision
                         && !this.mc.world.isSpaceEmpty(this.mc.player.getBoundingBox().offset(0.0, this.mc.player.getVelocity().y, 0.0))
                         && !this.mc.world.isSpaceEmpty(this.mc.player.getBoundingBox().offset(0.0, -0.4, 0.0))) {
-                        ((IVec3d) event.movement).setY(-0.001);
+                        ((IVec3d) event.movement).meteor$setY(-0.001);
                     }
 
                     this.stage++;
@@ -489,7 +489,7 @@ public class LongJump extends SeraphimModule {
     private void onPacketEvent(Receive event) {
         if (((JumpMode) this.jumpMode.get()).equals(JumpMode.Explosion)
             && event.packet instanceof ExplosionS2CPacket packet
-            && this.mc.player.squaredDistanceTo(packet.getX(), packet.getY(), packet.getZ()) <= 10.0) {
+            && this.mc.player.squaredDistanceTo(packet.center()) <= 10.0) {
             this.updateY(this.boostFactor_Y.get());
             MovementUtil.strafe((this.boostFactor.get()).floatValue());
             this.toggle();
@@ -535,7 +535,7 @@ public class LongJump extends SeraphimModule {
         double strafe = this.mc.player.sidewaysSpeed;
         float yaw = this.mc.player.getYaw();
         if (!PlayerUtils.isMoving()) {
-            ((IVec3d) event.movement).setXZ(0.0, 0.0);
+            ((IVec3d) event.movement).meteor$setXZ(0.0, 0.0);
         } else {
             if (forward != 0.0) {
                 if (strafe > 0.0) {
@@ -555,7 +555,7 @@ public class LongJump extends SeraphimModule {
 
         double cos = Math.cos(Math.toRadians(yaw + 90.0F));
         double sin = Math.sin(Math.toRadians(yaw + 90.0F));
-        ((IVec3d) event.movement).setXZ(forward * speed * cos + strafe * speed * sin, forward * speed * sin + strafe * speed * cos);
+        ((IVec3d) event.movement).meteor$setXZ(forward * speed * cos + strafe * speed * sin, forward * speed * sin + strafe * speed * cos);
     }
 
     public String getInfoString() {

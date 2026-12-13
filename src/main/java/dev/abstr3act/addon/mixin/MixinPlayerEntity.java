@@ -6,14 +6,11 @@ import dev.abstr3act.addon.modules.Lacrymira.Media;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.MovementType;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At.Shift;
@@ -78,22 +75,14 @@ public class MixinPlayerEntity {
     }
 
     @Inject(
-        method = {"eatFood"},
-        at = {@At("RETURN")}
-    )
-    public void eatFoodHook(World world, ItemStack stack, FoodComponent foodComponent, CallbackInfoReturnable<ItemStack> cir) {
-        MeteorClient.EVENT_BUS.post(new EventEatFood((ItemStack) cir.getReturnValue()));
-    }
-
-    @Inject(
-        method = {"attack"},
+        method = {"knockbackTarget"},
         at = {@At(
             value = "INVOKE",
             target = "Lnet/minecraft/entity/player/PlayerEntity;setSprinting(Z)V",
             shift = Shift.AFTER
         )}
     )
-    public void attackAHook(CallbackInfo callbackInfo) {
+    public void attackAHook(Entity target, float strength, Vec3d playerTargetVelocity, CallbackInfo callbackInfo) {
         if (((AutoSprint) Modules.get().get(AutoSprint.class)).isActive() && ((AutoSprint) Modules.get().get(AutoSprint.class)).sprint.get()) {
             float multiplier = (float) (0.6F + 0.4F * ((AutoSprint) Modules.get().get(AutoSprint.class)).motion.get());
             MeteorClient.mc
@@ -136,19 +125,4 @@ public class MixinPlayerEntity {
         }
     }
 
-    @Inject(
-        method = {"jump"},
-        at = {@At("HEAD")}
-    )
-    private void onJumpPre(CallbackInfo ci) {
-        MeteorClient.EVENT_BUS.post(new EventPlayerJump(true));
-    }
-
-    @Inject(
-        method = {"jump"},
-        at = {@At("RETURN")}
-    )
-    private void onJumpPost(CallbackInfo ci) {
-        MeteorClient.EVENT_BUS.post(new EventPlayerJump(false));
-    }
 }

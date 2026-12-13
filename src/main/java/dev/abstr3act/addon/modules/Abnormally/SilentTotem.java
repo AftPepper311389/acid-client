@@ -110,7 +110,7 @@ public class SilentTotem extends AbnormallyModule {
                 Entity entity = p.getEntity(this.mc.world);
                 if (entity instanceof PlayerEntity) {
                     if (entity.equals(this.mc.player)) {
-                        InvUtils.move().from(result.slot()).to(this.mc.player.getInventory().selectedSlot);
+                        InvUtils.move().from(result.slot()).to(this.mc.player.getInventory().getSelectedSlot());
                         if (this.popDupe.get()) {
                             if (this.popCount > this.pop.get()) {
                                 ChatUtils.sendPlayerMsg("/" + (String) this.dupeCommand.get());

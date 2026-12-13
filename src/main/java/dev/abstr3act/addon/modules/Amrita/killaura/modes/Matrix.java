@@ -56,7 +56,7 @@ public class Matrix extends KillAuraPlusMode {
 
         if (this.target != null && this.target.isAlive()) {
             this.isRotated = false;
-            EntityHitResult result = RaycastUtils.raycastEntity(this.settings.range.get(), this.rotateVector.getX(), this.rotateVector.getY(), 0.0);
+            EntityHitResult result = RaycastUtils.raycastEntity(this.settings.range.get(), this.rotateVector.x(), this.rotateVector.y(), 0.0);
             if ((!this.settings.onlyCrits.get() || CriticalsPlus.allowCrit() || !CriticalsPlus.needCrit(this.target))
                 && this.delayCheck()
                 && result != null
@@ -68,14 +68,14 @@ public class Matrix extends KillAuraPlusMode {
             if (this.settings.rotationType.get() == Type.Fast) {
                 if (this.ticks > 0) {
                     this.updateRotation(true, 180.0F, 90.0F);
-                    Rotations.rotate(this.rotateVector.getX(), this.rotateVector.getY());
+                    Rotations.rotate(this.rotateVector.x(), this.rotateVector.y());
                     this.ticks--;
                 } else {
                     this.reset();
                 }
             } else if (!this.isRotated) {
                 this.updateRotation(false, 80.0F, 35.0F);
-                Rotations.rotate(this.rotateVector.getX(), this.rotateVector.getY());
+                Rotations.rotate(this.rotateVector.x(), this.rotateVector.y());
             }
         } else {
             this.reset();
@@ -92,7 +92,7 @@ public class Matrix extends KillAuraPlusMode {
     }
 
     private boolean entityCheck(Entity entity) {
-        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.cameraEntity)) {
+        if (!entity.equals(this.mc.player) && !entity.equals(this.mc.getCameraEntity())) {
             if (!(entity instanceof LivingEntity livingEntity && livingEntity.isDead()) && entity.isAlive()) {
                 Box hitbox = entity.getBoundingBox();
                 if (!PlayerUtils.isWithin(
@@ -108,8 +108,8 @@ public class Matrix extends KillAuraPlusMode {
                     return false;
                 } else if (this.settings.ignoreTamed.get()
                     && entity instanceof Tameable tameable
-                    && tameable.getOwnerUuid() != null
-                    && tameable.getOwnerUuid().equals(this.mc.player.getUuid())) {
+                    && tameable.getOwner() != null
+                    && tameable.getOwner().getUuid().equals(this.mc.player.getUuid())) {
                     return false;
                 } else {
                     if (this.settings.ignorePassive.get()) {
@@ -135,7 +135,7 @@ public class Matrix extends KillAuraPlusMode {
                             return false;
                         }
 
-                        if (this.settings.shieldMode.get() == ShieldMode.Ignore && player.blockedByShield(this.mc.world.getDamageSources().playerAttack(this.mc.player))) {
+                        if (this.settings.shieldMode.get() == ShieldMode.Ignore && player.isBlocking()) {
                             return false;
                         }
                     }
@@ -152,7 +152,7 @@ public class Matrix extends KillAuraPlusMode {
 
     private void updateRotation(boolean attack, float rotationYawSpeed, float rotationPitchSpeed) {
         Vec3d vec = this.target
-            .getPos()
+            .getEntityPos()
             .add(
                 0.0,
                 MathHelper.clamp(
@@ -166,8 +166,8 @@ public class Matrix extends KillAuraPlusMode {
         this.isRotated = true;
         float yawToTarget = (float) MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(vec.z, vec.x)) - 90.0);
         float pitchToTarget = (float) (-Math.toDegrees(Math.atan2(vec.y, MathHelper.hypot(vec.x, vec.z))));
-        float yawDelta = MathHelper.wrapDegrees(yawToTarget - this.rotateVector.getX());
-        float pitchDelta = MathHelper.wrapDegrees(pitchToTarget - this.rotateVector.getY());
+        float yawDelta = MathHelper.wrapDegrees(yawToTarget - this.rotateVector.x());
+        float pitchDelta = MathHelper.wrapDegrees(pitchToTarget - this.rotateVector.y());
         int roundedYaw = (int) yawDelta;
         switch ((Type) this.settings.rotationType.get()) {
             case Smooth: {
@@ -183,22 +183,22 @@ public class Matrix extends KillAuraPlusMode {
                     clampedYaw = this.lastYaw + 3.1F;
                 }
 
-                float yaw = this.rotateVector.getX() + (yawDelta > 0.0F ? clampedYaw : -clampedYaw);
-                float pitch = MathHelper.clamp(this.rotateVector.getY() + (pitchDelta > 0.0F ? clampedPitch : -clampedPitch), -89.0F, 89.0F);
+                float yaw = this.rotateVector.x() + (yawDelta > 0.0F ? clampedYaw : -clampedYaw);
+                float pitch = MathHelper.clamp(this.rotateVector.y() + (pitchDelta > 0.0F ? clampedPitch : -clampedPitch), -89.0F, 89.0F);
                 float gcd = GameSensitivityUtils.getGCDValue();
-                yaw -= (yaw - this.rotateVector.getX()) % gcd;
-                pitch -= (pitch - this.rotateVector.getY()) % gcd;
+                yaw -= (yaw - this.rotateVector.x()) % gcd;
+                pitch -= (pitch - this.rotateVector.y()) % gcd;
                 this.rotateVector = new Vector2f(yaw, pitch);
                 this.lastYaw = clampedYaw;
                 this.lastPitch = clampedPitch;
                 break;
             }
             case Fast: {
-                float yaw = this.rotateVector.getX() + roundedYaw;
-                float pitch = MathHelper.clamp(this.rotateVector.getY() + pitchDelta, -90.0F, 90.0F);
+                float yaw = this.rotateVector.x() + roundedYaw;
+                float pitch = MathHelper.clamp(this.rotateVector.y() + pitchDelta, -90.0F, 90.0F);
                 float gcd = GameSensitivityUtils.getGCDValue();
-                yaw -= (yaw - this.rotateVector.getX()) % gcd;
-                pitch -= (pitch - this.rotateVector.getY()) % gcd;
+                yaw -= (yaw - this.rotateVector.x()) % gcd;
+                pitch -= (pitch - this.rotateVector.y()) % gcd;
                 this.rotateVector = new Vector2f(yaw, pitch);
             }
         }

@@ -1,14 +1,14 @@
-#version 150
+#version 330
 
-uniform vec4 color1;
-uniform vec4 color2;
-uniform float radius;
-uniform float thickness;
-uniform float start;
-uniform float end;
-uniform vec2 uSize;
-uniform vec2 uLocation;
-uniform float time;
+layout(std140) uniform color1Block { vec4 color1; };
+layout(std140) uniform color2Block { vec4 color2; };
+layout(std140) uniform radiusBlock { float radius; };
+layout(std140) uniform thicknessBlock { float thickness; };
+layout(std140) uniform startBlock { float start; };
+layout(std140) uniform endBlock { float end; };
+layout(std140) uniform uSizeBlock { vec2 uSize; };
+layout(std140) uniform uLocationBlock { vec2 uLocation; };
+layout(std140) uniform timeBlock { float time; };
 
 
 out vec4 fragColor;

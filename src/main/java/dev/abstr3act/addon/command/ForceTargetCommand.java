@@ -27,7 +27,7 @@ public class ForceTargetCommand extends Command {
     public static PlayerEntity gp2pe(GameProfile profile) {
         if (mc.world != null && mc.player != null) {
             for (PlayerEntity player : mc.world.getPlayers()) {
-                if (player.getGameProfile().getId().equals(profile.getId())) {
+                if (player.getGameProfile().id().equals(profile.id())) {
                     return player;
                 }
             }

@@ -6,7 +6,6 @@ import dev.abstr3act.addon.events.EventPlayerMove;
 import dev.abstr3act.addon.events.EventUpdate;
 import dev.abstr3act.addon.events.legacy.WorldEvent;
 import dev.abstr3act.addon.mixin.accessor.IEntityVelocityUpdateS2CPacket;
-import dev.abstr3act.addon.mixin.accessor.IExplosionS2CPacket;
 import dev.abstr3act.addon.module.BaseModule;
 import dev.abstr3act.addon.module.SeraphimModule;
 import dev.abstr3act.addon.utils.abnormally.AChatUtils;
@@ -271,10 +270,11 @@ public class VelocityV2 extends SeraphimModule {
                             float h = (this.horizontal.get()).floatValue() / 100.0F;
                             float v = (this.vertical.get()).floatValue() / 100.0F;
                             if (event.packet instanceof ExplosionS2CPacket) {
-                                IExplosionS2CPacket packet = (IExplosionS2CPacket) event.packet;
-                                packet.setVelocityX(packet.getX() * h);
-                                packet.setVelocityY(packet.getY() * v);
-                                packet.setVelocityZ(packet.getZ() * h);
+                                ExplosionS2CPacket packet = (ExplosionS2CPacket) event.packet;
+                                net.minecraft.util.math.Vec3d knockback = packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO);
+                                event.packet = new ExplosionS2CPacket(packet.center(), packet.radius(), packet.blockCount(),
+                                    java.util.Optional.of(new net.minecraft.util.math.Vec3d(knockback.x * h, knockback.y * v, knockback.z * h)),
+                                    packet.explosionParticle(), packet.explosionSound(), packet.blockParticles());
                                 if (this.noExplosions.get()) {
                                     event.cancel();
                                 }
@@ -286,9 +286,7 @@ public class VelocityV2 extends SeraphimModule {
                                 if (this.horizontal.get() == 0.0 && this.vertical.get() == 0.0) {
                                     event.cancel();
                                 } else {
-                                    ((IEntityVelocityUpdateS2CPacket) packet).setX((int) (packet.getVelocityX() * h));
-                                    ((IEntityVelocityUpdateS2CPacket) packet).setY((int) (packet.getVelocityY() * v));
-                                    ((IEntityVelocityUpdateS2CPacket) packet).setZ((int) (packet.getVelocityZ() * h));
+                                    ((IEntityVelocityUpdateS2CPacket) packet).setVelocity(new Vec3d(packet.getVelocity().x * h, packet.getVelocity().y * v, packet.getVelocity().z * h));
                                 }
                             }
                         } else {
@@ -302,9 +300,9 @@ public class VelocityV2 extends SeraphimModule {
                             }
 
                             if (event.packet instanceof ExplosionS2CPacket explosion) {
-                                ((IExplosionS2CPacket) explosion).setVelocityX(0.0F);
-                                ((IExplosionS2CPacket) explosion).setVelocityY(0.0F);
-                                ((IExplosionS2CPacket) explosion).setVelocityZ(0.0F);
+                                event.packet = new ExplosionS2CPacket(explosion.center(), explosion.radius(), explosion.blockCount(),
+                                    java.util.Optional.of(net.minecraft.util.math.Vec3d.ZERO), explosion.explosionParticle(),
+                                    explosion.explosionSound(), explosion.blockParticles());
                                 this.flag = true;
                             }
                         }
@@ -323,7 +321,7 @@ public class VelocityV2 extends SeraphimModule {
     }
 
     public BlockPos getPlayerPos(boolean fix) {
-        return new BlockPosX(this.mc.player.getPos(), fix);
+        return new BlockPosX(this.mc.player.getEntityPos(), fix);
     }
 
     @EventHandler
@@ -345,7 +343,7 @@ public class VelocityV2 extends SeraphimModule {
                     && ((EntityVelocityUpdateS2CPacket) event.packet).getEntityId() == this.mc.player.getId()) {
                     event.cancel();
                     if (fallTicks >= 6 && this.mc.player.getVelocity().y >= 0.0 || this.mc.player.isOnGround()) {
-                        this.setVelocityY(((EntityVelocityUpdateS2CPacket) event.packet).getVelocityY() / 8000.0);
+                        this.setVelocityY(((EntityVelocityUpdateS2CPacket) event.packet).getVelocity().y);
                     }
                 }
             }

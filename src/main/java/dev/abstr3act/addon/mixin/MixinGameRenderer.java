@@ -23,7 +23,7 @@ public abstract class MixinGameRenderer {
     public abstract void tick();
 
     @Inject(
-        method = {"loadPrograms"},
+        method = {"preloadPrograms"},
         at = {@At("RETURN")}
     )
     private void loadSatinPrograms(ResourceFactory factory, CallbackInfo ci) {
@@ -32,9 +32,8 @@ public abstract class MixinGameRenderer {
 
     @Inject(
         at = {@At(
-            value = "FIELD",
-            target = "Lnet/minecraft/client/render/GameRenderer;renderHand:Z",
-            opcode = 180,
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/render/GameRenderer;renderHand(FZLorg/joml/Matrix4f;)V",
             ordinal = 0
         )},
         method = {"renderWorld"}
@@ -46,13 +45,13 @@ public abstract class MixinGameRenderer {
             RenderSystem.getModelViewStack().pushMatrix().mul(matrixStack.peek().getPositionMatrix());
             matrixStack.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
             matrixStack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(camera.getYaw() + 180.0F));
-            RenderSystem.applyModelViewMatrix();
-            Render3DEngine.lastProjMat.set(RenderSystem.getProjectionMatrix());
+            
+            Render3DEngine.lastProjMat.set(MeteorClient.mc.gameRenderer.getBasicProjectionMatrix(MeteorClient.mc.options.getFov().getValue()));
             Render3DEngine.lastModMat.set(RenderSystem.getModelViewMatrix());
             Render3DEngine.lastWorldSpaceMatrix.set(matrixStack.peek().getPositionMatrix());
             Render3DEngine.onRender3D(matrixStack);
             RenderSystem.getModelViewStack().popMatrix();
-            RenderSystem.applyModelViewMatrix();
+            
         }
     }
 }

@@ -3,7 +3,6 @@ package dev.abstr3act.addon.hud;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Receive;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
-import meteordevelopment.meteorclient.renderer.GL;
 import meteordevelopment.meteorclient.renderer.Renderer2D;
 import meteordevelopment.meteorclient.settings.DoubleSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -13,7 +12,6 @@ import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
@@ -123,8 +121,7 @@ public class PopNotifier extends HudElement {
         }
 
         this.setSize(347.0 * this.girlScale.get(), 347.0 * this.girlScale.get());
-        MatrixStack matrixStack = new MatrixStack();
-        GL.bindTexture(this.img);
+        var texture = MeteorClient.mc.getTextureManager().getTexture(this.img);
         Renderer2D.TEXTURE.begin();
         Renderer2D.TEXTURE
             .texQuad(
@@ -134,7 +131,7 @@ public class PopNotifier extends HudElement {
                 this.girlScale.get() * 347.0,
                 new Color(255, 255, 255, 255)
             );
-        Renderer2D.TEXTURE.render(matrixStack);
+        Renderer2D.TEXTURE.render(texture.getGlTextureView(), texture.getSampler());
     }
 
     @EventHandler

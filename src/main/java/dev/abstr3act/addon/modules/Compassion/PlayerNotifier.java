@@ -30,9 +30,9 @@ public class PlayerNotifier extends AbnormallyModule {
         if (event.packet instanceof PlayerListS2CPacket listPacket) {
             for (Entry entry : listPacket.getPlayerAdditionEntries()) {
                 GameProfile profile = entry.profile();
-                if (profile != null && profile.getName() != null && profile.getName().length() > 2) {
-                    this.uuidNameCache.put(profile.getId(), profile.getName());
-                    String message = String.format(this.joinMessageFormat, profile.getName());
+                if (profile != null && profile.name() != null && profile.name().length() > 2) {
+                    this.uuidNameCache.put(profile.id(), profile.name());
+                    String message = String.format(this.joinMessageFormat, profile.name());
                     AChatUtils.sendMsgCompassion(Text.of(message));
                 }
             }
@@ -43,13 +43,13 @@ public class PlayerNotifier extends AbnormallyModule {
                     .networkHandler
                     .getPlayerList()
                     .stream()
-                    .filter(e -> e.getProfile().getId().equals(uuid))
+                    .filter(e -> e.getProfile().id().equals(uuid))
                     .findFirst()
                     .orElse(null);
-                if (entryx != null && entryx.getProfile().getName() != null && entryx.getProfile().getName().length() > 2) {
-                    String message = String.format(this.leaveMessageFormat, this.uuidNameCache.get(entryx.getProfile().getId()));
+                if (entryx != null && entryx.getProfile().name() != null && entryx.getProfile().name().length() > 2) {
+                    String message = String.format(this.leaveMessageFormat, this.uuidNameCache.get(entryx.getProfile().id()));
                     AChatUtils.sendMsgCompassion(Text.of(message));
-                    this.uuidNameCache.remove(entryx.getProfile().getId());
+                    this.uuidNameCache.remove(entryx.getProfile().id());
                 }
             }
         }

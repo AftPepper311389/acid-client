@@ -114,9 +114,9 @@ public final class Backtrack extends CompassionModule {
     @EventHandler
     public void onRenderEvent(Render3DEvent event) {
         if (this.target != null && this.position != null) {
-            double tPosX = Render2DEngine.interpolate(this.target.prevX, this.position.pos.x, this.mc.getRenderTickCounter().getTickDelta(true));
-            double tPosY = Render2DEngine.interpolate(this.target.prevY, this.position.pos.y, this.mc.getRenderTickCounter().getTickDelta(true));
-            double tPosZ = Render2DEngine.interpolate(this.target.prevZ, this.position.pos.z, this.mc.getRenderTickCounter().getTickDelta(true));
+            double tPosX = Render2DEngine.interpolate(this.target.lastX, this.position.pos.x, this.mc.getRenderTickCounter().getTickProgress(true));
+            double tPosY = Render2DEngine.interpolate(this.target.lastY, this.position.pos.y, this.mc.getRenderTickCounter().getTickProgress(true));
+            double tPosZ = Render2DEngine.interpolate(this.target.lastZ, this.position.pos.z, this.mc.getRenderTickCounter().getTickProgress(true));
             Box box = this.target.getBoundingBox();
             event.renderer.box(box, new Color(255, 255, 255, 80), new Color(255, 255, 255, 255), ShapeMode.Both, 1);
         }

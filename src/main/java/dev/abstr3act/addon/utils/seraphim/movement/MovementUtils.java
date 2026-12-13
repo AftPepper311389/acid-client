@@ -20,7 +20,7 @@ public class MovementUtils {
     }
 
     public static boolean isMoving(Entity player) {
-        return player.getZ() - player.prevZ == 0.0 && player.getX() - player.prevX == 0.0;
+        return player.getZ() - player.lastZ == 0.0 && player.getX() - player.lastX == 0.0;
     }
 
     public static void strafe(float yaw, double speed, double strength) {
@@ -71,27 +71,27 @@ public class MovementUtils {
     }
 
     private static boolean isMoving(ClientPlayerEntity player) {
-        return player.input.pressingForward || player.input.pressingBack || player.input.pressingLeft || player.input.pressingRight;
+        return player.input.playerInput.forward() || player.input.playerInput.backward() || player.input.playerInput.left() || player.input.playerInput.right();
     }
 
     public static double direction() {
         float yaw = MeteorClient.mc.player.getYaw();
-        if (MeteorClient.mc.player.input.movementForward < 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().y < 0.0F) {
             yaw += 180.0F;
         }
 
         float forward = 1.0F;
-        if (MeteorClient.mc.player.input.movementForward < 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().y < 0.0F) {
             forward = (float) (forward - 0.5);
-        } else if (MeteorClient.mc.player.input.movementForward > 0.0F) {
+        } else if (MeteorClient.mc.player.input.getMovementInput().y > 0.0F) {
             forward = (float) (forward + 0.5);
         }
 
-        if (MeteorClient.mc.player.input.movementSideways > 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().x > 0.0F) {
             yaw -= 90.0F * forward;
         }
 
-        if (MeteorClient.mc.player.input.movementSideways < 0.0F) {
+        if (MeteorClient.mc.player.input.getMovementInput().x < 0.0F) {
             yaw += 90.0F * forward;
         }
 
@@ -105,10 +105,10 @@ public class MovementUtils {
         boolean right;
 
         public DirectionalInput(Input input) {
-            this.forwards = input.pressingForward;
-            this.backwards = input.pressingBack;
-            this.left = input.pressingLeft;
-            this.right = input.pressingRight;
+            this.forwards = input.playerInput.forward();
+            this.backwards = input.playerInput.backward();
+            this.left = input.playerInput.left();
+            this.right = input.playerInput.right();
         }
     }
 }

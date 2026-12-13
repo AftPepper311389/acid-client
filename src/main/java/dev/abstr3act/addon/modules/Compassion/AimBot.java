@@ -240,8 +240,8 @@ public final class AimBot extends CompassionModule {
             }
 
             PlayerEntity predictedEntity = PredictUtility.predictPlayer(nearestTarget, this.predictTicks.get());
-            double iX = predictedEntity.getX() - predictedEntity.prevX;
-            double iZ = predictedEntity.getZ() - predictedEntity.prevZ;
+            double iX = predictedEntity.getX() - predictedEntity.lastX;
+            double iZ = predictedEntity.getZ() - predictedEntity.lastZ;
             double distance = this.mc.player.distanceTo(predictedEntity);
             distance -= distance % 2.0;
             iX = distance / 2.0 * iX * (this.mc.player.isSprinting() ? 1.3 : 1.1);
@@ -323,7 +323,7 @@ public final class AimBot extends CompassionModule {
 
             if ((this.target != null || this.mode.get() == Mode.BowAim && this.mc.player.getActiveItem().getItem() instanceof BowItem)
                 && this.rotation.get() == Rotation.Silent) {
-                this.sendPacket(new LookAndOnGround(this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround()));
+                this.sendPacket(new LookAndOnGround(this.rotationYaw, this.rotationPitch, this.mc.player.isOnGround(), false));
             }
         }
     }
@@ -343,10 +343,10 @@ public final class AimBot extends CompassionModule {
         } else {
             if (this.target != null && (this.mc.player.canSee(this.target) || this.ignoreWalls.get())) {
                 if (this.rotation.get() == Rotation.Client) {
-                    this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.prevYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickDelta(true)));
+                    this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.lastYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickProgress(true)));
                     this.mc
                         .player
-                        .setPitch((float) Render2DEngine.interpolate(this.mc.player.prevPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickDelta(true)));
+                        .setPitch((float) Render2DEngine.interpolate(this.mc.player.lastPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickProgress(true)));
                 }
             } else if (this.mode.get() == Mode.CSAim) {
                 this.rotationYaw = this.mc.player.getYaw();
@@ -355,10 +355,10 @@ public final class AimBot extends CompassionModule {
 
             if (this.rotation.get() == Rotation.Client && this.mode.get() == Mode.BowAim && this.mc.player.getActiveItem().getItem() instanceof BowItem
             ) {
-                this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.prevYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickDelta(true)));
+                this.mc.player.setYaw((float) Render2DEngine.interpolate(this.mc.player.lastYaw, this.rotationYaw, this.mc.getRenderTickCounter().getTickProgress(true)));
                 this.mc
                     .player
-                    .setPitch((float) Render2DEngine.interpolate(this.mc.player.prevPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickDelta(true)));
+                    .setPitch((float) Render2DEngine.interpolate(this.mc.player.lastPitch, this.rotationPitch, this.mc.getRenderTickCounter().getTickProgress(true)));
             }
         }
     }
@@ -396,7 +396,7 @@ public final class AimBot extends CompassionModule {
                 float delta_pitch = (float) (
                     -Math.toDegrees(
                         Math.atan2(
-                            targetVec.y - (this.mc.player.getPos().y + this.mc.player.getEyeHeight(this.mc.player.getPose())),
+                            targetVec.y - (this.mc.player.getEntityPos().y + this.mc.player.getEyeHeight(this.mc.player.getPose())),
                             Math.sqrt(Math.pow(targetVec.x - this.mc.player.getX(), 2.0) + Math.pow(targetVec.z - this.mc.player.getZ(), 2.0))
                         )
                     )
@@ -497,7 +497,7 @@ public final class AimBot extends CompassionModule {
 
     private Vec3d getResolvedPos(@NotNull Entity pl) {
         return new Vec3d(
-            pl.getX() + (pl.getX() - pl.prevX) * this.predict.get(), pl.getY(), pl.getZ() + (pl.getZ() - pl.prevZ) * this.predict.get()
+            pl.getX() + (pl.getX() - pl.lastX) * this.predict.get(), pl.getY(), pl.getZ() + (pl.getZ() - pl.lastZ) * this.predict.get()
         );
     }
 

@@ -14,7 +14,7 @@ import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ArmorItem;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.PlayerListS2CPacket;
 import net.minecraft.network.packet.s2c.play.PlayerListS2CPacket.Entry;
@@ -65,9 +65,9 @@ public class AntiBot extends LacrymiraModule {
         if (this.mc.player != null) {
             if ("hypixel".equalsIgnoreCase(((Mode) this.mode.get()).name)) {
                 List<UUID> listPlayerProfiles = new ArrayList<>();
-                this.mc.getNetworkHandler().getPlayerList().forEach(i -> listPlayerProfiles.add(i.getProfile().getId()));
+                this.mc.getNetworkHandler().getPlayerList().forEach(i -> listPlayerProfiles.add(i.getProfile().id()));
                 this.mc.world.getPlayers().forEach(i -> {
-                    UUID profile = i.getGameProfile().getId();
+                    UUID profile = i.getGameProfile().id();
                     if (profile != null) {
                         if (!listPlayerProfiles.contains(profile) && !botList.contains(profile)) {
                             botList.add(profile);
@@ -92,14 +92,14 @@ public class AntiBot extends LacrymiraModule {
                     if (suspectList.contains(entity.getUuid())) {
                         Iterable<ItemStack> armor = null;
                         if (!this.isFullyArmored(entity)) {
-                            armor = entity.getArmorItems();
+                            armor = dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(entity);
                             this.armorChecker = true;
                         }
 
                         if (this.armorChecker) {
                             this.armorTimer.update();
                             if (this.armorTimer.hasTimePassed(2)) {
-                                if ((this.isFullyArmored(entity) || this.updatesArmor(entity, armor)) && entity.getGameProfile().getProperties().isEmpty()) {
+                                if ((this.isFullyArmored(entity) || this.updatesArmor(entity, armor)) && entity.getGameProfile().properties().isEmpty()) {
                                     botList.add(entity.getUuid());
                                 }
 
@@ -122,7 +122,7 @@ public class AntiBot extends LacrymiraModule {
                 if (packet instanceof PlayerListS2CPacket) {
                     for (Entry entry : ((PlayerListS2CPacket) packet).getPlayerAdditionEntries()) {
                         GameProfile profile = entry.profile();
-                        if (profile != null && entry.latency() >= 2 && profile.getProperties().size() <= 0 && !this.isGameProfileUnique(profile)) {
+                        if (profile != null && entry.latency() >= 2 && profile.properties().size() <= 0 && !this.isGameProfileUnique(profile)) {
                             if (this.isDuplicated(profile)) {
                                 botList.add(entry.profileId());
                             } else {
@@ -145,7 +145,7 @@ public class AntiBot extends LacrymiraModule {
             .getNetworkHandler()
             .getPlayerList()
             .stream()
-            .filter(entry -> entry.getProfile().getName().equals(originalProfile.getName()) && entry.getProfile().getId().equals(originalProfile.getId()))
+            .filter(entry -> entry.getProfile().name().equals(originalProfile.name()) && entry.getProfile().id().equals(originalProfile.id()))
             .count()
             == 1L;
     }
@@ -155,15 +155,15 @@ public class AntiBot extends LacrymiraModule {
             .getNetworkHandler()
             .getPlayerList()
             .stream()
-            .filter(entry -> entry.getProfile().getName().equals(originalProfile.getName()) && !entry.getProfile().getId().equals(originalProfile.getId()))
+            .filter(entry -> entry.getProfile().name().equals(originalProfile.name()) && !entry.getProfile().id().equals(originalProfile.id()))
             .count()
             == 1L;
     }
 
     private boolean isFullyArmored(PlayerEntity entity) {
         for (int i = 0; i <= 3; i++) {
-            ItemStack stack = entity.getInventory().getArmorStack(i);
-            if (!(stack.getItem() instanceof ArmorItem) || !stack.hasEnchantments()) {
+            ItemStack stack = dev.abstr3act.addon.utils.ArmorCompat.getArmorStack(entity, i);
+            if (stack.isEmpty() || !stack.hasEnchantments()) {
                 return false;
             }
         }
@@ -172,7 +172,7 @@ public class AntiBot extends LacrymiraModule {
     }
 
     private boolean updatesArmor(PlayerEntity entity, Iterable<ItemStack> prevArmor) {
-        return !Objects.equals(prevArmor, entity.getArmorItems());
+        return !Objects.equals(prevArmor, dev.abstr3act.addon.utils.ArmorCompat.getArmorItems(entity));
     }
 
     static enum Mode {

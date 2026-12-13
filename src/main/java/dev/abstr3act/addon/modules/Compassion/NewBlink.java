@@ -85,7 +85,7 @@ public class NewBlink extends CompassionModule {
     public void onActivate() {
         if (this.mc.player != null && this.mc.world != null && !this.mc.isIntegratedServerRunning() && this.mc.getNetworkHandler() != null) {
             this.storedTransactions.clear();
-            lastPos = this.mc.player.getPos();
+            lastPos = this.mc.player.getEntityPos();
             this.prevVelocity = this.mc.player.getVelocity();
             this.prevYaw = this.mc.player.getYaw();
             this.prevSprinting = this.mc.player.isSprinting();
@@ -97,9 +97,7 @@ public class NewBlink extends CompassionModule {
                         this.mc.world,
                         this.mc.getNetworkHandler(),
                         this.mc.player.getStatHandler(),
-                        this.mc.player.getRecipeBook(),
-                        this.mc.player.lastSprinting,
-                        this.mc.player.isSneaking()
+                        this.mc.player.getRecipeBook(), this.mc.player.input.playerInput, this.mc.player.isSneaking()
                     )
                 );
             this.sending.set(false);

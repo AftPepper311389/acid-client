@@ -1,16 +1,15 @@
 package dev.abstr3act.addon.utils.shader;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.mixin.accessor.IPostEffectProcessor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.*;
+import net.minecraft.client.util.ObjectAllocator;
 import net.minecraft.util.Identifier;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 public class PostShader {
@@ -32,15 +31,14 @@ public class PostShader {
 
     public void render(float tickDelta) {
         PostEffectProcessor sg = this.getShader();
-        if (sg != null) {
-            RenderSystem.disableBlend();
-            RenderSystem.disableDepthTest();
-            RenderSystem.resetTextureMatrix();
-            sg.render(tickDelta);
-            MinecraftClient.getInstance().getFramebuffer().beginWrite(true);
-            RenderSystem.disableBlend();
-            RenderSystem.blendFunc(770, 771);
-            RenderSystem.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+        try {
+            sg.render(this.mc.getFramebuffer(), ObjectAllocator.TRIVIAL);
+        } finally {
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 771);
+            dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
         }
     }
 
@@ -49,45 +47,35 @@ public class PostShader {
             this.initCallback.accept(this);
         }
 
-        this.shader.setupDimensions(this.mc.getWindow().getFramebufferWidth(), this.mc.getWindow().getFramebufferHeight());
     }
 
     protected ShaderUniform findUniform(String name) {
-        if (this.shader == null) {
-            this.initShader();
-        }
-
-        List<Uniform> uniforms = new ArrayList<>();
-
-        for (PostEffectPass pass : ((IPostEffectProcessor) this.shader).getPasses()) {
-            JsonEffectShaderProgram program = pass.getProgram();
-            uniforms.add(program.getUniformByNameOrDummy(name));
-        }
-
-        return new ShaderUniform(uniforms);
+        this.getShader();
+        return new ShaderUniform(() -> ((IPostEffectProcessor) this.getShader()).getPasses(), name);
     }
 
     public PostEffectProcessor getShader() {
-        if (this.shader == null) {
-            this.initShader();
-        }
-
+        this.initShader();
         return this.shader;
     }
 
     protected PostEffectProcessor parseShader(MinecraftClient mc, Identifier location) throws IOException {
-        return new PostEffectProcessor(mc.getTextureManager(), mc.getResourceManager(), mc.getFramebuffer(), location);
+        PostEffectProcessor processor = mc.getShaderLoader().loadPostEffect(location, Set.of(PostEffectProcessor.MAIN));
+        if (processor == null) {
+            throw new IOException("Unable to load post-effect pipeline " + location);
+        }
+        return processor;
     }
 
     private void initShader() {
         try {
-            this.shader = this.parseShader(this.mc, this.location);
-            this.shader.setupDimensions(this.mc.getWindow().getFramebufferWidth(), this.mc.getWindow().getFramebufferHeight());
-            if (this.initCallback != null) {
-                this.initCallback.accept(this);
+            PostEffectProcessor loaded = this.parseShader(this.mc, this.location);
+            if (loaded != this.shader) {
+                this.shader = loaded;
+                this.setup();
             }
-        } catch (IOException var2) {
-            throw new RuntimeException("Failed to initialized post shader program", var2);
+        } catch (IOException exception) {
+            throw new RuntimeException("Failed to initialize post shader program " + this.location, exception);
         }
     }
 

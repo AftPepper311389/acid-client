@@ -3,9 +3,10 @@ package dev.abstr3act.addon.mixin;
 import dev.abstr3act.addon.modules.Seraphim.AntiWeb;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import net.minecraft.block.BlockState;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.CobwebBlock;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCollisionHandler;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
 import net.minecraft.util.math.BlockPos;
@@ -16,15 +17,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin({CobwebBlock.class})
+@Mixin({AbstractBlock.AbstractBlockState.class})
 public class MixinCobwebBlock {
     @Inject(
-        method = {"onEntityCollision"},
+        method = "onEntityCollision(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/Entity;Lnet/minecraft/entity/EntityCollisionHandler;Z)V",
         at = {@At("HEAD")},
         cancellable = true
     )
-    public void onEntityCollisionHook(BlockState state, World world, BlockPos pos, Entity entity, CallbackInfo ci) {
-        if (((AntiWeb) Modules.get().get(AntiWeb.class)).isActive()
+    public void onEntityCollisionHook(World world, BlockPos pos, Entity entity,
+                                      EntityCollisionHandler handler, boolean firstCollision, CallbackInfo ci) {
+        if (((AbstractBlock.AbstractBlockState) (Object) this).getBlock() instanceof CobwebBlock
+            && ((AntiWeb) Modules.get().get(AntiWeb.class)).isActive()
             && ((AntiWeb) Modules.get().get(AntiWeb.class)).mode.get() == AntiWeb.Mode.Ignore
             && entity == MeteorClient.mc.player) {
             ci.cancel();

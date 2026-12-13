@@ -198,7 +198,7 @@ public class NewInventoryHud extends HudElement {
     private void drawBackground(HudRenderer renderer, int x, int y, Color color) {
         int w = this.getWidth() + this.width.get();
         int h = this.getHeight() + this.height.get();
-        renderer.drawContext.getMatrices().push();
+        renderer.drawContext.getMatrices().pushMatrix();
         renderer.quad(x, y - this.stripLength.get(), w, (this.stripLength.get()).intValue(), new Color(255, 255, 255, 255));
         Render2DEngine.drawRoundedBlur(
             renderer.drawContext.getMatrices(),
@@ -209,7 +209,7 @@ public class NewInventoryHud extends HudElement {
             0.0F,
             new java.awt.Color(color.getPacked())
         );
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         Render2DEngine.drawBlurredShadow(
             renderer.drawContext.getMatrices(), (float) x, (float) y, (float) w, (float) h, 40, Render2DEngine.getAwtColor((Color) this.shadowColor.get())
         );
@@ -222,8 +222,8 @@ public class NewInventoryHud extends HudElement {
             40,
             Render2DEngine.getAwtColor((Color) this.stripShadowColor.get())
         );
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        renderer.drawContext.getMatrices().pop();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        renderer.drawContext.getMatrices().popMatrix();
     }
 
     private ItemStack getContainer() {

@@ -303,7 +303,7 @@ public class HealthBar extends HudElement {
                         );
                     }
 
-                    DrawUtils.renderer.render(null);
+                    DrawUtils.renderer.render();
                     if (health5 > 0.0F) {
                         this.varAnimation5 = AnimationUtility.ease(this.varAnimation5, health5, (this.animationFactor.get()).floatValue());
                         FontRenderers.monsterrat_16
@@ -390,17 +390,17 @@ public class HealthBar extends HudElement {
         this.xpAnimation = AnimationUtility.ease(this.xpAnimation, MeteorClient.mc.player.experienceLevel, (this.animationFactor.get()).floatValue());
         int i = (int) this.xpAnimation;
         if (i > 0) {
-            MeteorClient.mc.getProfiler().push("expLevel");
+            net.minecraft.util.profiler.Profilers.get().push("expLevel");
             String string = i + "";
             int j = this.getX() + this.oX6.get();
             int k = this.getY() + this.oY6.get();
             FontRenderers.monsterrat_16.drawCenteredString(context.getMatrices(), string, j, k, new java.awt.Color(72, 255, 60, 255));
-            MeteorClient.mc.getProfiler().pop();
+            net.minecraft.util.profiler.Profilers.get().pop();
         }
     }
 
     public void renderExperienceBar(DrawContext context) {
-        MeteorClient.mc.getProfiler().push("expBar");
+        net.minecraft.util.profiler.Profilers.get().push("expBar");
         int i = MeteorClient.mc.player.getNextLevelExperience();
         if (i > 0) {
             this.xpBarAnimation = AnimationUtility.ease(
@@ -409,7 +409,7 @@ public class HealthBar extends HudElement {
             int k = (int) this.xpBarAnimation;
             int l = this.y + this.oY5.get();
             int x = this.x + this.oX5.get();
-            RenderSystem.enableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
             Render2DEngine.drawRect(context.getMatrices(), x, l, this.factor2.get(), this.factor3.get(), (Color) this.bgColor.get());
             if (k > 0) {
                 Render2DEngine.drawRect(
@@ -417,10 +417,10 @@ public class HealthBar extends HudElement {
                 );
             }
 
-            RenderSystem.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         }
 
-        MeteorClient.mc.getProfiler().pop();
+        net.minecraft.util.profiler.Profilers.get().pop();
     }
 
     private void drawCentredQuad(HudRenderer renderer, double x, double y, double width, double height, Color color) {

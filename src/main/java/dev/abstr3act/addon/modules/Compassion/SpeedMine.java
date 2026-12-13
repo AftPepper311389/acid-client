@@ -309,13 +309,13 @@ public final class SpeedMine extends CompassionModule {
                                     .clickSlot(
                                         this.mc.player.currentScreenHandler.syncId,
                                         invPickSlot < 9 ? invPickSlot + 36 : invPickSlot,
-                                        this.mc.player.getInventory().selectedSlot,
+                                        this.mc.player.getInventory().getSelectedSlot(),
                                         SlotActionType.SWAP,
                                         this.mc.player
                                     );
                                 this.closeScreen();
                             } else if (this.switchMode.get() == SwitchMode.Normal || this.switchMode.get() == SwitchMode.Silent) {
-                                prevSlot = this.mc.player.getInventory().selectedSlot;
+                                prevSlot = this.mc.player.getInventory().getSelectedSlot();
                                 InvUtils.swap(InvUtils.findFastestTool(this.mc.world.getBlockState(minePosition)).slot(), false);
                             }
 
@@ -342,7 +342,7 @@ public final class SpeedMine extends CompassionModule {
                                         .clickSlot(
                                             this.mc.player.currentScreenHandler.syncId,
                                             invPickSlot < 9 ? invPickSlot + 36 : invPickSlot,
-                                            this.mc.player.getInventory().selectedSlot,
+                                            this.mc.player.getInventory().getSelectedSlot(),
                                             SlotActionType.SWAP,
                                             this.mc.player
                                         );
@@ -354,7 +354,7 @@ public final class SpeedMine extends CompassionModule {
                                         .clickSlot(
                                             this.mc.player.currentScreenHandler.syncId,
                                             invPickSlot < 9 ? invPickSlot + 36 : invPickSlot,
-                                            this.mc.player.getInventory().selectedSlot,
+                                            this.mc.player.getInventory().getSelectedSlot(),
                                             SlotActionType.SWAP,
                                             this.mc.player
                                         );
@@ -411,13 +411,13 @@ public final class SpeedMine extends CompassionModule {
                                     .clickSlot(
                                         this.mc.player.currentScreenHandler.syncId,
                                         invPickSlotx < 9 ? invPickSlotx + 36 : invPickSlotx,
-                                        this.mc.player.getInventory().selectedSlot,
+                                        this.mc.player.getInventory().getSelectedSlot(),
                                         SlotActionType.SWAP,
                                         this.mc.player
                                     );
                                 this.closeScreen();
                             } else if (this.switchMode.get() == SwitchMode.Normal || this.switchMode.get() == SwitchMode.Silent) {
-                                prevSlotx = this.mc.player.getInventory().selectedSlot;
+                                prevSlotx = this.mc.player.getInventory().getSelectedSlot();
                                 InventoryUtility.getPickAxeHotbar().switchTo();
                             }
 
@@ -428,7 +428,7 @@ public final class SpeedMine extends CompassionModule {
                                     .clickSlot(
                                         this.mc.player.currentScreenHandler.syncId,
                                         invPickSlotx < 9 ? invPickSlotx + 36 : invPickSlotx,
-                                        this.mc.player.getInventory().selectedSlot,
+                                        this.mc.player.getInventory().getSelectedSlot(),
                                         SlotActionType.SWAP,
                                         this.mc.player
                                     );
@@ -494,7 +494,7 @@ public final class SpeedMine extends CompassionModule {
                             minePosition.getX(), minePosition.getY(), minePosition.getZ(), minePosition.getX(), minePosition.getY(), minePosition.getZ()
                         );
                         float noom = (float) MathUtility.clamp(
-                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickDelta(true)), 0.0, 1.0
+                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickProgress(true)), 0.0, 1.0
                         );
                         this.render(event, minePosition, shrunkMineBox.shrink(noom, noom, noom).offset(0.5 + noom * 0.5, 0.5 + noom * 0.5, 0.5 + noom * 0.5));
                         Render3DEngine.FILLED_QUEUE
@@ -524,7 +524,7 @@ public final class SpeedMine extends CompassionModule {
                     }
                     case Grow: {
                         float noom = (float) MathUtility.clamp(
-                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickDelta(true)), 0.0, 1.0
+                            Render2DEngine.interpolate(prevProgress, progress, this.mc.getRenderTickCounter().getTickProgress(true)), 0.0, 1.0
                         );
                         Box shrunkMineBox = new Box(
                             minePosition.getX(), minePosition.getY(), minePosition.getZ(), minePosition.getX() + 1, minePosition.getY() + noom, minePosition.getZ() + 1
@@ -668,7 +668,7 @@ public final class SpeedMine extends CompassionModule {
                 if (slot != -1) {
                     ItemStack itemstack = this.mc.player.getInventory().getStack(slot);
                     int efficiencyModifier = EnchantmentHelper.getLevel(
-                        (RegistryEntry) this.mc.world.getRegistryManager().get(Enchantments.PROTECTION.getRegistryRef()).getEntry(Enchantments.EFFICIENCY).get(), itemstack
+                        (RegistryEntry) this.mc.world.getRegistryManager().getOrThrow(Enchantments.EFFICIENCY.getRegistryRef()).getEntry(Enchantments.EFFICIENCY.getValue()).orElseThrow(), itemstack
                     );
                     if (efficiencyModifier > 0 && !itemstack.isEmpty()) {
                         digSpeed += (float) (StrictMath.pow(efficiencyModifier, 2.0) + 1.0);
@@ -685,7 +685,7 @@ public final class SpeedMine extends CompassionModule {
             }
 
             if (this.mc.player.isSubmergedInWater()) {
-                digSpeed *= (float) this.mc.player.getAttributeInstance(EntityAttributes.PLAYER_SUBMERGED_MINING_SPEED).getValue();
+                digSpeed *= (float) this.mc.player.getAttributeInstance(EntityAttributes.SUBMERGED_MINING_SPEED).getValue();
             }
 
             if (!this.mc.player.isOnGround()) {

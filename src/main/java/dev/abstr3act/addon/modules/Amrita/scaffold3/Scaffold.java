@@ -207,7 +207,7 @@ public class Scaffold extends AmritaModule {
                 TimerUtil.reset();
                 TargetUtil.noKillAura = false;
                 if (this.lastSlot != null) {
-                    this.mc.player.getInventory().selectedSlot = this.lastSlot;
+                    this.mc.player.getInventory().setSelectedSlot(this.lastSlot);
                     this.spoofTick = 160;
                 }
             }
@@ -229,7 +229,7 @@ public class Scaffold extends AmritaModule {
     public void onActivate() {
         if (this.mc.player != null && this.mc.world != null) {
             this.launchY = this.mc.player.getBlockPos().getY();
-            this.lastSlot = this.mc.player.getInventory().selectedSlot;
+            this.lastSlot = this.mc.player.getInventory().getSelectedSlot();
         }
     }
 
@@ -258,7 +258,7 @@ public class Scaffold extends AmritaModule {
             }
 
             if (!this.wasTowering
-                && InputUtil.isKeyPressed(this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode())
+                && InputUtil.isKeyPressed(this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode())
             ) {
                 this.mc.options.jumpKey.setPressed(false);
             }
@@ -373,7 +373,7 @@ public class Scaffold extends AmritaModule {
                     TimerUtil.reset();
                     TargetUtil.noKillAura = false;
                     if (this.lastSlot != null) {
-                        this.mc.player.getInventory().selectedSlot = this.lastSlot;
+                        this.mc.player.getInventory().setSelectedSlot(this.lastSlot);
                         this.spoofTick = 160;
                     }
                 }
@@ -433,7 +433,7 @@ public class Scaffold extends AmritaModule {
                     && !MovementUtil.isMoving()
                     || ((TowerWhen) this.towerWhen.get()).equals(TowerWhen.Moving) && MovementUtil.isMoving()) {
                     if (InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
                     )) {
                         if (!((TowerMode) this.towerMode.get()).equals(TowerMode.Hypixel) || this.mc.player.isOnGround()) {
                             this.wasTowering = true;
@@ -570,7 +570,7 @@ public class Scaffold extends AmritaModule {
                 if (this.keepY.get()) {
                     if (this.keepYOnlySpeed.get()
                         && InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.jumpKey.getBoundKeyTranslationKey()).getCode()
                     )
                         && (this.wasTowering || MovementUtil.fallTicks >= 4)) {
                         this.launchY = this.mc.player.getBlockPos().getY();
@@ -585,7 +585,7 @@ public class Scaffold extends AmritaModule {
 
                 if (this.down.get()
                     && InputUtil.isKeyPressed(
-                    this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
+                    this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
                 )
                     && !this.wasTowering) {
                     this.launchY = this.mc.player.getBlockPos().getY() - 1;
@@ -675,8 +675,8 @@ public class Scaffold extends AmritaModule {
         if (this.mc.world.getBlockState(pos).isAir()) {
             Integer slot = this.findBlockSlot(this.mc.player.getInventory());
             if (slot != null) {
-                if (this.mc.player.getInventory().selectedSlot != slot) {
-                    this.mc.player.getInventory().selectedSlot = slot;
+                if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                    this.mc.player.getInventory().setSelectedSlot(slot);
                 }
 
                 if (!this.startedScaffold) {
@@ -696,8 +696,8 @@ public class Scaffold extends AmritaModule {
                             .execute(
                                 () -> {
                                     try {
-                                        if (this.mc.player.getInventory().selectedSlot != slot) {
-                                            this.mc.player.getInventory().selectedSlot = slot;
+                                        if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                            this.mc.player.getInventory().setSelectedSlot(slot);
                                         }
 
                                         if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {
@@ -744,7 +744,7 @@ public class Scaffold extends AmritaModule {
                     ArrayList<BlockPos> extendedRange = new ArrayList<>();
                     int range = this.down.get()
                         && InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
                     )
                         ? 1
                         : this.searchRange.get();
@@ -773,8 +773,8 @@ public class Scaffold extends AmritaModule {
                                 .execute(
                                     () -> {
                                         try {
-                                            if (this.mc.player.getInventory().selectedSlot != slot) {
-                                                this.mc.player.getInventory().selectedSlot = slot;
+                                            if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                                this.mc.player.getInventory().setSelectedSlot(slot);
                                             }
 
                                             if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {
@@ -804,7 +804,7 @@ public class Scaffold extends AmritaModule {
 
                     if (this.down.get()
                         && InputUtil.isKeyPressed(
-                        this.mc.getWindow().getHandle(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
+                        this.mc.getWindow(), InputUtil.fromTranslationKey(this.mc.options.sneakKey.getBoundKeyTranslationKey()).getCode()
                     )) {
                         for (BlockPos offsetx : upperRange) {
                             BlockPos neighbourPos = pos.add(offsetx);
@@ -816,8 +816,8 @@ public class Scaffold extends AmritaModule {
                                     .execute(
                                         () -> {
                                             try {
-                                                if (this.mc.player.getInventory().selectedSlot != slot) {
-                                                    this.mc.player.getInventory().selectedSlot = slot;
+                                                if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                                    this.mc.player.getInventory().setSelectedSlot(slot);
                                                 }
 
                                                 if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {
@@ -857,7 +857,7 @@ public class Scaffold extends AmritaModule {
                             hitPos = hitPos.add(side.getOffsetX() * 0.5, side.getOffsetY() * 0.5, side.getOffsetZ() * 0.5);
                         }
 
-                        Vec3d playerPos = this.mc.player.getPos();
+                        Vec3d playerPos = this.mc.player.getEntityPos();
                         if (playerPos.x % 1.0 == 0.5) {
                             hitPos = hitPos.add(playerPos.x > pos.getX() ? 0.5 : -0.5, 0.0, 0.0);
                         }
@@ -871,8 +871,8 @@ public class Scaffold extends AmritaModule {
                             .execute(
                                 () -> {
                                     try {
-                                        if (this.mc.player.getInventory().selectedSlot != slot) {
-                                            this.mc.player.getInventory().selectedSlot = slot;
+                                        if (this.mc.player.getInventory().getSelectedSlot() != slot) {
+                                            this.mc.player.getInventory().setSelectedSlot(slot);
                                         }
 
                                         if (((RotationMode) this.rotationMode.get()).equals(RotationMode.Math)) {
@@ -906,7 +906,7 @@ public class Scaffold extends AmritaModule {
         Integer maxStackSlot = null;
         int maxStackSize = 0;
 
-        for (int i = 0; i < inv.main.size(); i++) {
+        for (int i = 0; i < inv.getMainStacks().size(); i++) {
             if (i >= 0 && i <= 8) {
                 ItemStack stack = inv.getStack(i);
                 if (!stack.isEmpty() && stack.getItem() instanceof BlockItem) {

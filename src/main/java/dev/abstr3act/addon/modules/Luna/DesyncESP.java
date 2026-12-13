@@ -1,11 +1,10 @@
 package dev.abstr3act.addon.modules.Luna;
 
-import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.Compassion;
 import dev.abstr3act.addon.module.AbnormallyModule;
 import dev.abstr3act.addon.utils.luna.MathUtils;
+import dev.abstr3act.addon.utils.RenderStateCompat;
 import dev.abstr3act.addon.utils.luna.RotateManager;
 import meteordevelopment.meteorclient.events.entity.player.PlayerMoveEvent;
 import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
@@ -18,7 +17,10 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.option.Perspective;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.gl.RenderPipelines;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.render.entity.EntityRendererFactory.Context;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
@@ -89,65 +91,55 @@ public final class DesyncESP extends AbnormallyModule {
         if (!this.nullCheck() && this.model != null) {
             if (this.mc.options.getPerspective() != Perspective.FIRST_PERSON) {
                 if (!(Math.abs(this.lastYaw - this.mc.player.getYaw()) < 1.0F) || !(Math.abs(this.lastPitch - this.mc.player.getPitch()) < 1.0F)) {
-                    RenderSystem.depthMask(false);
-                    RenderSystem.enableBlend();
-                    RenderSystem.blendFuncSeparate(770, 771, 0, 1);
-                    double x = this.mc.player.prevX
-                        + (this.mc.player.getX() - this.mc.player.prevX) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        - this.mc.getEntityRenderDispatcher().camera.getPos().getX();
-                    double y = this.mc.player.prevY
-                        + (this.mc.player.getY() - this.mc.player.prevY) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        - this.mc.getEntityRenderDispatcher().camera.getPos().getY();
-                    double z = this.mc.player.prevZ
-                        + (this.mc.player.getZ() - this.mc.player.prevZ) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        - this.mc.getEntityRenderDispatcher().camera.getPos().getZ();
+                    dev.abstr3act.addon.utils.RenderStateCompat.depthMask(false);
+                    dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.blendFuncSeparate(770, 771, 0, 1);
+                    double x = this.mc.player.lastX
+                        + (this.mc.player.getX() - this.mc.player.lastX) * this.mc.getRenderTickCounter().getTickProgress(true)
+                        - this.mc.getEntityRenderDispatcher().camera.getCameraPos().getX();
+                    double y = this.mc.player.lastY
+                        + (this.mc.player.getY() - this.mc.player.lastY) * this.mc.getRenderTickCounter().getTickProgress(true)
+                        - this.mc.getEntityRenderDispatcher().camera.getCameraPos().getY();
+                    double z = this.mc.player.lastZ
+                        + (this.mc.player.getZ() - this.mc.player.lastZ) * this.mc.getRenderTickCounter().getTickProgress(true)
+                        - this.mc.getEntityRenderDispatcher().camera.getCameraPos().getZ();
                     float bodyYaw = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevRenderYawOffset()
-                        + (RotateManager.getRenderYawOffset() - RotateManager.getPrevRenderYawOffset()) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        : this.mc.player.prevBodyYaw + (this.mc.player.bodyYaw - this.mc.player.prevBodyYaw) * this.mc.getRenderTickCounter().getTickDelta(true);
+                        + (RotateManager.getRenderYawOffset() - RotateManager.getPrevRenderYawOffset()) * this.mc.getRenderTickCounter().getTickProgress(true)
+                        : this.mc.player.lastBodyYaw + (this.mc.player.bodyYaw - this.mc.player.lastBodyYaw) * this.mc.getRenderTickCounter().getTickProgress(true);
                     float headYaw = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevRotationYawHead()
-                        + (RotateManager.getRotationYawHead() - RotateManager.getPrevRotationYawHead()) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        : this.mc.player.prevHeadYaw + (this.mc.player.headYaw - this.mc.player.prevHeadYaw) * this.mc.getRenderTickCounter().getTickDelta(true);
+                        + (RotateManager.getRotationYawHead() - RotateManager.getPrevRotationYawHead()) * this.mc.getRenderTickCounter().getTickProgress(true)
+                        : this.mc.player.lastHeadYaw + (this.mc.player.headYaw - this.mc.player.lastHeadYaw) * this.mc.getRenderTickCounter().getTickProgress(true);
                     float pitch = this.type.get() == Type.ServerSide
                         ? RotateManager.getPrevPitch()
-                        + (RotateManager.getRenderPitch() - RotateManager.getPrevPitch()) * this.mc.getRenderTickCounter().getTickDelta(true)
-                        : this.mc.player.prevPitch + (this.mc.player.getPitch() - this.mc.player.prevPitch) * this.mc.getRenderTickCounter().getTickDelta(true);
+                        + (RotateManager.getRenderPitch() - RotateManager.getPrevPitch()) * this.mc.getRenderTickCounter().getTickProgress(true)
+                        : this.mc.player.lastPitch + (this.mc.player.getPitch() - this.mc.player.lastPitch) * this.mc.getRenderTickCounter().getTickProgress(true);
                     event.matrices.push();
                     event.matrices.translate((float) x, (float) y, (float) z);
                     event.matrices.multiply(RotationAxis.POSITIVE_Y.rotation(MathUtils.rad(180.0F - bodyYaw)));
                     prepareScale(event.matrices);
-                    this.model
-                        .modelPlayer
-                        .animateModel(
-                            this.mc.player,
-                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickDelta(true)),
-                            this.mc.player.limbAnimator.getSpeed(this.mc.getRenderTickCounter().getTickDelta(true)),
-                            this.mc.getRenderTickCounter().getTickDelta(true)
-                        );
-                    this.model
-                        .modelPlayer
-                        .setAngles(
-                            this.mc.player,
-                            this.mc.player.limbAnimator.getPos(this.mc.getRenderTickCounter().getTickDelta(true)),
-                            this.mc.player.limbAnimator.getSpeed(this.mc.getRenderTickCounter().getTickDelta(true)),
-                            this.mc.player.age,
-                            headYaw - bodyYaw,
-                            pitch
-                        );
-                    RenderSystem.enableBlend();
+                    PlayerEntityRenderer renderer = (PlayerEntityRenderer) this.mc.getEntityRenderDispatcher().getRenderer(this.mc.player);
+                    PlayerEntityRenderState renderState = (PlayerEntityRenderState) renderer.getAndUpdateRenderState(
+                        this.mc.player, this.mc.getRenderTickCounter().getTickProgress(true)
+                    );
+                    renderState.bodyYaw = bodyYaw;
+                    renderState.relativeHeadYaw = headYaw - bodyYaw;
+                    renderState.pitch = pitch;
+                    this.model.modelPlayer.setAngles(renderState);
+                    dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
                     GL11.glDisable(2929);
                     Tessellator tessellator = Tessellator.getInstance();
-                    BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-                    RenderSystem.blendFuncSeparate(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA, SrcFactor.ONE, DstFactor.ZERO);
-                    RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+                    BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+                    dev.abstr3act.addon.utils.RenderStateCompat.blendFuncSeparate(770, 771, 1, 0);
+                    RenderStateCompat.setPipeline(RenderPipelines.GUI);
                     this.model.modelPlayer.render(event.matrices, buffer, 10, 0, new Color(255, 255, 255, 255).getRGB());
                     BufferRenderer.drawWithGlobalProgram(buffer.end());
-                    RenderSystem.disableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
                     GL11.glEnable(2929);
                     event.matrices.pop();
-                    RenderSystem.disableBlend();
-                    RenderSystem.depthMask(true);
+                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+                    dev.abstr3act.addon.utils.RenderStateCompat.depthMask(true);
                 }
             }
         }
@@ -159,19 +151,7 @@ public final class DesyncESP extends AbnormallyModule {
     }
 
     private class Model {
-        private final PlayerEntityModel<PlayerEntity> modelPlayer = new PlayerEntityModel(
-            new Context(
-                DesyncESP.this.mc.getEntityRenderDispatcher(),
-                DesyncESP.this.mc.getItemRenderer(),
-                DesyncESP.this.mc.getBlockRenderManager(),
-                DesyncESP.this.mc.getEntityRenderDispatcher().getHeldItemRenderer(),
-                DesyncESP.this.mc.getResourceManager(),
-                DesyncESP.this.mc.getEntityModelLoader(),
-                DesyncESP.this.mc.textRenderer
-            )
-                .getPart(EntityModelLayers.PLAYER),
-            false
-        );
+        private final PlayerEntityModel modelPlayer = (PlayerEntityModel) ((net.minecraft.client.render.entity.PlayerEntityRenderer) DesyncESP.this.mc.getEntityRenderDispatcher().getRenderer(DesyncESP.this.mc.player)).getModel();
 
         public Model() {
             this.modelPlayer.getHead().scale(new Vector3f(-0.3F, -0.3F, -0.3F));

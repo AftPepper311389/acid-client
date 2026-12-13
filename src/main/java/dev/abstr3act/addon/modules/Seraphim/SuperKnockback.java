@@ -3,11 +3,12 @@ package dev.abstr3act.addon.modules.Seraphim;
 import dev.abstr3act.addon.Compassion;
 import dev.abstr3act.addon.module.SeraphimModule;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
-import meteordevelopment.meteorclient.mixininterface.IPlayerInteractEntityC2SPacket;
+import dev.abstr3act.addon.utils.PacketCompat;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
-import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket.InteractType;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 
 public class SuperKnockback extends SeraphimModule {
     public SuperKnockback() {
@@ -16,7 +17,7 @@ public class SuperKnockback extends SeraphimModule {
 
     @EventHandler
     private void onSendPacket(Send event) {
-        if (event.packet instanceof IPlayerInteractEntityC2SPacket packet && packet.getType() == InteractType.ATTACK) {
+        if (event.packet instanceof PlayerInteractEntityC2SPacket packet && PacketCompat.isAttack(packet)) {
             this.mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.START_SPRINTING));
         }
     }

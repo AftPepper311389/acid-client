@@ -10,7 +10,7 @@ import meteordevelopment.meteorclient.systems.hud.HudElement;
 import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import meteordevelopment.meteorclient.systems.modules.misc.NameProtect;
+import meteordevelopment.meteorclient.systems.modules.player.NameProtect;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 
@@ -215,7 +215,7 @@ public class Icon extends HudElement {
             TextRenderer.get().render(this.time, x + TextRenderer.get().getWidth(prefix + middle + suffix), this.getY(), Color.WHITE, true);
             TextRenderer.get().render(" | " + this.greeting, x + TextRenderer.get().getWidth(prefix + middle + suffix + this.time), this.getY(), Color.WHITE, true);
             this.setSize(TextRenderer.get().getWidth(total), 10.0 * this.scale.get());
-            TextRenderer.get().end(null);
+            TextRenderer.get().end();
         });
     }
 

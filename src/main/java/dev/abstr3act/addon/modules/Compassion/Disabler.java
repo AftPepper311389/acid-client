@@ -1,6 +1,7 @@
 package dev.abstr3act.addon.modules.Compassion;
 
 import dev.abstr3act.addon.Compassion;
+import dev.abstr3act.addon.mixin.accessor.IEntity;
 import dev.abstr3act.addon.events.legacy.WorldEvent;
 import dev.abstr3act.addon.module.CompassionModule;
 import dev.abstr3act.addon.utils.abnormally.AChatUtils;
@@ -209,9 +210,9 @@ public class Disabler extends CompassionModule {
 
             double distance = MathHelper.sqrt(
                 (float) (
-                    Math.pow(this.mc.player.getX() - this.mc.player.prevX, 2.0)
-                        + Math.pow(this.mc.player.getY() - this.mc.player.prevY, 2.0)
-                        + Math.pow(this.mc.player.getZ() - this.mc.player.prevZ, 2.0)
+                    Math.pow(this.mc.player.getX() - this.mc.player.lastX, 2.0)
+                        + Math.pow(this.mc.player.getY() - this.mc.player.lastY, 2.0)
+                        + Math.pow(this.mc.player.getZ() - this.mc.player.lastZ, 2.0)
                 )
             );
             int packets = (int) (distance / this.moveDistance.get());
@@ -220,7 +221,7 @@ public class Disabler extends CompassionModule {
                 this.mc
                     .player
                     .networkHandler
-                    .sendPacket(new PositionAndOnGround(this.mc.player.prevX, this.mc.player.prevY, this.mc.player.prevZ, this.mc.player.isOnGround()));
+                    .sendPacket(new PositionAndOnGround(new net.minecraft.util.math.Vec3d(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ), this.mc.player.isOnGround(), this.mc.player.horizontalCollision));
             }
 
             event.cancel();
@@ -229,9 +230,9 @@ public class Disabler extends CompassionModule {
         if (((Mode) this.mode.get()).equals(Mode.Vanilla)) {
             Packet<?> packet = event.packet;
             if (packet instanceof PlayerPositionLookS2CPacket pplpacket) {
-                Vec3d packetVec = new Vec3d(pplpacket.getX(), pplpacket.getY(), pplpacket.getZ());
+                Vec3d packetVec = new Vec3d(pplpacket.change().position().x, pplpacket.change().position().y, pplpacket.change().position().z);
                 Vec3d playerPos;
-                if (packetVec.distanceTo(playerPos = this.mc.player.getPos()) > this.range.get()) {
+                if (packetVec.distanceTo(playerPos = this.mc.player.getEntityPos()) > this.range.get()) {
                     return;
                 }
 
@@ -244,9 +245,9 @@ public class Disabler extends CompassionModule {
                     case MC1_21:
                         double distance = MathHelper.sqrt(
                             (float) (
-                                Math.pow(this.mc.player.getX() - this.mc.player.prevX, 2.0)
-                                    + Math.pow(this.mc.player.getY() - this.mc.player.prevY, 2.0)
-                                    + Math.pow(this.mc.player.getZ() - this.mc.player.prevZ, 2.0)
+                                Math.pow(this.mc.player.getX() - this.mc.player.lastX, 2.0)
+                                    + Math.pow(this.mc.player.getY() - this.mc.player.lastY, 2.0)
+                                    + Math.pow(this.mc.player.getZ() - this.mc.player.lastZ, 2.0)
                             )
                         );
                         int packets = (int) (distance / this.moveDistance.get());
@@ -255,12 +256,12 @@ public class Disabler extends CompassionModule {
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.mc.player.prevX, this.mc.player.prevY, this.mc.player.prevZ, this.mc.player.isOnGround()));
+                                .sendPacket(new PositionAndOnGround(new net.minecraft.util.math.Vec3d(this.mc.player.lastX, this.mc.player.lastY, this.mc.player.lastZ), this.mc.player.isOnGround(), this.mc.player.horizontalCollision));
                         }
                     case MC1_16:
                         if (BlockUtil.isSafeBlock(BlockPos.ofFloored(packetVec))) {
                             if (BlockUtil.isSafeBlock(BlockPos.ofFloored(playerPos))) {
-                                this.mc.player.networkHandler.sendPacket(new TeleportConfirmC2SPacket(pplpacket.getTeleportId()));
+                                this.mc.player.networkHandler.sendPacket(new TeleportConfirmC2SPacket(pplpacket.teleportId()));
                                 Vec3d vec3d = TPUtil.findVClipVecToMove(packetVec, playerPos, this.searchStep.get(), this.allowVoid.get());
                                 if (vec3d != null) {
                                     Vec3d vec3d2 = TPUtil.findVClipVecToMove(playerPos, packetVec, this.searchStep.get(), this.allowVoid.get());
@@ -290,9 +291,9 @@ public class Disabler extends CompassionModule {
                                 event.cancel();
                             }
                         } else if (BlockUtil.isSafeBlock(BlockPos.ofFloored(playerPos))) {
-                            this.mc.player.networkHandler.sendPacket(new TeleportConfirmC2SPacket(pplpacket.getTeleportId()));
-                            this.debug(Text.literal("Sent TeleportConfirmC2SPacket with teleportID " + pplpacket.getTeleportId()));
-                            Vec3d vec3d = this.mc.player.getPos();
+                            this.mc.player.networkHandler.sendPacket(new TeleportConfirmC2SPacket(pplpacket.teleportId()));
+                            this.debug(Text.literal("Sent TeleportConfirmC2SPacket with teleportID " + pplpacket.teleportId()));
+                            Vec3d vec3d = this.mc.player.getEntityPos();
                             TPUtil.doTp(packetVec, vec3d, this.moveDistance.get(), false);
                             this.debug(Text.literal("doTP: " + packetVec + " " + vec3d + " " + this.moveDistance.get()));
                             event.cancel();
@@ -301,7 +302,7 @@ public class Disabler extends CompassionModule {
                     case MC1_9:
                         if (dev.abstr3act.addon.utils.compassion.impl.BlockUtil.checkNoPosCollie(packetVec, null, PlayerUtil.PlayerState.Normal)
                             && dev.abstr3act.addon.utils.compassion.impl.BlockUtil.checkNoPosCollie(playerPos, null, PlayerUtil.PlayerState.Normal)) {
-                            TPUtil.send(new TeleportConfirmC2SPacket(((PlayerPositionLookS2CPacket) packet).getTeleportId()));
+                            TPUtil.send(new TeleportConfirmC2SPacket(((PlayerPositionLookS2CPacket) packet).teleportId()));
                             TPUtil.doTp(packetVec, playerPos, this.range.get(), false);
                         }
 
@@ -318,7 +319,7 @@ public class Disabler extends CompassionModule {
     @EventHandler
     private void onTick(Post event) {
         if (this.cancelFallFlying.get() && ((Mode) this.mode.get()).equals(Mode.Vanilla)) {
-            this.mc.player.stopFallFlying();
+            ((IEntity) this.mc.player).invokeSetFlag(7, false);
         }
 
         if (((Mode) this.mode.get()).equals(Mode.OldVulcanScaffold)
@@ -334,12 +335,8 @@ public class Disabler extends CompassionModule {
                 .getNetworkHandler()
                 .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING));
             if (this.mc.player.age % 10 == 0) {
-                this.mc
-                    .getNetworkHandler()
-                    .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY));
-                this.mc
-                    .getNetworkHandler()
-                    .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY));
+                this.mc.options.sneakKey.setPressed(true);
+                this.mc.options.sneakKey.setPressed(false);
             }
         }
 
@@ -355,7 +352,7 @@ public class Disabler extends CompassionModule {
             this.sendPacket(this.mc.player, ClientCommandC2SPacket.Mode.START_SPRINTING);
             this.sendPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING);
             if (this.mc.player.age % 9 == 0 && this.mc.player.isOnGround()) {
-                this.sendPacket(this.mc.player, ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY);
+                this.mc.options.sneakKey.setPressed(false);
             }
         }
 

@@ -133,7 +133,7 @@ public class Orbit extends LunaModule {
 
     public void onActivate() {
         this.isPopped = false;
-        this.centerVec3d = this.mc.player.getPos();
+        this.centerVec3d = this.mc.player.getEntityPos();
         this.orbitAngle = 0.0;
     }
 

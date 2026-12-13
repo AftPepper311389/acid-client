@@ -4,7 +4,6 @@ import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.utils.Utils;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
-import net.minecraft.client.render.DimensionEffects.SkyType;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.OnGroundOnly;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.PositionAndOnGround;
@@ -15,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 public class TPUtil {
     public static void sendMovePacket(double x, double y, double z, boolean onGround) {
         ClientPlayNetworkHandler networkHandler = MeteorClient.mc.player.networkHandler;
-        networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround));
+        networkHandler.sendPacket(new PositionAndOnGround(x, y, z, onGround, false));
     }
 
     public static void sendClientMovePacket(double x, double y, double z, boolean onGround) {
@@ -28,10 +27,10 @@ public class TPUtil {
         int packetsRequired = (int) Math.ceil(Math.abs(distance / 10.0));
 
         for (int packetNumber = 0; packetNumber < packetsRequired - 1; packetNumber++) {
-            MeteorClient.mc.player.networkHandler.sendPacket(new OnGroundOnly(true));
+            MeteorClient.mc.player.networkHandler.sendPacket(new OnGroundOnly(true, false));
         }
 
-        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(x2, y2, z2, true));
+        MeteorClient.mc.player.networkHandler.sendPacket(new PositionAndOnGround(x2, y2, z2, true, false));
     }
 
     private static double calculateDistance(double x1, double y1, double z1, double x2, double y2, double z2) {
@@ -43,7 +42,7 @@ public class TPUtil {
 
     public static void sendMovePacket(Vec3d vec3d, boolean onGround) {
         ClientPlayNetworkHandler networkHandler = MeteorClient.mc.player.networkHandler;
-        networkHandler.sendPacket(new PositionAndOnGround(vec3d.x, vec3d.y, vec3d.z, onGround));
+        networkHandler.sendPacket(new PositionAndOnGround(vec3d.x, vec3d.y, vec3d.z, onGround, false));
     }
 
     public static final void send(@NotNull Packet<?> packet) {
@@ -112,8 +111,7 @@ public class TPUtil {
     public static Vec3d findVClipVecToMove(Vec3d fromVec, Vec3d toVec, double searchStep, boolean allowVoid) {
         Vec3d findVec = null;
         double step = 0.0;
-        SkyType skyType = MeteorClient.mc.world.getDimensionEffects().getSkyType();
-        int voidY = skyType == null ? -1 : (skyType == SkyType.NORMAL ? -64 : 0);
+        int voidY = MeteorClient.mc.world.getDimension().hasSkyLight() ? -64 : 0;
 
         while (step <= 200.0) {
             Vec3d vec = new Vec3d(fromVec.x, fromVec.y + step, fromVec.z);

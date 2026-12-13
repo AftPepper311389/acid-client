@@ -26,7 +26,7 @@ public class SilentTotemTest extends LacrymiraModule {
 
     public void onDeactivate() {
         if (((Mode) this.mode.get()).equals(Mode.Silent)) {
-            this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+            this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
         }
     }
 

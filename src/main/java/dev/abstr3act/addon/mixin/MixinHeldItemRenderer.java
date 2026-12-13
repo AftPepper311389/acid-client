@@ -4,17 +4,17 @@ import dev.abstr3act.addon.modules.Seraphim.KillAura;
 import dev.abstr3act.addon.modules.Seraphim.SwingAnimation;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ShieldItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
-import net.minecraft.util.UseAction;
+import net.minecraft.item.consume.UseAction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At.Shift;
@@ -39,7 +39,7 @@ public abstract class MixinHeldItemRenderer {
         ItemStack item,
         float equipProgress,
         MatrixStack matrices,
-        VertexConsumerProvider vertexConsumers,
+        OrderedRenderCommandQueue vertexConsumers,
         int light,
         CallbackInfo ci
     ) {
@@ -49,7 +49,7 @@ public abstract class MixinHeldItemRenderer {
             && hand == Hand.OFF_HAND
             && item.getItem() instanceof ShieldItem
             && !player.getStackInHand(Hand.MAIN_HAND).isEmpty()
-            && player.getStackInHand(Hand.MAIN_HAND).getItem() instanceof SwordItem) {
+            && player.getStackInHand(Hand.MAIN_HAND).isIn(ItemTags.SWORDS)) {
             ci.cancel();
         }
     }
@@ -58,13 +58,13 @@ public abstract class MixinHeldItemRenderer {
         method = {"renderFirstPersonItem"},
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/item/ItemStack;getUseAction()Lnet/minecraft/util/UseAction;",
+            target = "Lnet/minecraft/item/ItemStack;getUseAction()Lnet/minecraft/item/consume/UseAction;",
             ordinal = 0
         )
     )
     private UseAction hookUseAction(ItemStack instance) {
         Item item = instance.getItem();
-        return item instanceof SwordItem
+        return item.getDefaultStack().isIn(ItemTags.SWORDS)
             && KillAura.wasTargeting
             && !((KillAura.AutoBlock) ((KillAura) Modules.get().get(KillAura.class)).autoBlockMode.get()).equals(KillAura.AutoBlock.None)
             ? UseAction.BLOCK
@@ -81,7 +81,7 @@ public abstract class MixinHeldItemRenderer {
     )
     private boolean hookIsUseItem(AbstractClientPlayerEntity instance) {
         Item item = instance.getMainHandStack().getItem();
-        return item instanceof SwordItem
+        return item.getDefaultStack().isIn(ItemTags.SWORDS)
             && KillAura.wasTargeting
             && !((KillAura.AutoBlock) ((KillAura) Modules.get().get(KillAura.class)).autoBlockMode.get()).equals(KillAura.AutoBlock.None)
             ? true
@@ -98,7 +98,7 @@ public abstract class MixinHeldItemRenderer {
     )
     private Hand hookActiveHand(AbstractClientPlayerEntity instance) {
         Item item = instance.getMainHandStack().getItem();
-        return item instanceof SwordItem
+        return item.getDefaultStack().isIn(ItemTags.SWORDS)
             && KillAura.wasTargeting
             && !((KillAura.AutoBlock) ((KillAura) Modules.get().get(KillAura.class)).autoBlockMode.get()).equals(KillAura.AutoBlock.None)
             ? Hand.MAIN_HAND
@@ -115,7 +115,7 @@ public abstract class MixinHeldItemRenderer {
     )
     private int hookItemUseItem(AbstractClientPlayerEntity instance) {
         Item item = instance.getMainHandStack().getItem();
-        return item instanceof SwordItem
+        return item.getDefaultStack().isIn(ItemTags.SWORDS)
             && KillAura.wasTargeting
             && !((KillAura.AutoBlock) ((KillAura) Modules.get().get(KillAura.class)).autoBlockMode.get()).equals(KillAura.AutoBlock.None)
             ? 7200
@@ -127,7 +127,7 @@ public abstract class MixinHeldItemRenderer {
         slice = {@Slice(
             from = @At(
                 value = "INVOKE",
-                target = "Lnet/minecraft/item/ItemStack;getUseAction()Lnet/minecraft/util/UseAction;"
+                target = "Lnet/minecraft/item/ItemStack;getUseAction()Lnet/minecraft/item/consume/UseAction;"
             )
         )},
         at = {@At(
@@ -146,13 +146,13 @@ public abstract class MixinHeldItemRenderer {
         ItemStack item,
         float equipProgress,
         MatrixStack matrices,
-        VertexConsumerProvider vertexConsumers,
+        OrderedRenderCommandQueue vertexConsumers,
         int light,
         CallbackInfo ci
     ) {
         boolean shouldAnimate = ((SwingAnimation) Modules.get().get(SwingAnimation.class)).isActive()
             || KillAura.wasTargeting && !((KillAura.AutoBlock) ((KillAura) Modules.get().get(KillAura.class)).autoBlockMode.get()).equals(KillAura.AutoBlock.None);
-        if (shouldAnimate && item.getItem() instanceof SwordItem) {
+        if (shouldAnimate && item.getItem().getDefaultStack().isIn(ItemTags.SWORDS)) {
             Arm arm = hand == Hand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
             switch ((SwingAnimation.AnimationMode) ((SwingAnimation) Modules.get().get(SwingAnimation.class)).animationMode.get()) {
                 case PULL:

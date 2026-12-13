@@ -5,27 +5,34 @@ import dev.abstr3act.addon.utils.render.shaders.AnimationUtility;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.render.entity.LivingEntityRenderer;
 import net.minecraft.client.render.entity.model.EntityModel;
+import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 import net.minecraft.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({LivingEntityRenderer.class})
-public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> {
+public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extends LivingEntityRenderState,
+    M extends EntityModel<? super S>> {
     @Unique
     float yawA;
     @Unique
     float pitchA;
 
-    @ModifyVariable(
-        method = {"render(Lnet/minecraft/entity/LivingEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"},
-        ordinal = 2,
-        at = @At(
-            value = "STORE",
-            ordinal = 0
-        )
-    )
+    @Inject(method = "updateRenderState", at = @At("TAIL"))
+    private void acid$applySmoothedRotations(T entity, S state, float tickProgress, CallbackInfo ci) {
+        if (entity.equals(MeteorClient.mc.player)) {
+            float bodyYaw = this.changeYaw2(state.bodyYaw, entity);
+            float headYaw = this.changeHeadYaw2(state.bodyYaw + state.relativeHeadYaw, entity);
+            state.bodyYaw = bodyYaw;
+            state.relativeHeadYaw = headYaw - bodyYaw;
+            state.pitch = this.changePitch2(state.pitch, entity);
+        }
+    }
+
+    @Unique
     public float changeYaw2(float oldValue, LivingEntity entity) {
         if (RotationUtil.currentYaw == null) {
             return oldValue;
@@ -35,14 +42,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
         }
     }
 
-    @ModifyVariable(
-        method = {"render(Lnet/minecraft/entity/LivingEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"},
-        ordinal = 3,
-        at = @At(
-            value = "STORE",
-            ordinal = 0
-        )
-    )
+    @Unique
     public float changeHeadYaw2(float oldValue, LivingEntity entity) {
         if (RotationUtil.currentYaw == null) {
             return oldValue;
@@ -52,14 +52,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
         }
     }
 
-    @ModifyVariable(
-        method = {"render(Lnet/minecraft/entity/LivingEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"},
-        ordinal = 5,
-        at = @At(
-            value = "STORE",
-            ordinal = 3
-        )
-    )
+    @Unique
     public float changePitch2(float oldValue, LivingEntity entity) {
         if (RotationUtil.currentPitch == null) {
             return oldValue;

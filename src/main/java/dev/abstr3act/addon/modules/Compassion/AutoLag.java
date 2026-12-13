@@ -56,7 +56,7 @@ public class AutoLag extends AbnormallyModule {
         return this.mc.player != null
             && this.mc.world != null
             && this.mc.player.input != null
-            && (this.mc.player.input.movementForward != 0.0 || this.mc.player.input.movementSideways != 0.0);
+            && (this.mc.player.input.getMovementInput().y != 0.0 || this.mc.player.input.getMovementInput().x != 0.0);
     }
 
     @EventHandler

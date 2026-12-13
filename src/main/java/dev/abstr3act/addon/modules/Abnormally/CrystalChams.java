@@ -109,7 +109,7 @@ public class CrystalChams extends AbnormallyModule {
     public boolean shouldSkip(Entity entity) {
         if (!entity.getType().equals(EntityType.END_CRYSTAL)) {
             return true;
-        } else if (entity == this.mc.cameraEntity && this.mc.options.getPerspective().isFirstPerson()) {
+        } else if (entity == this.mc.getCameraEntity() && this.mc.options.getPerspective().isFirstPerson()) {
             return true;
         } else {
             return PlayerUtils.distanceTo(entity) > this.renderDistance.get() ? true : !EntityUtils.isInRenderDistance(entity);

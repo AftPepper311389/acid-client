@@ -6,10 +6,11 @@ import dev.abstr3act.addon.utils.color.Color;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.render.*;
-import net.minecraft.client.render.VertexFormat.DrawMode;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.Vec3d;
 
 public class Render3DUtils {
     private static float prevCircleStep;
@@ -21,215 +22,89 @@ public class Render3DUtils {
     }
 
     public static void drawJello(MatrixStack matrix, Entity target, SettingColor color, int segments) {
-        double cs = prevCircleStep + (circleStep - prevCircleStep) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true);
-        double prevSinAnim = absSinAnimation(cs - 0.45F);
-        double sinAnim = absSinAnimation(cs);
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY()
-            + prevSinAnim * target.getHeight();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ();
-        double nextY = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY()
-            + sinAnim * target.getHeight();
-        matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-
-        for (int i = 0; i <= segments; i++) {
-            float cos = (float) (
-                x
-                    + Math.cos(i * 6.28 / segments)
-                    * (target.getBoundingBox().maxX - target.getBoundingBox().minX + (target.getBoundingBox().maxZ - target.getBoundingBox().minZ))
-                    * 0.5
-            );
-            float sin = (float) (
-                z
-                    + Math.sin(i * 6.28 / segments)
-                    * (target.getBoundingBox().maxX - target.getBoundingBox().minX + (target.getBoundingBox().maxZ - target.getBoundingBox().minZ))
-                    * 0.5
-            );
-            bufferBuilder.vertex(matrix.peek().getPositionMatrix(), cos, (float) nextY, sin).color(color.getPacked());
-            bufferBuilder.vertex(matrix.peek().getPositionMatrix(), cos, (float) y, sin).color(Render2DUtils.injectAlpha(color, 0).getPacked());
-        }
-
-        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
-        matrix.pop();
+        drawJelloStrip(matrix, target, segments, i -> color);
     }
 
     public static void drawCircle(MatrixStack matrix, Entity target, int segments, double customRadius) {
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ();
-        double radius = customRadius > 0.0
-            ? customRadius
-            : (target.getBoundingBox().maxX - target.getBoundingBox().minX + target.getBoundingBox().maxZ - target.getBoundingBox().minZ) * 0.5;
-        matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(DrawMode.LINE_STRIP, VertexFormats.POSITION_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-
-        for (int i = 0; i <= segments; i++) {
-            float angle = (float) (i * Math.PI * 2.0 / segments);
-            float cos = (float) (x + Math.cos(angle) * radius);
-            float sin = (float) (z + Math.sin(angle) * radius);
-            bufferBuilder.vertex(matrix.peek().getPositionMatrix(), cos, (float) y, sin).color(255, 255, 255, 255);
+        double tickDelta = MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
+        Vec3d camera = MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos();
+        double x = target.lastX + (target.getX() - target.lastX) * tickDelta - camera.x;
+        double y = target.lastY + (target.getY() - target.lastY) * tickDelta - camera.y;
+        double z = target.lastZ + (target.getZ() - target.lastZ) * tickDelta - camera.z;
+        double radius = customRadius > 0.0 ? customRadius :
+            (target.getBoundingBox().maxX - target.getBoundingBox().minX + target.getBoundingBox().maxZ - target.getBoundingBox().minZ) * 0.5;
+        Renderer3D renderer = new Renderer3D();
+        renderer.begin();
+        for (int i = 0; i < segments; i++) {
+            double a = i * Math.PI * 2.0 / segments;
+            double b = (i + 1) * Math.PI * 2.0 / segments;
+            renderer.line(x + Math.cos(a) * radius, y, z + Math.sin(a) * radius,
+                x + Math.cos(b) * radius, y, z + Math.sin(b) * radius,
+                new meteordevelopment.meteorclient.utils.render.color.Color(255, 255, 255, 255));
         }
-
-        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
-        matrix.pop();
+        renderer.end();
+        renderer.render(matrix, 1.0F);
     }
 
     public static void drawJelloRainbow(MatrixStack matrix, Entity target, SettingColor color, int segments) {
-        double cs = prevCircleStep + (circleStep - prevCircleStep) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true);
-        double prevSinAnim = absSinAnimation(cs - 0.45F);
-        double sinAnim = absSinAnimation(cs);
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY()
-            + prevSinAnim * target.getHeight();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ();
-        double nextY = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY()
-            + sinAnim * target.getHeight();
-        matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        float totalRadians = (float) (Math.PI * 2);
-
-        for (int i = 0; i <= segments; i++) {
-            float angle = i * totalRadians / segments;
-            float cos = (float) (
-                x
-                    + Math.cos(angle)
-                    * (target.getBoundingBox().maxX - target.getBoundingBox().minX + (target.getBoundingBox().maxZ - target.getBoundingBox().minZ))
-                    * 0.5
-            );
-            float sin = (float) (
-                z
-                    + Math.sin(angle)
-                    * (target.getBoundingBox().maxX - target.getBoundingBox().minX + (target.getBoundingBox().maxZ - target.getBoundingBox().minZ))
-                    * 0.5
-            );
-            float normalizedSegment = (float) i / segments;
-            float red = (float) (Math.sin(normalizedSegment * totalRadians) * 0.5 + 0.5);
-            float green = (float) (Math.sin(normalizedSegment * totalRadians + 2.0F) * 0.5 + 0.5);
-            float blue = (float) (Math.sin(normalizedSegment * totalRadians + 4.0F) * 0.5 + 0.5);
-            SettingColor segmentColor = new SettingColor((int) (red * 255.0F), (int) (green * 255.0F), (int) (blue * 255.0F), color.a);
-            bufferBuilder.vertex(matrix.peek().getPositionMatrix(), cos, (float) nextY, sin).color(segmentColor.getPacked());
-            bufferBuilder.vertex(matrix.peek().getPositionMatrix(), cos, (float) y, sin).color(Render2DUtils.injectAlpha(segmentColor, 0).getPacked());
-        }
-
-        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
-        matrix.pop();
+        drawJelloStrip(matrix, target, segments, i -> {
+            float angle = (float) (i * Math.PI * 2.0 / segments);
+            float red = (float) (Math.sin(angle) * 0.5 + 0.5);
+            float green = (float) (Math.sin(angle + 2.0F) * 0.5 + 0.5);
+            float blue = (float) (Math.sin(angle + 4.0F) * 0.5 + 0.5);
+            return new SettingColor((int) (red * 255.0F), (int) (green * 255.0F), (int) (blue * 255.0F), color.a);
+        });
     }
 
     public static void drawJello(MatrixStack matrix, Entity target, SettingColor colorStart, SettingColor colorEnd, int segments) {
-        double cs = prevCircleStep + (circleStep - prevCircleStep) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true);
-        double prevSinAnim = absSinAnimation(cs - 0.45F);
-        double sinAnim = absSinAnimation(cs);
-        double x = target.prevX
-            + (target.getX() - target.prevX) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double y = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY()
-            + prevSinAnim * target.getHeight();
-        double z = target.prevZ
-            + (target.getZ() - target.prevZ) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getZ();
-        double nextY = target.prevY
-            + (target.getY() - target.prevY) * MeteorClient.mc.getRenderTickCounter().getTickDelta(true)
-            - MeteorClient.mc.getEntityRenderDispatcher().camera.getPos().getY()
-            + sinAnim * target.getHeight();
-        matrix.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        float totalRadians = (float) (Math.PI * 2);
-
-        for (int i = 0; i <= segments; i++) {
-            float angle = i * totalRadians / segments;
-            float cos = (float) (
-                x
-                    + Math.cos(angle)
-                    * (target.getBoundingBox().maxX - target.getBoundingBox().minX + (target.getBoundingBox().maxZ - target.getBoundingBox().minZ))
-                    * 0.5
+        drawJelloStrip(matrix, target, segments, i -> {
+            float half = Math.max(1.0F, segments / 2.0F);
+            float t = i <= segments / 2 ? i / half : (segments - i) / half;
+            t = MathHelper.clamp(t, 0.0F, 1.0F);
+            return new SettingColor(
+                (int) (colorStart.r + t * (colorEnd.r - colorStart.r)),
+                (int) (colorStart.g + t * (colorEnd.g - colorStart.g)),
+                (int) (colorStart.b + t * (colorEnd.b - colorStart.b)),
+                (int) (colorStart.a + t * (colorEnd.a - colorStart.a))
             );
-            float sin = (float) (
-                z
-                    + Math.sin(angle)
-                    * (target.getBoundingBox().maxX - target.getBoundingBox().minX + (target.getBoundingBox().maxZ - target.getBoundingBox().minZ))
-                    * 0.5
-            );
-            float lerpFactor;
-            if (i <= segments / 2) {
-                lerpFactor = (float) i / (segments / 2);
-            } else {
-                lerpFactor = (float) (i - segments / 2) / (segments / 2);
-            }
+        });
+    }
 
-            int red;
-            int green;
-            int blue;
-            if (i <= segments / 2) {
-                red = (int) (colorStart.r + lerpFactor * (colorEnd.r - colorStart.r));
-                green = (int) (colorStart.g + lerpFactor * (colorEnd.g - colorStart.g));
-                blue = (int) (colorStart.b + lerpFactor * (colorEnd.b - colorStart.b));
-            } else {
-                red = (int) (colorEnd.r + lerpFactor * (colorStart.r - colorEnd.r));
-                green = (int) (colorEnd.g + lerpFactor * (colorStart.g - colorEnd.g));
-                blue = (int) (colorEnd.b + lerpFactor * (colorStart.b - colorEnd.b));
-            }
-
-            int alpha = (int) (colorStart.a + lerpFactor * (colorEnd.a - colorStart.a));
-            SettingColor segmentColor = new SettingColor(red, green, blue, alpha);
-            bufferBuilder.vertex(matrix.peek().getPositionMatrix(), cos, (float) nextY, sin).color(segmentColor.getPacked());
-            bufferBuilder.vertex(matrix.peek().getPositionMatrix(), cos, (float) y, sin).color(Render2DUtils.injectAlpha(segmentColor, 0).getPacked());
+    private static void drawJelloStrip(MatrixStack matrix, Entity target, int segments, java.util.function.IntFunction<SettingColor> colorAt) {
+        double tickDelta = MeteorClient.mc.getRenderTickCounter().getTickProgress(true);
+        Vec3d camera = MeteorClient.mc.getEntityRenderDispatcher().camera.getCameraPos();
+        double x = target.lastX + (target.getX() - target.lastX) * tickDelta - camera.x;
+        double baseY = target.lastY + (target.getY() - target.lastY) * tickDelta - camera.y;
+        double z = target.lastZ + (target.getZ() - target.lastZ) * tickDelta - camera.z;
+        double previous = prevCircleStep + (circleStep - prevCircleStep) * tickDelta;
+        double bottomY = baseY + absSinAnimation(previous - 0.45F) * target.getHeight();
+        double topY = baseY + absSinAnimation(previous) * target.getHeight();
+        double radius = (target.getBoundingBox().maxX - target.getBoundingBox().minX
+            + target.getBoundingBox().maxZ - target.getBoundingBox().minZ) * 0.5;
+        Renderer3D renderer = new Renderer3D();
+        renderer.begin();
+        for (int i = 0; i < segments; i++) {
+            double a = i * Math.PI * 2.0 / segments;
+            double b = (i + 1) * Math.PI * 2.0 / segments;
+            double x1 = x + Math.cos(a) * radius;
+            double z1 = z + Math.sin(a) * radius;
+            double x2 = x + Math.cos(b) * radius;
+            double z2 = z + Math.sin(b) * radius;
+            SettingColor ca = colorAt.apply(i);
+            SettingColor cb = colorAt.apply(i + 1);
+            meteordevelopment.meteorclient.utils.render.color.Color topLeft =
+                new meteordevelopment.meteorclient.utils.render.color.Color(ca.r, ca.g, ca.b, ca.a);
+            meteordevelopment.meteorclient.utils.render.color.Color topRight =
+                new meteordevelopment.meteorclient.utils.render.color.Color(cb.r, cb.g, cb.b, cb.a);
+            meteordevelopment.meteorclient.utils.render.color.Color fadeLeft =
+                new meteordevelopment.meteorclient.utils.render.color.Color(ca.r, ca.g, ca.b, 0);
+            meteordevelopment.meteorclient.utils.render.color.Color fadeRight =
+                new meteordevelopment.meteorclient.utils.render.color.Color(cb.r, cb.g, cb.b, 0);
+            renderer.quad(x1, bottomY, z1, x1, topY, z1, x2, topY, z2, x2, bottomY, z2,
+                topLeft, topRight, fadeRight, fadeLeft);
         }
-
-        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
-        matrix.pop();
+        renderer.end();
+        renderer.render(matrix, 1.0F);
     }
 
     public static int getColor(ColorMode.ColorSettings settings, int stage) {

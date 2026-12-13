@@ -16,7 +16,8 @@ import meteordevelopment.meteorclient.utils.world.BlockUtils;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.Block;
 import net.minecraft.item.Items;
-import net.minecraft.item.ToolItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
@@ -28,6 +29,11 @@ import net.minecraft.util.math.Direction;
 import java.util.List;
 
 public class SuperInstaMine extends AbnormallyModule {
+    private static boolean isMiningTool(ItemStack stack) {
+        return stack.isIn(ItemTags.PICKAXES) || stack.isIn(ItemTags.AXES)
+            || stack.isIn(ItemTags.SHOVELS) || stack.isIn(ItemTags.HOES);
+    }
+
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
     private final SettingGroup sgRender = this.settings.createGroup("Render");
     private final Setting<listModes> listmode = this.sgGeneral
@@ -280,7 +286,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -294,7 +300,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -309,7 +315,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -323,7 +329,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -338,7 +344,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -352,7 +358,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -367,7 +373,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -381,7 +387,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -482,7 +488,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -496,7 +502,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -511,7 +517,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -525,7 +531,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -540,7 +546,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -554,7 +560,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -569,7 +575,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -583,7 +589,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -653,7 +659,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -667,7 +673,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -681,7 +687,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -695,7 +701,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -711,7 +717,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -725,7 +731,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -739,7 +745,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -753,7 +759,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -826,7 +832,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -840,7 +846,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -854,7 +860,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -868,7 +874,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -882,7 +888,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -896,7 +902,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -910,7 +916,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -924,7 +930,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -941,7 +947,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -955,7 +961,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -969,7 +975,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -983,7 +989,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -997,7 +1003,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -1011,7 +1017,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -1025,7 +1031,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -1039,7 +1045,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -1057,7 +1063,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -1071,7 +1077,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -1085,7 +1091,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -1099,7 +1105,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -1113,7 +1119,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -1127,7 +1133,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -1141,7 +1147,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -1155,7 +1161,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -1227,7 +1233,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -1241,7 +1247,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -1255,7 +1261,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -1269,7 +1275,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -1283,7 +1289,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -1297,7 +1303,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -1311,7 +1317,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -1325,7 +1331,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -1339,7 +1345,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos10)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                         )) {
@@ -1353,7 +1359,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos10)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                         )) {
@@ -1367,7 +1373,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos11)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                         )) {
@@ -1381,7 +1387,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos11)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                         )) {
@@ -1395,7 +1401,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos19)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                         )) {
@@ -1409,7 +1415,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos19)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                         )) {
@@ -1423,7 +1429,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos20)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                         )) {
@@ -1437,7 +1443,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos20)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                         )) {
@@ -1453,7 +1459,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -1467,7 +1473,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -1481,7 +1487,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -1495,7 +1501,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -1509,7 +1515,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -1523,7 +1529,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -1537,7 +1543,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -1551,7 +1557,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -1565,7 +1571,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos12)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                         )) {
@@ -1579,7 +1585,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos12)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                         )) {
@@ -1593,7 +1599,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos13)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                         )) {
@@ -1607,7 +1613,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos13)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                         )) {
@@ -1621,7 +1627,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos21)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                         )) {
@@ -1635,7 +1641,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos21)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                         )) {
@@ -1649,7 +1655,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos22)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                         )) {
@@ -1663,7 +1669,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos22)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                         )) {
@@ -1681,7 +1687,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -1695,7 +1701,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -1709,7 +1715,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -1723,7 +1729,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -1737,7 +1743,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -1751,7 +1757,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -1765,7 +1771,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -1779,7 +1785,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -1793,7 +1799,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos5)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                     )) {
@@ -1807,7 +1813,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos5)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                     )) {
@@ -1821,7 +1827,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos6)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                     )) {
@@ -1835,7 +1841,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos6)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                     )) {
@@ -1849,7 +1855,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos7)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                     )) {
@@ -1863,7 +1869,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos7)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                     )) {
@@ -1877,7 +1883,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos8)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                     )) {
@@ -1891,7 +1897,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos8)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                     )) {
@@ -1960,7 +1966,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -1974,7 +1980,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -1988,7 +1994,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -2002,7 +2008,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -2016,7 +2022,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -2030,7 +2036,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -2044,7 +2050,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -2058,7 +2064,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -2072,7 +2078,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -2086,7 +2092,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -2100,7 +2106,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -2114,7 +2120,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -2128,7 +2134,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -2142,7 +2148,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -2156,7 +2162,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -2170,7 +2176,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -2184,7 +2190,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -2198,7 +2204,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -2212,7 +2218,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -2226,7 +2232,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -2294,7 +2300,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -2308,7 +2314,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -2322,7 +2328,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -2336,7 +2342,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -2350,7 +2356,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -2364,7 +2370,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -2378,7 +2384,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -2392,7 +2398,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -2406,7 +2412,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -2420,7 +2426,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -2434,7 +2440,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -2448,7 +2454,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -2462,7 +2468,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -2476,7 +2482,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -2490,7 +2496,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -2504,7 +2510,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -2518,7 +2524,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -2532,7 +2538,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -2546,7 +2552,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos10)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                 )) {
@@ -2560,7 +2566,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos10)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                 )) {
@@ -2574,7 +2580,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos11)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                 )) {
@@ -2588,7 +2594,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos11)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                 )) {
@@ -2602,7 +2608,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos12)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                 )) {
@@ -2616,7 +2622,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos12)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                 )) {
@@ -2630,7 +2636,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos13)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                 )) {
@@ -2644,7 +2650,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos13)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                 )) {
@@ -2658,7 +2664,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -2672,7 +2678,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -2686,7 +2692,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos19)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                 )) {
@@ -2700,7 +2706,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos19)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                 )) {
@@ -2714,7 +2720,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos20)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                 )) {
@@ -2728,7 +2734,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos20)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                 )) {
@@ -2742,7 +2748,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos21)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                 )) {
@@ -2756,7 +2762,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos21)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                 )) {
@@ -2770,7 +2776,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos22)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                 )) {
@@ -2784,7 +2790,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos22)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                 )) {
@@ -2851,7 +2857,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -2865,7 +2871,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -2879,7 +2885,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -2893,7 +2899,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -2907,7 +2913,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -2921,7 +2927,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -2935,7 +2941,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -2949,7 +2955,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -2963,7 +2969,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -2977,7 +2983,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -2991,7 +2997,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -3005,7 +3011,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -3019,7 +3025,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -3033,7 +3039,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -3047,7 +3053,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -3061,7 +3067,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -3075,7 +3081,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -3089,7 +3095,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -3103,7 +3109,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos10)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                 )) {
@@ -3117,7 +3123,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos10)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                 )) {
@@ -3131,7 +3137,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos11)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                 )) {
@@ -3145,7 +3151,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos11)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                 )) {
@@ -3159,7 +3165,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos12)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                 )) {
@@ -3173,7 +3179,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos12)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                 )) {
@@ -3187,7 +3193,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos13)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                 )) {
@@ -3201,7 +3207,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos13)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                 )) {
@@ -3215,7 +3221,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos14).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos14)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos14))
                 )) {
@@ -3229,7 +3235,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos14).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos14)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos14))
                 )) {
@@ -3243,7 +3249,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos15).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos15)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos15))
                 )) {
@@ -3257,7 +3263,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos15).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos15)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos15))
                 )) {
@@ -3271,7 +3277,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos16).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos16)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos16))
                 )) {
@@ -3285,7 +3291,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos16).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos16)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos16))
                 )) {
@@ -3299,7 +3305,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos17).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos17)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos17))
                 )) {
@@ -3313,7 +3319,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos17).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos17)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos17))
                 )) {
@@ -3327,7 +3333,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -3341,7 +3347,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -3355,7 +3361,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos19)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                 )) {
@@ -3369,7 +3375,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos19)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                 )) {
@@ -3383,7 +3389,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos20)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                 )) {
@@ -3397,7 +3403,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos20)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                 )) {
@@ -3411,7 +3417,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos21)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                 )) {
@@ -3425,7 +3431,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos21)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                 )) {
@@ -3439,7 +3445,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos22)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                 )) {
@@ -3453,7 +3459,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos22)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                 )) {
@@ -3467,7 +3473,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos23).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos23)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos23))
                 )) {
@@ -3481,7 +3487,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos23).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos23)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos23))
                 )) {
@@ -3495,7 +3501,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos24).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos24)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos24))
                 )) {
@@ -3509,7 +3515,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos24).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos24)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos24))
                 )) {
@@ -3523,7 +3529,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos25).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos25)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos25))
                 )) {
@@ -3537,7 +3543,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos25).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos25)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos25))
                 )) {
@@ -3551,7 +3557,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos26).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos26)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos26))
                 )) {
@@ -3565,7 +3571,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos26).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos26)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos26))
                 )) {
@@ -3635,7 +3641,7 @@ public class SuperInstaMine extends AbnormallyModule {
                     || this.range.get() == 2 && this.playermovingdirection == Direction.NORTH | this.playermovingdirection == Direction.SOUTH
             )
                 && (
-                this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                     && BlockUtils.canBreak(this.blockPos1)
                     || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
             )) {
@@ -3654,7 +3660,7 @@ public class SuperInstaMine extends AbnormallyModule {
                     || this.range.get() == 2 && this.playermovingdirection == Direction.NORTH | this.playermovingdirection == Direction.SOUTH
             )
                 && (
-                this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                     && BlockUtils.canBreak(this.blockPos2)
                     || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
             )) {
@@ -3673,7 +3679,7 @@ public class SuperInstaMine extends AbnormallyModule {
                     || this.range.get() == 2 && this.playermovingdirection == Direction.EAST | this.playermovingdirection == Direction.WEST
             )
                 && (
-                this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                     && BlockUtils.canBreak(this.blockPos3)
                     || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
             )) {
@@ -3692,7 +3698,7 @@ public class SuperInstaMine extends AbnormallyModule {
                     || this.range.get() == 2 && this.playermovingdirection == Direction.EAST | this.playermovingdirection == Direction.WEST
             )
                 && (
-                this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                     && BlockUtils.canBreak(this.blockPos4)
                     || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
             )) {
@@ -3710,7 +3716,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -3724,7 +3730,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -3738,7 +3744,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -3752,7 +3758,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos10)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -3768,7 +3774,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -3782,7 +3788,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -3796,7 +3802,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -3810,7 +3816,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -3828,7 +3834,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -3842,7 +3848,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -3856,7 +3862,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -3870,7 +3876,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -3890,7 +3896,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos1)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                         )) {
@@ -3904,7 +3910,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos2)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                         )) {
@@ -3918,7 +3924,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -3932,7 +3938,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -3946,7 +3952,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos10)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                         )) {
@@ -3960,7 +3966,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos11)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                         )) {
@@ -3974,7 +3980,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos19)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                         )) {
@@ -3988,7 +3994,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos20)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                         )) {
@@ -4004,7 +4010,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos9)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                         )) {
@@ -4018,7 +4024,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos18)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                         )) {
@@ -4032,7 +4038,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos3)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                         )) {
@@ -4046,7 +4052,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos4)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                         )) {
@@ -4060,7 +4066,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos12)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                         )) {
@@ -4074,7 +4080,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos13)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                         )) {
@@ -4088,7 +4094,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos21)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                         )) {
@@ -4102,7 +4108,7 @@ public class SuperInstaMine extends AbnormallyModule {
                                 && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                         )
                             && (
-                            this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                            this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                                 && BlockUtils.canBreak(this.blockPos22)
                                 || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                         )) {
@@ -4120,7 +4126,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos1)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                     )) {
@@ -4134,7 +4140,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos2)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                     )) {
@@ -4148,7 +4154,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos3)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                     )) {
@@ -4162,7 +4168,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos4)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                     )) {
@@ -4176,7 +4182,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos5)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                     )) {
@@ -4190,7 +4196,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos6)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                     )) {
@@ -4204,7 +4210,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos7)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                     )) {
@@ -4218,7 +4224,7 @@ public class SuperInstaMine extends AbnormallyModule {
                             && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                     )
                         && (
-                        this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                        this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                             && BlockUtils.canBreak(this.blockPos8)
                             || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                     )) {
@@ -4235,7 +4241,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -4249,7 +4255,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -4263,7 +4269,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -4277,7 +4283,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -4291,7 +4297,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -4305,7 +4311,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -4319,7 +4325,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -4333,7 +4339,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -4347,7 +4353,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -4361,7 +4367,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -4377,7 +4383,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -4391,7 +4397,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -4405,7 +4411,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -4419,7 +4425,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -4433,7 +4439,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -4447,7 +4453,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -4461,7 +4467,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -4475,7 +4481,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -4489,7 +4495,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -4503,7 +4509,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos10)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                 )) {
@@ -4517,7 +4523,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos11)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                 )) {
@@ -4531,7 +4537,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos12)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                 )) {
@@ -4545,7 +4551,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos13)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                 )) {
@@ -4559,7 +4565,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -4573,7 +4579,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos19)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                 )) {
@@ -4587,7 +4593,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos20)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                 )) {
@@ -4601,7 +4607,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos21)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                 )) {
@@ -4615,7 +4621,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos22)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                 )) {
@@ -4631,7 +4637,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos1).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos1)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos1))
                 )) {
@@ -4645,7 +4651,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos2).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos2)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos2))
                 )) {
@@ -4659,7 +4665,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos3).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos3)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos3))
                 )) {
@@ -4673,7 +4679,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos4).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos4)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos4))
                 )) {
@@ -4687,7 +4693,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos5).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos5)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos5))
                 )) {
@@ -4701,7 +4707,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos6).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos6)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos6))
                 )) {
@@ -4715,7 +4721,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos7).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos7)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos7))
                 )) {
@@ -4729,7 +4735,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos8).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos8)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos8))
                 )) {
@@ -4743,7 +4749,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos9).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos9)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos9))
                 )) {
@@ -4757,7 +4763,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos10).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos10)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos10))
                 )) {
@@ -4771,7 +4777,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos11).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos11)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos11))
                 )) {
@@ -4785,7 +4791,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos12).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos12)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos12))
                 )) {
@@ -4799,7 +4805,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos13).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos13)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos13))
                 )) {
@@ -4813,7 +4819,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos14).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos14)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos14))
                 )) {
@@ -4827,7 +4833,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos15).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos15)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos15))
                 )) {
@@ -4841,7 +4847,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos16).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos16)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos16))
                 )) {
@@ -4855,7 +4861,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos17).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos17)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos17))
                 )) {
@@ -4869,7 +4875,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos18).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos18)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos18))
                 )) {
@@ -4883,7 +4889,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos19).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos19)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos19))
                 )) {
@@ -4897,7 +4903,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos20).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos20)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos20))
                 )) {
@@ -4911,7 +4917,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos21).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos21)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos21))
                 )) {
@@ -4925,7 +4931,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos22).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos22)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos22))
                 )) {
@@ -4939,7 +4945,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos23).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos23)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos23))
                 )) {
@@ -4953,7 +4959,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos24).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos24)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos24))
                 )) {
@@ -4967,7 +4973,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos25).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos25)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos25))
                 )) {
@@ -4981,7 +4987,7 @@ public class SuperInstaMine extends AbnormallyModule {
                         && !(this.skippableBlox.get()).contains(this.mc.world.getBlockState(this.blockPos26).getBlock())
                 )
                     && (
-                    this.mc.player.getAbilities().creativeMode | !(this.mc.player.getMainHandStack().getItem() instanceof ToolItem)
+                    this.mc.player.getAbilities().creativeMode | !isMiningTool(this.mc.player.getMainHandStack())
                         && BlockUtils.canBreak(this.blockPos26)
                         || this.mc.player.getMainHandStack().isSuitableFor(this.mc.world.getBlockState(this.blockPos26))
                 )) {

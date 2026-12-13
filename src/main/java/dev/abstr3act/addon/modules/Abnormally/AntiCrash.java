@@ -24,20 +24,20 @@ public class AntiCrash extends AbnormallyModule {
     @EventHandler
     private void onPacketReceive(Receive event) {
         if (event.packet instanceof ExplosionS2CPacket packet) {
-            if (packet.getX() > 3.0E7
-                || packet.getY() > 3.0E7
-                || packet.getZ() > 3.0E7
-                || packet.getX() < -3.0E7
-                || packet.getY() < -3.0E7
-                || packet.getZ() < -3.0E7
-                || packet.getRadius() > 1000.0F
-                || packet.getAffectedBlocks().size() > 100000
-                || packet.getPlayerVelocityX() > 3.0E7F
-                || packet.getPlayerVelocityY() > 3.0E7F
-                || packet.getPlayerVelocityZ() > 3.0E7F
-                || packet.getPlayerVelocityX() < -3.0E7F
-                || packet.getPlayerVelocityY() < -3.0E7F
-                || packet.getPlayerVelocityZ() < -3.0E7F) {
+            if (packet.center().x > 3.0E7
+                || packet.center().y > 3.0E7
+                || packet.center().z > 3.0E7
+                || packet.center().x < -3.0E7
+                || packet.center().y < -3.0E7
+                || packet.center().z < -3.0E7
+                || packet.radius() > 1000.0F
+                || packet.blockCount() > 100000
+                || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).x > 3.0E7F
+                || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).y > 3.0E7F
+                || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).z > 3.0E7F
+                || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).x < -3.0E7F
+                || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).y < -3.0E7F
+                || packet.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).z < -3.0E7F) {
                 this.cancel(event);
             }
         } else if (event.packet instanceof ParticleS2CPacket packetx) {
@@ -45,22 +45,22 @@ public class AntiCrash extends AbnormallyModule {
                 this.cancel(event);
             }
         } else if (event.packet instanceof PlayerPositionLookS2CPacket packetxx) {
-            if (packetxx.getX() > 3.0E7
-                || packetxx.getY() > 3.0E7
-                || packetxx.getZ() > 3.0E7
-                || packetxx.getX() < -3.0E7
-                || packetxx.getY() < -3.0E7
-                || packetxx.getZ() < -3.0E7) {
+            if (packetxx.change().position().x > 3.0E7
+                || packetxx.change().position().y > 3.0E7
+                || packetxx.change().position().z > 3.0E7
+                || packetxx.change().position().x < -3.0E7
+                || packetxx.change().position().y < -3.0E7
+                || packetxx.change().position().z < -3.0E7) {
                 this.cancel(event);
             }
         } else if (event.packet instanceof EntityVelocityUpdateS2CPacket packetxxx
             && (
-            packetxxx.getVelocityX() > 3.0E7
-                || packetxxx.getVelocityY() > 3.0E7
-                || packetxxx.getVelocityZ() > 3.0E7
-                || packetxxx.getVelocityX() < -3.0E7
-                || packetxxx.getVelocityY() < -3.0E7
-                || packetxxx.getVelocityZ() < -3.0E7
+            packetxxx.getVelocity().x > 3.0E7
+                || packetxxx.getVelocity().y > 3.0E7
+                || packetxxx.getVelocity().z > 3.0E7
+                || packetxxx.getVelocity().x < -3.0E7
+                || packetxxx.getVelocity().y < -3.0E7
+                || packetxxx.getVelocity().z < -3.0E7
         )) {
             this.cancel(event);
         }

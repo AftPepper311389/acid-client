@@ -1,0 +1,141 @@
+{
+  "targets": {
+    "acid:swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "acid:core/smoke",
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "minecraft:main",
+          "bilinear": true
+        }
+      ],
+      "output": "acid:swap",
+      "uniforms": {
+        "quality": [
+          {
+            "type": "int",
+            "value": 1
+          }
+        ],
+        "lineWidth": [
+          {
+            "type": "int",
+            "value": 1
+          }
+        ],
+        "alpha0": [
+          {
+            "type": "float",
+            "value": 1.0
+          }
+        ],
+        "alpha1": [
+          {
+            "type": "float",
+            "value": 1.0
+          }
+        ],
+        "resolution": [
+          {
+            "type": "vec2",
+            "value": [
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "time": [
+          {
+            "type": "float",
+            "value": 1.0
+          }
+        ],
+        "first": [
+          {
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "second": [
+          {
+            "type": "vec3",
+            "value": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "third": [
+          {
+            "type": "vec3",
+            "value": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "ffirst": [
+          {
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "fsecond": [
+          {
+            "type": "vec3",
+            "value": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "fthird": [
+          {
+            "type": "vec3",
+            "value": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "oct": [
+          {
+            "type": "int",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:core/blit_screen",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "acid:swap",
+          "bilinear": true
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {}
+    }
+  ]
+}

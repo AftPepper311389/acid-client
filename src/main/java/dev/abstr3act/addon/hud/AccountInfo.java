@@ -17,13 +17,12 @@ import meteordevelopment.meteorclient.systems.hud.HudElement;
 import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import meteordevelopment.meteorclient.systems.modules.misc.NameProtect;
+import meteordevelopment.meteorclient.systems.modules.player.NameProtect;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.util.math.MatrixStack;
+import org.joml.Matrix3x2fStack;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL13;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -420,20 +419,18 @@ public class AccountInfo extends HudElement {
         return Avatar.values()[pick];
     }
 
-    public void draw(MatrixStack stack, int x, int y, Identifier identifier) {
+    public void draw(Matrix3x2fStack stack, int x, int y, Identifier identifier) {
         Render2DEngine.startAntiAtlas();
         Render2DEngine.doAntiAtlas();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
-        GL13.glEnable(32925);
-        RenderSystem.setShaderTexture(0, identifier);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         Render2DEngine.renderTextureX(
             stack, x, y, 256.0 * this.iconScale.get(), 256.0 * this.iconScale.get(), 0.0F, 0.0F, 1024.0, 1024.0, 1024.0, 1024.0
         );
-        GL13.glDisable(32925);
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         Render2DEngine.stopAntiAtlas();
     }
 
@@ -538,7 +535,7 @@ public class AccountInfo extends HudElement {
 
     private void updateSpeedList() {
         this.currentPlayerSpeed = (float) Math.hypot(
-            MeteorClient.mc.player.getX() - MeteorClient.mc.player.prevX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.prevZ
+            MeteorClient.mc.player.getX() - MeteorClient.mc.player.lastX, MeteorClient.mc.player.getZ() - MeteorClient.mc.player.lastZ
         );
         if (this.speedResult.size() > 20) {
             this.speedResult.poll();
@@ -555,9 +552,9 @@ public class AccountInfo extends HudElement {
         if (this.lastTick != MeteorClient.mc.player.age) {
             this.lastTick = MeteorClient.mc.player.age;
             double z2 = MeteorClient.mc.player.getZ();
-            double z1 = MeteorClient.mc.player.prevZ;
+            double z1 = MeteorClient.mc.player.lastZ;
             double x2 = MeteorClient.mc.player.getX();
-            double x1 = MeteorClient.mc.player.prevX;
+            double x1 = MeteorClient.mc.player.lastX;
             double speed = Math.sqrt((z2 - z1) * (z2 - z1) + (x2 - x1) * (x2 - x1));
             this.speedList.add(speed);
 

@@ -114,13 +114,13 @@ public class MaceKill extends CompassionModule {
 
             this.debug("vehicle entity found: " + vehicle);
             vehicle.setPosition(pos);
-            this.sendPacket(new VehicleMoveC2SPacket(vehicle));
+            this.sendPacket(VehicleMoveC2SPacket.fromVehicle(vehicle));
         }
 
         if (pos != null) {
-            this.sendPacket(new PositionAndOnGround(pos.x, pos.y, pos.z, onGround));
+            this.sendPacket(new PositionAndOnGround(pos, onGround, false));
         } else {
-            this.sendPacket(new OnGroundOnly(onGround));
+            this.sendPacket(new OnGroundOnly(onGround, false));
         }
 
         this.debug("warp entity: " + pos + ", onGround = " + onGround);
@@ -150,16 +150,16 @@ public class MaceKill extends CompassionModule {
 
     @EventHandler
     private void onAttackEvent(AttackEntityEvent event) {
-        if (this.mc.player.getInventory().getMainHandStack().getItem() == Items.MACE && event.entity instanceof LivingEntity) {
+        if (this.mc.player.getMainHandStack().getItem() == Items.MACE && event.entity instanceof LivingEntity) {
             switch ((Mode) this.mode.get()) {
                 case Normal:
                     LivingEntity targetEntityxx = (LivingEntity) event.entity;
                     if (this.packetDisable.get()
-                        && (targetEntityxx.isBlocking() && targetEntityxx.blockedByShield(targetEntityxx.getRecentDamageSource()) || targetEntityxx.isInvulnerable())) {
+                        && (targetEntityxx.isBlocking() || targetEntityxx.isInvulnerable())) {
                         return;
                     }
 
-                    this.previouspos = this.mc.player.getPos();
+                    this.previouspos = this.mc.player.getEntityPos();
                     int blocks = this.getMaxHeightAbovePlayer();
                     int packetsRequired = (int) Math.ceil(Math.abs(blocks / 10));
                     if (packetsRequired > 20) {
@@ -171,39 +171,39 @@ public class MaceKill extends CompassionModule {
                     if (this.isSafeBlock(isopenair1) && this.isSafeBlock(isopenair2)) {
                         if (this.mc.player.hasVehicle()) {
                             for (int packetNumber = 0; packetNumber < packetsRequired - 1; packetNumber++) {
-                                this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                                this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                             }
 
                             this.mc
                                 .player
                                 .getVehicle()
                                 .setPosition(this.mc.player.getVehicle().getX(), this.mc.player.getVehicle().getY() + blocks, this.mc.player.getVehicle().getZ());
-                            this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                            this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                         } else {
                             for (int packetNumber = 0; packetNumber < packetsRequired - 1; packetNumber++) {
-                                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                                this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                             }
 
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ(), false));
+                                .sendPacket(new PositionAndOnGround(new net.minecraft.util.math.Vec3d(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ()), false, false));
                         }
 
                         if (this.mc.player.hasVehicle()) {
                             this.mc.player.getVehicle().setPosition(this.previouspos);
-                            this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                            this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                             this.mc.player.getVehicle().setPosition(this.previouspos);
-                            this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                            this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                         } else {
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                .sendPacket(new PositionAndOnGround(this.previouspos, false, false));
                             this.mc
                                 .player
                                 .networkHandler
-                                .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                .sendPacket(new PositionAndOnGround(this.previouspos, false, false));
                         }
                     }
                     break;
@@ -214,7 +214,7 @@ public class MaceKill extends CompassionModule {
                     }
 
                     if (this.packetDisable.get()
-                        && (targetEntity.isBlocking() && targetEntity.blockedByShield(targetEntity.getRecentDamageSource()) || targetEntity.isInvulnerable())) {
+                        && (targetEntity.isBlocking() || targetEntity.isInvulnerable())) {
                         return;
                     }
 
@@ -230,8 +230,8 @@ public class MaceKill extends CompassionModule {
                         this.warp(null, this.mc.player.isOnGround());
                     }
 
-                    this.warp(this.mc.player.getPos().add(0.0, height, 0.0), false);
-                    this.warp(this.mc.player.getPos(), false);
+                    this.warp(this.mc.player.getEntityPos().add(0.0, height, 0.0), false);
+                    this.warp(this.mc.player.getEntityPos(), false);
                     break;
                 case Vulcan:
                     LivingEntity targetEntityx = (LivingEntity) event.entity;
@@ -240,7 +240,7 @@ public class MaceKill extends CompassionModule {
                     }
 
                     if (this.packetDisable.get()
-                        && (targetEntityx.isBlocking() && targetEntityx.blockedByShield(targetEntityx.getRecentDamageSource()) || targetEntityx.isInvulnerable())) {
+                        && (targetEntityx.isBlocking() || targetEntityx.isInvulnerable())) {
                         return;
                     }
 
@@ -249,7 +249,7 @@ public class MaceKill extends CompassionModule {
                         this.sendTimer = ((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump) ? 2 : 4;
                         this.target = event.entity;
                         if (((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump)) {
-                            ((IVec3d) this.mc.player.getVelocity()).setY(0.25);
+                            ((IVec3d) this.mc.player.getVelocity()).meteor$setY(0.25);
                         } else {
                             this.mc.player.jump();
                         }
@@ -271,17 +271,17 @@ public class MaceKill extends CompassionModule {
                 getTypeMethod.setAccessible(true);
                 Enum<?> interactType = (Enum<?>) getTypeMethod.invoke(packet);
                 if (interactType.name().equals("ATTACK")
-                    && this.mc.player.getInventory().getMainHandStack().getItem() == Items.MACE
-                    && packet.getEntity() instanceof LivingEntity) {
+                    && this.mc.player.getMainHandStack().getItem() == Items.MACE
+                    && this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet)) instanceof LivingEntity) {
                     switch ((Mode) this.mode.get()) {
                         case Normal:
-                            LivingEntity targetEntityxx = (LivingEntity) packet.getEntity();
+                            LivingEntity targetEntityxx = (LivingEntity) this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet));
                             if (this.packetDisable.get()
-                                && (targetEntityxx.isBlocking() && targetEntityxx.blockedByShield(targetEntityxx.getRecentDamageSource()) || targetEntityxx.isInvulnerable())) {
+                                && (targetEntityxx.isBlocking() || targetEntityxx.isInvulnerable())) {
                                 return;
                             }
 
-                            this.previouspos = this.mc.player.getPos();
+                            this.previouspos = this.mc.player.getEntityPos();
                             int blocks = this.getMaxHeightAbovePlayer();
                             int packetsRequired = (int) Math.ceil(Math.abs(blocks / 10));
                             if (packetsRequired > 20) {
@@ -293,50 +293,50 @@ public class MaceKill extends CompassionModule {
                             if (this.isSafeBlock(isopenair1) && this.isSafeBlock(isopenair2)) {
                                 if (this.mc.player.hasVehicle()) {
                                     for (int packetNumber = 0; packetNumber < packetsRequired - 1; packetNumber++) {
-                                        this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                                        this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                                     }
 
                                     this.mc
                                         .player
                                         .getVehicle()
                                         .setPosition(this.mc.player.getVehicle().getX(), this.mc.player.getVehicle().getY() + blocks, this.mc.player.getVehicle().getZ());
-                                    this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                                    this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                                 } else {
                                     for (int packetNumber = 0; packetNumber < packetsRequired - 1; packetNumber++) {
-                                        this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false));
+                                        this.mc.player.networkHandler.sendPacket(new OnGroundOnly(false, false));
                                     }
 
                                     this.mc
                                         .player
                                         .networkHandler
-                                        .sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ(), false));
+                                        .sendPacket(new PositionAndOnGround(new net.minecraft.util.math.Vec3d(this.mc.player.getX(), this.mc.player.getY() + blocks, this.mc.player.getZ()), false, false));
                                 }
 
                                 if (this.mc.player.hasVehicle()) {
                                     this.mc.player.getVehicle().setPosition(this.previouspos);
-                                    this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                                    this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                                     this.mc.player.getVehicle().setPosition(this.previouspos);
-                                    this.mc.player.networkHandler.sendPacket(new VehicleMoveC2SPacket(this.mc.player.getVehicle()));
+                                    this.mc.player.networkHandler.sendPacket(VehicleMoveC2SPacket.fromVehicle(this.mc.player.getVehicle()));
                                 } else {
                                     this.mc
                                         .player
                                         .networkHandler
-                                        .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                        .sendPacket(new PositionAndOnGround(this.previouspos, false, false));
                                     this.mc
                                         .player
                                         .networkHandler
-                                        .sendPacket(new PositionAndOnGround(this.previouspos.getX(), this.previouspos.getY(), this.previouspos.getZ(), false));
+                                        .sendPacket(new PositionAndOnGround(this.previouspos, false, false));
                                 }
                             }
                             break;
                         case Strict:
-                            LivingEntity targetEntityx = (LivingEntity) packet.getEntity();
+                            LivingEntity targetEntityx = (LivingEntity) this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet));
                             if (this.skipCrit()) {
                                 return;
                             }
 
                             if (!this.packetDisable.get()
-                                || (!targetEntityx.isBlocking() || !targetEntityx.blockedByShield(targetEntityx.getRecentDamageSource())) && !targetEntityx.isInvulnerable()) {
+                                || (!targetEntityx.isBlocking() || targetEntityx.getActiveItem().get(net.minecraft.component.DataComponentTypes.BLOCKS_ATTACKS) == null) && !targetEntityx.isInvulnerable()) {
                                 int height = this.determineHeight();
                                 if (height > 10) {
                                     int iterations = (int) Math.ceil(Math.abs(height / 10.0));
@@ -349,35 +349,35 @@ public class MaceKill extends CompassionModule {
                                     this.warp(null, this.mc.player.isOnGround());
                                 }
 
-                                this.warp(this.mc.player.getPos().add(0.0, height, 0.0), false);
-                                this.warp(this.mc.player.getPos(), false);
+                                this.warp(this.mc.player.getEntityPos().add(0.0, height, 0.0), false);
+                                this.warp(this.mc.player.getEntityPos(), false);
                                 break;
                             }
 
                             return;
                         case Vulcan:
-                            LivingEntity targetEntity = (LivingEntity) packet.getEntity();
+                            LivingEntity targetEntity = (LivingEntity) this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet));
                             if (this.skipCrit()) {
                                 return;
                             }
 
                             if (this.packetDisable.get()
-                                && (targetEntity.isBlocking() && targetEntity.blockedByShield(targetEntity.getRecentDamageSource()) || targetEntity.isInvulnerable())) {
+                                && (targetEntity.isBlocking() || targetEntity.isInvulnerable())) {
                                 return;
                             }
 
                             if (!this.sendPackets) {
                                 this.sendPackets = true;
                                 this.sendTimer = ((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump) ? 2 : 4;
-                                this.target = packet.getEntity();
+                                this.target = this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet));
                                 this.attackPacket = (PlayerInteractEntityC2SPacket) event.packet;
                                 if (((VulcanMode) this.vmode.get()).equals(VulcanMode.MiniJump)) {
-                                    ((IVec3d) this.mc.player.getVelocity()).setY(0.25);
+                                    ((IVec3d) this.mc.player.getVelocity()).meteor$setY(0.25);
                                 } else {
                                     this.mc.player.jump();
                                 }
 
-                                this.debug("sent packet: " + event.packet.toString() + ", ID = " + event.packet.getPacketId());
+                                this.debug("sent packet: " + event.packet.toString() + ", ID = " + event.packet.getClass().getSimpleName());
                                 event.cancel();
                             }
                     }
@@ -441,8 +441,8 @@ public class MaceKill extends CompassionModule {
                     this.warp(null, this.mc.player.isOnGround());
                 }
 
-                this.warp(this.mc.player.getPos().add(0.0, height, 0.0), false);
-                this.warp(this.mc.player.getPos(), false);
+                this.warp(this.mc.player.getEntityPos().add(0.0, height, 0.0), false);
+                this.warp(this.mc.player.getEntityPos(), false);
                 if (this.attackPacket == null || this.swingPacket == null) {
                     return;
                 }

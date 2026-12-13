@@ -10,11 +10,11 @@ public class PlayerMoveC2SPacketMixin implements IPlayerMoveC2SPacket {
     @Unique
     private int tag;
 
-    public int getTag() {
+    public int meteor$getTag() {
         return this.tag;
     }
 
-    public void setTag(int tag) {
+    public void meteor$setTag(int tag) {
         this.tag = tag;
     }
 }

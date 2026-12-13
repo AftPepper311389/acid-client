@@ -168,7 +168,7 @@ public class ServerCrasher extends CompassionModule {
                             this.mc
                                 .getNetworkHandler()
                                 .sendPacket(
-                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true)
+                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true, false)
                                 );
                         }
                         break;
@@ -179,12 +179,12 @@ public class ServerCrasher extends CompassionModule {
                                 .sendPacket(
                                     new PositionAndOnGround(
                                         this.mc.player.getX() + 500000.0 * i, this.mc.player.getY() + 500000.0 * i, this.mc.player.getZ() + 500000.0 * i, true
-                                    )
+                                    , false)
                                 );
                         }
                         break;
                     case OLD:
-                        this.mc.getNetworkHandler().sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true));
+                        this.mc.getNetworkHandler().sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true, false));
                 }
 
                 if (this.autoDisable.get()) {
@@ -202,7 +202,7 @@ public class ServerCrasher extends CompassionModule {
                     this.j++;
                 } else {
                     ScreenHandler sh = this.mc.player.currentScreenHandler;
-                    ClickSlotC2SPacket p = new ClickSlotC2SPacket(
+                    ClickSlotC2SPacket p = dev.abstr3act.addon.utils.ClickSlotCompat.create(this.mc, 
                         sh.syncId,
                         sh.getRevision(),
                         36,
@@ -223,7 +223,7 @@ public class ServerCrasher extends CompassionModule {
                             this.mc
                                 .getNetworkHandler()
                                 .sendPacket(
-                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true)
+                                    new PositionAndOnGround(this.mc.player.getX() + 9412.0 * i, this.mc.player.getY() + 9412.0 * i, this.mc.player.getZ() + 9412.0 * i, true, false)
                                 );
                         }
                         break;
@@ -234,7 +234,7 @@ public class ServerCrasher extends CompassionModule {
                                 .sendPacket(
                                     new PositionAndOnGround(
                                         this.mc.player.getX() + 500000.0 * i, this.mc.player.getY() + 500000.0 * i, this.mc.player.getZ() + 500000.0 * i, true
-                                    )
+                                    , false)
                                 );
                         }
                         break;
@@ -242,7 +242,7 @@ public class ServerCrasher extends CompassionModule {
                         for (double i = 0.0; i < (this.amount.get()).intValue(); i++) {
                             this.mc
                                 .getNetworkHandler()
-                                .sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true));
+                                .sendPacket(new PositionAndOnGround(Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, true, false));
                         }
                 }
             }
@@ -320,7 +320,7 @@ public class ServerCrasher extends CompassionModule {
                     pages.add(page.toString());
                 }
 
-                this.mc.getNetworkHandler().sendPacket(new BookUpdateC2SPacket(this.mc.player.getInventory().selectedSlot, pages, Optional.of(title)));
+                this.mc.getNetworkHandler().sendPacket(new BookUpdateC2SPacket(this.mc.player.getInventory().getSelectedSlot(), pages, Optional.of(title)));
                 break;
             case Creative:
                 for (int i = 0; i < 5; i++) {

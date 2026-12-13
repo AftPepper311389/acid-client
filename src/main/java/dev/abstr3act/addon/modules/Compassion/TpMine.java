@@ -183,7 +183,7 @@ public class TpMine extends Module {
             double tx = this.pos.getX() + 0.5 + side.getOffsetX();
             double ty = this.pos.getY() + height;
             double tz = this.pos.getZ() + 0.5 + side.getOffsetZ();
-            TPUtil.doTp(this.mc.player.getPos(), new Vec3d(tx, ty, tz), this.moveDistance.get(), false);
+            TPUtil.doTp(new Vec3d(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ()), new Vec3d(tx, ty, tz), this.moveDistance.get(), false);
             this.blocks.getFirst().sendMinePackets();
         }
     }
@@ -292,7 +292,7 @@ public class TpMine extends Module {
                 }
             }
 
-            this.progress = this.progress + BlockUtils.getBreakDelta(bestSlot != -1 ? bestSlot : TpMine.this.mc.player.getInventory().selectedSlot, this.blockState);
+            this.progress = this.progress + BlockUtils.getBreakDelta(bestSlot != -1 ? bestSlot : TpMine.this.mc.player.getInventory().getSelectedSlot(), this.blockState);
         }
 
         private void sendMinePackets() {

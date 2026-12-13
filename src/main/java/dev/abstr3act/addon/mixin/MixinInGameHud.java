@@ -7,6 +7,7 @@ import dev.abstr3act.addon.hud.NewHudElement;
 import dev.abstr3act.addon.hud.ScoreboardHud;
 import dev.abstr3act.addon.interfaces.SidebarEntry;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.gui.tabs.builtin.HudTab.HudScreen;
 import meteordevelopment.meteorclient.systems.hud.Hud;
@@ -15,6 +16,8 @@ import meteordevelopment.meteorclient.systems.hud.screens.HudEditorScreen;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
+import net.minecraft.client.gui.hud.bar.Bar;
+import net.minecraft.client.gui.hud.bar.ExperienceBar;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardEntry;
@@ -29,6 +32,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.awt.*;
@@ -47,7 +51,12 @@ public abstract class MixinInGameHud {
     public void renderHook(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         if (MeteorClient.mc.world != null && MeteorClient.mc.player != null && NewHudElement.INSTANCE != null) {
             if (Hud.get().active || MeteorClient.mc.currentScreen instanceof HudEditorScreen || MeteorClient.mc.currentScreen instanceof HudScreen) {
-                NewHudElement.INSTANCE.onRender2D(context);
+                MobileHudRenderer.begin(context);
+                try {
+                    NewHudElement.INSTANCE.onRender2D(context);
+                } finally {
+                    MobileHudRenderer.end();
+                }
             }
         }
     }
@@ -63,15 +72,21 @@ public abstract class MixinInGameHud {
         }
     }
 
-    @Inject(
-        method = {"renderExperienceBar"},
-        at = {@At("HEAD")},
-        cancellable = true
+    @Redirect(
+        method = "renderMainHud",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/hud/bar/Bar;renderBar(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V"
+        )
     )
-    public void renderXpBarCustom(DrawContext context, int x, CallbackInfo ci) {
-        if (HealthBar.INSTANCE != null && HealthBar.INSTANCE.isActive() && HealthBar.INSTANCE.cancel.get()) {
-            ci.cancel();
+    private void renderXpBarCustom(Bar bar, DrawContext context, RenderTickCounter tickCounter) {
+        if (bar instanceof ExperienceBar
+            && HealthBar.INSTANCE != null
+            && HealthBar.INSTANCE.isActive()
+            && HealthBar.INSTANCE.cancel.get()) {
+            return;
         }
+        bar.renderBar(context, tickCounter);
     }
 
     @Inject(
@@ -85,15 +100,18 @@ public abstract class MixinInGameHud {
         }
     }
 
-    @Inject(
-        method = {"renderExperienceLevel"},
-        at = {@At("HEAD")},
-        cancellable = true
+    @Redirect(
+        method = "renderMainHud",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/hud/bar/Bar;drawExperienceLevel(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/font/TextRenderer;I)V"
+        )
     )
-    private void onRenderXpLevel(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+    private void onRenderXpLevel(DrawContext context, TextRenderer textRenderer, int level) {
         if (HealthBar.INSTANCE != null && HealthBar.INSTANCE.isActive() && HealthBar.INSTANCE.cancel.get()) {
-            ci.cancel();
+            return;
         }
+        Bar.drawExperienceLevel(context, textRenderer, level);
     }
 
     @Inject(
@@ -115,6 +133,7 @@ public abstract class MixinInGameHud {
         cancellable = true
     )
     private void renderScoreboardSidebarHook(DrawContext context, ScoreboardObjective objective, CallbackInfo ci) {
+        MobileHudRenderer.begin(context);
         for (HudElement element : Hud.get()) {
             if (element instanceof ScoreboardHud scoreboardHud) {
                 ci.cancel();
@@ -142,8 +161,7 @@ public abstract class MixinInGameHud {
                 }
 
                 int finalJ = j;
-                context.draw(
-                    () -> {
+                {
                         int length = sidebarEntries.length;
                         int m = scoreboardHud.getNewY() + length * this.getHeight() + this.getHeight() + 3;
                         int o = scoreboardHud.getNewX() + 3;
@@ -176,9 +194,9 @@ public abstract class MixinInGameHud {
                             FontRenderers.monsterrat_8.drawString(context.getMatrices(), sidebarEntryx.score(), p - sidebarEntryx.scoreWidth(), u);
                         }
                     }
-                );
+                }
             }
-        }
+                MobileHudRenderer.end();
     }
 
     @Shadow

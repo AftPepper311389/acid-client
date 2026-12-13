@@ -10,7 +10,6 @@ import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.InvalidIdentifierException;
-import org.lwjgl.opengl.GL13;
 
 public class STFUIcon extends HudElement {
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
@@ -43,13 +42,12 @@ public class STFUIcon extends HudElement {
         if (this.i != null) {
             try {
                 this.setSize(180.0, 180.0);
-                RenderSystem.enableBlend();
-                RenderSystem.defaultBlendFunc();
-                RenderSystem.enableDepthTest();
-                GL13.glEnable(32925);
+                dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+                dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+                dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
                 this.i = Identifier.of("acid", "icons/" + ((icons) this.icon.get()).icons);
-                RenderSystem.setShaderTexture(0, this.i);
-                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, this.i);
+                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                 Render2DEngine.renderTextureX(
                     renderer.drawContext.getMatrices(),
                     this.x + (this.side.get() == SideMode.Left ? this.scale.get() * ((icons) this.icon.get()).width : 0.0),
@@ -68,10 +66,9 @@ public class STFUIcon extends HudElement {
                     ((icons) this.icon.get()).width,
                     ((icons) this.icon.get()).height
                 );
-                GL13.glDisable(32925);
-                RenderSystem.disableDepthTest();
-                RenderSystem.defaultBlendFunc();
-                RenderSystem.disableBlend();
+                dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
+                dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+                dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
             } catch (InvalidIdentifierException var3) {
                 var3.printStackTrace();
             }

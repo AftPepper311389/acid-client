@@ -37,13 +37,13 @@ public final class ToolUtil {
             if (player == null) {
                 return -1;
             } else {
-                BlockState blockState = player.getWorld().getBlockState(pos);
+                BlockState blockState = player.getEntityWorld().getBlockState(pos);
                 int bestSlot = -1;
                 double bestSpeed = 0.0;
 
                 for (int i = 0; i <= 8; i++) {
                     ItemStack stack = player.getInventory().getStack(i);
-                    if (stack.getItem() instanceof MiningToolItem || stack.getItem() instanceof ShearsItem) {
+                    if (stack.contains(net.minecraft.component.DataComponentTypes.TOOL) || stack.getItem() instanceof ShearsItem) {
                         float speed = stack.getMiningSpeedMultiplier(blockState);
                         if (speed > bestSpeed) {
                             bestSpeed = speed;
@@ -67,7 +67,7 @@ public final class ToolUtil {
 
             for (int i = 0; i <= 8; i++) {
                 ItemStack stack = player.getInventory().getStack(i);
-                if (stack.getItem() instanceof SwordItem) {
+                if (stack.isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                     int strength = materialStrength.getOrDefault(stack.getItem(), 0);
                     if (strength > highestStrength) {
                         highestStrength = strength;
@@ -81,8 +81,8 @@ public final class ToolUtil {
     }
 
     public static int getItemSlotId(ItemStack itemStack) {
-        if (itemStack.getItem() instanceof ArmorItem armorItem) {
-            EquipmentSlot slot = armorItem.getSlotType();
+        if (itemStack.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE)) {
+            EquipmentSlot slot = itemStack.get(net.minecraft.component.DataComponentTypes.EQUIPPABLE).slot();
             if (slot == EquipmentSlot.HEAD) {
                 return 5;
             }
@@ -104,7 +104,7 @@ public final class ToolUtil {
     }
 
     public static boolean isBetterArmor(ItemStack newArmor, ItemStack currentArmor) {
-        if (newArmor.getItem() instanceof ArmorItem && currentArmor.getItem() instanceof ArmorItem) {
+        if (newArmor.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE) && currentArmor.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE)) {
             int newArmorValue = getArmorScore(newArmor);
             int currentArmorValue = getArmorScore(currentArmor);
             return newArmorValue > currentArmorValue;
@@ -115,7 +115,7 @@ public final class ToolUtil {
 
     @NotNull
     public static EquipmentSlot getArmorEquipmentSlot(ItemStack stack) {
-        return stack.getItem() instanceof ArmorItem armorItem ? armorItem.getSlotType() : null;
+        return stack.contains(net.minecraft.component.DataComponentTypes.EQUIPPABLE) ? stack.get(net.minecraft.component.DataComponentTypes.EQUIPPABLE).slot() : null;
     }
 
     private static int getArmorScore(ItemStack itemStack) {
@@ -129,7 +129,7 @@ public final class ToolUtil {
                 AttributeModifiersComponent component = (AttributeModifiersComponent) itemStack.get(DataComponentTypes.ATTRIBUTE_MODIFIERS);
 
                 for (Entry modifier : component.modifiers()) {
-                    if (modifier.attribute() == EntityAttributes.GENERIC_ARMOR || modifier.attribute() == EntityAttributes.GENERIC_ARMOR_TOUGHNESS) {
+                    if (modifier.attribute() == EntityAttributes.ARMOR || modifier.attribute() == EntityAttributes.ARMOR_TOUGHNESS) {
                         double value = modifier.modifier().value();
                         switch (modifier.modifier().operation()) {
                             case ADD_VALUE:

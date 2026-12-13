@@ -12,7 +12,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.AirBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.PickaxeItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -44,7 +44,7 @@ public class AntiDigger extends AmritaModule {
         Vec3d startPos = player.getCameraPosVec(1.0F);
         Vec3d lookVec = player.getRotationVec(1.0F);
         Vec3d endPos = startPos.add(lookVec.multiply(maxDistance));
-        return player.getWorld().raycast(new RaycastContext(startPos, endPos, ShapeType.OUTLINE, FluidHandling.NONE, player));
+        return player.getEntityWorld().raycast(new RaycastContext(startPos, endPos, ShapeType.OUTLINE, FluidHandling.NONE, player));
     }
 
     public void onDeactivate() {
@@ -58,13 +58,13 @@ public class AntiDigger extends AmritaModule {
                 if (e != this.mc.player && !Friends.get().isFriend(e)) {
                     BlockHitResult hitResult = getTargetBlock(e, this.mc.player.getEntityInteractionRange());
                     BlockPos blockPos = hitResult.getBlockPos();
-                    BlockState blockState = this.mc.player.getWorld().getBlockState(blockPos);
-                    if (e.getMainHandStack().getItem() instanceof PickaxeItem
+                    BlockState blockState = this.mc.player.getEntityWorld().getBlockState(blockPos);
+                    if (e.getMainHandStack().isIn(ItemTags.PICKAXES)
                         && e.getPitch() >= (this.triggerPitch.get()).intValue()
                         && e.handSwinging
                         && blockState.getBlock() != null
                         && !(blockState.getBlock() instanceof AirBlock)) {
-                        ChatUtils.sendPlayerMsg(((String) this.string.get()).replace("%s", e.getGameProfile().getName()));
+                        ChatUtils.sendPlayerMsg(((String) this.string.get()).replace("%s", e.getGameProfile().name()));
                         this.i = this.delay.get();
                     }
                 }

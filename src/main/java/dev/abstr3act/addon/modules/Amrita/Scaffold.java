@@ -266,9 +266,7 @@ public class Scaffold extends AmritaModule {
     public void onDeactivate() {
         RotationUtil.reset();
         if (((Mode) this.mode.get()).equals(Mode.Vulcan)) {
-            this.mc
-                .getNetworkHandler()
-                .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY));
+            this.mc.options.sneakKey.setPressed(true);
         }
     }
 
@@ -332,13 +330,11 @@ public class Scaffold extends AmritaModule {
             if (this.currentblock != null) {
                 int prevItem = this.prePlace(true);
                 if (((Mode) this.mode.get()).equals(Mode.Vulcan)) {
-                    this.mc
-                        .getNetworkHandler()
-                        .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY));
+                    this.mc.options.sneakKey.setPressed(true);
                 }
 
                 if (prevItem != -1) {
-                    if (this.mc.player.input.jumping
+                    if (this.mc.player.input.playerInput.jump()
                         && !MovementUtility.isMoving()
                         && this.tower.get()
                         && !((Mode) this.mode.get()).equals(Mode.Grim)) {
@@ -376,15 +372,12 @@ public class Scaffold extends AmritaModule {
                     float[] rotations = InteractionUtility.calculateAngle(bhr.getPos());
                     boolean sneak = InteractionUtility.needSneak(this.mc.world.getBlockState(bhr.getBlockPos()).getBlock()) && !this.mc.player.isSneaking();
                     if (sneak) {
-                        this.mc
-                            .player
-                            .networkHandler
-                            .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.PRESS_SHIFT_KEY));
+                        this.mc.options.sneakKey.setPressed(true);
                     }
 
                     if (((Mode) this.mode.get()).equals(Mode.Grim)) {
                         this.sendPacket(
-                            new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), rotations[0], rotations[1], this.mc.player.isOnGround())
+                            new Full(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), rotations[0], rotations[1], this.mc.player.isOnGround(), false)
                         );
                     }
 
@@ -398,10 +391,7 @@ public class Scaffold extends AmritaModule {
                     this.mc.player.networkHandler.sendPacket(new HandSwingC2SPacket(prevItem == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND));
                     this.prevY = this.currentblock.position().getY();
                     if (sneak) {
-                        this.mc
-                            .player
-                            .networkHandler
-                            .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.RELEASE_SHIFT_KEY));
+                        this.mc.options.sneakKey.setPressed(false);
                     }
 
                     if (((Mode) this.mode.get()).equals(Mode.Grim)) {
@@ -413,7 +403,7 @@ public class Scaffold extends AmritaModule {
                                 this.mc.player.getYaw(),
                                 this.mc.player.getPitch(),
                                 this.mc.player.isOnGround()
-                            )
+                            , false)
                         );
                     }
 
@@ -494,9 +484,9 @@ public class Scaffold extends AmritaModule {
             if (this.mc.player.getOffHandStack().getItem() instanceof BlockItem bi && !bi.getBlock().getDefaultState().isReplaceable()) {
                 return -2;
             } else if (this.mc.player.getMainHandStack().getItem() instanceof BlockItem bi && !bi.getBlock().getDefaultState().isReplaceable()) {
-                return this.mc.player.getInventory().selectedSlot;
+                return this.mc.player.getInventory().getSelectedSlot();
             } else {
-                int prevSlot = this.mc.player.getInventory().selectedSlot;
+                int prevSlot = this.mc.player.getInventory().getSelectedSlot();
                 SearchInvResult hotbarResult = InventoryUtility.findInHotBar(
                     i -> i.getItem() instanceof BlockItem bi && !bi.getBlock().getDefaultState().isReplaceable()
                 );
@@ -515,7 +505,7 @@ public class Scaffold extends AmritaModule {
                                 this.mc
                                     .interactionManager
                                     .clickSlot(
-                                        this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player
+                                        this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player
                                     );
                                 this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                             }
@@ -538,7 +528,7 @@ public class Scaffold extends AmritaModule {
                 case Inventory:
                     this.mc
                         .interactionManager
-                        .clickSlot(this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player);
+                        .clickSlot(this.mc.player.currentScreenHandler.syncId, prevSlot, this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player);
                     this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
             }
         }

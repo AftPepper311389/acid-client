@@ -78,9 +78,7 @@ public class ChatEncryption extends AbnormallyModule {
                                         Style.EMPTY
                                             .withColor(TextColor.fromRgb(((SettingColor) this.feedbackColor.get()).getPacked()))
                                             .withHoverEvent(
-                                                new HoverEvent(
-                                                    Action.SHOW_TEXT,
-                                                    Text.literal(wrap.toString())
+                                                new HoverEvent.ShowText(Text.literal(wrap.toString())
                                                         .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(((SettingColor) this.feedbackColor.get()).getPacked())))
                                                 )
                                             )
@@ -97,9 +95,7 @@ public class ChatEncryption extends AbnormallyModule {
                                         Style.EMPTY
                                             .withColor(TextColor.fromRgb(((SettingColor) this.feedbackColor.get()).getPacked()))
                                             .withHoverEvent(
-                                                new HoverEvent(
-                                                    Action.SHOW_TEXT,
-                                                    Text.literal(wrap.toString())
+                                                new HoverEvent.ShowText(Text.literal(wrap.toString())
                                                         .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(((SettingColor) this.feedbackColor.get()).getPacked())))
                                                 )
                                             )

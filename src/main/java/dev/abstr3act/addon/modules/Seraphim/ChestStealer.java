@@ -164,7 +164,7 @@ public class ChestStealer extends SeraphimModule {
     }
 
     private boolean hasEmptySlot() {
-        for (int i = 0; i < this.mc.player.getInventory().main.size(); i++) {
+        for (int i = 0; i < this.mc.player.getInventory().getMainStacks().size(); i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);
             if (stack.isEmpty()) {
                 return true;

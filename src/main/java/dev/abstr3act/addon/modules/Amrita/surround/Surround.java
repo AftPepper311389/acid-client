@@ -314,7 +314,7 @@ public final class Surround extends AmritaModule {
             this.prevY = this.mc.player.getY();
             if (this.center.get() == CenterMode.Teleport) {
                 this.mc.player.updatePosition(MathHelper.floor(this.mc.player.getX()) + 0.5, this.mc.player.getY(), MathHelper.floor(this.mc.player.getZ()) + 0.5);
-                this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.isOnGround()));
+                this.sendPacket(new PositionAndOnGround(this.mc.player.getX(), this.mc.player.getY(), this.mc.player.getZ(), this.mc.player.isOnGround(), false));
             }
         }
     }
@@ -387,7 +387,7 @@ public final class Surround extends AmritaModule {
             && this.attackTimer.passedMs((this.breakDelay.get()).intValue())
             && !(this.mc.player.squaredDistanceTo(entity) > Math.pow(this.range.get(), 2.0))
             && entity.age >= this.crystalAge.get()) {
-            int preSlot = this.mc.player.getInventory().selectedSlot;
+            int preSlot = this.mc.player.getInventory().getSelectedSlot();
             if (this.antiWeakness.get() && this.mc.player.hasStatusEffect(StatusEffects.WEAKNESS)) {
                 SearchInvResult result = InventoryUtility.getAntiWeaknessItem();
                 if (!result.found()) {
@@ -408,7 +408,7 @@ public final class Surround extends AmritaModule {
             this.sendPacket(new HandSwingC2SPacket(Hand.MAIN_HAND));
             this.attackTimer.reset();
             if (this.remove.get()) {
-                entity.kill();
+                entity.setRemoved(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                 entity.setRemoved(RemovalReason.KILLED);
                 entity.onRemoved();
             }
@@ -460,7 +460,7 @@ public final class Surround extends AmritaModule {
             if (mainHandStack != ItemStack.EMPTY && mainHandStack.getItem() instanceof BlockItem) {
                 Block blockFromMainHandItem = ((BlockItem) mainHandStack.getItem()).getBlock();
                 if (canUseBlocks.contains(blockFromMainHandItem)) {
-                    return new SearchInvResult(this.mc.player.getInventory().selectedSlot, true, mainHandStack);
+                    return new SearchInvResult(this.mc.player.getInventory().getSelectedSlot(), true, mainHandStack);
                 }
             }
 
@@ -492,7 +492,7 @@ public final class Surround extends AmritaModule {
             Box centerBox = new Box(
                 centerVec.getX() - 0.2, centerVec.getY() - 0.1, centerVec.getZ() - 0.2, centerVec.getX() + 0.2, centerVec.getY() + 0.1, centerVec.getZ() + 0.2
             );
-            if (this.center.get() == CenterMode.Motion && !centerBox.contains(this.mc.player.getPos())) {
+            if (this.center.get() == CenterMode.Motion && !centerBox.contains(this.mc.player.getEntityPos())) {
                 this.mc
                     .player
                     .move(MovementType.SELF, new Vec3d((centerVec.getX() - this.mc.player.getX()) / 2.0, 0.0, (centerVec.getZ() - this.mc.player.getZ()) / 2.0));

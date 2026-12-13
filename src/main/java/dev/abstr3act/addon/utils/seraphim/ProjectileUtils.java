@@ -1,6 +1,7 @@
 package dev.abstr3act.addon.utils.seraphim;
 
-import meteordevelopment.meteorclient.utils.entity.ProjectileEntitySimulator;
+import meteordevelopment.meteorclient.utils.entity.simulator.ProjectileEntitySimulator;
+import meteordevelopment.meteorclient.utils.entity.simulator.SimulationStep;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.hit.EntityHitResult;
@@ -17,14 +18,18 @@ public class ProjectileUtils {
         LivingEntity hitTarget = null;
 
         for (int step = 0; step < maxSteps; step++) {
-            HitResult result = simulator.tick();
-            if (result != null) {
-                if (result.getType() == Type.ENTITY && result instanceof EntityHitResult) {
-                    hitEntity = true;
-                    hitTarget = (LivingEntity) ((EntityHitResult) result).getEntity();
+            SimulationStep simulationStep = simulator.tick();
+            if (simulationStep != null && simulationStep.hitResults != null && simulationStep.hitResults.length > 0) {
+                for (HitResult result : simulationStep.hitResults) {
+                    if (result.getType() == Type.ENTITY && result instanceof EntityHitResult entityHit) {
+                        hitEntity = true;
+                        hitTarget = (LivingEntity) entityHit.getEntity();
+                        break;
+                    }
                 }
                 break;
             }
+            if (simulationStep != null && simulationStep.shouldStop) break;
 
             finalPosition = new Vec3d(simulator.pos.x, simulator.pos.y, simulator.pos.z);
         }

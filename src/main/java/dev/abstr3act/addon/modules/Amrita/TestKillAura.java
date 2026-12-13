@@ -369,10 +369,10 @@ public class TestKillAura extends AmritaModule {
     private boolean autoCrit() {
         boolean reasonForSkipCrit = !this.smartCrit.get()
             || this.mc.player.getAbilities().flying
-            || this.mc.player.isFallFlying()
+            || this.mc.player.isGliding()
             || this.mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
             || this.mc.player.isHoldingOntoLadder()
-            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getPos())).getBlock() == Blocks.COBWEB;
+            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getEntityPos())).getBlock() == Blocks.COBWEB;
         if (closestEntity instanceof LivingEntity
             && DamageUtils.getAttackDamage(this.mc.player, (LivingEntity) closestEntity) >= ((LivingEntity) closestEntity).getHealth()) {
             return true;
@@ -444,11 +444,11 @@ public class TestKillAura extends AmritaModule {
     }
 
     public boolean isWeapon(Item item) {
-        return item instanceof AxeItem || item instanceof SwordItem || item instanceof MaceItem || item instanceof TridentItem;
+        return item instanceof AxeItem || new net.minecraft.item.ItemStack(item).isIn(net.minecraft.registry.tag.ItemTags.SWORDS) || item instanceof MaceItem || item instanceof TridentItem;
     }
 
     public boolean shouldAnimate() {
-        if (!this.animation && this.mc.player != null && this.mc.player.getMainHandStack().getItem() instanceof SwordItem) {
+        if (!this.animation && this.mc.player != null && this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
             this.mc.gameRenderer.firstPersonRenderer.resetEquipProgress(Hand.MAIN_HAND);
         }
 
@@ -544,7 +544,7 @@ public class TestKillAura extends AmritaModule {
                                 default:
                                     break;
                                 case Interact:
-                                    this.mc.player.input.pressingRight = false;
+                                    dev.abstr3act.addon.utils.InputCompat.setRight(this.mc.player.input, false);
                                 case Vanilla:
                                     this.resetPacketUnblocking();
                             }
@@ -560,7 +560,7 @@ public class TestKillAura extends AmritaModule {
                                 this.abTick++;
                                 switch ((AutoBlock) this.autoBlockMode.get()) {
                                     case HypixelFull:
-                                        if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.abTick >= 1) {
+                                        if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.abTick >= 1) {
                                             BlinkUtil.doBlink();
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                             this.wasBlinking = true;
@@ -570,11 +570,11 @@ public class TestKillAura extends AmritaModule {
                                     default:
                                         break;
                                     case Interact:
-                                        this.mc.player.input.pressingRight = true;
+                                        dev.abstr3act.addon.utils.InputCompat.setRight(this.mc.player.input, true);
                                     case Vanilla:
                                         if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
-                                        } else if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && !this.wasPacketBlocking) {
+                                        } else if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && !this.wasPacketBlocking) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                         }
                                 }
@@ -582,7 +582,7 @@ public class TestKillAura extends AmritaModule {
                                 this.attackToEntity(closestEntity, this.tpReach.get() && this.mc.player.distanceTo(closestEntity) >= this.attackRange.get());
                                 switch ((AutoBlock) this.autoBlockMode.get()) {
                                     case HypixelFull:
-                                        if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.abTick >= 1) {
+                                        if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.abTick >= 1) {
                                             BlinkUtil.sync(true, true);
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                             BlinkUtil.stopBlink();
@@ -593,11 +593,11 @@ public class TestKillAura extends AmritaModule {
                                     default:
                                         break;
                                     case Interact:
-                                        this.mc.player.input.pressingRight = false;
+                                        dev.abstr3act.addon.utils.InputCompat.setRight(this.mc.player.input, false);
                                     case Vanilla:
                                         if (this.mc.player.getOffHandStack().getItem() instanceof ShieldItem) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.OFF_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
-                                        } else if (this.mc.player.getMainHandStack().getItem() instanceof SwordItem && this.wasPacketBlocking) {
+                                        } else if (this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS) && this.wasPacketBlocking) {
                                             PacketUtil.sendPacket(new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, 0, this.mc.player.getYaw(), this.mc.player.getPitch()));
                                         }
 
@@ -640,7 +640,7 @@ public class TestKillAura extends AmritaModule {
 
     private void resetPacketUnblocking() {
         if (this.wasPacketBlocking) {
-            int oldSlot = this.mc.player.getInventory().selectedSlot;
+            int oldSlot = this.mc.player.getInventory().getSelectedSlot();
             if (oldSlot == 0) {
                 PacketUtil.sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot + 1));
                 PacketUtil.sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot));
@@ -658,7 +658,7 @@ public class TestKillAura extends AmritaModule {
             this.unBlockTick++;
             switch (this.unBlockTick) {
                 case 5:
-                    if (this.mc.player != null && this.mc.player.getMainHandStack().getItem() instanceof SwordItem) {
+                    if (this.mc.player != null && this.mc.player.getMainHandStack().isIn(net.minecraft.registry.tag.ItemTags.SWORDS)) {
                         this.mc.gameRenderer.firstPersonRenderer.resetEquipProgress(Hand.MAIN_HAND);
                     }
 
@@ -694,13 +694,13 @@ public class TestKillAura extends AmritaModule {
     private void attackToEntity(Entity target, boolean tpMode) {
         ArrayList<Vec3d> paths = null;
         if (tpMode) {
-            paths = MainPathFinder.computePath(this.mc.player.getPos(), closestEntity.getPos());
+            paths = MainPathFinder.computePath(this.mc.player.getEntityPos(), closestEntity.getEntityPos());
             if (paths == null || paths.isEmpty()) {
                 return;
             }
 
             for (Vec3d path : paths) {
-                PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true));
+                PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true, false));
             }
 
             if (!this.tpBack.get()) {
@@ -736,7 +736,7 @@ public class TestKillAura extends AmritaModule {
 
             if (tpMode && !paths.isEmpty() && this.tpBack.get()) {
                 for (Vec3d path : paths.reversed()) {
-                    PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true));
+                    PacketUtil.sendPacket(new PositionAndOnGround(path.x, path.y, path.z, true, false));
                 }
             }
         }

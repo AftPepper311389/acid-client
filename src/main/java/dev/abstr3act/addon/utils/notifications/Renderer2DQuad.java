@@ -1,10 +1,8 @@
 package dev.abstr3act.addon.utils.notifications;
 
-import dev.abstr3act.addon.mixin.accessor.MeshMixin;
-import meteordevelopment.meteorclient.renderer.Mesh;
+import meteordevelopment.meteorclient.renderer.MeshBuilder;
 import meteordevelopment.meteorclient.renderer.Renderer2D;
 import meteordevelopment.meteorclient.utils.render.color.Color;
-import org.lwjgl.system.MemoryUtil;
 
 public class Renderer2DQuad extends Renderer2D {
     private final double circleNone = 0.0;
@@ -16,14 +14,8 @@ public class Renderer2DQuad extends Renderer2D {
         super(texture);
     }
 
-    public static void triangle(int i1, int i2, int i3, Mesh entity) {
-        MeshMixin accessor = (MeshMixin) entity;
-        long p = accessor.getIndicesPointer() + accessor.getIndicesCount() * 4L;
-        MemoryUtil.memPutInt(p, i1);
-        MemoryUtil.memPutInt(p + 4L, i2);
-        MemoryUtil.memPutInt(p + 8L, i3);
-        accessor.setIndicesCount(accessor.getIndicesCount() + 3);
-        accessor.growIfNeeded();
+    public static void triangle(int i1, int i2, int i3, MeshBuilder entity) {
+        entity.triangle(i1, i2, i3);
     }
 
     public void quadRoundedOutline(double x, double y, double width, double height, Color color, double r, double s) {

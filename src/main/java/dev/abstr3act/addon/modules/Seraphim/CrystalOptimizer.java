@@ -25,7 +25,7 @@ public class CrystalOptimizer extends SeraphimModule {
                 if (!this.mc.isInSingleplayer()) {
                     if (PlayerUtils.canBreak()) {
                         if (ent instanceof EndCrystalEntity crystal) {
-                            crystal.kill();
+                            crystal.setRemoved(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                             crystal.remove(RemovalReason.KILLED);
                             crystal.onRemoved();
                         }

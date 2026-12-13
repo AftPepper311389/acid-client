@@ -10,7 +10,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ShieldItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
@@ -162,7 +162,7 @@ public class SwingAnimation extends SeraphimModule {
             ItemStack offhandItem = this.mc.player.getStackInHand(Hand.OFF_HAND);
             Hand hand = packet.getHand();
             ItemStack itemInHand = this.mc.player.getStackInHand(hand);
-            if (hand == Hand.MAIN_HAND && itemInHand.getItem() instanceof SwordItem) {
+            if (hand == Hand.MAIN_HAND && itemInHand.isIn(ItemTags.SWORDS)) {
                 if (!(offhandItem.getItem() instanceof ShieldItem)) {
                     this.mc
                         .execute(

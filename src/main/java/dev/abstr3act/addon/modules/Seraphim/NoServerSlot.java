@@ -16,7 +16,7 @@ public class NoServerSlot extends SeraphimModule {
     public void onPacketReceive(Receive event) {
         if (event.packet instanceof UpdateSelectedSlotS2CPacket) {
             event.cancel();
-            this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().selectedSlot));
+            this.sendPacket(new UpdateSelectedSlotC2SPacket(this.mc.player.getInventory().getSelectedSlot()));
         }
     }
 }

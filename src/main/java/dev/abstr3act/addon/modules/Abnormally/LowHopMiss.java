@@ -5,8 +5,8 @@ import dev.abstr3act.addon.module.AbnormallyModule;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
 import meteordevelopment.meteorclient.events.world.TickEvent.Post;
 import meteordevelopment.meteorclient.events.world.TickEvent.Pre;
-import meteordevelopment.meteorclient.mixininterface.IPlayerInteractEntityC2SPacket;
-import meteordevelopment.meteorclient.mixininterface.IPlayerMoveC2SPacket;
+import dev.abstr3act.addon.mixin.accessor.PlayerMoveC2SPacketAccessor;
+import dev.abstr3act.addon.utils.PacketCompat;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -15,7 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
-import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket.InteractType;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.PositionAndOnGround;
 
@@ -80,12 +80,12 @@ public class LowHopMiss extends AbnormallyModule {
 
     @EventHandler
     private void onSendPacket(Send event) {
-        if (event.packet instanceof IPlayerInteractEntityC2SPacket packet && packet.getType() == InteractType.ATTACK) {
+        if (event.packet instanceof PlayerInteractEntityC2SPacket packet && PacketCompat.isAttack(packet)) {
             if (this.skip()) {
                 return;
             }
 
-            Entity entity = packet.getEntity();
+            Entity entity = this.mc.world.getEntityById(dev.abstr3act.addon.utils.PacketCompat.getEntityId(packet));
             if (!(entity instanceof LivingEntity)) {
                 return;
             }
@@ -145,8 +145,8 @@ public class LowHopMiss extends AbnormallyModule {
         double x = this.mc.player.getX();
         double y = this.mc.player.getY();
         double z = this.mc.player.getZ();
-        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, onGround);
-        ((IPlayerMoveC2SPacket) packet).setTag(1337);
+        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, onGround, false);
+        PacketCompat.setTag(packet, 1337);
         this.mc.player.networkHandler.sendPacket(packet);
     }
 
@@ -154,8 +154,8 @@ public class LowHopMiss extends AbnormallyModule {
         double x = this.mc.player.getX();
         double y = this.mc.player.getY();
         double z = this.mc.player.getZ();
-        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, false);
-        ((IPlayerMoveC2SPacket) packet).setTag(1337);
+        PlayerMoveC2SPacket packet = new PositionAndOnGround(x, y + height, z, false, false);
+        PacketCompat.setTag(packet, 1337);
         this.mc.player.networkHandler.sendPacket(packet);
     }
 

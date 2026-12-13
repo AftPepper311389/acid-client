@@ -8,7 +8,8 @@ import dev.abstr3act.addon.events.madcat.SprintEvent;
 import dev.abstr3act.addon.module.CompassionModule;
 import dev.abstr3act.addon.utils.seraphim.PlayerUtils;
 import meteordevelopment.meteorclient.events.packets.PacketEvent.Send;
-import meteordevelopment.meteorclient.mixininterface.IPlayerInteractEntityC2SPacket;
+import dev.abstr3act.addon.utils.PacketCompat;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import meteordevelopment.meteorclient.settings.EnumSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -18,7 +19,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
-import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket.InteractType;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 
@@ -82,7 +83,7 @@ public class AutoSprint extends CompassionModule {
                     .setSprinting(
                         this.mc.player.getHungerManager().getFoodLevel() > 6
                             && !this.mc.player.horizontalCollision
-                            && this.mc.player.input.movementForward > 0.0F
+                            && this.mc.player.input.getMovementInput().y > 0.0F
                             && (!this.mc.player.isSneaking() || ((NoSlow) Modules.get().get(NoSlow.class)).isActive())
                             && (!this.mc.player.isUsingItem() || !this.stopWhileUsing.get())
                     );
@@ -94,10 +95,10 @@ public class AutoSprint extends CompassionModule {
 
     private boolean autoCrit() {
         boolean reasonForSkipCrit = this.mc.player.getAbilities().flying
-            || this.mc.player.isFallFlying()
+            || this.mc.player.isGliding()
             || this.mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
             || this.mc.player.isHoldingOntoLadder()
-            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getPos())).getBlock() == Blocks.COBWEB;
+            || this.mc.world.getBlockState(BlockPos.ofFloored(this.mc.player.getEntityPos())).getBlock() == Blocks.COBWEB;
         if (this.mc.player.fallDistance > 1.0F && this.mc.player.fallDistance < 1.14F) {
             return false;
         } else if (this.mc.player.isInLava()) {
@@ -110,7 +111,7 @@ public class AutoSprint extends CompassionModule {
     @EventHandler
     private void onPacketSend(Send event) {
         if (!((Mode) this.mode.get()).equals(Mode.Normal)) {
-            if (this.unsprintOnHit.get() && event.packet instanceof IPlayerInteractEntityC2SPacket packet && packet.getType() == InteractType.ATTACK) {
+            if (this.unsprintOnHit.get() && event.packet instanceof PlayerInteractEntityC2SPacket packet && PacketCompat.isAttack(packet)) {
                 this.mc
                     .getNetworkHandler()
                     .sendPacket(new ClientCommandC2SPacket(this.mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING));
@@ -148,13 +149,13 @@ public class AutoSprint extends CompassionModule {
                     return true;
                 case Grim:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return this.mc.player.input.movementForward == 1.0F;
+                        return this.mc.player.input.getMovementInput().y == 1.0F;
                     }
 
                     return this.mc.options.forwardKey.isPressed() && MathHelper.angleBetween(this.mc.player.getYaw(), Compassion.ROTATION.rotationYaw) < 40.0F;
                 case Rotation:
                     if (MoveFix.INSTANCE.isActive()) {
-                        return this.mc.player.input.movementForward == 1.0F;
+                        return this.mc.player.input.getMovementInput().y == 1.0F;
                     }
 
                     return MathHelper.angleBetween(this.getSprintYaw(this.mc.player.getYaw()), Compassion.ROTATION.rotationYaw) < 40.0F;
@@ -194,7 +195,7 @@ public class AutoSprint extends CompassionModule {
         if (!((Mode) this.mode.get()).equals(Mode.Normal)) {
             if ((this.mc.player.getHungerManager().getFoodLevel() > 6 || this.mc.player.isCreative())
                 && PlayerUtils.isMoving()
-                && !this.mc.player.isFallFlying()
+                && !this.mc.player.isGliding()
                 && !this.mc.player.isSneaking()
                 && !this.mc.player.isRiding()
                 && !this.mc.player.isTouchingWater()

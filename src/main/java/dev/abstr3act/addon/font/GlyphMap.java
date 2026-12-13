@@ -74,12 +74,12 @@ class GlyphMap {
                 }
             }
 
-            NativeImageBackedTexture tex = new NativeImageBackedTexture(image);
+            NativeImageBackedTexture tex = new NativeImageBackedTexture(() -> i.toString(), image);
             tex.upload();
             if (RenderSystem.isOnRenderThread()) {
                 MinecraftClient.getInstance().getTextureManager().registerTexture(i, tex);
             } else {
-                RenderSystem.recordRenderCall(() -> MinecraftClient.getInstance().getTextureManager().registerTexture(i, tex));
+                MinecraftClient.getInstance().execute(() -> MinecraftClient.getInstance().getTextureManager().registerTexture(i, tex));
             }
         } catch (Throwable var21) {
             var21.printStackTrace();

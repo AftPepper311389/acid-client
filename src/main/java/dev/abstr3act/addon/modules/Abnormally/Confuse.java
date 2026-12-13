@@ -106,8 +106,8 @@ public class Confuse extends AbnormallyModule {
             this.delayWaited = 0;
             this.target = TargetUtils.getPlayerTarget((this.range.get()).intValue(), (SortPriority) this.priority.get());
             if (this.target != null) {
-                Vec3d entityPos = this.target.getPos();
-                Vec3d playerPos = this.mc.player.getPos();
+                Vec3d entityPos = this.target.getEntityPos();
+                Vec3d playerPos = this.mc.player.getEntityPos();
                 Random r = new Random();
                 int halfRange = this.range.get() / 2;
                 switch ((Mode) this.mode.get()) {
@@ -124,7 +124,7 @@ public class Confuse extends AbnormallyModule {
                         if (this.mc.world.getBlockState(BlockPos.ofFloored(goal.x, goal.y, goal.z)).getBlock() == Blocks.AIR) {
                             BlockHitResult hitx = this.mc
                                 .world
-                                .raycast(new RaycastContext(this.mc.player.getPos(), goal, ShapeType.COLLIDER, FluidHandling.ANY, this.mc.player));
+                                .raycast(new RaycastContext(this.mc.player.getEntityPos(), goal, ShapeType.COLLIDER, FluidHandling.ANY, this.mc.player));
                             if (!this.moveThroughBlocks.get() && hitx.isInsideBlock()) {
                                 this.delayWaited = this.delay.get() - 1;
                             } else {
@@ -142,7 +142,7 @@ public class Confuse extends AbnormallyModule {
                         Vec3d goal2 = entityPos.add(diff1);
                         BlockHitResult hit = this.mc
                             .world
-                            .raycast(new RaycastContext(this.mc.player.getPos(), goal2, ShapeType.COLLIDER, FluidHandling.ANY, this.mc.player));
+                            .raycast(new RaycastContext(this.mc.player.getEntityPos(), goal2, ShapeType.COLLIDER, FluidHandling.ANY, this.mc.player));
                         if (!this.moveThroughBlocks.get() && hit.isInsideBlock()) {
                             this.delayWaited = this.delay.get() - 1;
                         } else {
@@ -162,7 +162,7 @@ public class Confuse extends AbnormallyModule {
                         Vec3d current = new Vec3d(entityPos.x + sin, playerPos.y, entityPos.z + cos);
                         BlockHitResult hit2 = this.mc
                             .world
-                            .raycast(new RaycastContext(this.mc.player.getPos(), current, ShapeType.COLLIDER, FluidHandling.ANY, this.mc.player));
+                            .raycast(new RaycastContext(this.mc.player.getEntityPos(), current, ShapeType.COLLIDER, FluidHandling.ANY, this.mc.player));
                         if (this.moveThroughBlocks.get() || !hit2.isInsideBlock()) {
                             this.mc.player.updatePosition(current.x, current.y, current.z);
                         }
@@ -195,7 +195,7 @@ public class Confuse extends AbnormallyModule {
                     c1 = new Color((int) red, (int) green, (int) blue);
                 }
 
-                Vec3d tp = this.target.getPos();
+                Vec3d tp = this.target.getEntityPos();
                 double rad = Math.toRadians(i);
                 double sin = Math.sin(rad) * 3.0;
                 double cos = Math.cos(rad) * 3.0;

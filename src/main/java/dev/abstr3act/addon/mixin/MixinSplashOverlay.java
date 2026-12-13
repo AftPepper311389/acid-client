@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.mixin;
 
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
 import net.minecraft.client.MinecraftClient;
@@ -87,26 +86,23 @@ public abstract class MixinSplashOverlay {
             float m = (k >> 16 & 0xFF) / 255.0F;
             float n = (k >> 8 & 0xFF) / 255.0F;
             float o = (k & 0xFF) / 255.0F;
-            GlStateManager._clearColor(m, n, o, 1.0F);
-            GlStateManager._clear(16384, MinecraftClient.IS_SYSTEM_MAC);
+            RenderSystem.getDevice().createCommandEncoder().clearColorTexture(mc.getFramebuffer().getColorAttachment(), k);
             h = 1.0F;
         }
 
         int var20 = (int) (context.getScaledWindowWidth() * 0.5);
         int p = (int) (context.getScaledWindowHeight() * 0.5);
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(770, 1);
-        RenderSystem.setShaderColor(0.1F, 0.1F, 0.1F, h);
-        context.drawTexture(LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, h);
+        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+        dev.abstr3act.addon.utils.RenderStateCompat.blendFunc(770, 1);
+        context.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70, new Color(0.1F, 0.1F, 0.1F, h).getRGB());
         Render2DEngine.addWindow(context.getMatrices(), var20 - 150, p - 35, var20 - 150 + 300.0F * this.progress, p + 35, 1.0);
-        context.drawTexture(LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70);
+        context.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, LOGO, var20 - 150, p - 35, 0.0F, 0.0F, 300, 70, 300, 70, new Color(1.0F, 1.0F, 1.0F, h).getRGB());
         Render2DEngine.popWindow();
         float t = this.reload.getProgress();
         this.progress = MathHelper.clamp(this.progress * 0.95F + t * 0.050000012F, 0.0F, 1.0F);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableBlend();
+        
+        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
+        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         if (f >= 2.0F) {
             mc.setOverlay(null);
         }
@@ -121,7 +117,7 @@ public abstract class MixinSplashOverlay {
 
             this.reloadCompleteTime = Util.getMeasuringTimeMs();
             if (mc.currentScreen != null) {
-                mc.currentScreen.init(mc, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
+                mc.currentScreen.init(mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
             }
         }
     }

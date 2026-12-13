@@ -77,7 +77,7 @@ public class AutoItem extends CompassionModule {
             if (this.isInWeb()) {
                 FindItemResult slot = InvUtils.findInHotbar(new Item[]{Items.WATER_BUCKET});
                 InvUtils.swap(slot.slot(), true);
-            } else if (this.mc.player.wasOnFire && this.mc.player.getYaw() >= 82.0F) {
+            } else if (this.mc.player.isOnFire() && this.mc.player.getYaw() >= 82.0F) {
                 FindItemResult waterBucket = InvUtils.findInHotbar(new Item[]{Items.WATER_BUCKET});
                 InvUtils.swap(waterBucket.slot(), false);
             } else if (!this.mc.player.isInLava()
@@ -112,7 +112,7 @@ public class AutoItem extends CompassionModule {
 
     public boolean isInWeb() {
         Box pBox = this.mc.player.getBoundingBox();
-        BlockPos pBlockPos = BlockPos.ofFloored(this.mc.player.getPos());
+        BlockPos pBlockPos = BlockPos.ofFloored(this.mc.player.getEntityPos());
 
         for (int x = pBlockPos.getX() - 2; x <= pBlockPos.getX() + 2; x++) {
             for (int y = pBlockPos.getY() - 1; y <= pBlockPos.getY() + 4; y++) {

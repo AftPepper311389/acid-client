@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.utils.render;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.MinecraftClient;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
@@ -16,7 +15,6 @@ public class ScreenCaptureUtil {
         int width = x2 - x1;
         int height = y2 - y1;
         IntBuffer buffer = BufferUtils.createIntBuffer(width * height);
-        RenderSystem.bindTexture(0);
         GL11.glReadPixels(x1, MinecraftClient.getInstance().getWindow().getFramebufferHeight() - y2, width, height, 6408, 5121, buffer);
         BufferedImage image = new BufferedImage(width, height, 2);
         int[] pixels = new int[width * height];

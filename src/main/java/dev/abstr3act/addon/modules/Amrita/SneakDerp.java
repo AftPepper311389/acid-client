@@ -34,7 +34,7 @@ public final class SneakDerp extends CompassionModule {
     @EventHandler
     public void onSync(Render2DEvent event) {
         if (this.i <= 0) {
-            this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.PRESS_SHIFT_KEY));
+            this.mc.options.sneakKey.setPressed(true);
             this.i = this.delay.get();
             this.j--;
         } else {
@@ -42,7 +42,7 @@ public final class SneakDerp extends CompassionModule {
         }
 
         if (this.j <= 0) {
-            this.sendPacket(new ClientCommandC2SPacket(this.mc.player, Mode.RELEASE_SHIFT_KEY));
+            this.mc.options.sneakKey.setPressed(false);
             this.j = this.delay.get();
         }
     }

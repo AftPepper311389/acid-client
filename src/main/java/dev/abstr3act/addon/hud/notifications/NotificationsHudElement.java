@@ -29,6 +29,7 @@ import org.lwjgl.opengl.GL13;
 
 import java.awt.*;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.List;
 
 public class NotificationsHudElement extends HudElement {
@@ -43,7 +44,7 @@ public class NotificationsHudElement extends HudElement {
             ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) ((meteordevelopment.meteorclient.settings.ModuleListSetting.Builder) new meteordevelopment.meteorclient.settings.ModuleListSetting.Builder()
                 .name("Modules to display"))
                 .description("The modules to display in the notifications."))
-                .defaultValue(Modules.get().getList()))
+                .defaultValue(new ArrayList<>(Modules.get().getAll())))
                 .build()
         );    public final Setting<Integer> timeToDisplay = this.sgGeneral
         .add(
@@ -456,15 +457,15 @@ public class NotificationsHudElement extends HudElement {
                     icons = Identifier.of("acid", "icons/notification/question.png");
             }
 
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
+            dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
             GL13.glEnable(32925);
-            RenderSystem.setShaderTexture(0, icons);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, icons);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             Render2DEngine.renderTexture(matrixStack, x0, y0, width, height, 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0, true);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             GL13.glDisable(32925);
-            RenderSystem.disableBlend();
+            dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         }
     }
 
@@ -530,10 +531,10 @@ public class NotificationsHudElement extends HudElement {
                             DrawUtils.renderer.begin();
                             float value = (float) (descriptionWidth / 2.0F * this.scaleDescription.get());
                             if (radius > 0.0) {
-                                renderer.drawContext.getMatrices().push();
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                renderer.drawContext.getMatrices().pushMatrix();
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
-                                    renderer.drawContext.getMatrices(),
+                                    dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                     (float) (x + (this.tx1.get()).floatValue() - value),
                                     (float) y + (this.ty1.get()).floatValue(),
                                     this.getWidth() + value + (this.tx2.get()).floatValue(),
@@ -541,13 +542,13 @@ public class NotificationsHudElement extends HudElement {
                                     0.0F,
                                     new Color(((SettingColor) this.backgroundColor.get()).getPacked())
                                 );
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                                renderer.drawContext.getMatrices().pop();
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                renderer.drawContext.getMatrices().popMatrix();
                             } else {
-                                renderer.drawContext.getMatrices().push();
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                renderer.drawContext.getMatrices().pushMatrix();
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                                 Render2DEngine.drawRoundedBlur(
-                                    renderer.drawContext.getMatrices(),
+                                    dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                     (float) (x + (this.tx1.get()).floatValue() - value),
                                     (float) y + (this.ty1.get()).floatValue(),
                                     this.getWidth() + value + (this.tx2.get()).floatValue(),
@@ -555,8 +556,8 @@ public class NotificationsHudElement extends HudElement {
                                     0.0F,
                                     new Color(((SettingColor) this.backgroundColor.get()).getPacked())
                                 );
-                                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                                renderer.drawContext.getMatrices().pop();
+                                dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                                renderer.drawContext.getMatrices().popMatrix();
                             }
 
                             double newRectX = x + this.getWidth();
@@ -598,7 +599,7 @@ public class NotificationsHudElement extends HudElement {
                                 );
                             }
 
-                            DrawUtils.renderer.render(null);
+                            DrawUtils.renderer.render();
                             double titleHeight = description != null && !description.isEmpty() ? notificationHeight.intValue() * 0.7 : notificationHeight.intValue();
                             double scale = this.scaleTitle.get();
                             TextRenderer.get().begin(scale, false, true);
@@ -638,7 +639,7 @@ public class NotificationsHudElement extends HudElement {
                             }
 
                             drawIcon(
-                                renderer.drawContext.getMatrices(),
+                                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
                                 x + (this.icon_x_offset.get()).intValue() - value,
                                 y + (this.icon_y_offset.get()).intValue(),
                                 (this.icon_width.get()).intValue(),

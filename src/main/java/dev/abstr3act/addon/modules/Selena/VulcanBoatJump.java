@@ -85,16 +85,16 @@ public class VulcanBoatJump extends SelenaModule {
             long t = this.mc.world.getTime();
             event.boat.setYaw(this.mc.player.getYaw());
             double velY = 0.1;
-            Vec3d boatPosAfter = event.boat.getPos().add(0.0, velY, 0.0);
+            Vec3d boatPosAfter = event.boat.getEntityPos().add(0.0, velY, 0.0);
             ChunkPos cp = new ChunkPos(new BlockPos((int) boatPosAfter.x, (int) boatPosAfter.y, (int) boatPosAfter.z));
             if (this.mc.world.getChunkManager().isChunkLoaded(cp.x, cp.z)) {
-                ((IVec3d) event.boat.getVelocity()).set(0.0, velY, 0.0);
+                event.boat.setVelocity(0.0, velY, 0.0);
             }
         }
     }
 
     public void dismountFromBoat(PlayerEntity player, BoatEntity boat) {
-        Vec3d boatPosition = boat.getPos();
+        Vec3d boatPosition = boat.getEntityPos();
         BlockPos targetPosition = new BlockPos((int) boatPosition.x, (int) boatPosition.y, (int) boatPosition.z);
         player.stopRiding();
         player.requestTeleport(targetPosition.getX(), targetPosition.getY(), targetPosition.getZ());

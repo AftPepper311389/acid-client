@@ -70,14 +70,14 @@ public class AntiMiss extends AbnormallyModule {
                         AChatUtils.sendDebugMsg(String.valueOf(this.getTotemSlot()));
                         this.mainHandSlot = this.findItem(Items.TOTEM_OF_UNDYING.getDefaultStack(), -1);
                         AChatUtils.sendDebugMsg(String.valueOf(this.mainHandSlot));
-                        this.addSlots(this.mc.player.getInventory().selectedSlot, this.mainHandSlot);
-                        AChatUtils.sendDebugMsg(this.mainHandSlot + " -> " + this.mc.player.getInventory().selectedSlot);
+                        this.addSlots(this.mc.player.getInventory().getSelectedSlot(), this.mainHandSlot);
+                        AChatUtils.sendDebugMsg(this.mainHandSlot + " -> " + this.mc.player.getInventory().getSelectedSlot());
                         this.offHandSlot = this.findItem(Items.TOTEM_OF_UNDYING.getDefaultStack(), this.mainHandSlot);
                         InvUtils.move().from(this.offHandSlot).toOffhand();
                         AChatUtils.sendDebugMsg(this.offHandSlot + " -> 45");
                         FindItemResult result = InvUtils.find(new Item[]{Items.TOTEM_OF_UNDYING});
                         this.totems = result.count();
-                        this.slot = this.mc.player.getInventory().selectedSlot;
+                        this.slot = this.mc.player.getInventory().getSelectedSlot();
                         InvUtils.move().from(result.slot()).toHotbar(8);
 
                         for (int i = 8; i >= 0; i--) {
@@ -122,7 +122,7 @@ public class AntiMiss extends AbnormallyModule {
     }
 
     public int getTotemSlot() {
-        int slot = this.mc.player.getInventory().selectedSlot;
+        int slot = this.mc.player.getInventory().getSelectedSlot();
 
         for (int i = 0; i < 9; i++) {
             ItemStack stack = this.mc.player.getInventory().getStack(i);

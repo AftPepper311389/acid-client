@@ -26,12 +26,12 @@ public class MotionCamera extends SeraphimModule {
 
     @EventHandler
     public void onUpdate(Render3DEvent event) {
-        float tickDelta = this.mc.getRenderTickCounter().getTickDelta(true);
+        float tickDelta = this.mc.getRenderTickCounter().getTickProgress(true);
         Entity focusedEntity = this.mc.getCameraEntity();
         if (focusedEntity != null) {
-            double d0 = MathHelper.lerp(tickDelta, focusedEntity.prevX, focusedEntity.getX());
-            double d1 = MathHelper.lerp(tickDelta, focusedEntity.prevY, focusedEntity.getY()) + focusedEntity.getStandingEyeHeight();
-            double d2 = MathHelper.lerp(tickDelta, focusedEntity.prevZ, focusedEntity.getZ());
+            double d0 = MathHelper.lerp(tickDelta, focusedEntity.lastX, focusedEntity.getX());
+            double d1 = MathHelper.lerp(tickDelta, focusedEntity.lastY, focusedEntity.getY()) + focusedEntity.getStandingEyeHeight();
+            double d2 = MathHelper.lerp(tickDelta, focusedEntity.lastZ, focusedEntity.getZ());
             this.prevRenderX = this.prevRenderX + (d0 - this.prevRenderX) * this.interpolation.get();
             this.prevRenderY = this.prevRenderY + (d1 - this.prevRenderY) * this.interpolation.get();
             this.prevRenderZ = this.prevRenderZ + (d2 - this.prevRenderZ) * this.interpolation.get();

@@ -88,7 +88,7 @@ public class AutoKitPVP extends SeraphimModule {
         PlayerInventory inventory = player.getInventory();
 
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = (ItemStack) inventory.main.get(i);
+            ItemStack stack = (ItemStack) inventory.getMainStacks().get(i);
             if (!stack.isEmpty()) {
                 String currentItemName = stack.getName().getString();
                 if (exactMatch && currentItemName.equals(itemName) || !exactMatch && currentItemName.contains(itemName)) {

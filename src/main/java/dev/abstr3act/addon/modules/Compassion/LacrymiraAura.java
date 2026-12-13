@@ -216,7 +216,7 @@ public class LacrymiraAura extends CompassionModule {
                 InvUtils.swapBack();
                 break;
             case Inventory:
-                InvUtils.move().from(this.mc.player.getInventory().selectedSlot).to(slot);
+                InvUtils.move().from(this.mc.player.getInventory().getSelectedSlot()).to(slot);
         }
     }
 
@@ -232,7 +232,7 @@ public class LacrymiraAura extends CompassionModule {
             }
 
             for (Entity entity : this.targets) {
-                if (entity.getPos().squaredDistanceTo(this.mc.player.getPos()) >= this.range.get() * this.range.get()) {
+                if (entity.getEntityPos().squaredDistanceTo(this.mc.player.getEntityPos()) >= this.range.get() * this.range.get()) {
                     return;
                 }
             }
@@ -261,7 +261,7 @@ public class LacrymiraAura extends CompassionModule {
                             this.mc
                                 .interactionManager
                                 .clickSlot(
-                                    this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player
+                                    this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player
                                 );
                             this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                         } else {
@@ -274,7 +274,7 @@ public class LacrymiraAura extends CompassionModule {
                         this.mc
                             .interactionManager
                             .clickSlot(
-                                this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player
+                                this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player
                             );
                         this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                     } else {
@@ -299,7 +299,7 @@ public class LacrymiraAura extends CompassionModule {
         this.targets.addAll(entities);
         if (!this.targets.isEmpty()) {
             for (Entity entity : this.targets) {
-                if (entity.getPos().squaredDistanceTo(this.mc.player.getPos()) >= this.range.get() * this.range.get()) {
+                if (entity.getEntityPos().squaredDistanceTo(this.mc.player.getEntityPos()) >= this.range.get() * this.range.get()) {
                     return;
                 }
             }
@@ -333,7 +333,7 @@ public class LacrymiraAura extends CompassionModule {
             int c = (int) Math.ceil(targetVec.distanceTo(targetVec) / moveDistance);
             int maxPacket = Math.max(b, c);
             if (maxPacket > 20) {
-                this.mc.player.sendMessage(Text.of("TP packet limit exceeded"));
+                this.mc.player.sendMessage(Text.of("TP packet limit exceeded"), false);
             } else {
                 for (int i = 1; i < maxPacket; i++) {
                     TPUtil.sendMovePacket(playerPos.x, playerPos.y, playerPos.z, false);
@@ -347,7 +347,7 @@ public class LacrymiraAura extends CompassionModule {
                             this.mc
                                 .interactionManager
                                 .clickSlot(
-                                    this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player
+                                    this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player
                                 );
                             this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                         } else {
@@ -366,7 +366,7 @@ public class LacrymiraAura extends CompassionModule {
                         this.mc
                             .interactionManager
                             .clickSlot(
-                                this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().selectedSlot, SlotActionType.SWAP, this.mc.player
+                                this.mc.player.currentScreenHandler.syncId, mace.slot(), this.mc.player.getInventory().getSelectedSlot(), SlotActionType.SWAP, this.mc.player
                             );
                         this.sendPacket(new CloseHandledScreenC2SPacket(this.mc.player.currentScreenHandler.syncId));
                     } else {

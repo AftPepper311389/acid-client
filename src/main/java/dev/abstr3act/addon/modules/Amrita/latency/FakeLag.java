@@ -27,7 +27,7 @@ import net.minecraft.network.packet.c2s.query.QueryRequestC2SPacket;
 import net.minecraft.network.packet.s2c.common.DisconnectS2CPacket;
 import net.minecraft.network.packet.s2c.play.*;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.UseAction;
+import net.minecraft.item.consume.UseAction;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
@@ -193,10 +193,10 @@ public class FakeLag extends AmritaModule {
             && !(packet instanceof ResourcePackStatusC2SPacket)) {
             if (packet instanceof EntityVelocityUpdateS2CPacket velocityPacket
                 && velocityPacket.getEntityId() == this.mc.player.getId()
-                && (velocityPacket.getVelocityX() != 0.0 || velocityPacket.getVelocityY() != 0.0 || velocityPacket.getVelocityZ() != 0.0)) {
+                && (velocityPacket.getVelocity().x != 0.0 || velocityPacket.getVelocity().y != 0.0 || velocityPacket.getVelocity().z != 0.0)) {
                 return false;
             } else if (packet instanceof ExplosionS2CPacket explosionPacket
-                && (explosionPacket.getPlayerVelocityX() != 0.0F || explosionPacket.getPlayerVelocityY() != 0.0F || explosionPacket.getPlayerVelocityZ() != 0.0F)) {
+                && (explosionPacket.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).x != 0.0F || explosionPacket.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).y != 0.0F || explosionPacket.playerKnockback().orElse(net.minecraft.util.math.Vec3d.ZERO).z != 0.0F)) {
                 return false;
             } else if (packet instanceof HealthUpdateS2CPacket) {
                 return false;
@@ -221,8 +221,8 @@ public class FakeLag extends AmritaModule {
                         return false;
                     } else {
                         boolean intersects = entities.stream().anyMatch(entity -> entity.getBoundingBox().intersects(playerBox));
-                        double serverDistance = entities.stream().mapToDouble(entity -> entity.getPos().distanceTo(firstPosition.getVec())).min().orElse(Double.MAX_VALUE);
-                        double clientDistance = entities.stream().mapToDouble(entity -> entity.getPos().distanceTo(this.mc.player.getPos())).min().orElse(Double.MAX_VALUE);
+                        double serverDistance = entities.stream().mapToDouble(entity -> entity.getEntityPos().distanceTo(firstPosition.getVec())).min().orElse(Double.MAX_VALUE);
+                        double clientDistance = entities.stream().mapToDouble(entity -> entity.getEntityPos().distanceTo(this.mc.player.getEntityPos())).min().orElse(Double.MAX_VALUE);
                         return serverDistance >= clientDistance && !intersects;
                     }
                 }

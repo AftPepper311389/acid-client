@@ -1,21 +1,17 @@
 package dev.abstr3act.addon.mixin.accessor;
 
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin({EntityVelocityUpdateS2CPacket.class})
 public interface IEntityVelocityUpdateS2CPacket {
-    @Mutable
-    @Accessor("velocityX")
-    void setX(int var1);
+    @Accessor("velocity")
+    Vec3d getVelocity();
 
     @Mutable
-    @Accessor("velocityY")
-    void setY(int var1);
-
-    @Mutable
-    @Accessor("velocityZ")
-    void setZ(int var1);
+    @Accessor("velocity")
+    void setVelocity(Vec3d velocity);
 }

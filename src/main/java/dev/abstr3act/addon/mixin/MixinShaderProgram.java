@@ -1,8 +1,8 @@
 package dev.abstr3act.addon.mixin;
 
-import net.minecraft.client.gl.ShaderProgram;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin({ShaderProgram.class})
+@Mixin({RenderPipeline.class})
 public class MixinShaderProgram {
 }
