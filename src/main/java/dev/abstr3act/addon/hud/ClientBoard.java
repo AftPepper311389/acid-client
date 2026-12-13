@@ -18,7 +18,7 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.network.ServerInfo;
-import net.minecraft.client.util.math.MatrixStack;
+import org.joml.Matrix3x2fStack;
 import org.lwjgl.opengl.GL13;
 
 import java.time.LocalDateTime;
@@ -169,7 +169,7 @@ public class ClientBoard extends HudElement {
         }
     }
 
-    public void drawIcon(MatrixStack stack, int x, int y) {
+    public void drawIcon(Matrix3x2fStack stack, int x, int y) {
         int y1 = (int) (y + this.tiY.get());
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
@@ -239,7 +239,7 @@ public class ClientBoard extends HudElement {
         this.rainbow.set(red, green, blue, 255);
         int x = this.getX();
         int y = this.getY();
-        this.drawIcon(dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()), x, y);
+        this.drawIcon(renderer.drawContext.getMatrices(), x, y);
         renderer.post(
             () -> {
                 LocalDateTime now = LocalDateTime.now().withNano(0);
