@@ -123,8 +123,12 @@ public final class MobileHudRenderer {
 
     public static void texture(double x, double y, double width, double height, float u, float v,
                                double regionWidth, double regionHeight, double textureWidth, double textureHeight, int color) {
+        texture(RenderStateCompat.getShaderTexture(), x, y, width, height, u, v, regionWidth, regionHeight, textureWidth, textureHeight, color);
+    }
+
+    public static void texture(Identifier texture, double x, double y, double width, double height, float u, float v,
+                               double regionWidth, double regionHeight, double textureWidth, double textureHeight, int color) {
         DrawContext ctx = context();
-        Identifier texture = RenderStateCompat.getShaderTexture();
         if (ctx == null || texture == null || width <= 0 || height <= 0) {
             rect(x, y, width, height, color);
             return;
