@@ -5,9 +5,8 @@ import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.mixin.accessor.IPostEffectPass;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.*;
-import net.minecraft.client.gl.GlUniform;
+import dev.abstr3act.addon.utils.shader.ShaderUniform;
 import net.minecraft.client.gl.PostEffectPass;
-import net.minecraft.client.gl.ShaderProgram;
 import org.lwjgl.system.MemoryStack;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
@@ -56,6 +55,7 @@ public final class ManagedUniform
 
     @Override
     public boolean findUniformTargets(List<PostEffectPass> shaders) {
+        this.closeGpuBuffer();
         this.coreTarget = false;
         List<ShaderUniform> list = new ArrayList<>();
 
@@ -84,9 +84,9 @@ public final class ManagedUniform
     }
 
     @Override
-    public boolean findUniformTarget(ShaderProgram shader) {
-        GlUniform uniform = shader.getUniform(this.name);
-        if (uniform instanceof GlUniform.UniformBuffer) {
+    public boolean findUniformTarget(ResettableManagedCoreShader shader) {
+        if (shader.getProgram() != null
+            && shader.getProgram().getUniforms().stream().anyMatch(uniform -> uniform.name().equals(this.name + "Block"))) {
             this.targets = NO_TARGETS;
             this.coreTarget = true;
             this.uploadCurrentCoreValue();
@@ -94,6 +94,7 @@ public final class ManagedUniform
         } else {
             this.coreTarget = false;
             this.targets = NO_TARGETS;
+            this.closeGpuBuffer();
             return false;
         }
     }
@@ -255,6 +256,10 @@ public final class ManagedUniform
         return this.gpuBuffer;
     }
 
+    public String getBlockName() {
+        return this.name + "Block";
+    }
+
     private void apply(Consumer<ShaderUniform> effectUpdate, UniformWriter writer) {
         this.currentEffectUpdate = effectUpdate;
         this.currentWriter = writer;
@@ -324,6 +329,12 @@ public final class ManagedUniform
 
     @Override
     public void close() {
+        this.targets = NO_TARGETS;
+        this.coreTarget = false;
+        this.closeGpuBuffer();
+    }
+
+    private void closeGpuBuffer() {
         if (this.gpuBuffer != null) {
             this.gpuBuffer.close();
             this.gpuBuffer = null;

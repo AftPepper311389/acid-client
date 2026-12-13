@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.utils.render.shaders;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.CaptureMark;
 import dev.abstr3act.addon.utils.render.WindowResizeCallback;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreShader;
@@ -71,7 +70,7 @@ public class HudShader {
         }
 
         dev.abstr3act.addon.utils.RenderStateCompat.copyColorAttachment(buffer, this.input);
-        RenderSystem.setShader(hudShader::getProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setCoreShader(hudShader);
     }
 
     protected void setup() {

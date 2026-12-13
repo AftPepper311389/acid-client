@@ -5,12 +5,15 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuTextureView;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.render.BuiltBuffer;
-import net.minecraft.client.render.VertexFormats;
 import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.client.render.VertexFormats;
+import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreShader;
 import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -28,6 +31,7 @@ public final class RenderStateCompat {
     private static final Vector4f SHADER_COLOR = new Vector4f(1.0F, 1.0F, 1.0F, 1.0F);
     private static volatile Identifier shaderTexture;
     private static volatile RenderPipeline requestedPipeline;
+    private static volatile ManagedCoreShader requestedCoreShader;
 
     private RenderStateCompat() {}
 
@@ -45,6 +49,12 @@ public final class RenderStateCompat {
 
     public static void setPipeline(RenderPipeline pipeline) {
         requestedPipeline = pipeline;
+        requestedCoreShader = null;
+    }
+
+    public static void setCoreShader(ManagedCoreShader shader) {
+        requestedCoreShader = shader;
+        requestedPipeline = shader == null ? null : shader.getProgram();
     }
 
     public static void copyColorAttachment(Framebuffer source, Framebuffer destination) {
@@ -96,6 +106,11 @@ public final class RenderStateCompat {
         )) {
             pass.setPipeline(pipeline);
             RenderSystem.bindDefaultUniforms(pass);
+            ManagedCoreShader coreShader = requestedCoreShader;
+            if (coreShader != null) {
+                coreShader.getUniformBuffers().forEach(pass::setUniform);
+                coreShader.getSamplerValues().forEach((name, value) -> bindSampler(pass, name, value));
+            }
             pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().write(
                 RenderSystem.getModelViewMatrix(), SHADER_COLOR, new Vector3f(), new Matrix4f()
             ));
@@ -115,6 +130,21 @@ public final class RenderStateCompat {
         } finally {
             vertexBuffer.close();
             builtBuffer.close();
+        }
+    }
+
+    private static void bindSampler(RenderPass pass, String name, Object value) {
+        if (value == null) {
+            pass.bindTexture(name, null, null);
+        } else if (value instanceof AbstractTexture texture) {
+            pass.bindTexture(name, texture.getGlTextureView(), texture.getSampler());
+        } else if (value instanceof Framebuffer framebuffer) {
+            pass.bindTexture(name, framebuffer.getColorAttachmentView(),
+                RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
+        } else if (value instanceof GpuTextureView view) {
+            pass.bindTexture(name, view, RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
+        } else {
+            throw new IllegalArgumentException("Unsupported GPU sampler value for " + name + ": " + value.getClass().getName());
         }
     }
 

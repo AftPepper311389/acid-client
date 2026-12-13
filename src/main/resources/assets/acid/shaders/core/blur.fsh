@@ -1,16 +1,14 @@
-#version 150
+#version 330
 
 uniform sampler2D InputSampler;
-uniform vec2 InputResolution;
-uniform vec2 uSize;
-uniform vec2 uLocation;
+layout(std140) uniform InputResolutionBlock { vec2 InputResolution; };
+layout(std140) uniform uSizeBlock { vec2 uSize; };
+layout(std140) uniform uLocationBlock { vec2 uLocation; };
+layout(std140) uniform radiusBlock { float radius; };
+layout(std140) uniform BrightnessBlock { float Brightness; };
+layout(std140) uniform QualityBlock { float Quality; };
+layout(std140) uniform color1Block { vec4 color1; };
 
-uniform float radius;
-uniform float Brightness;
-uniform float Quality;
-uniform vec4 color1;
-
-in vec2 texCoord;
 out vec4 fragColor;
 
 float roundedBoxSDF(vec2 center, vec2 size, float radius) {

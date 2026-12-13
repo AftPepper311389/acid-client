@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.utils.render.shaders;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.WindowResizeCallback;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreShader;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ShaderEffectManager;
@@ -61,7 +60,7 @@ public class BlurProgram {
         dev.abstr3act.addon.utils.RenderStateCompat.copyColorAttachment(buffer, this.input);
         this.inputResolution.set(buffer.textureWidth, buffer.textureHeight);
         this.sampler.set(this.input);
-        RenderSystem.setShader(BLUR::getProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setCoreShader(BLUR);
     }
 
     protected void setup() {

@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.utils.render.shaders;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.WindowResizeCallback;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreShader;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ShaderEffectManager;
@@ -15,7 +14,7 @@ import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
 
 public class OnlyBlurProgram {
-    public static final ManagedCoreShader BLUR = ShaderEffectManager.getInstance().manageCoreShader(Identifier.of("acid", "blur"), VertexFormats.POSITION);
+    public static final ManagedCoreShader BLUR = ShaderEffectManager.getInstance().manageCoreShader(Identifier.of("acid", "only_blur"), VertexFormats.POSITION);
     private Uniform2f uSize;
     private Uniform2f uLocation;
     private Uniform1f radius;
@@ -54,7 +53,7 @@ public class OnlyBlurProgram {
         dev.abstr3act.addon.utils.RenderStateCompat.copyColorAttachment(buffer, this.input);
         this.inputResolution.set(buffer.textureWidth, buffer.textureHeight);
         this.sampler.set(this.input);
-        RenderSystem.setShader(BLUR::getProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setCoreShader(BLUR);
     }
 
     protected void setup() {

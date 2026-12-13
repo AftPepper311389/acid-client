@@ -5,7 +5,6 @@ import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.Sample
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.gl.PostEffectPass;
-import net.minecraft.client.gl.ShaderProgram;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,9 +42,9 @@ public abstract class ManagedSamplerUniformBase extends ManagedUniformBase imple
     }
 
     @Override
-    public boolean findUniformTarget(ShaderProgram shader) {
-        LogUtils.getLogger().warn("Resolving sampler {} in shader {}", this.name, shader.getDebugLabel());
-        return this.findUniformTarget1((SamplerAccess) shader);
+    public boolean findUniformTarget(ResettableManagedCoreShader shader) {
+        LogUtils.getLogger().warn("Resolving sampler {} in shader {}", this.name, shader.getLocation());
+        return this.findUniformTarget1(shader);
     }
 
     private boolean findUniformTarget1(SamplerAccess access) {
@@ -68,4 +67,10 @@ public abstract class ManagedSamplerUniformBase extends ManagedUniformBase imple
     }
 
     protected abstract void set(Object var1);
+
+    @Override
+    public void close() {
+        this.targets = new SamplerAccess[0];
+        this.locations = new int[0];
+    }
 }

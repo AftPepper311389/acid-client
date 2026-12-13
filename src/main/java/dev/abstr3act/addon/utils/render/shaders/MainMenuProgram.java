@@ -1,10 +1,11 @@
 package dev.abstr3act.addon.utils.render.shaders;
 
-import dev.abstr3act.addon.utils.color.Color;
 import dev.abstr3act.addon.utils.render.CaptureMark;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreShader;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ShaderEffectManager;
+import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.Uniform1f;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.Uniform2f;
+import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.Uniform4f;
 import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
@@ -17,9 +18,9 @@ public class MainMenuProgram {
     public static final ManagedCoreShader MAIN_MENU = ShaderEffectManager.getInstance()
         .manageCoreShader(Identifier.of("acid", "mainmenu"), VertexFormats.POSITION);
     public static float time_ = 10000.0F;
-    private Uniform2f Time;
+    private Uniform1f Time;
     private Uniform2f uSize;
-    private Uniform2f color;
+    private Uniform4f color;
     private Framebuffer input;
 
     public MainMenuProgram() {
@@ -31,16 +32,13 @@ public class MainMenuProgram {
         this.uSize.set(width * i, height * i);
         time_ = time_ + (float) (0.55 * AnimationUtility.deltaTime());
         this.Time.set(time_);
-        this.color
-            .set(
-                new Color(
-                    CaptureMark.getColor(0).getRed() / 255.0F,
-                    CaptureMark.getColor(0).getGreen() / 255.0F,
-                    CaptureMark.getColor(0).getBlue() / 255.0F,
-                    CaptureMark.getColor(0).getAlpha() / 255.0F
-                )
-                    .getPacked()
-            );
+        java.awt.Color menuColor = CaptureMark.getColor(0);
+        this.color.set(
+            menuColor.getRed() / 255.0F,
+            menuColor.getGreen() / 255.0F,
+            menuColor.getBlue() / 255.0F,
+            menuColor.getAlpha() / 255.0F
+        );
     }
 
     public void use() {
@@ -49,12 +47,13 @@ public class MainMenuProgram {
             this.input.resize(buffer.textureWidth, buffer.textureHeight);
         }
         dev.abstr3act.addon.utils.RenderStateCompat.copyColorAttachment(buffer, this.input);
+        dev.abstr3act.addon.utils.RenderStateCompat.setCoreShader(MAIN_MENU);
     }
 
     protected void setup() {
         this.uSize = MAIN_MENU.findUniform2f("uSize");
-        this.Time = MAIN_MENU.findUniform2f("Time");
-        this.color = MAIN_MENU.findUniform2f("color");
+        this.Time = MAIN_MENU.findUniform1f("Time");
+        this.color = MAIN_MENU.findUniform4f("color");
         Window window = MinecraftClient.getInstance().getWindow();
         this.input = new SimpleFramebuffer("MainMenuProgram", window.getFramebufferWidth(), window.getFramebufferHeight(), false);
     }

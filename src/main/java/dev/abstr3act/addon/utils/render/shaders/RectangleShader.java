@@ -1,6 +1,5 @@
 package dev.abstr3act.addon.utils.render.shaders;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedCoreShader;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ShaderEffectManager;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.Uniform1f;
@@ -39,7 +38,7 @@ public class RectangleShader {
     }
 
     public void use() {
-        RenderSystem.setShader(RECTANGLE_SHADER::getProgram);
+        dev.abstr3act.addon.utils.RenderStateCompat.setCoreShader(RECTANGLE_SHADER);
     }
 
     protected void setup() {
