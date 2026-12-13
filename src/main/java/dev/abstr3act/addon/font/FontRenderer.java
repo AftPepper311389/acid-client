@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.abstr3act.addon.Global;
 import dev.abstr3act.addon.utils.TextColorParser;
 import dev.abstr3act.addon.utils.render.CaptureMark;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 import it.unimi.dsi.fastutil.chars.Char2IntArrayMap;
 import it.unimi.dsi.fastutil.chars.Char2ObjectArrayMap;
 import it.unimi.dsi.fastutil.objects.*;
@@ -318,7 +319,23 @@ public class FontRenderer implements Closeable, Global {
                     bb.vertex(mat, xo + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, a);
                 }
 
-                BufferRenderer.drawWithGlobalProgram(bb.end());
+                if (MobileHudRenderer.isActive()) {
+                    double baseX = roundToDecimal(x, 1);
+                    double baseY = roundToDecimal(y, 1) - 3.0;
+                    for (DrawEntry object : objects) {
+                        Glyph glyph = object.toDraw;
+                        GlyphMap owner = glyph.owner();
+                        int glyphColor = new Color(object.r, object.g, object.b, a).getRGB();
+                        MobileHudRenderer.texture(identifier,
+                            baseX + object.atX / this.scaleMul,
+                            baseY + object.atY / this.scaleMul,
+                            glyph.width() / (double) this.scaleMul,
+                            glyph.height() / (double) this.scaleMul,
+                            glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glyphColor);
+                    }
+                } else {
+                    BufferRenderer.drawWithGlobalProgram(bb.end());
+                }
             }
 
             this.GLYPH_PAGE_CACHE.clear();
@@ -452,7 +469,36 @@ public class FontRenderer implements Closeable, Global {
                     bb.vertex(mat, xo + 0.0F, yo + 0.0F, 0.0F).texture(u1, v1).color(cr, cg, cb, a);
                 }
 
-                BufferRenderer.drawWithGlobalProgram(bb.end());
+                if (MobileHudRenderer.isActive()) {
+                    double baseX = roundToDecimal(x, 1);
+                    double baseY = roundToDecimal(y, 1) - 3.0;
+                    for (DrawEntry object : objects) {
+                        Glyph glyph = object.toDraw;
+                        GlyphMap owner = glyph.owner();
+                        float glowRadius = 10.0F;
+                        int glowColor = new Color(object.r, object.g, object.b, 0.7f).getRGB();
+                        for (int ix = 0; ix < 8; ix++) {
+                            float angle = (float) (ix * ((Math.PI * 2) / 8));
+                            double glowX = Math.cos(angle) * glowRadius;
+                            double glowY = Math.sin(angle) * glowRadius;
+                            MobileHudRenderer.texture(identifier,
+                                baseX + (object.atX + glowX) / this.scaleMul,
+                                baseY + (object.atY + glowY) / this.scaleMul,
+                                glyph.width() / (double) this.scaleMul,
+                                glyph.height() / (double) this.scaleMul,
+                                glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glowColor);
+                        }
+                        int glyphColor = new Color(object.r, object.g, object.b, a).getRGB();
+                        MobileHudRenderer.texture(identifier,
+                            baseX + object.atX / this.scaleMul,
+                            baseY + object.atY / this.scaleMul,
+                            glyph.width() / (double) this.scaleMul,
+                            glyph.height() / (double) this.scaleMul,
+                            glyph.u(), glyph.v(), glyph.width(), glyph.height(), owner.width, owner.height, glyphColor);
+                    }
+                } else {
+                    BufferRenderer.drawWithGlobalProgram(bb.end());
+                }
             }
 
             this.GLYPH_PAGE_CACHE.clear();
