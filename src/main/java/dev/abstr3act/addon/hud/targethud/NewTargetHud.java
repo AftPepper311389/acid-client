@@ -394,9 +394,7 @@ public class NewTargetHud extends HudElement {
 
     public void render(HudRenderer renderer) {
         super.render(renderer);
-        renderer.drawContext.getMatrices().pushMatrix();
         this.animation = AnimationUtility.ease(this.animation, 1.0F, (this.animationFactor.get()).floatValue());
-        renderer.drawContext.getMatrices().scale(this.animation, this.animation);
         this.t1 = this.t1 + this.rainbowSpeed.get() * renderer.delta;
         if (this.t1 > 1.0) {
             this.t1--;
@@ -413,7 +411,6 @@ public class NewTargetHud extends HudElement {
         }
 
         this.rainbowHue2 = this.rainbowHue1;
-        MatrixStack context = MatrixStackCompat.from(renderer.drawContext.getMatrices());
         this.calculateSize();
         this.rainbowHue1 = this.rainbowHue1 + this.rainbowSpeed.get() * renderer.delta;
         if (this.rainbowHue1 > 1.0) {
@@ -449,6 +446,9 @@ public class NewTargetHud extends HudElement {
         this.color1 = this.rainbow2;
         renderer.post(
             () -> {
+                renderer.drawContext.getMatrices().pushMatrix();
+                renderer.drawContext.getMatrices().scale(this.animation, this.animation);
+                MatrixStack context = MatrixStackCompat.from(renderer.drawContext.getMatrices());
                 double x = this.x;
                 double y = this.y;
                 Color primaryColor = TextHud.getSectionColor(0);
@@ -495,7 +495,6 @@ public class NewTargetHud extends HudElement {
                     context.push();
                     dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
                     dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
-                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
                     dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(0.3F, 0.3F, 0.3F, (this.amAlpha.get()).floatValue());
                     GL30.glEnable(32925);
                     this.hAnimation2 = AnimationUtility.ease(this.hAnimation2, this.getWidth(), (this.animationFactor.get()).floatValue());
@@ -507,6 +506,8 @@ public class NewTargetHud extends HudElement {
                         this.vAnimation3, (float) (64.0 * this.scale.get() * this.scales.get()), (this.animationFactor.get()).floatValue()
                     );
                     Render2DEngine.renderTextureX(context, x, y, this.hAnimation2, this.getHeight(), 0.0F, 0.0F, 100.0, 50.0, 100.0, 50.0);
+                    GL30.glDisable(32925);
+                    dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
                     dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                     context.push();
                     this.xAnimation = AnimationUtility.ease(this.xAnimation, (float) (x + this.phx.get()), (this.animationFactor.get()).floatValue());
@@ -688,9 +689,9 @@ public class NewTargetHud extends HudElement {
                         matrices.popMatrix();
                     }
                 }
+                renderer.drawContext.getMatrices().popMatrix();
             }
         );
-        renderer.drawContext.getMatrices().popMatrix();
     }
 
     private float interpolate(float startValue, float endValue, float time) {
