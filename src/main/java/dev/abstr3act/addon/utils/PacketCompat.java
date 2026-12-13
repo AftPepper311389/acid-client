@@ -68,46 +68,46 @@ public final class PacketCompat {
     }
 
     public static void setVelocityX(ExplosionS2CPacket packet, float value) {
-        IExplosionS2CPacket accessor = (IExplosionS2CPacket) packet;
+        IExplosionS2CPacket accessor = (IExplosionS2CPacket) (Object) packet;
         Vec3d velocity = accessor.getPlayerKnockback().orElse(Vec3d.ZERO);
         accessor.setPlayerKnockback(Optional.of(new Vec3d(value, velocity.y, velocity.z)));
     }
 
     public static void setVelocityY(ExplosionS2CPacket packet, float value) {
-        IExplosionS2CPacket accessor = (IExplosionS2CPacket) packet;
+        IExplosionS2CPacket accessor = (IExplosionS2CPacket) (Object) packet;
         Vec3d velocity = accessor.getPlayerKnockback().orElse(Vec3d.ZERO);
         accessor.setPlayerKnockback(Optional.of(new Vec3d(velocity.x, value, velocity.z)));
     }
 
     public static void setVelocityZ(ExplosionS2CPacket packet, float value) {
-        IExplosionS2CPacket accessor = (IExplosionS2CPacket) packet;
+        IExplosionS2CPacket accessor = (IExplosionS2CPacket) (Object) packet;
         Vec3d velocity = accessor.getPlayerKnockback().orElse(Vec3d.ZERO);
         accessor.setPlayerKnockback(Optional.of(new Vec3d(velocity.x, velocity.y, value)));
     }
 
     public static float getKnockbackX(ExplosionS2CPacket packet) {
-        return (float) ((IExplosionS2CPacket) packet).getPlayerKnockback()
+        return (float) ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback()
             .map(velocity -> velocity.x).orElse(0.0);
     }
 
     public static float getKnockbackY(ExplosionS2CPacket packet) {
-        return (float) ((IExplosionS2CPacket) packet).getPlayerKnockback()
+        return (float) ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback()
             .map(velocity -> velocity.y).orElse(0.0);
     }
 
     public static float getKnockbackZ(ExplosionS2CPacket packet) {
-        return (float) ((IExplosionS2CPacket) packet).getPlayerKnockback()
+        return (float) ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback()
             .map(velocity -> velocity.z).orElse(0.0);
     }
 
     public static void setYaw(PlayerPositionLookS2CPacket packet, float value) {
-        PlayerPositionLookS2CPacketAccessor accessor = (PlayerPositionLookS2CPacketAccessor) packet;
+        PlayerPositionLookS2CPacketAccessor accessor = (PlayerPositionLookS2CPacketAccessor) (Object) packet;
         var change = accessor.getChange();
         accessor.setChange(change.withRotation(value, change.pitch()));
     }
 
     public static void setPitch(PlayerPositionLookS2CPacket packet, float value) {
-        PlayerPositionLookS2CPacketAccessor accessor = (PlayerPositionLookS2CPacketAccessor) packet;
+        PlayerPositionLookS2CPacketAccessor accessor = (PlayerPositionLookS2CPacketAccessor) (Object) packet;
         var change = accessor.getChange();
         accessor.setChange(change.withRotation(change.yaw(), value));
     }
@@ -125,7 +125,7 @@ public final class PacketCompat {
     }
 
     private static void setPosition(PlayerPositionLookS2CPacket packet, Double x, Double y, Double z) {
-        PlayerPositionLookS2CPacketAccessor accessor = (PlayerPositionLookS2CPacketAccessor) packet;
+        PlayerPositionLookS2CPacketAccessor accessor = (PlayerPositionLookS2CPacketAccessor) (Object) packet;
         var change = accessor.getChange();
         Vec3d position = change.position();
         accessor.setChange(new net.minecraft.entity.EntityPosition(
