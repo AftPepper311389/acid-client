@@ -1,6 +1,7 @@
 package dev.abstr3act.addon.mixin;
 
 import dev.abstr3act.addon.utils.FontFix;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 import meteordevelopment.meteorclient.renderer.MeshBuilder;
 import meteordevelopment.meteorclient.renderer.MeshRenderer;
 import meteordevelopment.meteorclient.renderer.MeteorRenderPipelines;
@@ -130,6 +131,10 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
      */
     @Overwrite
     public double render(String text, double x, double y, Color color, boolean shadow) {
+        if (MobileHudRenderer.isActive()) {
+            return MobileHudRenderer.text(text, x, y,
+                new java.awt.Color(color.r, color.g, color.b, color.a).getRGB(), shadow);
+        }
         boolean wasBuilding = this.building;
         if (!wasBuilding) {
             this.begin();
