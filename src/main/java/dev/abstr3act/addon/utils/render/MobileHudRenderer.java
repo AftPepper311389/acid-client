@@ -89,10 +89,7 @@ public final class MobileHudRenderer {
 
     public static void outline(double x, double y, double width, double height, double radius, int color, double thickness) {
         double t = Math.max(1, thickness);
-        rounded(x, y, width, height, radius, color);
-        rounded(x + t, y + t, Math.max(0, width - 2 * t), Math.max(0, height - 2 * t),
-            Math.max(0, radius - t), 0x00000000);
-        // DrawContext has no transparent erase operation; use four native edge strips instead.
+        // Use native GUI edge strips; never paint a filled rectangle underneath the outline.
         rect(x, y, width, t, color);
         rect(x, y + height - t, width, t, color);
         rect(x, y + t, t, Math.max(0, height - 2 * t), color);
