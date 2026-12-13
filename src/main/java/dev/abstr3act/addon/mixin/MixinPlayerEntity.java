@@ -75,14 +75,14 @@ public class MixinPlayerEntity {
     }
 
     @Inject(
-        method = {"attack"},
+        method = {"knockbackTarget"},
         at = {@At(
             value = "INVOKE",
             target = "Lnet/minecraft/entity/player/PlayerEntity;setSprinting(Z)V",
             shift = Shift.AFTER
         )}
     )
-    public void attackAHook(CallbackInfo callbackInfo) {
+    public void attackAHook(Entity target, float strength, Vec3d playerTargetVelocity, CallbackInfo callbackInfo) {
         if (((AutoSprint) Modules.get().get(AutoSprint.class)).isActive() && ((AutoSprint) Modules.get().get(AutoSprint.class)).sprint.get()) {
             float multiplier = (float) (0.6F + 0.4F * ((AutoSprint) Modules.get().get(AutoSprint.class)).motion.get());
             MeteorClient.mc
