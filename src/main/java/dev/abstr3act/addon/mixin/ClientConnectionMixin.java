@@ -18,7 +18,7 @@ public abstract class ClientConnectionMixin {
 
     @ModifyVariable(
         at = @At("HEAD"),
-        method = {"send(Lnet/minecraft/network/packet/Packet;Lnet/minecraft/network/PacketCallbacks;)V"},
+        method = {"send(Lnet/minecraft/network/packet/Packet;Lio/netty/channel/ChannelFutureListener;)V"},
         argsOnly = true
     )
     public Packet<?> modifyPacket(Packet<?> packet) {
