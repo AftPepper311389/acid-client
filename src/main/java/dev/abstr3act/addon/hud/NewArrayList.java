@@ -5,6 +5,7 @@ import dev.abstr3act.addon.utils.render.Render2DEngine;
 import dev.abstr3act.addon.utils.render.shaders.AnimationUtility;
 import kotlin.Pair;
 import meteordevelopment.meteorclient.renderer.Renderer2D;
+import dev.abstr3act.addon.utils.render.MobileHudRenderer;
 import meteordevelopment.meteorclient.settings.ModuleListSetting.Builder;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -634,8 +635,11 @@ public class NewArrayList extends NewHudElement {
                         ((BlurSetting) Modules.get().get(BlurSetting.class)).radius.get(),
                         this.rainbow
                     );
-                    Renderer2D.COLOR
-                        .quad(adjustedX - 3.0, y - (this.outlineWidth.get()).intValue(), 3.0, rectHeight, this.rainbow, this.rainbow, this.rainbow, this.rainbow);
+                    if (MobileHudRenderer.isActive()) {
+                        MobileHudRenderer.rect(adjustedX - 3.0, y - (this.outlineWidth.get()).intValue(), 3.0, rectHeight, this.rainbow.getPacked());
+                    } else {
+                        Renderer2D.COLOR.quad(adjustedX - 3.0, y - (this.outlineWidth.get()).intValue(), 3.0, rectHeight, this.rainbow, this.rainbow, this.rainbow, this.rainbow);
+                    }
                 } else {
                     Render2DEngine.drawBlurredShadow(
                         renderer.drawContext.getMatrices(),
@@ -646,10 +650,13 @@ public class NewArrayList extends NewHudElement {
                         ((BlurSetting) Modules.get().get(BlurSetting.class)).radius.get(),
                         this.rainbow
                     );
-                    Renderer2D.COLOR
-                        .quad(
+                    if (MobileHudRenderer.isActive()) {
+                        MobileHudRenderer.rect(adjustedX + rectWidth, y - (this.outlineWidth.get()).intValue(), 3.0, rectHeight, this.rainbow.getPacked());
+                    } else {
+                        Renderer2D.COLOR.quad(
                             adjustedX + rectWidth, y - (this.outlineWidth.get()).intValue(), 3.0, rectHeight, this.rainbow, this.rainbow, this.rainbow, this.rainbow
                         );
+                    }
                 }
             }
 
