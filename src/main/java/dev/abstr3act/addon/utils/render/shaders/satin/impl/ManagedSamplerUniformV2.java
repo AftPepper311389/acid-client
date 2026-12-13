@@ -2,7 +2,6 @@ package dev.abstr3act.addon.utils.render.shaders.satin.impl;
 
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.SamplerUniformV2;
 import net.minecraft.client.gl.Framebuffer;
-import net.minecraft.client.gl.JsonEffectShaderProgram;
 import net.minecraft.client.texture.AbstractTexture;
 
 import java.util.function.IntSupplier;
@@ -14,33 +13,33 @@ public final class ManagedSamplerUniformV2 extends ManagedSamplerUniformBase imp
 
     @Override
     public void set(AbstractTexture texture) {
-        this.set(texture::getGlId);
+        this.set((Object) texture);
     }
 
     @Override
     public void set(Framebuffer textureFbo) {
-        this.set(() -> ((net.minecraft.client.texture.GlTexture) textureFbo.getColorAttachment()).getGlId());
+        this.set((Object) textureFbo);
     }
 
     @Override
     public void set(int textureName) {
-        this.set((IntSupplier) (() -> textureName));
+        this.set((Object) Integer.valueOf(textureName));
     }
 
     @Override
     protected void set(Object value) {
-        this.set((IntSupplier) value);
-    }
-
-    @Override
-    public void set(IntSupplier value) {
         SamplerAccess[] targets = this.targets;
         if (targets.length > 0 && this.cachedValue != value) {
             for (SamplerAccess target : targets) {
-                ((JsonEffectShaderProgram) target).bindSampler(this.name, value);
+                target.setSampler(this.name, value);
             }
 
             this.cachedValue = value;
         }
+    }
+
+    @Override
+    public void set(IntSupplier value) {
+        this.set((Object) value);
     }
 }

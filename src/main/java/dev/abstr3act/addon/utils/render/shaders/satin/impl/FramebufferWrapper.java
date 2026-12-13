@@ -7,6 +7,7 @@ import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.ManagedFramebu
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.PostEffectProcessor;
+import net.minecraft.client.gl.PostEffectPipeline;
 import net.minecraft.client.util.Window;
 import net.minecraft.util.Identifier;
 

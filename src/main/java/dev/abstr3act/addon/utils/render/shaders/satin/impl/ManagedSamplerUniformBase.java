@@ -4,7 +4,6 @@ import com.mojang.logging.LogUtils;
 import dev.abstr3act.addon.utils.render.shaders.satin.api.managed.uniform.SamplerUniform;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.minecraft.client.gl.JsonEffectShaderProgram;
 import net.minecraft.client.gl.PostEffectPass;
 import net.minecraft.client.gl.ShaderProgram;
 
@@ -26,8 +25,7 @@ public abstract class ManagedSamplerUniformBase extends ManagedUniformBase imple
         IntList rawTargets = new IntArrayList(shaders.size());
 
         for (PostEffectPass shader : shaders) {
-            JsonEffectShaderProgram program = shader.getProgram();
-            SamplerAccess access = (SamplerAccess) program;
+            SamplerAccess access = (SamplerAccess) shader;
             if (access.hasSampler(this.name)) {
                 targets.add(access);
                 rawTargets.add(this.getSamplerLoc(access));
@@ -46,7 +44,7 @@ public abstract class ManagedSamplerUniformBase extends ManagedUniformBase imple
 
     @Override
     public boolean findUniformTarget(ShaderProgram shader) {
-        LogUtils.getLogger().warn(shader.getName());
+        LogUtils.getLogger().warn("Resolving sampler {} in shader {}", this.name, shader.getDebugLabel());
         return this.findUniformTarget1((SamplerAccess) shader);
     }
 
