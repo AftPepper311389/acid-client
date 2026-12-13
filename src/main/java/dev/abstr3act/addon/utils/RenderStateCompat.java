@@ -6,6 +6,7 @@ import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
@@ -20,6 +21,8 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
@@ -102,6 +105,7 @@ public final class RenderStateCompat {
         var depthAttachment = RenderSystem.outputDepthTextureOverride != null
             ? RenderSystem.outputDepthTextureOverride : framebuffer.getDepthAttachmentView();
 
+        List<GpuTextureView> temporarySamplerViews = new ArrayList<>();
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
             () -> "acid-legacy-buffer-draw",
             colorAttachment,
@@ -114,7 +118,8 @@ public final class RenderStateCompat {
             ManagedCoreShader coreShader = requestedCoreShader;
             if (coreShader != null) {
                 coreShader.getUniformBuffers().forEach(pass::setUniform);
-                coreShader.getSamplerValues().forEach((name, value) -> bindSampler(pass, name, value));
+                coreShader.getSamplerValues().forEach((name, value) ->
+                    bindSampler(pass, name, value, temporarySamplerViews));
             }
             pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().write(
                 RenderSystem.getModelViewMatrix(), SHADER_COLOR, new Vector3f(), new Matrix4f()
@@ -133,12 +138,13 @@ public final class RenderStateCompat {
 
             pass.drawIndexed(0, 0, parameters.indexCount(), 1);
         } finally {
+            temporarySamplerViews.forEach(GpuTextureView::close);
             vertexBuffer.close();
             builtBuffer.close();
         }
     }
 
-    private static void bindSampler(RenderPass pass, String name, Object value) {
+    private static void bindSampler(RenderPass pass, String name, Object value, List<GpuTextureView> temporaryViews) {
         if (value == null) {
             pass.bindTexture(name, null, null);
         } else if (value instanceof AbstractTexture texture) {
@@ -146,6 +152,10 @@ public final class RenderStateCompat {
         } else if (value instanceof Framebuffer framebuffer) {
             pass.bindTexture(name, framebuffer.getColorAttachmentView(),
                 RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
+        } else if (value instanceof GpuTexture texture) {
+            GpuTextureView view = RenderSystem.getDevice().createTextureView(texture);
+            temporaryViews.add(view);
+            pass.bindTexture(name, view, RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
         } else if (value instanceof GpuTextureView view) {
             pass.bindTexture(name, view, RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
         } else {

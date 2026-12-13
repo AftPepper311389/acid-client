@@ -1,6 +1,8 @@
 package dev.abstr3act.addon.mixin;
 
 import dev.abstr3act.addon.utils.render.shaders.satin.impl.SamplerAccess;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.PostEffectPass;
@@ -10,6 +12,9 @@ import net.minecraft.util.Identifier;
 import net.minecraft.client.render.FramePass;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,9 +50,11 @@ public abstract class JsonEffectGlShaderMixin implements SamplerAccess {
             PostEffectPass.Sampler sampler = this.acid$getSamplers().get(i);
             if (!sampler.samplerName().equals(name)) continue;
 
-            PostEffectPass.Sampler delegate = sampler instanceof ManagedSampler managedSampler
-                ? managedSampler.delegate
-                : sampler;
+            PostEffectPass.Sampler delegate = sampler;
+            if (sampler instanceof ManagedSampler managedSampler) {
+                managedSampler.close();
+                delegate = managedSampler.delegate;
+            }
             this.acid$getSamplers().set(i, new ManagedSampler(delegate, value));
             return;
         }
@@ -65,7 +72,25 @@ public abstract class JsonEffectGlShaderMixin implements SamplerAccess {
         return null;
     }
 
-    private record ManagedSampler(PostEffectPass.Sampler delegate, Object value) implements PostEffectPass.Sampler {
+    @Inject(method = "close", at = @At("HEAD"))
+    private void acid$closeSamplerViews(CallbackInfo ci) {
+        for (PostEffectPass.Sampler sampler : this.acid$getSamplers()) {
+            if (sampler instanceof ManagedSampler managedSampler) {
+                managedSampler.close();
+            }
+        }
+    }
+
+    private static final class ManagedSampler implements PostEffectPass.Sampler {
+        private final PostEffectPass.Sampler delegate;
+        private final Object value;
+        private GpuTextureView temporaryView;
+
+        private ManagedSampler(PostEffectPass.Sampler delegate, Object value) {
+            this.delegate = delegate;
+            this.value = value;
+        }
+
         @Override
         public void preRender(FramePass pass, Map<Identifier, Handle<Framebuffer>> internalTargets) {
             this.delegate.preRender(pass, internalTargets);
@@ -73,9 +98,11 @@ public abstract class JsonEffectGlShaderMixin implements SamplerAccess {
 
         @Override
         public GpuTextureView getTexture(Map<Identifier, Handle<Framebuffer>> internalTargets) {
-            Object texture = this.value instanceof java.util.function.IntSupplier supplier
-                ? supplier.getAsInt()
-                : this.value;
+            Object texture = this.value instanceof java.util.function.Supplier<?> objectSupplier
+                ? objectSupplier.get()
+                : this.value instanceof java.util.function.IntSupplier intSupplier
+                    ? intSupplier.getAsInt()
+                    : this.value;
             if (texture instanceof AbstractTexture abstractTexture) {
                 return abstractTexture.getGlTextureView();
             }
@@ -83,6 +110,10 @@ public abstract class JsonEffectGlShaderMixin implements SamplerAccess {
                 GpuTextureView view = framebuffer.getColorAttachmentView();
                 if (view == null) throw new IllegalStateException("Framebuffer has no color attachment");
                 return view;
+            }
+            if (texture instanceof GpuTexture gpuTexture) {
+                this.temporaryView = RenderSystem.getDevice().createTextureView(gpuTexture);
+                return this.temporaryView;
             }
             if (texture instanceof GpuTextureView view) return view;
             if (texture instanceof Integer) {
@@ -99,6 +130,22 @@ public abstract class JsonEffectGlShaderMixin implements SamplerAccess {
         @Override
         public boolean bilinear() {
             return this.delegate.bilinear();
+        }
+
+        @Override
+        public void postRender(Map<Identifier, Handle<Framebuffer>> internalTargets) {
+            try {
+                this.delegate.postRender(internalTargets);
+            } finally {
+                this.close();
+            }
+        }
+
+        private void close() {
+            if (this.temporaryView != null) {
+                this.temporaryView.close();
+                this.temporaryView = null;
+            }
         }
     }
 }

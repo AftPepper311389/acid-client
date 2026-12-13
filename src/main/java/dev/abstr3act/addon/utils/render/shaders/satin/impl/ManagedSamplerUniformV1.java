@@ -2,6 +2,8 @@ package dev.abstr3act.addon.utils.render.shaders.satin.impl;
 
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.texture.AbstractTexture;
+import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.blaze3d.textures.GpuTextureView;
 
 public final class ManagedSamplerUniformV1 extends ManagedSamplerUniformBase {
     public ManagedSamplerUniformV1(String name) {
@@ -16,6 +18,16 @@ public final class ManagedSamplerUniformV1 extends ManagedSamplerUniformBase {
     @Override
     public void set(Framebuffer textureFbo) {
         this.set((Object) textureFbo);
+    }
+
+    @Override
+    public void set(GpuTexture texture) {
+        this.set((Object) texture);
+    }
+
+    @Override
+    public void set(GpuTextureView textureView) {
+        this.set((Object) textureView);
     }
 
     @Override
