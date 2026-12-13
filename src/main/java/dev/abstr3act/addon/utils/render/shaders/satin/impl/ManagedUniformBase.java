@@ -5,7 +5,7 @@ import net.minecraft.client.gl.ShaderProgram;
 
 import java.util.List;
 
-public abstract class ManagedUniformBase {
+public abstract class ManagedUniformBase implements AutoCloseable {
     protected final String name;
 
     public ManagedUniformBase(String name) {
@@ -18,5 +18,9 @@ public abstract class ManagedUniformBase {
 
     public String getName() {
         return this.name;
+    }
+
+    @Override
+    public void close() {
     }
 }

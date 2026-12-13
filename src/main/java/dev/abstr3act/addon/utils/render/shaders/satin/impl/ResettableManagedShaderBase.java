@@ -42,6 +42,10 @@ public abstract class ResettableManagedShaderBase<S extends AutoCloseable> imple
     protected abstract S parseShader(ResourceFactory var1, MinecraftClient var2, Identifier var3) throws IOException;
 
     public void release() {
+        for (ManagedUniformBase uniform : this.allUniforms) {
+            uniform.close();
+        }
+
         if (this.isInitialized()) {
             try {
                 assert this.shader != null;
