@@ -33,14 +33,14 @@ public interface IExplosionS2CPacket {
     }
 
     default float getX() {
-        return (float) this.getPlayerKnockback().map(velocity -> velocity.x).orElse(0.0);
+        return this.getPlayerKnockback().map(velocity -> (float) velocity.x).orElse(0.0F);
     }
 
     default float getY() {
-        return (float) this.getPlayerKnockback().map(velocity -> velocity.y).orElse(0.0);
+        return this.getPlayerKnockback().map(velocity -> (float) velocity.y).orElse(0.0F);
     }
 
     default float getZ() {
-        return (float) this.getPlayerKnockback().map(velocity -> velocity.z).orElse(0.0);
+        return this.getPlayerKnockback().map(velocity -> (float) velocity.z).orElse(0.0F);
     }
 }
