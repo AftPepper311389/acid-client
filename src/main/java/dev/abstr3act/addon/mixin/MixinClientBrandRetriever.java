@@ -2,6 +2,8 @@ package dev.abstr3act.addon.mixin;
 
 import dev.abstr3act.addon.modules.Compassion.ClientSpoof;
 import net.minecraft.client.ClientBrandRetriever;
+import meteordevelopment.meteorclient.systems.Systems;
+import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,8 +18,11 @@ public class MixinClientBrandRetriever {
         remap = false
     )
     private static void getClientModNameHook(CallbackInfoReturnable<String> cir) {
-        ClientSpoof clientSpoof = new ClientSpoof();
-        if (clientSpoof.isActive()) {
+        Modules modules = Systems.get(Modules.class);
+        if (modules == null) return;
+
+        ClientSpoof clientSpoof = modules.get(ClientSpoof.class);
+        if (clientSpoof != null && clientSpoof.isActive()) {
             cir.setReturnValue(clientSpoof.getClientName());
         }
     }
