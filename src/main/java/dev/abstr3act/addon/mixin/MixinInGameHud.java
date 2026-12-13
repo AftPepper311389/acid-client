@@ -49,16 +49,17 @@ public abstract class MixinInGameHud {
         method = {"render"}
     )
     public void renderHook(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+        MobileHudRenderer.begin(context);
         if (MeteorClient.mc.world != null && MeteorClient.mc.player != null && NewHudElement.INSTANCE != null) {
             if (Hud.get().active || MeteorClient.mc.currentScreen instanceof HudEditorScreen || MeteorClient.mc.currentScreen instanceof HudScreen) {
-                MobileHudRenderer.begin(context);
-                try {
-                    NewHudElement.INSTANCE.onRender2D(context);
-                } finally {
-                    MobileHudRenderer.end();
-                }
+                NewHudElement.INSTANCE.onRender2D(context);
             }
         }
+    }
+
+    @Inject(method = {"render"}, at = {@At("TAIL")})
+    private void finishMobileHudRender(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+        MobileHudRenderer.end();
     }
 
     @Inject(
