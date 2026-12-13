@@ -86,18 +86,18 @@ public final class PacketCompat {
     }
 
     public static float getKnockbackX(ExplosionS2CPacket packet) {
-        return (float) ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback()
-            .map(velocity -> velocity.x).orElse(0.0);
+        Vec3d velocity = ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback().orElse(Vec3d.ZERO);
+        return (float) velocity.x;
     }
 
     public static float getKnockbackY(ExplosionS2CPacket packet) {
-        return (float) ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback()
-            .map(velocity -> velocity.y).orElse(0.0);
+        Vec3d velocity = ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback().orElse(Vec3d.ZERO);
+        return (float) velocity.y;
     }
 
     public static float getKnockbackZ(ExplosionS2CPacket packet) {
-        return (float) ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback()
-            .map(velocity -> velocity.z).orElse(0.0);
+        Vec3d velocity = ((IExplosionS2CPacket) (Object) packet).getPlayerKnockback().orElse(Vec3d.ZERO);
+        return (float) velocity.z;
     }
 
     public static void setYaw(PlayerPositionLookS2CPacket packet, float value) {
