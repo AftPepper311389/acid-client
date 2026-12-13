@@ -20,6 +20,8 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
+import java.nio.ByteBuffer;
+import org.lwjgl.system.MemoryUtil;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
@@ -93,6 +95,16 @@ public final class RenderStateCompat {
      */
     public static void draw(BuiltBuffer builtBuffer) {
         if (builtBuffer == null) return;
+
+        // The caller owns BuiltBuffer and may close it as soon as this method returns.
+        // Snapshot its data before queuing deferred GPU work; never retain the BuiltBuffer.
+        BuiltBuffer.DrawParameters parameters = builtBuffer.getDrawParameters();
+        if (parameters.indexCount() <= 0) return;
+
+        ByteBuffer source = builtBuffer.getBuffer();
+        ByteBuffer vertexData = MemoryUtil.memAlloc(source.remaining());
+        vertexData.put(source.duplicate()).flip();
+
         DrawState state = new DrawState(
             requestedPipeline,
             requestedCoreShader,
@@ -100,20 +112,17 @@ public final class RenderStateCompat {
             new Vector4f(SHADER_COLOR),
             new Matrix4f(RenderSystem.getModelViewMatrix())
         );
-        RenderSystem.queueFencedTask(() -> drawNow(builtBuffer, state));
+        RenderSystem.queueFencedTask(() -> drawNow(vertexData, parameters, state));
     }
 
-    private static void drawNow(BuiltBuffer builtBuffer, DrawState state) {
-        BuiltBuffer.DrawParameters parameters = builtBuffer.getDrawParameters();
-        if (parameters.indexCount() <= 0) {
-            builtBuffer.close();
-            return;
-        }
-
-        RenderPipeline pipeline = compatiblePipeline(parameters.format(), parameters.mode(), state.pipeline);
-        GpuBuffer vertexBuffer = RenderSystem.getDevice().createBuffer(
-            () -> "acid-legacy-vertex-buffer", GpuBuffer.USAGE_VERTEX, builtBuffer.getBuffer()
-        );
+    private static void drawNow(ByteBuffer vertexData, BuiltBuffer.DrawParameters parameters, DrawState state) {
+        GpuBuffer vertexBuffer = null;
+        List<GpuTextureView> temporarySamplerViews = new ArrayList<>();
+        try {
+            RenderPipeline pipeline = compatiblePipeline(parameters.format(), parameters.mode(), state.pipeline);
+            vertexBuffer = RenderSystem.getDevice().createBuffer(
+                () -> "acid-legacy-vertex-buffer", GpuBuffer.USAGE_VERTEX, vertexData
+            );
         var sequential = RenderSystem.getSequentialBuffer(parameters.mode());
         GpuBuffer indexBuffer = sequential.getIndexBuffer(parameters.indexCount());
         Framebuffer framebuffer = MinecraftClient.getInstance().getFramebuffer();
@@ -122,7 +131,6 @@ public final class RenderStateCompat {
         var depthAttachment = RenderSystem.outputDepthTextureOverride != null
             ? RenderSystem.outputDepthTextureOverride : framebuffer.getDepthAttachmentView();
 
-        List<GpuTextureView> temporarySamplerViews = new ArrayList<>();
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
             () -> "acid-legacy-buffer-draw",
             colorAttachment,
@@ -156,8 +164,8 @@ public final class RenderStateCompat {
             pass.drawIndexed(0, 0, parameters.indexCount(), 1);
         } finally {
             temporarySamplerViews.forEach(GpuTextureView::close);
-            vertexBuffer.close();
-            builtBuffer.close();
+            if (vertexBuffer != null) vertexBuffer.close();
+            MemoryUtil.memFree(vertexData);
         }
     }
 
