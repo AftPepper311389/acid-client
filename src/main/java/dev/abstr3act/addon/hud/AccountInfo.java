@@ -23,7 +23,6 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL13;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -426,12 +425,10 @@ public class AccountInfo extends HudElement {
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-        GL13.glEnable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         Render2DEngine.renderTextureX(
             stack, x, y, 256.0 * this.iconScale.get(), 256.0 * this.iconScale.get(), 0.0F, 0.0F, 1024.0, 1024.0, 1024.0, 1024.0
         );
-        GL13.glDisable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         Render2DEngine.stopAntiAtlas();

@@ -10,7 +10,6 @@ import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.InvalidIdentifierException;
-import org.lwjgl.opengl.GL13;
 
 public class STFUIcon extends HudElement {
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
@@ -46,7 +45,6 @@ public class STFUIcon extends HudElement {
                 dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
                 dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
                 dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-                GL13.glEnable(32925);
                 this.i = Identifier.of("acid", "icons/" + ((icons) this.icon.get()).icons);
                 dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, this.i);
                 dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -68,7 +66,6 @@ public class STFUIcon extends HudElement {
                     ((icons) this.icon.get()).width,
                     ((icons) this.icon.get()).height
                 );
-                GL13.glDisable(32925);
                 dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
                 dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
                 dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();

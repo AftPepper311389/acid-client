@@ -23,7 +23,6 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL13;
 
 import java.awt.*;
 import java.time.LocalTime;
@@ -207,7 +206,6 @@ public class Compassion extends HudElement {
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-        GL13.glEnable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, identifier);
         boolean isSleeping = this.status.equals(Status.Sleeping);
         dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, isSleeping ? 0.3F : 1.0F, 1.0F);
@@ -215,7 +213,6 @@ public class Compassion extends HudElement {
             stack, x, y, 256.0 * this.iconScale.get(), 256.0 * this.iconScale.get(), 0.0F, 0.0F, 1024.0, 1024.0, 1024.0, 1024.0
         );
         dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        GL13.glDisable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         Render2DEngine.stopAntiAtlas();

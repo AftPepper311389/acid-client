@@ -14,7 +14,6 @@ import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.InvalidIdentifierException;
-import org.lwjgl.opengl.GL13;
 
 public class CatGirl extends HudElement {
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
@@ -149,7 +148,6 @@ public class CatGirl extends HudElement {
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-        GL13.glEnable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((chars) this.image.get()).icons);
         dev.abstr3act.addon.utils.RenderStateCompat.setShaderColor(
             ((SettingColor) this.shadowColor.get()).r,
@@ -184,7 +182,6 @@ public class CatGirl extends HudElement {
             360.0,
             360.0
         );
-        GL13.glDisable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
     }

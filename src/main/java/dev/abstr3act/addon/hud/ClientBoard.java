@@ -19,7 +19,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.network.ServerInfo;
 import org.joml.Matrix3x2fStack;
-import org.lwjgl.opengl.GL13;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -174,7 +173,6 @@ public class ClientBoard extends HudElement {
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
         dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-        GL13.glEnable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, TextureStorage.time);
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
@@ -194,7 +192,6 @@ public class ClientBoard extends HudElement {
         Render2DEngine.renderTextureX(
             stack, x + this.iX.get(), y1, 16.0 * this.iconScale.get(), 16.0 * this.iconScale.get(), 0.0F, 0.0F, 256.0, 256.0, 256.0, 256.0
         );
-        GL13.glDisable(32925);
         dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
         dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
     }
