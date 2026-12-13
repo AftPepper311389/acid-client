@@ -85,15 +85,32 @@ public final class RenderStateCompat {
         );
     }
 
+    /**
+     * Legacy HUD helpers can be invoked while Minecraft is recording a GUI render pass.
+     * Device resource creation and a second RenderPass are illegal in that state. Capture
+     * the draw state now and execute the GPU work from RenderSystem's render-call queue,
+     * which is replayed at the frame boundary after the active pass has been closed.
+     */
     public static void draw(BuiltBuffer builtBuffer) {
         if (builtBuffer == null) return;
+        DrawState state = new DrawState(
+            requestedPipeline,
+            requestedCoreShader,
+            shaderTexture,
+            new Vector4f(SHADER_COLOR),
+            new Matrix4f(RenderSystem.getModelViewMatrix())
+        );
+        RenderSystem.recordRenderCall(() -> drawNow(builtBuffer, state));
+    }
+
+    private static void drawNow(BuiltBuffer builtBuffer, DrawState state) {
         BuiltBuffer.DrawParameters parameters = builtBuffer.getDrawParameters();
         if (parameters.indexCount() <= 0) {
             builtBuffer.close();
             return;
         }
 
-        RenderPipeline pipeline = compatiblePipeline(parameters.format(), parameters.mode());
+        RenderPipeline pipeline = compatiblePipeline(parameters.format(), parameters.mode(), state.pipeline);
         GpuBuffer vertexBuffer = RenderSystem.getDevice().createBuffer(
             () -> "acid-legacy-vertex-buffer", GpuBuffer.USAGE_VERTEX, builtBuffer.getBuffer()
         );
@@ -115,22 +132,22 @@ public final class RenderStateCompat {
         )) {
             pass.setPipeline(pipeline);
             RenderSystem.bindDefaultUniforms(pass);
-            ManagedCoreShader coreShader = requestedCoreShader;
+            ManagedCoreShader coreShader = state.coreShader;
             if (coreShader != null) {
                 coreShader.getUniformBuffers().forEach(pass::setUniform);
                 coreShader.getSamplerValues().forEach((name, value) ->
                     bindSampler(pass, name, value, temporarySamplerViews));
             }
             pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().write(
-                RenderSystem.getModelViewMatrix(), SHADER_COLOR, new Vector3f(), new Matrix4f()
+                state.modelViewMatrix, state.shaderColor, new Vector3f(), new Matrix4f()
             ));
             pass.setVertexBuffer(0, vertexBuffer);
             pass.setIndexBuffer(indexBuffer, sequential.getIndexType());
 
             if (pipeline.getSamplers().contains("Sampler0")) {
-                AbstractTexture texture = shaderTexture == null
+                AbstractTexture texture = state.texture == null
                     ? null
-                    : MinecraftClient.getInstance().getTextureManager().getTexture(shaderTexture);
+                    : MinecraftClient.getInstance().getTextureManager().getTexture(state.texture);
                 pass.bindTexture("Sampler0",
                     texture == null ? null : texture.getGlTextureView(),
                     texture == null ? null : texture.getSampler());
@@ -141,6 +158,23 @@ public final class RenderStateCompat {
             temporarySamplerViews.forEach(GpuTextureView::close);
             vertexBuffer.close();
             builtBuffer.close();
+        }
+    }
+
+    private static final class DrawState {
+        private final RenderPipeline pipeline;
+        private final ManagedCoreShader coreShader;
+        private final Identifier texture;
+        private final Vector4f shaderColor;
+        private final Matrix4f modelViewMatrix;
+
+        private DrawState(RenderPipeline pipeline, ManagedCoreShader coreShader, Identifier texture,
+                          Vector4f shaderColor, Matrix4f modelViewMatrix) {
+            this.pipeline = pipeline;
+            this.coreShader = coreShader;
+            this.texture = texture;
+            this.shaderColor = shaderColor;
+            this.modelViewMatrix = modelViewMatrix;
         }
     }
 
@@ -164,8 +198,9 @@ public final class RenderStateCompat {
     }
 
     private static RenderPipeline compatiblePipeline(com.mojang.blaze3d.vertex.VertexFormat format,
-                                                      com.mojang.blaze3d.vertex.VertexFormat.DrawMode mode) {
-        RenderPipeline base = requestedPipeline;
+                                                      com.mojang.blaze3d.vertex.VertexFormat.DrawMode mode,
+                                                      RenderPipeline requested) {
+        RenderPipeline base = requested;
         if (base == null || !base.getVertexFormat().equals(format)) {
             base = format.equals(VertexFormats.POSITION_TEXTURE_COLOR)
                 ? RenderPipelines.GUI_TEXTURED
