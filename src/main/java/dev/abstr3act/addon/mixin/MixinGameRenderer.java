@@ -32,9 +32,8 @@ public abstract class MixinGameRenderer {
 
     @Inject(
         at = {@At(
-            value = "FIELD",
-            target = "Lnet/minecraft/client/render/GameRenderer;renderHand:Z",
-            opcode = 180,
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/render/GameRenderer;renderHand(FZLorg/joml/Matrix4f;)V",
             ordinal = 0
         )},
         method = {"renderWorld"}
