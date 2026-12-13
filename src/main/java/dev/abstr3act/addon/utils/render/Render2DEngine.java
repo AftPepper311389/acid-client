@@ -1680,27 +1680,27 @@ public class Render2DEngine {
     }
 
     public static void drawStar(Matrix3x2fStack matrices, Color c, float scale) {
-        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB());
+        if (MobileHudRenderer.isActive()) { RenderStateCompat.setShaderTexture(0, star); MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB()); }
         else drawStar(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawHeart(Matrix3x2fStack matrices, Color c, float scale) {
-        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB());
+        if (MobileHudRenderer.isActive()) { RenderStateCompat.setShaderTexture(0, heart); MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB()); }
         else drawHeart(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawBloom(Matrix3x2fStack matrices, Color c, float scale) {
-        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB());
+        if (MobileHudRenderer.isActive()) { RenderStateCompat.setShaderTexture(0, firefly); MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 128, 128, 128, 128, c.getRGB()); }
         else drawBloom(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawPure(Matrix3x2fStack matrices, Color c, float scale) {
-        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 114, 108, 114, 128, c.getRGB());
+        if (MobileHudRenderer.isActive()) { RenderStateCompat.setShaderTexture(0, pure); MobileHudRenderer.texture(0, 0, scale, scale, 0, 0, 114, 108, 114, 128, c.getRGB()); }
         else drawPure(MatrixStackCompat.from(matrices), c, scale);
     }
 
     public static void drawBubble(Matrix3x2fStack matrices, float angle, float factor) {
-        if (MobileHudRenderer.isActive()) MobileHudRenderer.texture(-factor, -factor, factor * 2, factor * 2, 0, 0, 128, 128, 128, 128, 0xFFFFFFFF);
+        if (MobileHudRenderer.isActive()) { RenderStateCompat.setShaderTexture(0, bubble); MobileHudRenderer.texture(-factor, -factor, factor * 2, factor * 2, 0, 0, 128, 128, 128, 128, 0xFFFFFFFF); }
         else drawBubble(MatrixStackCompat.from(matrices), angle, factor);
     }
 
