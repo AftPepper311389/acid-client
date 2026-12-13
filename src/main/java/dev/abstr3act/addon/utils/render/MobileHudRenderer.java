@@ -159,9 +159,21 @@ public final class MobileHudRenderer {
     public static void texture(Identifier texture, double x, double y, double width, double height, float u, float v,
                                double regionWidth, double regionHeight, double textureWidth, double textureHeight, int color) {
         DrawContext ctx = context();
-        if (ctx == null || texture == null || width <= 0 || height <= 0) {
+        if (ctx == null || texture == null || width == 0 || height == 0) {
             rect(x, y, width, height, color);
             return;
+        }
+        if (width < 0) {
+            x += width;
+            width = -width;
+            u += (float) regionWidth;
+            regionWidth = -regionWidth;
+        }
+        if (height < 0) {
+            y += height;
+            height = -height;
+            v += (float) regionHeight;
+            regionHeight = -regionHeight;
         }
         color = RenderStateCompat.applyShaderColor(color);
         ctx.drawTexture(RenderPipelines.GUI_TEXTURED, texture,
