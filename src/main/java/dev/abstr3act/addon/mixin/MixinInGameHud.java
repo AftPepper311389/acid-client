@@ -133,6 +133,7 @@ public abstract class MixinInGameHud {
         cancellable = true
     )
     private void renderScoreboardSidebarHook(DrawContext context, ScoreboardObjective objective, CallbackInfo ci) {
+        MobileHudRenderer.begin(context);
         for (HudElement element : Hud.get()) {
             if (element instanceof ScoreboardHud scoreboardHud) {
                 ci.cancel();
@@ -195,7 +196,8 @@ public abstract class MixinInGameHud {
                     }
                 }
             }
-        }
+                MobileHudRenderer.end();
+    }
 
     @Shadow
     public abstract TextRenderer getTextRenderer();
