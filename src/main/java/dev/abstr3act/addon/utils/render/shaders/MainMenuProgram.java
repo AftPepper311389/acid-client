@@ -12,7 +12,6 @@ import net.minecraft.client.gl.SimpleFramebuffer;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.client.util.Window;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL30;
 
 public class MainMenuProgram {
     public static final ManagedCoreShader MAIN_MENU = ShaderEffectManager.getInstance()
@@ -46,10 +45,10 @@ public class MainMenuProgram {
 
     public void use() {
         Framebuffer buffer = MinecraftClient.getInstance().getFramebuffer();
-        this.input.beginWrite(false);
-        GL30.glBindFramebuffer(36008, buffer.fbo);
-        GL30.glBlitFramebuffer(0, 0, buffer.textureWidth, buffer.textureHeight, 0, 0, buffer.textureWidth, buffer.textureHeight, 16384, 9729);
-        buffer.beginWrite(false);
+        if (this.input.textureWidth != buffer.textureWidth || this.input.textureHeight != buffer.textureHeight) {
+            this.input.resize(buffer.textureWidth, buffer.textureHeight);
+        }
+        dev.abstr3act.addon.utils.RenderStateCompat.copyColorAttachment(buffer, this.input);
     }
 
     protected void setup() {

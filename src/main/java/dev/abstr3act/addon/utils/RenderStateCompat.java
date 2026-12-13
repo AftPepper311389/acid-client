@@ -47,6 +47,26 @@ public final class RenderStateCompat {
         requestedPipeline = pipeline;
     }
 
+    public static void copyColorAttachment(Framebuffer source, Framebuffer destination) {
+        int width = source.textureWidth;
+        int height = source.textureHeight;
+        if (destination.textureWidth != width || destination.textureHeight != height) {
+            throw new IllegalArgumentException("Framebuffer color attachments must have matching dimensions");
+        }
+
+        RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(
+            source.getColorAttachment(),
+            destination.getColorAttachment(),
+            0,
+            0,
+            0,
+            0,
+            0,
+            width,
+            height
+        );
+    }
+
     public static void draw(BuiltBuffer builtBuffer) {
         if (builtBuffer == null) return;
         BuiltBuffer.DrawParameters parameters = builtBuffer.getDrawParameters();
