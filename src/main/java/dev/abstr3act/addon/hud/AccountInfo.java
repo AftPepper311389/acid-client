@@ -21,7 +21,7 @@ import meteordevelopment.meteorclient.systems.modules.player.NameProtect;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.util.math.MatrixStack;
+import org.joml.Matrix3x2fStack;
 import net.minecraft.util.Identifier;
 import org.lwjgl.opengl.GL13;
 
@@ -420,7 +420,7 @@ public class AccountInfo extends HudElement {
         return Avatar.values()[pick];
     }
 
-    public void draw(MatrixStack stack, int x, int y, Identifier identifier) {
+    public void draw(Matrix3x2fStack stack, int x, int y, Identifier identifier) {
         Render2DEngine.startAntiAtlas();
         Render2DEngine.doAntiAtlas();
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
@@ -482,7 +482,7 @@ public class AccountInfo extends HudElement {
             int blue = (int) (redColor.b * (1.0 - progress) + whiteColor.b * progress);
             this.rainbow.set(red, green, blue, 255);
             Render2DEngine.drawRoundedBlur(
-                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
+                renderer.drawContext.getMatrices(),
                 x1,
                 y1,
                 (this.sizeX.get()).floatValue(),
