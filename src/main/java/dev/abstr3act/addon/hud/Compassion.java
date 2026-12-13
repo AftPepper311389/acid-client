@@ -7,6 +7,7 @@ import dev.abstr3act.addon.module.BaseModule;
 import dev.abstr3act.addon.modules.Seraphim.acidbot.AcidUtils;
 import dev.abstr3act.addon.utils.render.Render2DEngine;
 import dev.abstr3act.addon.utils.render.MatrixStackCompat;
+import org.joml.Matrix3x2fStack;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
 import meteordevelopment.meteorclient.events.game.SendMessageEvent;
@@ -200,7 +201,7 @@ public class Compassion extends HudElement {
         }
     }
 
-    public void draw(MatrixStack stack, int x, int y, Identifier identifier) {
+    public void draw(Matrix3x2fStack stack, int x, int y, Identifier identifier) {
         Render2DEngine.startAntiAtlas();
         Render2DEngine.doAntiAtlas();
         dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
@@ -292,7 +293,7 @@ public class Compassion extends HudElement {
             int x1 = this.x;
             int y1 = this.y;
             Render2DEngine.drawRoundedBlur(
-                dev.abstr3act.addon.utils.render.MatrixStackCompat.from(renderer.drawContext.getMatrices()),
+                renderer.drawContext.getMatrices(),
                 x1,
                 y1,
                 (this.sizeX.get()).floatValue(),
