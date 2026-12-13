@@ -6,7 +6,6 @@ import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.input.KeyboardInput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -14,14 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinKeyboardInput {
     @Inject(
         method = {"tick"},
-        at = {@At(
-            value = "FIELD",
-            target = "Lnet/minecraft/client/input/KeyboardInput;sneaking:Z",
-            shift = Shift.BEFORE
-        )},
+        at = {@At("HEAD")},
         cancellable = true
     )
-    private void onSneak(boolean slowDown, float slowDownFactor, CallbackInfo ci) {
+    private void onSneak(CallbackInfo ci) {
         if (!Compassion.fullNullCheck()) {
             EventKeyboardInput event = new EventKeyboardInput();
             MeteorClient.EVENT_BUS.post(event);
