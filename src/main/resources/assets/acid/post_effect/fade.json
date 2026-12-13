@@ -1,0 +1,97 @@
+{
+  "targets": {
+    "acid:swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "acid:core/fade",
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "minecraft:main",
+          "bilinear": true
+        }
+      ],
+      "output": "acid:swap",
+      "uniforms": {
+        "primaryColor": [
+          {
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "secondaryColor": [
+          {
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "time": [
+          {
+            "type": "float",
+            "value": 1.0
+          }
+        ],
+        "outlinecolor": [
+          {
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "alpha0": [
+          {
+            "type": "float",
+            "value": 1.0
+          }
+        ],
+        "fillAlpha": [
+          {
+            "type": "float",
+            "value": 1.0
+          }
+        ],
+        "quality": [
+          {
+            "type": "int",
+            "value": 1
+          }
+        ],
+        "lineWidth": [
+          {
+            "type": "int",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:core/blit_screen",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "acid:swap",
+          "bilinear": true
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {}
+    }
+  ]
+}

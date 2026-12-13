@@ -1,0 +1,66 @@
+{
+  "targets": {
+    "acid:swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "acid:core/snow",
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "minecraft:main",
+          "bilinear": true
+        }
+      ],
+      "output": "acid:swap",
+      "uniforms": {
+        "time": [
+          {
+            "type": "float",
+            "value": 1.0
+          }
+        ],
+        "resolution": [
+          {
+            "type": "vec2",
+            "value": [
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "quality": [
+          {
+            "type": "int",
+            "value": 1
+          }
+        ],
+        "color": [
+          {
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:core/blit_screen",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "acid:swap",
+          "bilinear": true
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {}
+    }
+  ]
+}
