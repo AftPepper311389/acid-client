@@ -1354,6 +1354,7 @@ public class Render2DEngine {
         BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         bufferBuilder.vertex(matrix, (float) x0, (float) y1, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y1, (float) z)
+            .color(255, 255, 255, 255)
             .texture((u + (float) regionWidth) / (float) textureWidth, (v + (float) regionHeight) / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x1, (float) y0, (float) z).color(255, 255, 255, 255).texture((u + (float) regionWidth) / (float) textureWidth, v / (float) textureHeight);
         bufferBuilder.vertex(matrix, (float) x0, (float) y0, (float) z).color(255, 255, 255, 255).texture(u / (float) textureWidth, (v + 0.0F) / (float) textureHeight);
