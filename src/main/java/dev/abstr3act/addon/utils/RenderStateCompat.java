@@ -89,9 +89,9 @@ public final class RenderStateCompat {
 
     /**
      * Legacy HUD helpers can be invoked while Minecraft is recording a GUI render pass.
-     * Device resource creation and a second RenderPass are illegal in that state. Capture
-     * the draw state now and execute the GPU work from RenderSystem's render-call queue,
-     * which is replayed at the frame boundary after the active pass has been closed.
+     * Device resource creation and a second RenderPass are illegal in that state. Copy
+     * caller-owned CPU vertex data and snapshot shader bindings before scheduling GPU work.
+     * The queued task must never dereference a BuiltBuffer or mutable shader owner later.
      */
     public static void draw(BuiltBuffer builtBuffer) {
         if (builtBuffer == null) return;
