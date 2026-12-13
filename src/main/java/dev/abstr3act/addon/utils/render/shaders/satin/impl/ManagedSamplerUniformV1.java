@@ -26,7 +26,7 @@ public final class ManagedSamplerUniformV1 extends ManagedSamplerUniformBase {
     @Override
     protected void set(Object value) {
         SamplerAccess[] targets = this.targets;
-        if (targets.length > 0 && this.cachedValue != value) {
+        if (this.cachedValue != value) {
             for (SamplerAccess target : targets) {
                 target.setSampler(this.name, value);
             }

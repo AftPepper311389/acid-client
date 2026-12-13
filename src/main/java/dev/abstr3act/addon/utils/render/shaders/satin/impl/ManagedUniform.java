@@ -107,9 +107,7 @@ public final class ManagedUniform
 
     @Override
     public void set(int value) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || !this.integerValue || this.i0 != value)) {
+        if (this.firstUpload || !this.integerValue || this.i0 != value) {
             this.apply(target -> target.set(value), builder -> builder.putInt(value));
             this.i0 = value;
             this.integerValue = true;
@@ -119,9 +117,7 @@ public final class ManagedUniform
 
     @Override
     public void set(int value0, int value1) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || !this.integerValue || this.i0 != value0 || this.i1 != value1)) {
+        if (this.firstUpload || !this.integerValue || this.i0 != value0 || this.i1 != value1) {
             this.apply(target -> target.set(value0, value1), builder -> builder.putIVec2(value0, value1));
             this.i0 = value0;
             this.i1 = value1;
@@ -132,9 +128,7 @@ public final class ManagedUniform
 
     @Override
     public void set(int value0, int value1, int value2) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || !this.integerValue || this.i0 != value0 || this.i1 != value1 || this.i2 != value2)) {
+        if (this.firstUpload || !this.integerValue || this.i0 != value0 || this.i1 != value1 || this.i2 != value2) {
             this.apply(target -> target.set(value0, value1, value2), builder -> builder.putIVec3(value0, value1, value2));
             this.i0 = value0;
             this.i1 = value1;
@@ -146,9 +140,7 @@ public final class ManagedUniform
 
     @Override
     public void set(int value0, int value1, int value2, int value3) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || !this.integerValue || this.i0 != value0 || this.i1 != value1 || this.i2 != value2 || this.i3 != value3)) {
+        if (this.firstUpload || !this.integerValue || this.i0 != value0 || this.i1 != value1 || this.i2 != value2 || this.i3 != value3) {
             this.apply(target -> target.set(value0, value1, value2, value3),
                 builder -> builder.putIVec4(value0, value1, value2, value3));
             this.i0 = value0;
@@ -162,9 +154,7 @@ public final class ManagedUniform
 
     @Override
     public void set(float value) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || this.integerValue || this.f0 != value)) {
+        if (this.firstUpload || this.integerValue || this.f0 != value) {
             this.apply(target -> target.set(value), builder -> builder.putFloat(value));
             this.f0 = value;
             this.integerValue = false;
@@ -174,9 +164,7 @@ public final class ManagedUniform
 
     @Override
     public void set(float value0, float value1) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || this.integerValue || this.f0 != value0 || this.f1 != value1)) {
+        if (this.firstUpload || this.integerValue || this.f0 != value0 || this.f1 != value1) {
             this.apply(target -> target.set(value0, value1), builder -> builder.putVec2(value0, value1));
             this.f0 = value0;
             this.f1 = value1;
@@ -192,9 +180,7 @@ public final class ManagedUniform
 
     @Override
     public void set(float value0, float value1, float value2) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || this.integerValue || this.f0 != value0 || this.f1 != value1 || this.f2 != value2)) {
+        if (this.firstUpload || this.integerValue || this.f0 != value0 || this.f1 != value1 || this.f2 != value2) {
             this.apply(target -> target.set(value0, value1, value2), builder -> builder.putVec3(value0, value1, value2));
             this.f0 = value0;
             this.f1 = value1;
@@ -211,9 +197,7 @@ public final class ManagedUniform
 
     @Override
     public void set(float value0, float value1, float value2, float value3) {
-        ShaderUniform[] targets = this.targets;
-        int nbTargets = targets.length;
-        if ((nbTargets > 0 || this.coreTarget) && (this.firstUpload || this.integerValue || this.f0 != value0 || this.f1 != value1 || this.f2 != value2 || this.f3 != value3)) {
+        if (this.firstUpload || this.integerValue || this.f0 != value0 || this.f1 != value1 || this.f2 != value2 || this.f3 != value3) {
             this.apply(target -> target.set(value0, value1, value2, value3),
                 builder -> builder.putVec4(value0, value1, value2, value3));
             this.f0 = value0;
@@ -241,14 +225,10 @@ public final class ManagedUniform
         if (this.count != values.length) {
             throw new IllegalArgumentException("Mismatched values size, expected " + this.count + " but got " + values.length);
         } else {
-            ShaderUniform[] targets = this.targets;
-            int nbTargets = targets.length;
-            if (nbTargets > 0 || this.coreTarget) {
-                float[] copy = values.clone();
-                this.apply(target -> target.set(copy), builder -> writeFloats(builder, copy));
-                this.integerValue = false;
-                this.firstUpload = false;
-            }
+            float[] copy = values.clone();
+            this.apply(target -> target.set(copy), builder -> writeFloats(builder, copy));
+            this.integerValue = false;
+            this.firstUpload = false;
         }
     }
 

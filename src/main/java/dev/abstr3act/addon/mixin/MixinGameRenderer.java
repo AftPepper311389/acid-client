@@ -23,7 +23,7 @@ public abstract class MixinGameRenderer {
     public abstract void tick();
 
     @Inject(
-        method = {"loadPrograms"},
+        method = {"preloadPrograms"},
         at = {@At("RETURN")}
     )
     private void loadSatinPrograms(ResourceFactory factory, CallbackInfo ci) {

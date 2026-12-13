@@ -29,6 +29,7 @@
     "MixinItemEntityRenderer",
     "MixinKeyboardInput",
     "MixinLivingEntityRenderer",
+    "MixinLivingEntity",
     "MixinMinecraftClient",
     "MixinMouse",
     "MixinOtherClientPlayerEntity",

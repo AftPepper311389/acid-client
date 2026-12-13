@@ -44,7 +44,9 @@ public final class RenderStateCompat {
     }
 
     public static void setShaderTexture(int slot, int legacyTextureId) {
-        if (slot == 0) shaderTexture = null;
+        if (slot == 0) {
+            throw new IllegalArgumentException("Raw OpenGL texture IDs cannot be bound through the GPU render pipeline");
+        }
     }
 
     public static void setPipeline(RenderPipeline pipeline) {
@@ -53,6 +55,9 @@ public final class RenderStateCompat {
     }
 
     public static void setCoreShader(ManagedCoreShader shader) {
+        if (shader != null && shader.getProgram() == null) {
+            throw new IllegalStateException("Managed shader pipeline is not initialized");
+        }
         requestedCoreShader = shader;
         requestedPipeline = shader == null ? null : shader.getProgram();
     }

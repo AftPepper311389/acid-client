@@ -66,20 +66,18 @@ public class Bloom4Program {
     }
 
     protected void setup() {
-        if (BLOOM4.getProgram() != null) {
-            this.inputResolution = BLOOM4.findUniform2f("InputResolution");
-            this.brightness = BLOOM4.findUniform1f("Brightness");
-            this.quality = BLOOM4.findUniform1f("Quality");
-            this.color1 = BLOOM4.findUniform4f("color1");
-            this.uSize = BLOOM4.findUniform2f("uSize");
-            this.uLocation = BLOOM4.findUniform2f("uLocation");
-            this.radius = BLOOM4.findUniform1f("radius");
-            this.sampler = BLOOM4.findSampler("InputSampler");
-            WindowResizeCallback.EVENT.register((WindowResizeCallback) (client, window) -> {
-                if (this.input != null) {
-                    this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight());
-                }
-            });
-        }
+        this.inputResolution = BLOOM4.findUniform2f("InputResolution");
+        this.brightness = BLOOM4.findUniform1f("Brightness");
+        this.quality = BLOOM4.findUniform1f("Quality");
+        this.color1 = BLOOM4.findUniform4f("color1");
+        this.uSize = BLOOM4.findUniform2f("uSize");
+        this.uLocation = BLOOM4.findUniform2f("uLocation");
+        this.radius = BLOOM4.findUniform1f("radius");
+        this.sampler = BLOOM4.findSampler("InputSampler");
+        WindowResizeCallback.EVENT.register((WindowResizeCallback) (client, window) -> {
+            if (this.input != null) {
+                this.input.resize(window.getFramebufferWidth(), window.getFramebufferHeight());
+            }
+        });
     }
 }
