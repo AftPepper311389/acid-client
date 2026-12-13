@@ -12,8 +12,8 @@ import meteordevelopment.meteorclient.systems.hud.HudElement;
 import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
-import org.lwjgl.opengl.GL13;
 
 import java.awt.*;
 
@@ -200,56 +200,48 @@ public class Welcomer extends HudElement {
                 ((SettingColor) this.shadowColor.get()).a
             )
         );
-        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((bg) this.BG.get()).icons);
-        dev.abstr3act.addon.utils.RenderStateCompat.enableBlend();
-        dev.abstr3act.addon.utils.RenderStateCompat.defaultBlendFunc();
-        dev.abstr3act.addon.utils.RenderStateCompat.enableDepthTest();
-        GL13.glEnable(32925);
-        Render2DEngine.renderTexture(
-            renderer.drawContext.getMatrices(),
+        renderer.drawContext.drawTexture(
+            RenderPipelines.GUI_TEXTURED,
+            ((bg) this.BG.get()).icons,
             this.getX(),
             this.getY(),
-            564.0 * this.scale.get(),
-            74.0 * this.scale.get(),
             0.0F,
             0.0F,
-            564.0 * this.scale.get(),
-            74.0 * this.scale.get(),
-            564.0 * this.scale.get(),
-            74.0 * this.scale.get(),
-            true
+            (int) Math.round(564.0 * this.scale.get()),
+            (int) Math.round(74.0 * this.scale.get()),
+            564,
+            74,
+            564,
+            74
         );
-        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((chars) this.Chars.get()).icons);
-        Render2DEngine.renderTextureX(
-            renderer.drawContext.getMatrices(),
-            this.getX() + this.offsetX.get(),
-            this.getY() + this.offsetY.get(),
-            85.0 * this.scale_char.get(),
-            85.0 * this.scale_char.get(),
+        renderer.drawContext.drawTexture(
+            RenderPipelines.GUI_TEXTURED,
+            ((chars) this.Chars.get()).icons,
+            (int) Math.round(this.getX() + this.offsetX.get()),
+            (int) Math.round(this.getY() + this.offsetY.get()),
             0.0F,
             0.0F,
-            85.0 * this.scale_char.get(),
-            85.0 * this.scale_char.get(),
-            85.0 * this.scale_char.get(),
-            85.0 * this.scale_char.get()
+            (int) Math.round(85.0 * this.scale_char.get()),
+            (int) Math.round(85.0 * this.scale_char.get()),
+            170,
+            170,
+            170,
+            170
         );
-        dev.abstr3act.addon.utils.RenderStateCompat.setShaderTexture(0, ((rating) this.ratings.get()).icons);
-        Render2DEngine.renderTextureX(
-            renderer.drawContext.getMatrices(),
-            this.getX() + this.rating_offsetX.get(),
-            this.getY() + this.rating_offsetY.get(),
-            59.5 * this.rating_scale.get(),
-            59.5 * this.rating_scale.get(),
+        renderer.drawContext.drawTexture(
+            RenderPipelines.GUI_TEXTURED,
+            ((rating) this.ratings.get()).icons,
+            (int) Math.round(this.getX() + this.rating_offsetX.get()),
+            (int) Math.round(this.getY() + this.rating_offsetY.get()),
             0.0F,
             0.0F,
-            85.0 * this.rating_scale.get(),
-            59.5 * this.rating_scale.get(),
-            85.0 * this.rating_scale.get(),
-            59.5 * this.rating_scale.get()
+            (int) Math.round(59.5 * this.rating_scale.get()),
+            (int) Math.round(59.5 * this.rating_scale.get()),
+            119,
+            119,
+            119,
+            119
         );
-        GL13.glDisable(32925);
-        dev.abstr3act.addon.utils.RenderStateCompat.disableBlend();
-        dev.abstr3act.addon.utils.RenderStateCompat.disableDepthTest();
         int global = this.rating_text_shadow_global_offset.get();
         renderer.text(
             (String) this.rating_text.get(),
