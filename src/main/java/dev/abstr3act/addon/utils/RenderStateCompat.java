@@ -52,6 +52,17 @@ public final class RenderStateCompat {
         return shaderTexture;
     }
 
+    public static int applyShaderColor(int color) {
+        int alpha = (color >>> 24) & 0xFF;
+        int red = (color >>> 16) & 0xFF;
+        int green = (color >>> 8) & 0xFF;
+        int blue = color & 0xFF;
+        return (Math.round(alpha * SHADER_COLOR.w) << 24)
+            | (Math.round(red * SHADER_COLOR.x) << 16)
+            | (Math.round(green * SHADER_COLOR.y) << 8)
+            | Math.round(blue * SHADER_COLOR.z);
+    }
+
     public static void setShaderTexture(int slot, int legacyTextureId) {
         if (slot == 0) {
             throw new IllegalArgumentException("Raw OpenGL texture IDs cannot be bound through the GPU render pipeline");
@@ -266,17 +277,17 @@ public final class RenderStateCompat {
         });
     }
 
-    public static void enableBlend() { org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_BLEND); }
-    public static void disableBlend() { org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_BLEND); }
-    public static void defaultBlendFunc() { org.lwjgl.opengl.GL11.glBlendFunc(org.lwjgl.opengl.GL11.GL_SRC_ALPHA, org.lwjgl.opengl.GL11.GL_ONE_MINUS_SRC_ALPHA); }
-    public static void enableDepthTest() { org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_DEPTH_TEST); }
-    public static void disableDepthTest() { org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_DEPTH_TEST); }
-    public static void enableCull() { org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_CULL_FACE); }
-    public static void disableCull() { org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_CULL_FACE); }
-    public static void blendFunc(int source, int destination) { org.lwjgl.opengl.GL11.glBlendFunc(source, destination); }
-    public static void blendFuncSeparate(int srcRgb, int dstRgb, int srcAlpha, int dstAlpha) { org.lwjgl.opengl.GL14.glBlendFuncSeparate(srcRgb, dstRgb, srcAlpha, dstAlpha); }
-    public static void lineWidth(float width) { org.lwjgl.opengl.GL11.glLineWidth(width); }
-    public static void depthMask(boolean enabled) { org.lwjgl.opengl.GL11.glDepthMask(enabled); }
-    public static void enableScissor(int x, int y, int width, int height) { org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_SCISSOR_TEST); org.lwjgl.opengl.GL11.glScissor(x, y, width, height); }
-    public static void disableScissor() { org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_SCISSOR_TEST); }
+    public static void enableBlend() { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_BLEND); }
+    public static void disableBlend() { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_BLEND); }
+    public static void defaultBlendFunc() { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glBlendFunc(org.lwjgl.opengl.GL11.GL_SRC_ALPHA, org.lwjgl.opengl.GL11.GL_ONE_MINUS_SRC_ALPHA); }
+    public static void enableDepthTest() { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_DEPTH_TEST); }
+    public static void disableDepthTest() { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_DEPTH_TEST); }
+    public static void enableCull() { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_CULL_FACE); }
+    public static void disableCull() { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_CULL_FACE); }
+    public static void blendFunc(int source, int destination) { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glBlendFunc(source, destination); }
+    public static void blendFuncSeparate(int srcRgb, int dstRgb, int srcAlpha, int dstAlpha) { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL14.glBlendFuncSeparate(srcRgb, dstRgb, srcAlpha, dstAlpha); }
+    public static void lineWidth(float width) { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glLineWidth(width); }
+    public static void depthMask(boolean enabled) { if (!dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) org.lwjgl.opengl.GL11.glDepthMask(enabled); }
+    public static void enableScissor(int x, int y, int width, int height) { if (dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) dev.abstr3act.addon.utils.render.MobileHudRenderer.enableScissor(x, y, width, height); else { org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_SCISSOR_TEST); org.lwjgl.opengl.GL11.glScissor(x, y, width, height); } }
+    public static void disableScissor() { if (dev.abstr3act.addon.utils.render.MobileHudRenderer.isActive()) dev.abstr3act.addon.utils.render.MobileHudRenderer.disableScissor(); else org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_SCISSOR_TEST); }
 }
