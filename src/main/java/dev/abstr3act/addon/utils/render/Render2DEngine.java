@@ -61,6 +61,7 @@ public class Render2DEngine {
     }
 
     public static void startAntiAtlas() {
+        if (MobileHudRenderer.isActive()) return;
         GL11.glEnable(2832);
         GL11.glEnable(2848);
         GL11.glHint(3153, 4354);
@@ -68,6 +69,7 @@ public class Render2DEngine {
     }
 
     public static void doAntiAtlas() {
+        if (MobileHudRenderer.isActive()) return;
         GL11.glTexParameteri(3553, 10242, 10497);
         GL11.glTexParameteri(3553, 10243, 10497);
         GL11.glTexParameteri(3553, 10241, 9729);
@@ -75,6 +77,7 @@ public class Render2DEngine {
     }
 
     public static void stopAntiAtlas() {
+        if (MobileHudRenderer.isActive()) return;
         GL11.glDisable(2832);
         GL11.glDisable(2848);
     }
