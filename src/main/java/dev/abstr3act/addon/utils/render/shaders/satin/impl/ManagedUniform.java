@@ -315,9 +315,12 @@ public final class ManagedUniform
     }
 
     private void closeGpuBuffer() {
-        if (this.gpuBuffer != null) {
-            this.gpuBuffer.close();
-            this.gpuBuffer = null;
+        GpuBuffer retired = this.gpuBuffer;
+        this.gpuBuffer = null;
+        if (retired != null) {
+            // Deferred HUD draws snapshot this buffer reference. Retire it only after
+            // queued render work has crossed the GPU fence, not while a pass may use it.
+            RenderSystem.queueFencedTask(retired::close);
         }
     }
 
