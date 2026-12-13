@@ -6,6 +6,7 @@ import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
 
 import java.awt.Color;
+import java.util.ArrayDeque;
 
 /**
  * Native GUI submission bridge for HUD rendering on Minecraft 1.21.11.
@@ -14,24 +15,27 @@ import java.awt.Color;
  * create GPU buffers, map buffers, or open nested render passes.
  */
 public final class MobileHudRenderer {
-    private static final ThreadLocal<DrawContext> ACTIVE = new ThreadLocal<>();
+    private static final ThreadLocal<ArrayDeque<DrawContext>> ACTIVE = ThreadLocal.withInitial(ArrayDeque::new);
 
     private MobileHudRenderer() {}
 
     public static void begin(DrawContext context) {
-        ACTIVE.set(context);
+        ACTIVE.get().push(context);
     }
 
     public static void end() {
-        ACTIVE.remove();
+        ArrayDeque<DrawContext> stack = ACTIVE.get();
+        if (!stack.isEmpty()) stack.pop();
+        if (stack.isEmpty()) ACTIVE.remove();
     }
 
     public static boolean isActive() {
-        return ACTIVE.get() != null;
+        return !ACTIVE.get().isEmpty();
     }
 
     private static DrawContext context() {
-        return ACTIVE.get();
+        ArrayDeque<DrawContext> stack = ACTIVE.get();
+        return stack.isEmpty() ? null : stack.peek();
     }
 
     private static int left(double x) { return (int) Math.floor(x); }
