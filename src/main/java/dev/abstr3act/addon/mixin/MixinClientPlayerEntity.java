@@ -87,7 +87,7 @@ public abstract class MixinClientPlayerEntity extends AbstractClientPlayerEntity
     @Inject(
         at = {@At(
             value = "FIELD",
-            target = "Lnet/minecraft/client/network/ClientPlayerEntity;ticksToNextAutojump:I",
+            target = "Lnet/minecraft/client/network/ClientPlayerEntity;ticksToNextAutoJump:I",
             opcode = 180,
             ordinal = 0
         )},
