@@ -135,12 +135,20 @@ public final class MobileHudRenderer {
         if (ctx != null) ctx.disableScissor();
     }
 
-    public static double text(String value, double x, double y, int color, boolean shadow) {
+    public static double text(String value, double x, double y, int color, boolean shadow, float scale) {
         DrawContext ctx = context();
         if (ctx == null || value == null || value.isEmpty()) return 0;
         net.minecraft.client.font.TextRenderer renderer = net.minecraft.client.MinecraftClient.getInstance().textRenderer;
-        ctx.drawText(renderer, value, left(x), top(y), color, shadow);
-        return renderer.getWidth(value);
+        org.joml.Matrix3x2fStack matrices = ctx.getMatrices();
+        matrices.pushMatrix();
+        try {
+            matrices.translate((float) x, (float) y);
+            matrices.scale(scale, scale);
+            ctx.drawText(renderer, value, 0, 0, color, shadow);
+        } finally {
+            matrices.popMatrix();
+        }
+        return renderer.getWidth(value) * scale;
     }
 
     public static void texture(double x, double y, double width, double height, float u, float v,
