@@ -139,7 +139,7 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
     public double render(String text, double x, double y, Color color, boolean shadow) {
         if (MobileHudRenderer.isActive()) {
             MobileHudRenderer.text(text, x, y,
-                new java.awt.Color(color.r, color.g, color.b, color.a).getRGB(), shadow);
+                new java.awt.Color(color.r, color.g, color.b, color.a).getRGB(), shadow, (float) (this.scale / 1.5));
             return this.getWidth(text, text.length(), shadow);
         }
         boolean wasBuilding = this.building;
