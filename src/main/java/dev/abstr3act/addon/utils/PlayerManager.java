@@ -4,7 +4,7 @@ import dev.abstr3act.addon.events.EventFixVelocity;
 import dev.abstr3act.addon.events.EventKeyboardInput;
 import dev.abstr3act.addon.events.EventPlayerJump;
 import dev.abstr3act.addon.events.EventSync;
-import dev.abstr3act.addon.mixin.accessor.IClientPlayerEntity;
+import dev.abstr3act.addon.mixin.accessor.IEntity;
 import dev.abstr3act.addon.module.BaseModule;
 import dev.abstr3act.addon.modules.Compassion.MoveFix;
 import dev.abstr3act.addon.utils.math.MathUtility;
@@ -145,8 +145,8 @@ public class PlayerManager {
         if (!BaseModule.fullNullCheck()) {
             this.yaw = MeteorClient.mc.player.getYaw();
             this.pitch = MeteorClient.mc.player.getPitch();
-            this.lastYaw = ((IClientPlayerEntity) MeteorClient.mc.player).getLastYaw();
-            this.lastPitch = ((IClientPlayerEntity) MeteorClient.mc.player).getLastPitch();
+            this.lastYaw = ((IEntity) MeteorClient.mc.player).getLastYaw();
+            this.lastPitch = ((IEntity) MeteorClient.mc.player).getLastPitch();
             if (MeteorClient.mc.currentScreen == null) {
                 this.inInventory = false;
             }
@@ -245,17 +245,17 @@ public class PlayerManager {
         }
 
         if (MeteorClient.mc.player.handSwingProgress > 0.0F) {
-            offset = ((IClientPlayerEntity) MinecraftClient.getInstance().player).getLastYaw();
+            offset = ((IEntity) MinecraftClient.getInstance().player).getLastYaw();
         }
 
         float deltaBodyYaw = MathHelper.clamp(
             MathHelper.wrapDegrees(
-                ((IClientPlayerEntity) MinecraftClient.getInstance().player).getLastYaw() - (this.bodyYaw + MathHelper.wrapDegrees(offset - this.bodyYaw) * 0.3F)
+                ((IEntity) MinecraftClient.getInstance().player).getLastYaw() - (this.bodyYaw + MathHelper.wrapDegrees(offset - this.bodyYaw) * 0.3F)
             ),
             -45.0F,
             75.0F
         );
-        return (deltaBodyYaw > 50.0F ? deltaBodyYaw * 0.2F : 0.0F) + ((IClientPlayerEntity) MinecraftClient.getInstance().player).getLastYaw() - deltaBodyYaw;
+        return (deltaBodyYaw > 50.0F ? deltaBodyYaw * 0.2F : 0.0F) + ((IEntity) MinecraftClient.getInstance().player).getLastYaw() - deltaBodyYaw;
     }
 
     public boolean isInWeb() {

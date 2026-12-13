@@ -13,6 +13,21 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface IEntity {
     @Invoker("setFlag")
     void invokeSetFlag(int index, boolean value);
+
+    @Accessor("lastYaw")
+    float getLastYaw();
+
+    @Mutable
+    @Accessor("lastYaw")
+    void setLastYaw(float yaw);
+
+    @Accessor("lastPitch")
+    float getLastPitch();
+
+    @Mutable
+    @Accessor("lastPitch")
+    void setLastPitch(float pitch);
+
     @Mutable
     @Accessor("pos")
     void setPos(Vec3d var1);
