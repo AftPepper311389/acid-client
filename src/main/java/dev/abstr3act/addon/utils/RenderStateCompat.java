@@ -162,6 +162,7 @@ public final class RenderStateCompat {
             }
 
             pass.drawIndexed(0, 0, parameters.indexCount(), 1);
+            }
         } finally {
             temporarySamplerViews.forEach(GpuTextureView::close);
             if (vertexBuffer != null) vertexBuffer.close();
