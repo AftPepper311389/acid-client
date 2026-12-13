@@ -156,9 +156,9 @@ public final class MobileHudRenderer {
             float tm = (t0 + t1) * 0.5f;
             Color upper = mix(leftTop, rightTop, tm);
             Color lower = mix(leftBottom, rightBottom, tm);
-            int x1 = left(left + (right - left) * t0);
-            int x2 = right(left + (right - left) * t1);
-            ctx.fillGradient(x1, top(top), x2, bottom(bottom), upper.getRGB(), lower.getRGB());
+            int x1 = (int) Math.floor(left + (right - left) * t0);
+            int x2 = (int) Math.ceil(left + (right - left) * t1);
+            ctx.fillGradient(x1, (int) Math.floor(top), x2, (int) Math.ceil(bottom), upper.getRGB(), lower.getRGB());
         }
     }
 
